@@ -1,7 +1,7 @@
 #include "AssetManager.h"
 
 
-sf::Sprite AssetManager::CreateSprite(sf::Texture _texture, sf::Vector2f _pos)
+sf::Sprite AssetManager::CreateSprite(sf::Texture& _texture, sf::Vector2f _pos)
 {
 	sf::Sprite sprite(_texture);
 	sprite.setOrigin(sprite.getGlobalBounds().getCenter());
@@ -10,7 +10,7 @@ sf::Sprite AssetManager::CreateSprite(sf::Texture _texture, sf::Vector2f _pos)
 	return sprite;
 }
 
-sf::Texture& AssetManager::GetAsset(std::string _path)
+sf::Texture AssetManager::GetAsset(std::string _path)
 {
 	sf::Texture texture(_path);
 

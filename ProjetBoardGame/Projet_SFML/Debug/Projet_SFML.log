@@ -1,9 +1,2 @@
-﻿  AssetManager.cpp
-  Game.cpp
-  GameOver.cpp
-  GameState.cpp
-  main.cpp
-  Menu.cpp
-  Génération de code en cours...
-C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\AssetManager.cpp(17,1): warning C4172: retour de l’adresse de la variable locale ou temporaire : texture
+﻿  main.cpp
   Projet_SFML.vcxproj -> C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Debug\Projet_SFML.exe

@@ -1,0 +1,11 @@
+﻿  Animation.cpp
+C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Animation.cpp(38,46): error C2039: 'getTexture' n'est pas membre de 'std::optional<sf::Sprite>'
+      C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\include\optional(284,7):
+      voir la déclaration de 'std::optional<sf::Sprite>'
+  
+C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Animation.cpp(40,20): error C2039: 'setTextureRect' n'est pas membre de 'std::optional<sf::Sprite>'
+      C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\include\optional(284,7):
+      voir la déclaration de 'std::optional<sf::Sprite>'
+  
+  main.cpp
+  Génération de code en cours...
