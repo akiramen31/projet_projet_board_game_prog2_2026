@@ -1,0 +1,9 @@
+﻿  Board.cpp
+  main.cpp
+  Génération de code en cours...
+D:\SVN\Eleves\Aaillet\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\main.cpp(21,8): error C2039: 'cout' n'est pas membre de 'std'
+      C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\include\map(24,1):
+      voir la déclaration de 'std'
+  
+D:\SVN\Eleves\Aaillet\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\main.cpp(21,8): error C2065: 'cout' : identificateur non déclaré
+D:\SVN\Eleves\Aaillet\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\main.cpp(21,60): warning C4267: 'argument' : conversion de 'size_t' en 'int', perte possible de données

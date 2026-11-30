@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "Debug\\Vector2.obj",
+            "outputs": [
+                "Debug\\Vector2.inl.obj.dt.module.json",
+                "Debug\\Vector2.inl.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}
