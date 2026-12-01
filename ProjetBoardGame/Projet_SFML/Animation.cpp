@@ -2,17 +2,22 @@
 
 AnimationManager::AnimationManager(string _path, sf::Vector2f _pos) : texture(_path), sprite(texture)
 {
-	sprite = AssetManager::CreateSprite(texture, _pos);
+	
+	sprite.setPosition(_pos);
+
+
 }
 
-void AnimationManager::CreateAnimation(int _totalFrame, float _animationSpeed, bool _isPlaying, bool _isLooping, string _name, int _numberState, sf::Vector2f _pos)	
+void AnimationManager::CreateAnimation(int _totalFrameByRow, int _totalLine, int _currentState, float _animationSpeed, bool _isPlaying, bool _isLooping, string _name)
 {
-	totalFrame = _totalFrame;
+	totalFrameByRow = _totalFrameByRow;
 	animationSpeed = _animationSpeed;
 	isPlaying = _isPlaying;
 	isLooping = _isLooping;
-	numberState = _numberState;
+	currentState = _currentState;
+	totalLine = _totalLine;
 
+	
 
 }
 
@@ -28,10 +33,17 @@ void AnimationManager::UpdateAnimation(float _dt)
 		{
 			currentFrame++;
 
-			if (currentFrame >= totalFrame)
+			if (currentFrame >= totalFrameByRow)
 			{
-				currentFrame = 0;
-
+				if (isLooping)
+				{
+					currentFrame = 0;
+				}
+				else
+				{
+					currentFrame--;
+					isPlaying = false;
+				}
 
 			}
 
@@ -42,7 +54,7 @@ void AnimationManager::UpdateAnimation(float _dt)
 
 	sf::Vector2u getTexture = sprite.getTexture().getSize();
 
-	sprite.setTextureRect({ { (int)((getTexture.x / totalFrame) * currentFrame), (int)(numberState * (getTexture.y / totalFrame)) },{ (int)(getTexture.x / totalFrame), (int)(getTexture.x / totalFrame)} });
+	sprite.setTextureRect({ { (int)((getTexture.x / totalFrameByRow) * currentFrame), (int)(currentState * (getTexture.y / totalLine)) },{ (int)(getTexture.x / totalFrameByRow), (int)(getTexture.y / totalLine)} });
 
 
 }

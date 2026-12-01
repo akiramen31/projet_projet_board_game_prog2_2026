@@ -17,21 +17,16 @@ int main()
 {
 	Load();
 
-	AnimationManager* animation = new AnimationManager("Assets/Pawn.png", {SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2});
-	
-	animation->CreateAnimation(8, 0.2f, true, true, "DiceSheet", 0, { SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 });
-    
+
     while (MainData::window.isOpen())
     {
+
 		Update(2.f);
 
-		animation->UpdateAnimation(0.016f);
 
         MainData::window.clear();
         
 		Draw();
-		
-		MainData::window.draw(animation->GetSprite());
 		
 
 
