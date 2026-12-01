@@ -6,48 +6,15 @@
 #include "Board.hpp"
 #include <iostream>
 
+sf::Color randomcolor();
+
 int main()
 {
 	srand((unsigned)time(nullptr));
 
-	sf::RenderWindow window(sf::VideoMode({ 200, 200 }), "SFML works!");
-	sf::CircleShape shape(100.f);
-	shape.setFillColor(sf::Color::Green);
+	sf::RenderWindow window(sf::VideoMode({ 1500, 1000 }), "SFML works!");
+	Board board(window.getSize());
 
-	Board board;
-	board.InitBoard();
-	board.NewBoardRound();
-
-	for (size_t i = 0; i < board.m_board.size(); i++)
-	{
-		std::cout << "Cell " << i << ": Type = ";
-		switch (board.m_board[i].type)
-		{
-		case Market:
-		std::cout << "Market" << std::endl;
-			break;
-		case Smith:
-			std::cout << "Smith" << std::endl;
-			break;
-		case Enemy:
-			std::cout << "Enemy" << std::endl;
-			break;
-		case Buff:
-			std::cout << "Buff" << std::endl;
-			break;
-		case Debuff:
-			std::cout << "Debuff" << std::endl;
-			break;
-		case MiniBoss:
-			std::cout << "MiniBoss" << std::endl;
-			break;
-		case Fountain:
-			std::cout << "Fountain" << std::endl;
-			break;
-		default:
-			break;
-		}
-	}
 
 	while (window.isOpen())
 	{
@@ -58,7 +25,12 @@ int main()
 		}
 
 		window.clear();
-		window.draw(shape);
+
+		sf::RectangleShape rect(sf::Vector2f(60.f, 60.f));
+		rect.setFillColor(sf::Color::Green);
+		rect.setRotation(sf::degrees(45.f));
+		board.draw(window, rect);
+
 		window.display();
 	}
 }
