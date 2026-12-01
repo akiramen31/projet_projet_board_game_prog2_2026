@@ -1,10 +1,22 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "E:\\CREAJEUX_CPP\\Prog2_2026_2027\\C\u002B\u002B_SFML_TP\\Projet_Type_SFML_portable\\Projet_Type_SFML3.1\\",
+  "WorkspaceRootPath": "C:\\Users\\Etudiant2\\Documents\\GitHub\\projet_projet_board_game_prog2_2026\\ProjetBoardGame\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{AC77BFEF-23F6-4C53-96ED-6AE6A84A84A2}|Projet_SFML\\Projet_SFML.vcxproj|E:\\CREAJEUX_CPP\\Prog2_2026_2027\\C\u002B\u002B_SFML_TP\\Projet_Type_SFML_portable\\Projet_Type_SFML3.1\\Projet_SFML\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{AC77BFEF-23F6-4C53-96ED-6AE6A84A84A2}|Projet_SFML\\Projet_SFML.vcxproj|C:\\Users\\Etudiant2\\Documents\\GitHub\\projet_projet_board_game_prog2_2026\\ProjetBoardGame\\Projet_SFML\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{AC77BFEF-23F6-4C53-96ED-6AE6A84A84A2}|Projet_SFML\\Projet_SFML.vcxproj|solutionrelative:Projet_SFML\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AC77BFEF-23F6-4C53-96ED-6AE6A84A84A2}|Projet_SFML\\Projet_SFML.vcxproj|C:\\Users\\Etudiant2\\Documents\\GitHub\\projet_projet_board_game_prog2_2026\\ProjetBoardGame\\Projet_SFML\\Character.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{AC77BFEF-23F6-4C53-96ED-6AE6A84A84A2}|Projet_SFML\\Projet_SFML.vcxproj|solutionrelative:Projet_SFML\\Character.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AC77BFEF-23F6-4C53-96ED-6AE6A84A84A2}|Projet_SFML\\Projet_SFML.vcxproj|C:\\Users\\Etudiant2\\Documents\\GitHub\\projet_projet_board_game_prog2_2026\\ProjetBoardGame\\Projet_SFML\\Board.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{AC77BFEF-23F6-4C53-96ED-6AE6A84A84A2}|Projet_SFML\\Projet_SFML.vcxproj|solutionrelative:Projet_SFML\\Board.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AC77BFEF-23F6-4C53-96ED-6AE6A84A84A2}|Projet_SFML\\Projet_SFML.vcxproj|C:\\Users\\Etudiant2\\Documents\\GitHub\\projet_projet_board_game_prog2_2026\\ProjetBoardGame\\Projet_SFML\\Board.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{AC77BFEF-23F6-4C53-96ED-6AE6A84A84A2}|Projet_SFML\\Projet_SFML.vcxproj|solutionrelative:Projet_SFML\\Board.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -14,20 +26,63 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 3,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Character.hpp",
+              "DocumentMoniker": "C:\\Users\\Etudiant2\\Documents\\GitHub\\projet_projet_board_game_prog2_2026\\ProjetBoardGame\\Projet_SFML\\Character.hpp",
+              "RelativeDocumentMoniker": "Projet_SFML\\Character.hpp",
+              "ToolTip": "C:\\Users\\Etudiant2\\Documents\\GitHub\\projet_projet_board_game_prog2_2026\\ProjetBoardGame\\Projet_SFML\\Character.hpp",
+              "RelativeToolTip": "Projet_SFML\\Character.hpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-12-01T09:59:02.728Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Board.hpp",
+              "DocumentMoniker": "C:\\Users\\Etudiant2\\Documents\\GitHub\\projet_projet_board_game_prog2_2026\\ProjetBoardGame\\Projet_SFML\\Board.hpp",
+              "RelativeDocumentMoniker": "Projet_SFML\\Board.hpp",
+              "ToolTip": "C:\\Users\\Etudiant2\\Documents\\GitHub\\projet_projet_board_game_prog2_2026\\ProjetBoardGame\\Projet_SFML\\Board.hpp",
+              "RelativeToolTip": "Projet_SFML\\Board.hpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-12-01T09:39:39.945Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Board.cpp",
+              "DocumentMoniker": "C:\\Users\\Etudiant2\\Documents\\GitHub\\projet_projet_board_game_prog2_2026\\ProjetBoardGame\\Projet_SFML\\Board.cpp",
+              "RelativeDocumentMoniker": "Projet_SFML\\Board.cpp",
+              "ToolTip": "C:\\Users\\Etudiant2\\Documents\\GitHub\\projet_projet_board_game_prog2_2026\\ProjetBoardGame\\Projet_SFML\\Board.cpp",
+              "RelativeToolTip": "Projet_SFML\\Board.cpp",
+              "ViewState": "AgIAAI4AAAAAAAAAAAAewKIAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-12-01T09:39:38.469Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "main.cpp",
-              "DocumentMoniker": "E:\\CREAJEUX_CPP\\Prog2_2026_2027\\C\u002B\u002B_SFML_TP\\Projet_Type_SFML_portable\\Projet_Type_SFML3.1\\Projet_SFML\\main.cpp",
+              "DocumentMoniker": "C:\\Users\\Etudiant2\\Documents\\GitHub\\projet_projet_board_game_prog2_2026\\ProjetBoardGame\\Projet_SFML\\main.cpp",
               "RelativeDocumentMoniker": "Projet_SFML\\main.cpp",
-              "ToolTip": "E:\\CREAJEUX_CPP\\Prog2_2026_2027\\C\u002B\u002B_SFML_TP\\Projet_Type_SFML_portable\\Projet_Type_SFML3.1\\Projet_SFML\\main.cpp",
-              "RelativeToolTip": "Projet_SFML\\main.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAArAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\Etudiant2\\Documents\\GitHub\\projet_projet_board_game_prog2_2026\\ProjetBoardGame\\Projet_SFML\\main.cpp*",
+              "RelativeToolTip": "Projet_SFML\\main.cpp*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAArAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-10-03T16:17:23.161Z",
-              "EditorCaption": ""
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
             }
           ]
         }

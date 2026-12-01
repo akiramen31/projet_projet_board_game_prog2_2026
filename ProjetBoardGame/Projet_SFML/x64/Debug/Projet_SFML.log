@@ -1,9 +1,54 @@
 ﻿  Board.cpp
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(163,41): warning C4244: '+=' : conversion de 'double' en 'T', perte possible de données
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(163,41): warning C4244:         with
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(163,41): warning C4244:         [
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(163,41): warning C4244:             T=float
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(163,41): warning C4244:         ]
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(166,39): warning C4244: '=' : conversion de 'double' en 'T', perte possible de données
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(166,39): warning C4244:         with
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(166,39): warning C4244:         [
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(166,39): warning C4244:             T=float
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(166,39): warning C4244:         ]
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(167,40): warning C4244: '=' : conversion de 'double' en 'T', perte possible de données
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(167,40): warning C4244:         with
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(167,40): warning C4244:         [
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(167,40): warning C4244:             T=float
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(167,40): warning C4244:         ]
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(171,14): warning C4267: 'argument' : conversion de 'size_t' en 'int', perte possible de données
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(171,43): warning C4267: 'argument' : conversion de 'size_t' en 'int', perte possible de données
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(171,88): warning C4267: 'argument' : conversion de 'size_t' en 'int', perte possible de données
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(172,14): warning C4267: 'argument' : conversion de 'size_t' en 'int', perte possible de données
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(172,43): warning C4267: 'argument' : conversion de 'size_t' en 'int', perte possible de données
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(172,88): warning C4267: 'argument' : conversion de 'size_t' en 'int', perte possible de données
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(177,14): warning C4267: 'argument' : conversion de 'size_t' en 'int', perte possible de données
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(177,43): warning C4267: 'argument' : conversion de 'size_t' en 'int', perte possible de données
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(177,88): warning C4267: 'argument' : conversion de 'size_t' en 'int', perte possible de données
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(178,14): warning C4267: 'argument' : conversion de 'size_t' en 'int', perte possible de données
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(178,43): warning C4267: 'argument' : conversion de 'size_t' en 'int', perte possible de données
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(178,88): warning C4267: 'argument' : conversion de 'size_t' en 'int', perte possible de données
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(191,31): warning C4267: 'argument' : conversion de 'size_t' en 'int', perte possible de données
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(193,31): warning C4267: 'argument' : conversion de 'size_t' en 'int', perte possible de données
   main.cpp
   Génération de code en cours...
-D:\SVN\Eleves\Aaillet\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\main.cpp(21,8): error C2039: 'cout' n'est pas membre de 'std'
-      C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\include\map(24,1):
-      voir la déclaration de 'std'
-  
-D:\SVN\Eleves\Aaillet\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\main.cpp(21,8): error C2065: 'cout' : identificateur non déclaré
-D:\SVN\Eleves\Aaillet\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\main.cpp(21,60): warning C4267: 'argument' : conversion de 'size_t' en 'int', perte possible de données
+Board.obj : error LNK2019: symbole externe non résolu "__declspec(dllimport) public: void __cdecl sf::Transformable::setPosition(class sf::Vector2<float>)" (__imp_?setPosition@Transformable@sf@@QEAAXV?$Vector2@M@2@@Z) référencé dans la fonction "public: void __cdecl Board::draw(class sf::RenderWindow &,class sf::RectangleShape &)" (?draw@Board@@QEAAXAEAVRenderWindow@sf@@AEAVRectangleShape@3@@Z)
+Board.obj : error LNK2019: symbole externe non résolu "__declspec(dllimport) public: void __cdecl sf::RenderTarget::draw(class sf::Drawable const &,struct sf::RenderStates const &)" (__imp_?draw@RenderTarget@sf@@QEAAXAEBVDrawable@2@AEBURenderStates@2@@Z) référencé dans la fonction "public: void __cdecl Board::draw(class sf::RenderWindow &,class sf::RectangleShape &)" (?draw@Board@@QEAAXAEAVRenderWindow@sf@@AEAVRectangleShape@3@@Z)
+Board.obj : error LNK2019: symbole externe non résolu "__declspec(dllimport) public: static struct sf::RenderStates const sf::RenderStates::Default" (__imp_?Default@RenderStates@sf@@2U12@B) référencé dans la fonction "public: void __cdecl Board::draw(class sf::RenderWindow &,class sf::RectangleShape &)" (?draw@Board@@QEAAXAEAVRenderWindow@sf@@AEAVRectangleShape@3@@Z)
+main.obj : error LNK2019: symbole externe non résolu "__declspec(dllimport) public: void __cdecl sf::Transformable::setRotation(class sf::Angle)" (__imp_?setRotation@Transformable@sf@@QEAAXVAngle@2@@Z) référencé dans la fonction main
+main.obj : error LNK2019: symbole externe non résolu "__declspec(dllimport) public: void __cdecl sf::Shape::setFillColor(class sf::Color)" (__imp_?setFillColor@Shape@sf@@QEAAXVColor@2@@Z) référencé dans la fonction main
+main.obj : error LNK2019: symbole externe non résolu "__declspec(dllimport) public: __cdecl sf::RectangleShape::RectangleShape(class sf::Vector2<float>)" (__imp_??0RectangleShape@sf@@QEAA@V?$Vector2@M@1@@Z) référencé dans la fonction main
+main.obj : error LNK2019: symbole externe non résolu "__declspec(dllimport) public: virtual __cdecl sf::RectangleShape::~RectangleShape(void)" (__imp_??1RectangleShape@sf@@UEAA@XZ) référencé dans la fonction main
+main.obj : error LNK2019: symbole externe non résolu "__declspec(dllimport) public: void __cdecl sf::RenderTarget::clear(class sf::Color)" (__imp_?clear@RenderTarget@sf@@QEAAXVColor@2@@Z) référencé dans la fonction main
+main.obj : error LNK2019: symbole externe non résolu "__declspec(dllimport) public: __cdecl sf::VideoMode::VideoMode(class sf::Vector2<unsigned int>,unsigned int)" (__imp_??0VideoMode@sf@@QEAA@V?$Vector2@I@1@I@Z) référencé dans la fonction main
+main.obj : error LNK2019: symbole externe non résolu "__declspec(dllimport) public: bool __cdecl sf::WindowBase::isOpen(void)const " (__imp_?isOpen@WindowBase@sf@@QEBA_NXZ) référencé dans la fonction main
+main.obj : error LNK2019: symbole externe non résolu "__declspec(dllimport) public: class std::optional<class sf::Event> __cdecl sf::WindowBase::pollEvent(void)" (__imp_?pollEvent@WindowBase@sf@@QEAA?AV?$optional@VEvent@sf@@@std@@XZ) référencé dans la fonction main
+main.obj : error LNK2019: symbole externe non résolu "__declspec(dllimport) public: __cdecl sf::String::String(char const *,class std::locale const &)" (__imp_??0String@sf@@QEAA@PEBDAEBVlocale@std@@@Z) référencé dans la fonction main
+main.obj : error LNK2019: symbole externe non résolu "__declspec(dllimport) public: __cdecl sf::String::~String(void)" (__imp_??1String@sf@@QEAA@XZ) référencé dans la fonction main
+main.obj : error LNK2019: symbole externe non résolu "__declspec(dllimport) public: virtual void __cdecl sf::Window::close(void)" (__imp_?close@Window@sf@@UEAAXXZ) référencé dans la fonction main
+main.obj : error LNK2019: symbole externe non résolu "__declspec(dllimport) public: void __cdecl sf::Window::display(void)" (__imp_?display@Window@sf@@QEAAXXZ) référencé dans la fonction main
+main.obj : error LNK2019: symbole externe non résolu "__declspec(dllimport) public: __cdecl sf::RenderWindow::RenderWindow(class sf::VideoMode,class sf::String const &,unsigned int,enum sf::State,struct sf::ContextSettings const &)" (__imp_??0RenderWindow@sf@@QEAA@VVideoMode@1@AEBVString@1@IW4State@1@AEBUContextSettings@1@@Z) référencé dans la fonction main
+main.obj : error LNK2019: symbole externe non résolu "__declspec(dllimport) public: virtual class sf::Vector2<unsigned int> __cdecl sf::RenderWindow::getSize(void)const " (__imp_?getSize@RenderWindow@sf@@UEBA?AV?$Vector2@I@2@XZ) référencé dans la fonction main
+main.obj : error LNK2019: symbole externe non résolu "__declspec(dllimport) public: virtual __cdecl sf::RenderWindow::~RenderWindow(void)" (__imp_??1RenderWindow@sf@@UEAA@XZ) référencé dans la fonction main
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\SFML\lib\sfml-graphics-d.lib : warning LNK4272: type d'ordinateur bibliothèque 'x86' en conflit avec le type d'ordinateur cible 'x64'
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\SFML\lib\sfml-window-d.lib : warning LNK4272: type d'ordinateur bibliothèque 'x86' en conflit avec le type d'ordinateur cible 'x64'
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\SFML\lib\sfml-system-d.lib : warning LNK4272: type d'ordinateur bibliothèque 'x86' en conflit avec le type d'ordinateur cible 'x64'
+C:\Users\Etudiant2\Documents\GitHub\projet_projet_board_game_prog2_2026\ProjetBoardGame\x64\Debug\Projet_SFML.exe : fatal error LNK1120: 18 externes non résolus

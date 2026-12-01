@@ -6,14 +6,21 @@
 #include "Board.hpp"
 #include <iostream>
 
+#include "Character.hpp"
+
 sf::Color randomcolor();
 
 int main()
 {
 	srand((unsigned)time(nullptr));
+	Character* character = new Character(100, 20);
+
 
 	sf::RenderWindow window(sf::VideoMode({ 1500, 1000 }), "SFML works!");
 	Board board(window.getSize());
+
+	std::cout << character->GetDamage() << std::endl;
+	std::cout<<character->GetHP()<< std::endl;
 
 
 	while (window.isOpen())
