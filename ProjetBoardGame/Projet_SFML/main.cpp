@@ -26,7 +26,7 @@ int main()
 	
 	Board board(MainData::window.getSize());
 
-    
+
     while (MainData::window.isOpen())
     {
 		while (const std::optional event = MainData::window.pollEvent())
@@ -36,7 +36,7 @@ int main()
 		}
 		
 		
-
+		
    
 
 		Update(2.f);
