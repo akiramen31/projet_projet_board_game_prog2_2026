@@ -1,51 +1,8 @@
-﻿  Animation.cpp
-C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Animation.h(38,35): warning C4244: 'return' : conversion de 'float' en 'int', perte possible de données
-  (compiler le fichier source 'Animation.cpp')
-  
-C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Animation.h(39,35): warning C4244: 'return' : conversion de 'float' en 'int', perte possible de données
-  (compiler le fichier source 'Animation.cpp')
-  
-  AssetManager.cpp
-C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Animation.h(38,35): warning C4244: 'return' : conversion de 'float' en 'int', perte possible de données
-  (compiler le fichier source 'AssetManager.cpp')
-  
-C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Animation.h(39,35): warning C4244: 'return' : conversion de 'float' en 'int', perte possible de données
-  (compiler le fichier source 'AssetManager.cpp')
-  
-  Game.cpp
-C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Animation.h(38,35): warning C4244: 'return' : conversion de 'float' en 'int', perte possible de données
-  (compiler le fichier source 'Game.cpp')
-  
-C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Animation.h(39,35): warning C4244: 'return' : conversion de 'float' en 'int', perte possible de données
-  (compiler le fichier source 'Game.cpp')
-  
-  GameOver.cpp
-C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Animation.h(38,35): warning C4244: 'return' : conversion de 'float' en 'int', perte possible de données
-  (compiler le fichier source 'GameOver.cpp')
-  
-C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Animation.h(39,35): warning C4244: 'return' : conversion de 'float' en 'int', perte possible de données
-  (compiler le fichier source 'GameOver.cpp')
-  
-  GameState.cpp
-C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Animation.h(38,35): warning C4244: 'return' : conversion de 'float' en 'int', perte possible de données
-  (compiler le fichier source 'GameState.cpp')
-  
-C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Animation.h(39,35): warning C4244: 'return' : conversion de 'float' en 'int', perte possible de données
-  (compiler le fichier source 'GameState.cpp')
-  
-  Menu.cpp
-C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Animation.h(38,35): warning C4244: 'return' : conversion de 'float' en 'int', perte possible de données
-  (compiler le fichier source 'Menu.cpp')
-  
-C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Animation.h(39,35): warning C4244: 'return' : conversion de 'float' en 'int', perte possible de données
-  (compiler le fichier source 'Menu.cpp')
-  
-  main.cpp
+﻿  main.cpp
 C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Animation.h(38,35): warning C4244: 'return' : conversion de 'float' en 'int', perte possible de données
   (compiler le fichier source 'main.cpp')
   
 C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Animation.h(39,35): warning C4244: 'return' : conversion de 'float' en 'int', perte possible de données
   (compiler le fichier source 'main.cpp')
   
-  Génération de code en cours...
   Projet_SFML.vcxproj -> C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Debug\Projet_SFML.exe
