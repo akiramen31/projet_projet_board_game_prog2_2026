@@ -3,23 +3,34 @@
 // ============================================================
 
 #include <SFML/Graphics.hpp>
+#include "Board.hpp"
+#include <iostream>
+
+sf::Color randomcolor();
 
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode({ 200, 200 }), "SFML works!");
-    sf::CircleShape shape(100.f);
-    shape.setFillColor(sf::Color::Green);
+	srand((unsigned)time(nullptr));
 
-    while (window.isOpen())
-    {
-        while (const std::optional event = window.pollEvent())
-        {
-            if (event->is<sf::Event::Closed>())
-                window.close();
-        }
+	sf::RenderWindow window(sf::VideoMode({ 1500, 1000 }), "SFML works!");
+	Board board(window.getSize());
 
-        window.clear();
-        window.draw(shape);
-        window.display();
-    }
+
+	while (window.isOpen())
+	{
+		while (const std::optional event = window.pollEvent())
+		{
+			if (event->is<sf::Event::Closed>())
+				window.close();
+		}
+
+		window.clear();
+
+		sf::RectangleShape rect(sf::Vector2f(60.f, 60.f));
+		rect.setFillColor(sf::Color::Green);
+		rect.setRotation(sf::degrees(45.f));
+		board.draw(window, rect);
+
+		window.display();
+	}
 }

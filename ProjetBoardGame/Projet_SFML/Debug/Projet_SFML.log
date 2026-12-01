@@ -1,0 +1,24 @@
+﻿  Board.cpp
+D:\SVN\Eleves\Aaillet\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(163,41): warning C4244: '+=' : conversion de 'double' en 'T', perte possible de données
+D:\SVN\Eleves\Aaillet\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(163,41): warning C4244:         with
+D:\SVN\Eleves\Aaillet\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(163,41): warning C4244:         [
+D:\SVN\Eleves\Aaillet\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(163,41): warning C4244:             T=float
+D:\SVN\Eleves\Aaillet\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(163,41): warning C4244:         ]
+D:\SVN\Eleves\Aaillet\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(166,39): warning C4244: '=' : conversion de 'double' en 'T', perte possible de données
+D:\SVN\Eleves\Aaillet\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(166,39): warning C4244:         with
+D:\SVN\Eleves\Aaillet\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(166,39): warning C4244:         [
+D:\SVN\Eleves\Aaillet\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(166,39): warning C4244:             T=float
+D:\SVN\Eleves\Aaillet\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(166,39): warning C4244:         ]
+D:\SVN\Eleves\Aaillet\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(167,40): warning C4244: '=' : conversion de 'double' en 'T', perte possible de données
+D:\SVN\Eleves\Aaillet\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(167,40): warning C4244:         with
+D:\SVN\Eleves\Aaillet\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(167,40): warning C4244:         [
+D:\SVN\Eleves\Aaillet\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(167,40): warning C4244:             T=float
+D:\SVN\Eleves\Aaillet\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(167,40): warning C4244:         ]
+  main.cpp
+D:\SVN\Eleves\Aaillet\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\main.cpp(19,33): warning C4244: 'argument' : conversion de 'double' en 'T', perte possible de données
+D:\SVN\Eleves\Aaillet\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\main.cpp(19,33): warning C4244:         with
+D:\SVN\Eleves\Aaillet\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\main.cpp(19,33): warning C4244:         [
+D:\SVN\Eleves\Aaillet\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\main.cpp(19,33): warning C4244:             T=float
+D:\SVN\Eleves\Aaillet\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\main.cpp(19,33): warning C4244:         ]
+  Génération de code en cours...
+  Projet_SFML.vcxproj -> D:\SVN\Eleves\Aaillet\projet_projet_board_game_prog2_2026\ProjetBoardGame\Debug\Projet_SFML.exe
