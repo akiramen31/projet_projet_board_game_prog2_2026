@@ -1,9 +1,9 @@
 #include "Common.h"
 #include "GameState.h"
 
-#include <SFML/Graphics.hpp>
+
 #include "Board.hpp"
-#include <iostream>
+
 
 sf::Color randomcolor();
 
@@ -23,13 +23,16 @@ namespace MainData
 int main()
 {
 	Load();
+
+	Board board(MainData::window.getSize());
+
     
     while (MainData::window.isOpen())
     {
-			while (const std::optional event = window.pollEvent())
+			while (const std::optional event = MainData::window.pollEvent())
 		{
 			if (event->is<sf::Event::Closed>())
-				window.close();
+				MainData::window.close();
 		}
 		
 		
@@ -40,18 +43,13 @@ int main()
 
         MainData::window.clear();
         
-		
-		
-			window.clear();
-			
 			Draw();
 
 		sf::RectangleShape rect(sf::Vector2f(60.f, 60.f));
 		rect.setFillColor(sf::Color::Green);
 		rect.setRotation(sf::degrees(45.f));
-		board.draw(window, rect);
+		board.draw(MainData::window, rect);
 
-		window.display();
 		
 		MainData::window.display();
     }
