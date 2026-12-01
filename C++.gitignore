@@ -1,7 +1,7 @@
 # Created by https://mrkandreev.name/snippets/gitignore-generator/#C++,VisualStudio
 # Edit at https://mrkandreev.name/snippets/gitignore-generator/#C++,VisualStudio
 
-*.vs/
+.vs/
 
 ### C++ ###
 # Prerequisites
