@@ -1,19 +1,8 @@
-﻿  Board.cpp
-C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(163,41): warning C4244: '+=' : conversion de 'double' en 'T', perte possible de données
-C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(163,41): warning C4244:         with
-C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(163,41): warning C4244:         [
-C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(163,41): warning C4244:             T=float
-C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(163,41): warning C4244:         ]
-C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(166,39): warning C4244: '=' : conversion de 'double' en 'T', perte possible de données
-C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(166,39): warning C4244:         with
-C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(166,39): warning C4244:         [
-C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(166,39): warning C4244:             T=float
-C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(166,39): warning C4244:         ]
-C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(167,40): warning C4244: '=' : conversion de 'double' en 'T', perte possible de données
-C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(167,40): warning C4244:         with
-C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(167,40): warning C4244:         [
-C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(167,40): warning C4244:             T=float
-C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Board.cpp(167,40): warning C4244:         ]
-  main.cpp
-  Génération de code en cours...
+﻿  main.cpp
+C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Animation.h(40,35): warning C4244: 'return' : conversion de 'float' en 'int', perte possible de données
+  (compiler le fichier source 'main.cpp')
+  
+C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Projet_SFML\Animation.h(41,35): warning C4244: 'return' : conversion de 'float' en 'int', perte possible de données
+  (compiler le fichier source 'main.cpp')
+  
   Projet_SFML.vcxproj -> C:\Users\Etudiant3\Documents\GitHub\projet_projet_board_game_prog2_2026\projet_projet_board_game_prog2_2026\ProjetBoardGame\Debug\Projet_SFML.exe

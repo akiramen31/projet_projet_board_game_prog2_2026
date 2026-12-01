@@ -36,9 +36,10 @@ int main()
 		}
 		
 		
+
+   
+
 		Update(2.f);
-
-
 
 
         MainData::window.clear();
@@ -51,6 +52,8 @@ int main()
 		board.draw(MainData::window, rect);
 
 		
+
+
 		MainData::window.display();
     }
 }

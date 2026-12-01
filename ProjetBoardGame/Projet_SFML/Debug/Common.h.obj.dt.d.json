@@ -245,7 +245,11 @@
             "d:\\sfml-3.1.0\\include\\sfml\\system\\memoryinputstream.hpp",
             "d:\\sfml-3.1.0\\include\\sfml\\system\\sleep.hpp",
             "d:\\sfml-3.1.0\\include\\sfml\\system\\timeoutwithpredicate.hpp",
-            "d:\\sfml-3.1.0\\include\\sfml\\system\\version.hpp"
+            "d:\\sfml-3.1.0\\include\\sfml\\system\\version.hpp",
+            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\map",
+            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\xtree",
+            "c:\\users\\etudiant3\\documents\\github\\projet_projet_board_game_prog2_2026\\projet_projet_board_game_prog2_2026\\projetboardgame\\projet_sfml\\assetmanager.h",
+            "c:\\users\\etudiant3\\documents\\github\\projet_projet_board_game_prog2_2026\\projet_projet_board_game_prog2_2026\\projetboardgame\\projet_sfml\\common.h"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []
