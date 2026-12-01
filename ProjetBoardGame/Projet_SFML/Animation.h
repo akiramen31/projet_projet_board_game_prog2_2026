@@ -16,8 +16,8 @@ public:
 
 	//La classe contient son propre sprite et sa texture, c'est ce sprite qu'on utilise pour faire l'animation
 
-	//Ici c'est le constructeur qui instancie le sprite en lui mettant une texture
-	AnimationManager(string _path, sf::Vector2f _pos);
+	//Ici c'est le constructeur qui instancie le sprite en lui mettant une texture et initialise les membres de la classe
+	AnimationManager(string _path, sf::Vector2f _pos, int _totalFrameByRow, int _totalLine, int _currentState, float _animationSpeed, bool _isPlaying, bool _isLooping, string _name);
 
 
 	//Ici ce sont les methodes de la classe permettant de mettre à jour différents membres de la classe
@@ -27,8 +27,6 @@ public:
 	void SetAnimationSpeed(float _animationSpeed) { animationSpeed = _animationSpeed; };
 	void SetCurrentFrame(int _currentFrame) { currentFrame = _currentFrame; };
 
-	//Ici, c'est la méthode permettant de créer l'animation en mettant les infos des membres de la classe
-	void CreateAnimation(int _totalFrameByRow,int _totalLine,  int _currentState, float _animationSpeed, bool _isPlaying, bool _isLooping, string _name);
 
 	//La fonction update à appeler dans la boucle while afin d'animer le sprite
 	void UpdateAnimation(float _dt);

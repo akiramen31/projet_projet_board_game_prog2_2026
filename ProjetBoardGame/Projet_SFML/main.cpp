@@ -23,13 +23,13 @@ namespace MainData
 int main()
 {
 	Load();
-
+	
 	Board board(MainData::window.getSize());
 
     
     while (MainData::window.isOpen())
     {
-			while (const std::optional event = MainData::window.pollEvent())
+		while (const std::optional event = MainData::window.pollEvent())
 		{
 			if (event->is<sf::Event::Closed>())
 				MainData::window.close();
@@ -41,11 +41,12 @@ int main()
 
 		Update(2.f);
 
+		
 
         MainData::window.clear();
         
 			Draw();
-
+			
 		sf::RectangleShape rect(sf::Vector2f(60.f, 60.f));
 		rect.setFillColor(sf::Color::Green);
 		rect.setRotation(sf::degrees(45.f));

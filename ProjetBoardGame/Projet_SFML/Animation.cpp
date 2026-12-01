@@ -1,15 +1,10 @@
 #include "Animation.h"
 
-AnimationManager::AnimationManager(string _path, sf::Vector2f _pos) : texture(_path), sprite(texture)
+AnimationManager::AnimationManager(string _path, sf::Vector2f _pos, int _totalFrameByRow, int _totalLine, int _currentState, float _animationSpeed, bool _isPlaying, bool _isLooping, string _name) : texture(_path), sprite(texture)
 {
 	
 	sprite.setPosition(_pos);
 
-
-}
-
-void AnimationManager::CreateAnimation(int _totalFrameByRow, int _totalLine, int _currentState, float _animationSpeed, bool _isPlaying, bool _isLooping, string _name)
-{
 	totalFrameByRow = _totalFrameByRow;
 	animationSpeed = _animationSpeed;
 	isPlaying = _isPlaying;
@@ -17,9 +12,8 @@ void AnimationManager::CreateAnimation(int _totalFrameByRow, int _totalLine, int
 	currentState = _currentState;
 	totalLine = _totalLine;
 
-	
-
 }
+
 
 
 void AnimationManager::UpdateAnimation(float _dt)

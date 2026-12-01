@@ -246,6 +246,7 @@
             "d:\\sfml-3.1.0\\include\\sfml\\system\\sleep.hpp",
             "d:\\sfml-3.1.0\\include\\sfml\\system\\timeoutwithpredicate.hpp",
             "d:\\sfml-3.1.0\\include\\sfml\\system\\version.hpp",
+            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\iostream",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\map",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\xtree",
             "c:\\users\\etudiant3\\documents\\github\\projet_projet_board_game_prog2_2026\\projet_projet_board_game_prog2_2026\\projetboardgame\\projet_sfml\\assetmanager.h",
@@ -254,7 +255,8 @@
             "c:\\users\\etudiant3\\documents\\github\\projet_projet_board_game_prog2_2026\\projet_projet_board_game_prog2_2026\\projetboardgame\\projet_sfml\\gamestate.h",
             "c:\\users\\etudiant3\\documents\\github\\projet_projet_board_game_prog2_2026\\projet_projet_board_game_prog2_2026\\projetboardgame\\projet_sfml\\menu.h",
             "c:\\users\\etudiant3\\documents\\github\\projet_projet_board_game_prog2_2026\\projet_projet_board_game_prog2_2026\\projetboardgame\\projet_sfml\\game.h",
-            "c:\\users\\etudiant3\\documents\\github\\projet_projet_board_game_prog2_2026\\projet_projet_board_game_prog2_2026\\projetboardgame\\projet_sfml\\gameover.h"
+            "c:\\users\\etudiant3\\documents\\github\\projet_projet_board_game_prog2_2026\\projet_projet_board_game_prog2_2026\\projetboardgame\\projet_sfml\\gameover.h",
+            "c:\\users\\etudiant3\\documents\\github\\projet_projet_board_game_prog2_2026\\projet_projet_board_game_prog2_2026\\projetboardgame\\projet_sfml\\board.hpp"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []
