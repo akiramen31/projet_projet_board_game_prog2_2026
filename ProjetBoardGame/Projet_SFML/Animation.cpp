@@ -1,3 +1,5 @@
+//Loris Start
+
 #include "Animation.h"
 
 AnimationManager::AnimationManager(string _path, sf::Vector2f _pos, int _totalFrameByRow, int _totalLine, int _currentState, float _animationSpeed, bool _isPlaying, bool _isLooping, string _name) : texture(_path), sprite(texture)
@@ -52,3 +54,5 @@ void AnimationManager::UpdateAnimation(float _dt)
 
 
 }
+
+//Loris End

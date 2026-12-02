@@ -7,6 +7,7 @@
 #include <map>
 #include <array>
 #include <vector>
+#include <list>
 #include "AssetManager.h"
 #include "Animation.h"
 
