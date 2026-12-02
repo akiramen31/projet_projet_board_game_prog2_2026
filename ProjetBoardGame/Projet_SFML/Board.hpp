@@ -10,7 +10,6 @@ enum CellType
 	Buff,
 	Debuff,
 	Gold,
-	Blessing,
 	MiniBoss,
 	Fountain
 };
@@ -19,7 +18,6 @@ struct Cell
 {
 	sf::Vector2f position;
 	CellType type;
-	std::string string;
 };
 
 class Board
@@ -38,15 +36,10 @@ public:
 private:
 	int RandomFromVectorCell(const std::vector<Cell>& cells);
 	void CellInsert(int index, std::vector<Cell>& cell, int val);
-	void SetTextureToCell();
-	const int cellHeight = 36;
 	const int cellWidth = 72;
+	const int cellHeight = 36;
 };
 
-//Board::Board()
-//{
-//}
-//
 //Board::~Board()
 //{
 //}
