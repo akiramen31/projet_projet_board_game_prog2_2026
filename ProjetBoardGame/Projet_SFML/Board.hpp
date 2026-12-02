@@ -39,8 +39,8 @@ private:
 	int RandomFromVectorCell(const std::vector<Cell>& cells);
 	void CellInsert(int index, std::vector<Cell>& cell, int val);
 	void SetTextureToCell();
-	const int cellHeight = 36;
 	const int cellWidth = 72;
+	const int cellHeight = 36;
 };
 
 //Board::Board()

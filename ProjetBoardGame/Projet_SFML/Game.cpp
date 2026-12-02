@@ -15,11 +15,14 @@ void Game::Update(float _dt)
 {
 	viewBoard.setCenter(board.GetBoardCenterPosition());
 	viewPlayer.setCenter(board.m_board[0].position);
+	//viewBoard.setViewport(sf::FloatRect(0.75f, 0, 0.25f, 0.25f));
+
 }
 
 void Game::Draw(sf::RenderWindow& _window)
 {
-	_window.setView(viewPlayer);
+	_window.setView(viewBoard);
+
 	board.draw(_window);
 }
 

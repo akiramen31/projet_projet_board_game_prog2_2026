@@ -165,19 +165,42 @@ void Board::SetBoardPosition(const sf::Vector2f& position)
 	tempPosition.x = cellWidth / 2;
 	tempPosition.y = cellHeight / 2;
 
+	sf::Vector2f tempPosition2 = { 16.f, 16.f };
+
 	for (size_t i = 1; i <= 10; i++)
 	{
-		m_board[20 - i].position = { m_board[21 - i].position.x - tempPosition.x, m_board[21 - i].position.y + tempPosition.y };
-		m_board[20 + i].position = { m_board[19 + i].position.x + tempPosition.x, m_board[19 + i].position.y + tempPosition.y };
+		if (i == 1)
+		{
+			m_board[19].position = { m_board[20].position.x - tempPosition.x - tempPosition2.x, m_board[20].position.y + tempPosition.y + tempPosition2.y };
+			m_board[21].position = { m_board[20].position.x + tempPosition.x + tempPosition2.x, m_board[20].position.y + tempPosition.y + tempPosition2.y };
+		}
+		else if (i == 10)
+		{
+			m_board[10].position = { m_board[11].position.x - tempPosition.x - tempPosition2.x, m_board[11].position.y + tempPosition.y + tempPosition2.y };
+			m_board[30].position = { m_board[29].position.x + tempPosition.x + tempPosition2.x, m_board[29].position.y + tempPosition.y + tempPosition2.y };
+		}
+		else
+		{
+			m_board[20 - i].position = { m_board[21 - i].position.x - tempPosition.x, m_board[21 - i].position.y + tempPosition.y };
+			m_board[20 + i].position = { m_board[19 + i].position.x + tempPosition.x, m_board[19 + i].position.y + tempPosition.y };
+		}
 	}
 
 	for (size_t i = 1; i < 10; i++)
 	{
-		m_board[10 - i].position = { m_board[11 - i].position.x + tempPosition.x, m_board[11 - i].position.y + tempPosition.y };
-		m_board[30 + i].position = { m_board[29 + i].position.x - tempPosition.x, m_board[29 + i].position.y + tempPosition.y };
+		if (i == 1)
+		{
+			m_board[9].position = { m_board[10].position.x + tempPosition.x + tempPosition2.x, m_board[10].position.y + tempPosition.y + tempPosition2.y };
+			m_board[31].position = { m_board[30].position.x - tempPosition.x - tempPosition2.x, m_board[30].position.y + tempPosition.y + tempPosition2.y };
+		}
+		else
+		{
+			m_board[10 - i].position = { m_board[11 - i].position.x + tempPosition.x, m_board[11 - i].position.y + tempPosition.y };
+			m_board[30 + i].position = { m_board[29 + i].position.x - tempPosition.x, m_board[29 + i].position.y + tempPosition.y };
+		}
 	}
 
-	m_board[0].position = { m_board[1].position.x + tempPosition.x, m_board[1].position.y + tempPosition.y };
+	m_board[0].position = { m_board[1].position.x + tempPosition.x + tempPosition2.x, m_board[1].position.y + tempPosition.y + tempPosition2.y };
 }
 
 sf::Vector2f Board::GetBoardCenterPosition()
@@ -187,13 +210,17 @@ sf::Vector2f Board::GetBoardCenterPosition()
 
 void Board::draw(sf::RenderWindow& window)
 {
+	sf::Texture textureGoldTile;
 	sf::Texture textureBuffTile;
 	sf::Texture textureDebuffTile;
 	sf::Texture textureEnemyTile;
+	sf::Texture textureCornerTile;
 	sf::IntRect rectTexture({ 0, 18 }, { cellWidth, cellHeight });
+	textureGoldTile.loadFromFile("Assets/Tiles/Tile_Gold.png", false, rectTexture);
 	textureBuffTile.loadFromFile("Assets/Tiles/Tile_Buff.png", false, rectTexture);
 	textureDebuffTile.loadFromFile("Assets/Tiles/Tile_Debuff.png", false, rectTexture);
 	textureEnemyTile.loadFromFile("Assets/Tiles/Tile_Enemy.png", false, rectTexture);
+	textureCornerTile.loadFromFile("Assets/Tiles/Tile_Corner.png", false, rectTexture);
 
 	sf::Sprite spriteTile(textureBuffTile);
 	spriteTile.setOrigin({ cellWidth / 2.f, cellHeight / 2.f });
@@ -201,11 +228,17 @@ void Board::draw(sf::RenderWindow& window)
 
 	for (size_t i = 0; i < 40; i++)
 	{
+		//if (i == 0 || i == 10 || i == 20 || i == 30)
+		//{
+		//	continue;
+		//}
 		switch (m_board[i].type)
 		{
 		case Market:
+			spriteTile.setTexture(textureCornerTile);
 			break;
 		case Smith:
+			spriteTile.setTexture(textureCornerTile);
 			break;
 		case Enemy:
 			spriteTile.setTexture(textureEnemyTile);
@@ -217,20 +250,37 @@ void Board::draw(sf::RenderWindow& window)
 			spriteTile.setTexture(textureDebuffTile);
 			break;
 		case Gold:
+			spriteTile.setTexture(textureGoldTile);
 			break;
 		case Blessing:
 			break;
 		case MiniBoss:
+			spriteTile.setTexture(textureCornerTile);
 			break;
 		case Fountain:
+			spriteTile.setTexture(textureCornerTile);
 			break;
 		default:
 			break;
 		}
 		spriteTile.setPosition(m_board[i].position);
 		window.draw(spriteTile);
-
 	}
+
+	//spriteTile.setTexture(textureCornerTile);
+	//spriteTile.setPosition(m_board[0].position);
+	//window.draw(spriteTile);
+	//spriteTile.setTexture(textureCornerTile);
+	//spriteTile.setPosition(m_board[10].position);
+	//window.draw(spriteTile);
+	//spriteTile.setTexture(textureCornerTile);
+	//spriteTile.setPosition(m_board[20].position);
+	//window.draw(spriteTile);
+	//spriteTile.setTexture(textureCornerTile);
+	//spriteTile.setPosition(m_board[30].position);
+	//window.draw(spriteTile);
+
+
 
 	//sf::RectangleShape rect(sf::Vector2f(60.f, 60.f));
 	//rect.setFillColor(sf::Color::Green);

@@ -164,7 +164,6 @@
     <ClInclude Include="Animation.h" />
     <ClInclude Include="AssetManager.h" />
     <ClInclude Include="Board.hpp" />
-    <ClInclude Include="Character.hpp" />
     <ClInclude Include="Common.h" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="GameOver.h" />
