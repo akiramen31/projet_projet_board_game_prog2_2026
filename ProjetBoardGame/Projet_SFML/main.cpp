@@ -25,7 +25,6 @@ int main()
 
 	Board board(MainData::window.getSize());
 
-	MarketPlace* market = new MarketPlace();
 	
 
     while (MainData::window.isOpen())
@@ -47,7 +46,6 @@ int main()
         MainData::window.clear();
         
 			Draw();
-			market->Draw(MainData::window);
 			
 
 		sf::RectangleShape rect(sf::Vector2f(60.f, 60.f));
