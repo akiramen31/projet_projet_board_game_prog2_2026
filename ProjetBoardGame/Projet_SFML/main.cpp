@@ -2,7 +2,7 @@
 #include "GameState.h"
 #include "Player.hpp"
 #include "Board.hpp"
-
+#include "Equipment.hpp"
 void Load();
 void PollEvent();
 void Update();
@@ -19,6 +19,16 @@ int main()
 {
 	Load();
 	Player* player = new Player(100, 10, "Assets/Enemy/Pawn.png");
+
+	//Equipment* Sword = new Equipment(SWORD, COMMON, 3, 20, 0, 0, 0, false, false);
+	//Equipment* Sword2 = new Equipment(SWORD, RARE, 3, 20, 0, 0, 0, false, false);
+
+	//player->SendToInventory(Sword);
+	//player->SendToInventory(Sword2);
+	//player->SetDamage(player->GetEquipmentFromInventory(0).GetDamage(), player->GetEquipmentFromInventory(1).GetDamage());
+	//std::cout << player->GetDamage() << std::endl;
+
+
 
 	while (MainData::window.isOpen())
 	{

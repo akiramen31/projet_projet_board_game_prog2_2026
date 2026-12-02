@@ -252,7 +252,8 @@
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\xtree",
             "c:\\users\\etudiant2\\documents\\github\\projet_projet_board_game_prog2_2026\\projetboardgame\\projet_sfml\\assetmanager.h",
             "c:\\users\\etudiant2\\documents\\github\\projet_projet_board_game_prog2_2026\\projetboardgame\\projet_sfml\\common.h",
-            "c:\\users\\etudiant2\\documents\\github\\projet_projet_board_game_prog2_2026\\projetboardgame\\projet_sfml\\animation.h"
+            "c:\\users\\etudiant2\\documents\\github\\projet_projet_board_game_prog2_2026\\projetboardgame\\projet_sfml\\animation.h",
+            "c:\\users\\etudiant2\\documents\\github\\projet_projet_board_game_prog2_2026\\projetboardgame\\projet_sfml\\equipment.hpp"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []
