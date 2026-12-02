@@ -5,39 +5,6 @@ Board::Board(sf::Vector2u windowSize)
 	InitBoard();
 	NewBoardRound();
 	SetBoardPosition({ windowSize.x / 2.f, 0.f });
-
-	//for (size_t i = 0; i < m_board.size(); i++)
-	//{
-	//	std::cout << "Cell " << i << ": Type = ";
-	//	switch (m_board[i].type)
-	//	{
-	//	case Market:
-	//		std::cout << "Market";
-	//		break;
-	//	case Smith:
-	//		std::cout << "Smith";
-	//		break;
-	//	case Enemy:
-	//		std::cout << "Enemy";
-	//		break;
-	//	case Buff:
-	//		std::cout << "Buff";
-	//		break;
-	//	case Debuff:
-	//		std::cout << "Debuff";
-	//		break;
-	//	case MiniBoss:
-	//		std::cout << "MiniBoss";
-	//		break;
-	//	case Fountain:
-	//		std::cout << "Fountain";
-	//		break;
-	//	default:
-	//		break;
-	//	}
-	//	std::cout << ", Position = (" << m_board[i].position.x << ", " << m_board[i].position.y << ")";
-	//	std::cout << std::endl;
-	//}
 }
 
 void Board::InitBoard()
@@ -216,11 +183,21 @@ void Board::draw(sf::RenderWindow& window)
 	sf::Texture textureEnemyTile;
 	sf::Texture textureCornerTile;
 	sf::IntRect rectTexture({ 0, 18 }, { cellWidth, cellHeight });
-	textureGoldTile.loadFromFile("Assets/Tiles/Tile_Gold.png", false, rectTexture);
-	textureBuffTile.loadFromFile("Assets/Tiles/Tile_Buff.png", false, rectTexture);
-	textureDebuffTile.loadFromFile("Assets/Tiles/Tile_Debuff.png", false, rectTexture);
-	textureEnemyTile.loadFromFile("Assets/Tiles/Tile_Enemy.png", false, rectTexture);
-	textureCornerTile.loadFromFile("Assets/Tiles/Tile_Corner.png", false, rectTexture);
+	if (textureGoldTile.loadFromFile("Assets/Tiles/Tile_Gold.png", false, rectTexture))
+	{
+	}
+	if (textureBuffTile.loadFromFile("Assets/Tiles/Tile_Buff.png", false, rectTexture))
+	{
+	}
+	if (textureDebuffTile.loadFromFile("Assets/Tiles/Tile_Debuff.png", false, rectTexture))
+	{
+	}
+	if (textureEnemyTile.loadFromFile("Assets/Tiles/Tile_Enemy.png", false, rectTexture))
+	{
+	}
+	if (textureCornerTile.loadFromFile("Assets/Tiles/Tile_Corner.png", false, rectTexture))
+	{
+	}
 
 	sf::Sprite spriteTile(textureBuffTile);
 	spriteTile.setOrigin({ cellWidth / 2.f, cellHeight / 2.f });
@@ -252,8 +229,6 @@ void Board::draw(sf::RenderWindow& window)
 		case Gold:
 			spriteTile.setTexture(textureGoldTile);
 			break;
-		case Blessing:
-			break;
 		case MiniBoss:
 			spriteTile.setTexture(textureCornerTile);
 			break;
@@ -266,21 +241,6 @@ void Board::draw(sf::RenderWindow& window)
 		spriteTile.setPosition(m_board[i].position);
 		window.draw(spriteTile);
 	}
-
-	//spriteTile.setTexture(textureCornerTile);
-	//spriteTile.setPosition(m_board[0].position);
-	//window.draw(spriteTile);
-	//spriteTile.setTexture(textureCornerTile);
-	//spriteTile.setPosition(m_board[10].position);
-	//window.draw(spriteTile);
-	//spriteTile.setTexture(textureCornerTile);
-	//spriteTile.setPosition(m_board[20].position);
-	//window.draw(spriteTile);
-	//spriteTile.setTexture(textureCornerTile);
-	//spriteTile.setPosition(m_board[30].position);
-	//window.draw(spriteTile);
-
-
 
 	//sf::RectangleShape rect(sf::Vector2f(60.f, 60.f));
 	//rect.setFillColor(sf::Color::Green);
@@ -310,36 +270,4 @@ void Board::CellInsert(int index, std::vector<Cell>& cell, int val)
 {
 	m_board.insert({ index, cell[val] });
 	cell.erase(cell.begin() + val);
-}
-
-void Board::SetTextureToCell()
-{
-	for (size_t i = 0; i < 40; i++)
-	{
-		switch (m_board[i].type)
-		{
-		case Market:
-			break;
-		case Smith:
-			break;
-		case Enemy:
-			break;
-		case Buff:
-			m_board[i].string = "Asset/Tiles/Buff.png";
-			break;
-		case Debuff:
-			m_board[i].string = "Asset/Tiles/Debuff.png";
-			break;
-		case Gold:
-			break;
-		case Blessing:
-			break;
-		case MiniBoss:
-			break;
-		case Fountain:
-			break;
-		default:
-			break;
-		}
-	}
 }
