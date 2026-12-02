@@ -205,10 +205,6 @@ void Board::draw(sf::RenderWindow& window)
 
 	for (size_t i = 0; i < 40; i++)
 	{
-		//if (i == 0 || i == 10 || i == 20 || i == 30)
-		//{
-		//	continue;
-		//}
 		switch (m_board[i].type)
 		{
 		case Market:
@@ -241,23 +237,6 @@ void Board::draw(sf::RenderWindow& window)
 		spriteTile.setPosition(m_board[i].position);
 		window.draw(spriteTile);
 	}
-
-	//sf::RectangleShape rect(sf::Vector2f(60.f, 60.f));
-	//rect.setFillColor(sf::Color::Green);
-	//rect.setRotation(sf::degrees(45.f));
-
-	//rect.setPosition(m_board[20].position);
-	//window.draw(rect);
-
-	//for (size_t i = 1; i < 20; i++)
-	//{
-	//	rect.setPosition(m_board[20 + i].position);
-	//	window.draw(rect);
-	//	rect.setPosition(m_board[20 - i].position);
-	//	window.draw(rect);
-	//}
-	//rect.setPosition(m_board[0].position);
-	//window.draw(rect);
 }
 
 int Board::RandomFromVectorCell(const std::vector<Cell>& cells)
