@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "Debug\\GameState.obj",
+            "outputs": [
+                "Debug\\GameState.cpp.obj.dt.module.json",
+                "Debug\\GameState.cpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

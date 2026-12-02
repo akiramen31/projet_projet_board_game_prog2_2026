@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "Debug\\Board.obj",
+            "outputs": [
+                "Debug\\Board.cpp.obj.dt.module.json",
+                "Debug\\Board.cpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

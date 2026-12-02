@@ -1,44 +1,10 @@
 #include "Board.hpp"
-#include <vector>
 
 Board::Board(sf::Vector2u windowSize)
 {
 	InitBoard();
 	NewBoardRound();
 	SetBoardPosition({ windowSize.x / 2.f, 0.f });
-
-	//for (size_t i = 0; i < m_board.size(); i++)
-	//{
-	//	std::cout << "Cell " << i << ": Type = ";
-	//	switch (m_board[i].type)
-	//	{
-	//	case Market:
-	//		std::cout << "Market";
-	//		break;
-	//	case Smith:
-	//		std::cout << "Smith";
-	//		break;
-	//	case Enemy:
-	//		std::cout << "Enemy";
-	//		break;
-	//	case Buff:
-	//		std::cout << "Buff";
-	//		break;
-	//	case Debuff:
-	//		std::cout << "Debuff";
-	//		break;
-	//	case MiniBoss:
-	//		std::cout << "MiniBoss";
-	//		break;
-	//	case Fountain:
-	//		std::cout << "Fountain";
-	//		break;
-	//	default:
-	//		break;
-	//	}
-	//	std::cout << ", Position = (" << m_board[i].position.x << ", " << m_board[i].position.y << ")";
-	//	std::cout << std::endl;
-	//}
 }
 
 void Board::InitBoard()
@@ -59,7 +25,7 @@ void Board::InitBoard()
 void Board::NewBoardRound()
 {
 	std::vector<Cell> cells;
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Buff });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),Gold });
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Debuff });
@@ -81,7 +47,7 @@ void Board::NewBoardRound()
 	val = RandomFromVectorCell(cells);
 	CellInsert(8, cells, val);
 
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Buff });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),Gold });
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
@@ -107,8 +73,8 @@ void Board::NewBoardRound()
 	val = RandomFromVectorCell(cells);
 	CellInsert(19, cells, val);
 
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Buff });
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Buff });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),Gold });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),Gold });
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
@@ -133,8 +99,8 @@ void Board::NewBoardRound()
 	val = RandomFromVectorCell(cells);
 	CellInsert(29, cells, val);
 
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Buff });
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Buff });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),Gold });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),Gold });
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
@@ -160,41 +126,117 @@ void Board::NewBoardRound()
 void Board::SetBoardPosition(const sf::Vector2f& position)
 {
 	sf::Vector2f tempPosition = position;
-	tempPosition.y += sqrt(2) * cellHeight / 2;
+	tempPosition.y += cellHeight;
 	m_board[20].position = tempPosition;
 
-	tempPosition.x = sqrt(3) * cellWidth / 2;
-	tempPosition.y = sqrt(2) * cellHeight / 2;
+	tempPosition.x = cellWidth / 2;
+	tempPosition.y = cellHeight / 2;
+
+	sf::Vector2f tempPosition2 = { 16.f, 16.f };
 
 	for (size_t i = 1; i <= 10; i++)
 	{
-		m_board[20 - i].position = { m_board[21 - i].position.x - tempPosition.x, m_board[21 - i].position.y + tempPosition.y };
-		m_board[20 + i].position = { m_board[19 + i].position.x + tempPosition.x, m_board[19 + i].position.y + tempPosition.y };
+		if (i == 1)
+		{
+			m_board[19].position = { m_board[20].position.x - tempPosition.x - tempPosition2.x, m_board[20].position.y + tempPosition.y + tempPosition2.y };
+			m_board[21].position = { m_board[20].position.x + tempPosition.x + tempPosition2.x, m_board[20].position.y + tempPosition.y + tempPosition2.y };
+		}
+		else if (i == 10)
+		{
+			m_board[10].position = { m_board[11].position.x - tempPosition.x - tempPosition2.x, m_board[11].position.y + tempPosition.y + tempPosition2.y };
+			m_board[30].position = { m_board[29].position.x + tempPosition.x + tempPosition2.x, m_board[29].position.y + tempPosition.y + tempPosition2.y };
+		}
+		else
+		{
+			m_board[20 - i].position = { m_board[21 - i].position.x - tempPosition.x, m_board[21 - i].position.y + tempPosition.y };
+			m_board[20 + i].position = { m_board[19 + i].position.x + tempPosition.x, m_board[19 + i].position.y + tempPosition.y };
+		}
 	}
 
 	for (size_t i = 1; i < 10; i++)
 	{
-		m_board[10 - i].position = { m_board[11 - i].position.x + tempPosition.x, m_board[11 - i].position.y + tempPosition.y };
-		m_board[30 + i].position = { m_board[29 + i].position.x - tempPosition.x, m_board[29 + i].position.y + tempPosition.y };
+		if (i == 1)
+		{
+			m_board[9].position = { m_board[10].position.x + tempPosition.x + tempPosition2.x, m_board[10].position.y + tempPosition.y + tempPosition2.y };
+			m_board[31].position = { m_board[30].position.x - tempPosition.x - tempPosition2.x, m_board[30].position.y + tempPosition.y + tempPosition2.y };
+		}
+		else
+		{
+			m_board[10 - i].position = { m_board[11 - i].position.x + tempPosition.x, m_board[11 - i].position.y + tempPosition.y };
+			m_board[30 + i].position = { m_board[29 + i].position.x - tempPosition.x, m_board[29 + i].position.y + tempPosition.y };
+		}
 	}
 
-	m_board[0].position = { m_board[1].position.x + tempPosition.x, m_board[1].position.y + tempPosition.y };
+	m_board[0].position = { m_board[1].position.x + tempPosition.x + tempPosition2.x, m_board[1].position.y + tempPosition.y + tempPosition2.y };
 }
 
-void Board::draw(sf::RenderWindow& window, sf::RectangleShape& rect)
+sf::Vector2f Board::GetBoardCenterPosition()
 {
-	rect.setPosition(m_board[20].position);
-	window.draw(rect);
+	return sf::Vector2f(m_board[20].position.x, m_board[10].position.y);
+}
 
-	for (size_t i = 1; i < 20; i++)
+void Board::draw(sf::RenderWindow& window)
+{
+	sf::Texture textureGoldTile;
+	sf::Texture textureBuffTile;
+	sf::Texture textureDebuffTile;
+	sf::Texture textureEnemyTile;
+	sf::Texture textureCornerTile;
+	sf::IntRect rectTexture({ 0, 18 }, { cellWidth, cellHeight });
+	if (textureGoldTile.loadFromFile("Assets/Tiles/Tile_Gold.png", false, rectTexture))
 	{
-		rect.setPosition(m_board[20 + i].position);
-		window.draw(rect);
-		rect.setPosition(m_board[20 - i].position);
-		window.draw(rect);
 	}
-	rect.setPosition(m_board[0].position);
-	window.draw(rect);
+	if (textureBuffTile.loadFromFile("Assets/Tiles/Tile_Buff.png", false, rectTexture))
+	{
+	}
+	if (textureDebuffTile.loadFromFile("Assets/Tiles/Tile_Debuff.png", false, rectTexture))
+	{
+	}
+	if (textureEnemyTile.loadFromFile("Assets/Tiles/Tile_Enemy.png", false, rectTexture))
+	{
+	}
+	if (textureCornerTile.loadFromFile("Assets/Tiles/Tile_Corner.png", false, rectTexture))
+	{
+	}
+
+	sf::Sprite spriteTile(textureBuffTile);
+	spriteTile.setOrigin({ cellWidth / 2.f, cellHeight / 2.f });
+
+
+	for (size_t i = 0; i < 40; i++)
+	{
+		switch (m_board[i].type)
+		{
+		case Market:
+			spriteTile.setTexture(textureCornerTile);
+			break;
+		case Smith:
+			spriteTile.setTexture(textureCornerTile);
+			break;
+		case Enemy:
+			spriteTile.setTexture(textureEnemyTile);
+			break;
+		case Buff:
+			spriteTile.setTexture(textureBuffTile);
+			break;
+		case Debuff:
+			spriteTile.setTexture(textureDebuffTile);
+			break;
+		case Gold:
+			spriteTile.setTexture(textureGoldTile);
+			break;
+		case MiniBoss:
+			spriteTile.setTexture(textureCornerTile);
+			break;
+		case Fountain:
+			spriteTile.setTexture(textureCornerTile);
+			break;
+		default:
+			break;
+		}
+		spriteTile.setPosition(m_board[i].position);
+		window.draw(spriteTile);
+	}
 }
 
 int Board::RandomFromVectorCell(const std::vector<Cell>& cells)
