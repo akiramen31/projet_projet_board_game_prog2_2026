@@ -5,7 +5,7 @@
 
 void Load();
 void PollEvent();
-void Update(float _dt);
+void Update();
 void Draw();
 void CleanUp();
 
@@ -18,17 +18,17 @@ namespace MainData
 int main()
 {
 	Load();
-	Player* player = new Player(100,10,"Assets/Enemy/Pawn.png");
+	Player* player = new Player(100, 10, "Assets/Enemy/Pawn.png");
 
-    while (MainData::window.isOpen())
-    {
+	while (MainData::window.isOpen())
+	{
 		while (const std::optional event = MainData::window.pollEvent())
 		{
 			if (event->is<sf::Event::Closed>())
 				MainData::window.close();
 		}
 
-		Update(2.f);
+		Update();
 		Draw();
 	}
 
@@ -46,7 +46,7 @@ void PollEvent()
 }
 
 
-void Update(float _dt)
+void Update()
 {
 	float dt = MainData::clock.restart().asSeconds();
 
