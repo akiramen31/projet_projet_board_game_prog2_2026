@@ -32,6 +32,8 @@ int main()
 		Draw();
 	}
 
+	CleanUp();
+
 }
 
 void Load()
