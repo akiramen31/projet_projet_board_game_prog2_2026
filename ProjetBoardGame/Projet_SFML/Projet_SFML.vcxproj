@@ -154,6 +154,7 @@
     <ClCompile Include="Animation.cpp" />
     <ClCompile Include="AssetManager.cpp" />
     <ClCompile Include="Board.cpp" />
+    <ClCompile Include="Forge.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="GameOver.cpp" />
     <ClCompile Include="GameState.cpp" />
@@ -167,6 +168,7 @@
     <ClInclude Include="Board.hpp" />
     <ClInclude Include="Character.hpp" />
     <ClInclude Include="Common.h" />
+    <ClInclude Include="Forge.hpp" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="GameOver.h" />
     <ClInclude Include="GameState.h" />

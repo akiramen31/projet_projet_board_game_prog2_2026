@@ -1,7 +1,7 @@
 #include "Common.h"
 #include "GameState.h"
 #include "Board.hpp"
-#include "Market.h"
+#include "Forge.hpp"
 
 sf::Color randomcolor();
 
@@ -25,7 +25,8 @@ int main()
 
 	Board board(MainData::window.getSize());
 
-	
+	Forge* forge = new Forge();
+
 
     while (MainData::window.isOpen())
     {
@@ -47,6 +48,8 @@ int main()
         
 			Draw();
 			
+			forge->DrawForge(MainData::window);
+
 
 		sf::RectangleShape rect(sf::Vector2f(60.f, 60.f));
 		rect.setFillColor(sf::Color::Green);
