@@ -1,5 +1,6 @@
 #include "Common.h"
 #include "GameState.h"
+#include "Player.hpp"
 #include "Board.hpp"
 
 void Load();
@@ -17,6 +18,8 @@ namespace MainData
 int main()
 {
 	Load();
+	Player* player = new Player(100,10,"Assets/Enemy/Pawn.png");
+
     while (MainData::window.isOpen())
     {
 		while (const std::optional event = MainData::window.pollEvent())
@@ -28,6 +31,7 @@ int main()
 		Update(2.f);
 		Draw();
 	}
+
 }
 
 void Load()
