@@ -32,6 +32,7 @@ typedef struct MarketCase
 {
 	MarketCaseEnum caseType;
 	sf::Vector2f casePosition;
+	sf::Vector2f scale;
 
 }MarketCase;
 

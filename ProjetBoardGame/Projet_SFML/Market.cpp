@@ -15,15 +15,15 @@ MarketPlace::MarketPlace() : texture("Assets/TempForMarket/MediavelFree.png"), d
 	//Chargement des cases du market avec leurs caractéristiques
 	sf::Vector2f hitBoxDisplayMarket = displayMarket.getGlobalBounds().position;
 
-	MarketCase temp = { BENEDICTION,{ BENEDICTION_SIGN_POSITION_X, hitBoxDisplayMarket.y + 220.f } };
+	MarketCase temp = { BENEDICTION,{ BENEDICTION_SIGN_POSITION_X, hitBoxDisplayMarket.y + 220.f },{ 4.f, 4.f } };
 	cases.push_back(temp);
-	temp = { DICE_ROW,{ DICE_ROW_SIGN_POSITION_X, hitBoxDisplayMarket.y + 650.f }};
+	temp = { DICE_ROW,{ DICE_ROW_SIGN_POSITION_X, hitBoxDisplayMarket.y + 650.f }, {3.f, 3.f} };
 	cases.push_back(temp);
-	temp = { EQUIPMENT, {hitBoxDisplayMarket.x + SPACE_INTER_SIGN, hitBoxDisplayMarket.y + SIGN_HEIGHT}};
+	temp = { EQUIPMENT,{ hitBoxDisplayMarket.x + SPACE_INTER_SIGN, hitBoxDisplayMarket.y + SIGN_HEIGHT },{3.f, 9.f} };
 	cases.push_back(temp);
-	temp = { EQUIPMENT,{ hitBoxDisplayMarket.x + SPACE_INTER_SIGN * 2.f, hitBoxDisplayMarket.y + SIGN_HEIGHT }};
+	temp = { EQUIPMENT,{ hitBoxDisplayMarket.x + SPACE_INTER_SIGN * 2.f, hitBoxDisplayMarket.y + SIGN_HEIGHT },{ 3.f, 9.f } };
 	cases.push_back(temp);
-	temp = { EQUIPMENT,{ hitBoxDisplayMarket.x + SPACE_INTER_SIGN * 3.f, hitBoxDisplayMarket.y + SIGN_HEIGHT }};
+	temp = { EQUIPMENT,{ hitBoxDisplayMarket.x + SPACE_INTER_SIGN * 3.f, hitBoxDisplayMarket.y + SIGN_HEIGHT },{ 3.f, 9.f } };
 	cases.push_back(temp);
 
 }
@@ -41,18 +41,13 @@ void MarketPlace::Draw(sf::RenderWindow& _window)
 		{
 			casesForEquipment.setPosition(cases[i].casePosition);
 			casesForEquipment.setRotation(sf::degrees(0.f));
-			casesForEquipment.setScale({ 3.f, 9.f });
-
+			casesForEquipment.setScale(cases[i].scale);
 
 			if (cases[i].caseType == BENEDICTION)
 			{
 				casesForEquipment.setRotation(sf::degrees(45.f));
-				casesForEquipment.setScale({ 4.f, 4.f });
 			}
-			else if (cases[i].caseType == DICE_ROW)
-			{
-				casesForEquipment.setScale({ 3.f, 3.f });
-			}
+			
 			
 
 
