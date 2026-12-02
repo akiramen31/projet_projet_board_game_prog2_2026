@@ -17,10 +17,20 @@ namespace MainData
 
 int main()
 {
+	srand(_getpid());
 	Load();
 	Player* player = new Player(100, 10, "Assets/Enemy/Pawn.png");
 
-	//Equipment* Sword = new Equipment(SWORD, COMMON, 3, 20, 0, 0, 0, false, false);
+	Equipment* EquipmentTest = new Equipment(SWORD, COMMON, 3, 20, 0, 0, 0, false, false);
+	Equipment RandomEquipment = EquipmentTest->GenerateRandomEquipment();
+
+	std::cout << "Type: " << RandomEquipment.GetType() << std::endl;
+	std::cout << "Rarity: " << RandomEquipment.GetRarity() << std::endl;
+	std::cout << "Damage: " << RandomEquipment.GetDamage() << std::endl;
+	std::cout << "Number of cases: " << RandomEquipment.GetCaseSize() << std::endl;
+
+
+
 	//Equipment* Sword2 = new Equipment(SWORD, RARE, 3, 20, 0, 0, 0, false, false);
 
 	//player->SendToInventory(Sword);
@@ -42,7 +52,7 @@ int main()
 		Draw();
 	}
 
-	CleanUp();
+	//CleanUp();
 
 }
 

@@ -81,7 +81,7 @@ Equipment Player::GetEquipmentFromInventory(int _index)
 	return Equipment(equipmentInventory[_index]);
 }
 
-inline void Player::TakeDamage(int _Damage)
+void Player::TakeDamage(int _Damage)
 {
 	hp -= _Damage;
 	if (hp <= 0)

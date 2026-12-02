@@ -22,6 +22,8 @@ public:
 	void SetCounterDamage(int _counterDamage) { counterDamage = _counterDamage; };
 	void SetDamage(int _damagePoint) { damage = _damagePoint; };
 
+	Equipment GenerateRandomEquipment();
+
 	bool sweepingEdge = false;
 	bool multiShot = false;
 
@@ -55,4 +57,119 @@ Equipment::Equipment(EquipmentType _type, EquipmentRarity _rarity, int _caseSize
 
 Equipment::~Equipment()
 {
+}
+
+Equipment Equipment::GenerateRandomEquipment()
+{
+	EquipmentType type = static_cast<EquipmentType>(rand() % EQUIPMENT_COUNT);
+	EquipmentRarity rarity = static_cast<EquipmentRarity>(rand() % RARITY_COUNT);
+	int damage = 0;
+	int caseSize = 0;
+	int hpGain = 0;
+	int blockPoint = 0;
+	int counterDamage = 0;
+	bool sweepingEdge = 0;
+	bool multiShot = 0;
+
+    switch (type)
+    {
+    case SWORD:
+        caseSize = (rand() % 3) + 1;
+        switch (caseSize)
+        {
+        case 1:
+            damage = 20;
+            break;
+        case 2:
+            damage = 40;
+            break;
+        case 3:
+            damage = 80;
+            break;
+        }
+        break;
+
+    case SCIMITIAR:
+        caseSize = (rand() % 3) + 1;
+        switch (caseSize)
+        {
+        case 1:
+            damage = 10;
+            break;
+        case 2:
+            damage = 25;
+            break;
+        case 3:
+            damage = 50;
+            break;
+        }
+        break;
+
+    case DAGGER:
+        caseSize = (rand() % 2) + 1;
+        switch (caseSize)
+        {
+        case 1:
+            damage = 40;
+            break;
+        case 2:
+            damage = 80;
+            break;
+        }
+        break;
+
+    case SPEAR:
+        caseSize = (rand() % 2) + 3;
+        switch (caseSize)
+        {
+        case 3:
+            damage = 30;
+            break;
+        case 4:
+            damage = 40;
+            break;
+        }
+        break;
+
+    case AXE:
+        caseSize = (rand() % 3) + 1;
+        switch (caseSize)
+        {
+        case 1:
+            damage = 10;
+            break;
+        case 2:
+            damage = 30;
+            break;
+        case 3:
+            damage = 55;
+            break;
+        }
+        break;
+
+    case MULTISPELL:
+        caseSize = (rand() % 3) + 1;
+        switch (caseSize)
+        {
+        case 1:
+            damage = 45;
+            break;
+        case 2:
+            damage = 90;
+            break;
+        case 3:
+            damage = 120;
+            break;
+        }
+        break;
+
+    case MONOSPELL:
+        caseSize = 1;
+        damage = 120;
+        break;
+
+    default:
+        break;
+    }
+    return Equipment(type, rarity, caseSize, damage, hpGain, blockPoint, counterDamage, false, false);
 }

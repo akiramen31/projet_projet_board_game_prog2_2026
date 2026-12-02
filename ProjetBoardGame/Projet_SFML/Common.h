@@ -10,7 +10,8 @@
 #include "AssetManager.h"
 #include "Animation.h"
 #include <list>
-
+#include <time.h>
+#include <process.h>
 
 #define SCREEN_WIDTH 1920
 #define SCREEN_HEIGHT 1080
@@ -21,7 +22,8 @@ enum EquipmentRarity
     UNCOMMON,
     RARE,
     EPIC,
-    LEGENDARY
+    LEGENDARY,
+    RARITY_COUNT
 };
 
 enum EquipmentType
@@ -32,7 +34,8 @@ enum EquipmentType
     SPEAR,
     AXE,
     MULTISPELL,
-    MONOSPELL
+    MONOSPELL,
+    EQUIPMENT_COUNT
 };
 
 #endif 
