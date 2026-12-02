@@ -13,15 +13,6 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
-    <Filter Include="Fichiers d%27en-tête\Tools">
-      <UniqueIdentifier>{3c467874-141b-4530-b49b-8b68355e5537}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\GameState">
-      <UniqueIdentifier>{c8adf4a1-8f57-4150-929a-f5d8d8ff9d86}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\Entities">
-      <UniqueIdentifier>{daafffad-3cd4-449c-bb2a-622f31ae9263}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Fichiers sources\Tools">
       <UniqueIdentifier>{6384d1d9-9268-48d3-a179-a91ad332d09c}</UniqueIdentifier>
     </Filter>
@@ -31,60 +22,84 @@
     <Filter Include="Fichiers sources\Entities">
       <UniqueIdentifier>{33ddb019-d816-4733-ab31-24237e26c25f}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Fichiers sources\GameState\Game">
+      <UniqueIdentifier>{d37244ed-a4d9-4e9d-8259-83750b80ded6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\GameState\GameOver">
+      <UniqueIdentifier>{d7e6cebe-dbcb-4c64-8825-d101abfce5ab}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\GameState\GameState">
+      <UniqueIdentifier>{b3a39fc1-653b-4582-b9b3-c00078b1d06f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\GameState\Menu">
+      <UniqueIdentifier>{a45685f2-4d8e-4ce8-8ede-a5291c9e7cda}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\Entities\Board">
+      <UniqueIdentifier>{be5870b7-7268-4f57-9c26-8c882cde754b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\Entities\Player">
+      <UniqueIdentifier>{3a28bbe8-3842-4bb1-945c-bc491d9d3834}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\Tools\Animation">
+      <UniqueIdentifier>{d9707692-3e4f-476a-ad25-7063138d34f7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\Tools\AssetManager">
+      <UniqueIdentifier>{6954fe08-7b62-46b9-832b-0c2849984809}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClCompile Include="Animation.cpp">
-      <Filter>Fichiers sources\Tools</Filter>
-    </ClCompile>
-    <ClCompile Include="AssetManager.cpp">
-      <Filter>Fichiers sources\Tools</Filter>
-    </ClCompile>
     <ClCompile Include="Game.cpp">
-      <Filter>Fichiers sources\GameState</Filter>
+      <Filter>Fichiers sources\GameState\Game</Filter>
     </ClCompile>
     <ClCompile Include="GameOver.cpp">
-      <Filter>Fichiers sources\GameState</Filter>
+      <Filter>Fichiers sources\GameState\GameOver</Filter>
     </ClCompile>
     <ClCompile Include="GameState.cpp">
-      <Filter>Fichiers sources\GameState</Filter>
+      <Filter>Fichiers sources\GameState\GameState</Filter>
     </ClCompile>
     <ClCompile Include="Menu.cpp">
-      <Filter>Fichiers sources\GameState</Filter>
+      <Filter>Fichiers sources\GameState\Menu</Filter>
     </ClCompile>
     <ClCompile Include="Board.cpp">
-      <Filter>Fichiers sources\Entities</Filter>
+      <Filter>Fichiers sources\Entities\Board</Filter>
+    </ClCompile>
+    <ClCompile Include="Animation.cpp">
+      <Filter>Fichiers sources\Tools\Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="AssetManager.cpp">
+      <Filter>Fichiers sources\Tools\AssetManager</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Animation.h">
-      <Filter>Fichiers d%27en-tête\Tools</Filter>
-    </ClInclude>
-    <ClInclude Include="AssetManager.h">
-      <Filter>Fichiers d%27en-tête\Tools</Filter>
+    <ClInclude Include="Common.h">
+      <Filter>Fichiers sources\Tools</Filter>
     </ClInclude>
     <ClInclude Include="Game.h">
-      <Filter>Fichiers d%27en-tête\GameState</Filter>
+      <Filter>Fichiers sources\GameState\Game</Filter>
     </ClInclude>
     <ClInclude Include="GameOver.h">
-      <Filter>Fichiers d%27en-tête\GameState</Filter>
+      <Filter>Fichiers sources\GameState\GameOver</Filter>
     </ClInclude>
     <ClInclude Include="GameState.h">
-      <Filter>Fichiers d%27en-tête\GameState</Filter>
+      <Filter>Fichiers sources\GameState\GameState</Filter>
     </ClInclude>
     <ClInclude Include="Menu.h">
-      <Filter>Fichiers d%27en-tête\GameState</Filter>
+      <Filter>Fichiers sources\GameState\Menu</Filter>
     </ClInclude>
     <ClInclude Include="Board.hpp">
-      <Filter>Fichiers d%27en-tête\Entities</Filter>
+      <Filter>Fichiers sources\Entities\Board</Filter>
     </ClInclude>
     <ClInclude Include="Player.hpp">
-      <Filter>Fichiers d%27en-tête\Entities</Filter>
+      <Filter>Fichiers sources\Entities\Player</Filter>
     </ClInclude>
-    <ClInclude Include="Common.h">
-      <Filter>Fichiers d%27en-tête\Tools</Filter>
+    <ClInclude Include="Animation.h">
+      <Filter>Fichiers sources\Tools\Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="AssetManager.h">
+      <Filter>Fichiers sources\Tools\AssetManager</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
