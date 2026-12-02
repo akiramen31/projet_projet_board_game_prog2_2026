@@ -11,13 +11,13 @@ public:
 	EquipmentRarity GetRarity() { return rarity; };
 	EquipmentType GetType() { return type; };
 	
-	int GetHP() { return hpGain; };
+	int GetBonusHP() { return bonusHP; };
 	int GetDamage() { return damage; };
 	int GetBlockPoint() { return blockPoint; };
 	int GetCaseSize() { return caseSize; };
 	int GetCounterDamage() { return counterDamage; };
 
-	void SetHPGain(int _hpGain) { hpGain = _hpGain; };
+	void SetHPGain(int _hpGain) { bonusHP = _hpGain; };
 	void SetBlockPoint(int _blockPoint) { blockPoint = _blockPoint; };
 	void SetCounterDamage(int _counterDamage) { counterDamage = _counterDamage; };
 	void SetDamage(int _damagePoint) { damage = _damagePoint; };
@@ -31,7 +31,7 @@ private:
 	int caseSize = 1;
 
 	int damage = 0;
-	int hpGain = 0;
+	int bonusHP = 0;
 	int blockPoint = 0;
 	int counterDamage = 0;
 
@@ -45,7 +45,7 @@ Equipment::Equipment(EquipmentType _type, EquipmentRarity _rarity, int _caseSize
 	rarity = _rarity;
 	caseSize = _caseSize;
 	damage = _damage;
-	hpGain = _hpGain;
+	bonusHP = _hpGain;
 	blockPoint = _blockPoint;
 	counterDamage = _counterDamage;
 
