@@ -23,9 +23,12 @@ namespace MainData
 int main()
 {
 	Load();
+
 	
 	Board board(MainData::window.getSize());
 
+
+	
 
     while (MainData::window.isOpen())
     {
@@ -47,6 +50,7 @@ int main()
         
 			Draw();
 			
+
 		sf::RectangleShape rect(sf::Vector2f(60.f, 60.f));
 		rect.setFillColor(sf::Color::Green);
 		rect.setRotation(sf::degrees(45.f));
