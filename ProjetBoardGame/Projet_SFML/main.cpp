@@ -1,12 +1,6 @@
 #include "Common.h"
 #include "GameState.h"
-
-
 #include "Board.hpp"
-
-
-sf::Color randomcolor();
-
 
 void Load();
 void PollEvent();
@@ -23,13 +17,6 @@ namespace MainData
 int main()
 {
 	Load();
-
-	
-	Board board(MainData::window.getSize());
-
-
-	
-
     while (MainData::window.isOpen())
     {
 		while (const std::optional event = MainData::window.pollEvent())
@@ -37,37 +24,15 @@ int main()
 			if (event->is<sf::Event::Closed>())
 				MainData::window.close();
 		}
-		
-		
-		
-   
 
 		Update(2.f);
-
-		
-
-        MainData::window.clear();
-        
-			Draw();
-			
-
-		sf::RectangleShape rect(sf::Vector2f(60.f, 60.f));
-		rect.setFillColor(sf::Color::Green);
-		rect.setRotation(sf::degrees(45.f));
-		board.draw(MainData::window, rect);
-
-		
-
-
-		MainData::window.display();
-    }
+		Draw();
+	}
 }
 
 void Load()
 {
 	SetGameState(GAME);
-
-
 }
 
 void PollEvent()
@@ -97,6 +62,7 @@ void Update(float _dt)
 
 void Draw()
 {
+	MainData::window.clear();
 	switch (GetGameState())
 	{
 	case MENU:
@@ -109,6 +75,7 @@ void Draw()
 		GameOver::Draw(MainData::window);
 		break;
 	}
+	MainData::window.display();
 }
 
 

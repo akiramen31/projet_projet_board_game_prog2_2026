@@ -1,5 +1,4 @@
 #include "Board.hpp"
-#include <vector>
 
 Board::Board(sf::Vector2u windowSize)
 {
@@ -59,7 +58,7 @@ void Board::InitBoard()
 void Board::NewBoardRound()
 {
 	std::vector<Cell> cells;
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Buff });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),Gold });
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Debuff });
@@ -81,7 +80,7 @@ void Board::NewBoardRound()
 	val = RandomFromVectorCell(cells);
 	CellInsert(8, cells, val);
 
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Buff });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),Gold });
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
@@ -107,8 +106,8 @@ void Board::NewBoardRound()
 	val = RandomFromVectorCell(cells);
 	CellInsert(19, cells, val);
 
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Buff });
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Buff });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),Gold });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),Gold });
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
@@ -133,8 +132,8 @@ void Board::NewBoardRound()
 	val = RandomFromVectorCell(cells);
 	CellInsert(29, cells, val);
 
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Buff });
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Buff });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),Gold });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),Gold });
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
@@ -160,11 +159,11 @@ void Board::NewBoardRound()
 void Board::SetBoardPosition(const sf::Vector2f& position)
 {
 	sf::Vector2f tempPosition = position;
-	tempPosition.y += sqrt(2) * cellHeight / 2;
+	tempPosition.y += cellHeight;
 	m_board[20].position = tempPosition;
 
-	tempPosition.x = sqrt(3) * cellWidth / 2;
-	tempPosition.y = sqrt(2) * cellHeight / 2;
+	tempPosition.x = cellWidth / 2;
+	tempPosition.y = cellHeight / 2;
 
 	for (size_t i = 1; i <= 10; i++)
 	{
@@ -181,20 +180,74 @@ void Board::SetBoardPosition(const sf::Vector2f& position)
 	m_board[0].position = { m_board[1].position.x + tempPosition.x, m_board[1].position.y + tempPosition.y };
 }
 
-void Board::draw(sf::RenderWindow& window, sf::RectangleShape& rect)
+sf::Vector2f Board::GetBoardCenterPosition()
 {
-	rect.setPosition(m_board[20].position);
-	window.draw(rect);
+	return sf::Vector2f(m_board[20].position.x, m_board[10].position.y);
+}
 
-	for (size_t i = 1; i < 20; i++)
+void Board::draw(sf::RenderWindow& window)
+{
+	sf::Texture textureBuffTile;
+	sf::Texture textureDebuffTile;
+	sf::Texture textureEnemyTile;
+	sf::IntRect rectTexture({ 0, 18 }, { cellWidth, cellHeight });
+	textureBuffTile.loadFromFile("Assets/Tiles/Tile_Buff.png", false, rectTexture);
+	textureDebuffTile.loadFromFile("Assets/Tiles/Tile_Debuff.png", false, rectTexture);
+	textureEnemyTile.loadFromFile("Assets/Tiles/Tile_Enemy.png", false, rectTexture);
+
+	sf::Sprite spriteTile(textureBuffTile);
+	spriteTile.setOrigin({ cellWidth / 2.f, cellHeight / 2.f });
+
+
+	for (size_t i = 0; i < 40; i++)
 	{
-		rect.setPosition(m_board[20 + i].position);
-		window.draw(rect);
-		rect.setPosition(m_board[20 - i].position);
-		window.draw(rect);
+		switch (m_board[i].type)
+		{
+		case Market:
+			break;
+		case Smith:
+			break;
+		case Enemy:
+			spriteTile.setTexture(textureEnemyTile);
+			break;
+		case Buff:
+			spriteTile.setTexture(textureBuffTile);
+			break;
+		case Debuff:
+			spriteTile.setTexture(textureDebuffTile);
+			break;
+		case Gold:
+			break;
+		case Blessing:
+			break;
+		case MiniBoss:
+			break;
+		case Fountain:
+			break;
+		default:
+			break;
+		}
+		spriteTile.setPosition(m_board[i].position);
+		window.draw(spriteTile);
+
 	}
-	rect.setPosition(m_board[0].position);
-	window.draw(rect);
+
+	//sf::RectangleShape rect(sf::Vector2f(60.f, 60.f));
+	//rect.setFillColor(sf::Color::Green);
+	//rect.setRotation(sf::degrees(45.f));
+
+	//rect.setPosition(m_board[20].position);
+	//window.draw(rect);
+
+	//for (size_t i = 1; i < 20; i++)
+	//{
+	//	rect.setPosition(m_board[20 + i].position);
+	//	window.draw(rect);
+	//	rect.setPosition(m_board[20 - i].position);
+	//	window.draw(rect);
+	//}
+	//rect.setPosition(m_board[0].position);
+	//window.draw(rect);
 }
 
 int Board::RandomFromVectorCell(const std::vector<Cell>& cells)
@@ -207,4 +260,36 @@ void Board::CellInsert(int index, std::vector<Cell>& cell, int val)
 {
 	m_board.insert({ index, cell[val] });
 	cell.erase(cell.begin() + val);
+}
+
+void Board::SetTextureToCell()
+{
+	for (size_t i = 0; i < 40; i++)
+	{
+		switch (m_board[i].type)
+		{
+		case Market:
+			break;
+		case Smith:
+			break;
+		case Enemy:
+			break;
+		case Buff:
+			m_board[i].string = "Asset/Tiles/Buff.png";
+			break;
+		case Debuff:
+			m_board[i].string = "Asset/Tiles/Debuff.png";
+			break;
+		case Gold:
+			break;
+		case Blessing:
+			break;
+		case MiniBoss:
+			break;
+		case Fountain:
+			break;
+		default:
+			break;
+		}
+	}
 }
