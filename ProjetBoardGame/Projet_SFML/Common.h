@@ -9,6 +9,7 @@
 #include <vector>
 #include "AssetManager.h"
 #include "Animation.h"
+#include <list>
 
 
 #define SCREEN_WIDTH 1920
