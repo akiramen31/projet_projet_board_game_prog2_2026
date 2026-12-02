@@ -1,6 +1,6 @@
 #include "Common.h"
 #include "GameState.h"
-
+#include "Player.hpp"
 
 #include "Board.hpp"
 
@@ -23,7 +23,12 @@ namespace MainData
 int main()
 {
 	Load();
-	
+	Player* player = new Player(100,10,"Assets/Enemy/Pawn.png");
+
+
+
+
+
 	Board board(MainData::window.getSize());
 
 

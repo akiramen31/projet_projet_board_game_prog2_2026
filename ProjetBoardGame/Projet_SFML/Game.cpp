@@ -1,10 +1,8 @@
 #include "Game.h"
 
-
-
 void Game::Load()
 {
-
+	
 }
 
 void Game::Update(float _dt)
