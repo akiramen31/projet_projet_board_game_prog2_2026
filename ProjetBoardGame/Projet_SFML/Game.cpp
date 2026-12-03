@@ -1,5 +1,8 @@
 #include "Game.h"
 #include "Board.hpp"
+#include "Player.hpp"
+#include "EquippedInventory.hpp"
+
 using namespace Game;
 
 Board board(sf::Vector2u(SCREEN_WIDTH, SCREEN_HEIGHT));
@@ -7,6 +10,28 @@ GameView gameView;
 
 void Game::Load()
 {
+	//====TEST AREA====
+	//Player* player = new Player(100, 10, "Assets/Enemy/Pawn.png");
+	//Equipment* RandomEquipment = new Equipment(Equipment::GenerateRandomEquipment());
+	//Equipment* RandomEquipment2 = new Equipment(Equipment::GenerateRandomEquipment());
+
+
+
+	//InventoryManager* inventoryManager = new InventoryManager();
+
+
+	//inventoryManager->SetEquipmentToCase(RandomEquipment, 0);
+	//inventoryManager->SetEquipmentToCase(RandomEquipment2, 3);
+	//inventoryManager->ShowCases();
+
+
+	///*std::cout << "Type: " << RandomEquipment->GetType() << std::endl;
+	//std::cout << "Rarity: " << RandomEquipment->GetRarity() << std::endl;
+	//std::cout << "Damage: " << RandomEquipment->GetDamage() << std::endl;*/
+	//std::cout << "Number of cases: " << RandomEquipment->GetCaseSize() << std::endl;
+	//std::cout << "Number of cases: " << RandomEquipment2->GetCaseSize() << std::endl;
+	//===============
+
 	gameView.viewPlayer = gameView.CreateView(0.25f, board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewUI = gameView.CreateView(0.25f, board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewBoard = gameView.CreateView(0.5f, board.GetBoardCenterPosition(), sf::FloatRect({ 0.75f, 0 }, { 0.25f, 0.25f }));

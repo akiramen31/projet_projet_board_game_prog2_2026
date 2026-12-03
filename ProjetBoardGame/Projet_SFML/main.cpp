@@ -18,36 +18,10 @@ int main()
 	mainData.window.setFramerateLimit(60);
 
 	Load();
-	
-	Player* player = new Player(100, 10, "Assets/Enemy/Pawn.png");
-	Equipment* RandomEquipment = new Equipment(Equipment::GenerateRandomEquipment());
-	Equipment* RandomEquipment2 = new Equipment(Equipment::GenerateRandomEquipment());
-
-  	srand(_getpid());
-
-	Equipment* EquipmentTest = new Equipment(SWORD, COMMON, 3, 20, 0, 0, 0, false, false);
-	Equipment RandomEquipment = EquipmentTest->GenerateRandomEquipment();
-
-	InventoryManager* inventoryManager = new InventoryManager();
-
-
-	inventoryManager->SetEquipmentToCase(RandomEquipment, 0);
-	inventoryManager->SetEquipmentToCase(RandomEquipment2, 3);
-	inventoryManager->ShowCases();
+	srand(_getpid());
 
 
 	while (mainData.window.isOpen())
-
-	/*std::cout << "Type: " << RandomEquipment->GetType() << std::endl;
-	std::cout << "Rarity: " << RandomEquipment->GetRarity() << std::endl;
-	std::cout << "Damage: " << RandomEquipment->GetDamage() << std::endl;*/
-	std::cout << "Number of cases: " << RandomEquipment->GetCaseSize() << std::endl;
-	std::cout << "Number of cases: " << RandomEquipment2->GetCaseSize() << std::endl;
-
-
-
-
-	while (MainData::window.isOpen())
 	{
 		PollEvent(mainData);
 

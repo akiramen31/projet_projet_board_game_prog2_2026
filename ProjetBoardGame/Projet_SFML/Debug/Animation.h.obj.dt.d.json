@@ -250,13 +250,17 @@
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\iostream",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\map",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\xtree",
-            "c:\\users\\etudiant2\\documents\\github\\projet_projet_board_game_prog2_2026\\projetboardgame\\projet_sfml\\assetmanager.h",
-            "c:\\users\\etudiant2\\documents\\github\\projet_projet_board_game_prog2_2026\\projetboardgame\\projet_sfml\\common.h",
-            "c:\\users\\etudiant2\\documents\\github\\projet_projet_board_game_prog2_2026\\projetboardgame\\projet_sfml\\animation.h",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\process.h",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\corecrt_startup.h",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\math.h",
-            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\vcruntime_startup.h"
+            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\vcruntime_startup.h",
+            "c:\\users\\etudiant2\\documents\\github\\projet_projet_board_game_prog2_2026\\projetboardgame\\projet_sfml\\assetmanager.h",
+            "c:\\users\\etudiant2\\documents\\github\\projet_projet_board_game_prog2_2026\\projetboardgame\\projet_sfml\\common.h",
+            "c:\\users\\etudiant2\\documents\\github\\projet_projet_board_game_prog2_2026\\projetboardgame\\projet_sfml\\animation.h",
+            "c:\\users\\etudiant2\\documents\\github\\projet_projet_board_game_prog2_2026\\projetboardgame\\projet_sfml\\gamestate.h",
+            "c:\\users\\etudiant2\\documents\\github\\projet_projet_board_game_prog2_2026\\projetboardgame\\projet_sfml\\menu.h",
+            "c:\\users\\etudiant2\\documents\\github\\projet_projet_board_game_prog2_2026\\projetboardgame\\projet_sfml\\game.h",
+            "c:\\users\\etudiant2\\documents\\github\\projet_projet_board_game_prog2_2026\\projetboardgame\\projet_sfml\\gameover.h"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []
