@@ -1,16 +1,13 @@
 #include "EquippedInventory.hpp"
 
+InventoryManager::InventoryManager()
+{}
 
-InventoryCase caseArray[3][6];
-bool isSecondRowUnlocked;
-bool isThirdRowUnlocked;
+InventoryManager::~InventoryManager()
+{}
 
-void InitInventoryRows()
-{
 
-}
-
-void ShowCases()
+void InventoryManager::ShowCases()
 {
 	for (int i = 0; i < 6; i++)
 	{
@@ -33,7 +30,7 @@ void ShowCases()
 
 }
 
-void SetEquipmentToCase(Equipment* _equipment, int _Index)
+void InventoryManager::SetEquipmentToCase(Equipment* _equipment, int _Index)
 {
 	if (_Index < 0 || _Index >= 3 * 6)
 	{

@@ -25,10 +25,11 @@ int main()
 	Equipment* RandomEquipment = new Equipment(Equipment::GenerateRandomEquipment());
 	Equipment* RandomEquipment2 = new Equipment(Equipment::GenerateRandomEquipment());
 
+	InventoryManager* inventoryManager = new InventoryManager();
 
-	SetEquipmentToCase(RandomEquipment, 6);
-	SetEquipmentToCase(RandomEquipment2, 3);
-	ShowCases();
+	inventoryManager->SetEquipmentToCase(RandomEquipment, 0);
+	inventoryManager->SetEquipmentToCase(RandomEquipment2, 3);
+	inventoryManager->ShowCases();
 
 
 	/*std::cout << "Type: " << RandomEquipment->GetType() << std::endl;
