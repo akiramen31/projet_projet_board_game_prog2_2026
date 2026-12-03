@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "Debug\\GameOver.obj",
+            "outputs": [
+                "Debug\\GameOver.h.obj.dt.module.json",
+                "Debug\\GameOver.h.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}
