@@ -36,9 +36,15 @@ Equipment Equipment::GenerateRandomEquipment()
 		caseSize = (rand() % 3) + 1;
 		switch (caseSize)
 		{
-		case 1: damage = 20; break;
-		case 2: damage = 40; break;
-		case 3: damage = 80; break;
+		case 1:
+			damage = 20;
+			break;
+		case 2:
+			damage = 40;
+			break;
+		case 3:
+			damage = 80;
+			break;
 		}
 		break;
 
@@ -46,9 +52,18 @@ Equipment Equipment::GenerateRandomEquipment()
 		caseSize = (rand() % 3) + 1;
 		switch (caseSize)
 		{
-		case 1: damage = 10; blockPoint = 10; break;
-		case 2: damage = 25; blockPoint = 15; break;
-		case 3: damage = 50; blockPoint = 30; break;
+		case 1:
+			damage = 10;
+			blockPoint = 10;
+			break;
+		case 2:
+			damage = 25;
+			blockPoint = 15;
+			break;
+		case 3:
+			damage = 50;
+			blockPoint = 30;
+			break;
 		}
 		break;
 
@@ -56,8 +71,12 @@ Equipment Equipment::GenerateRandomEquipment()
 		caseSize = (rand() % 2) + 1;
 		switch (caseSize)
 		{
-		case 1: damage = 40; break;
-		case 2: damage = 80; break;
+		case 1:
+			damage = 40;
+			break;
+		case 2:
+			damage = 80;
+			break;
 		}
 		break;
 
@@ -65,8 +84,12 @@ Equipment Equipment::GenerateRandomEquipment()
 		caseSize = (rand() % 2) + 3;
 		switch (caseSize)
 		{
-		case 3: damage = 30; break;
-		case 4: damage = 40; break;
+		case 3:
+			damage = 30;
+			break;
+		case 4:
+			damage = 40;
+			break;
 		}
 		break;
 
@@ -75,9 +98,15 @@ Equipment Equipment::GenerateRandomEquipment()
 		caseSize = (rand() % 3) + 1;
 		switch (caseSize)
 		{
-		case 1: damage = 10; break;
-		case 2: damage = 30; break;
-		case 3: damage = 55; break;
+		case 1:
+			damage = 10;
+			break;
+		case 2:
+			damage = 30;
+			break;
+		case 3:
+			damage = 55;
+			break;
 		}
 		break;
 
@@ -86,9 +115,15 @@ Equipment Equipment::GenerateRandomEquipment()
 		caseSize = (rand() % 3) + 1;
 		switch (caseSize)
 		{
-		case 1: damage = 45; break;
-		case 2: damage = 90; break;
-		case 3: damage = 120; break;
+		case 1:
+			damage = 45;
+			break;
+		case 2:
+			damage = 90;
+			break;
+		case 3:
+			damage = 120;
+			break;
 		}
 		break;
 
@@ -101,9 +136,18 @@ Equipment Equipment::GenerateRandomEquipment()
 		caseSize = (rand() % 3) + 1;
 		switch (caseSize)
 		{
-		case 1: blockPoint = 10; hpGain = 15; break;
-		case 2: blockPoint = 10; hpGain = 30; break;
-		case 3: blockPoint = 20; hpGain = 50; break;
+		case 1:
+			blockPoint = 10;
+			hpGain = 15;
+			break;
+		case 2:
+			blockPoint = 10;
+			hpGain = 30;
+			break;
+		case 3:
+			blockPoint = 20;
+			hpGain = 50;
+			break;
 		}
 		break;
 
@@ -111,9 +155,18 @@ Equipment Equipment::GenerateRandomEquipment()
 		caseSize = (rand() % 3) + 1;
 		switch (caseSize)
 		{
-		case 1: blockPoint = 20; hpGain = 25; break;
-		case 2: blockPoint = 20; hpGain = 45; break;
-		case 3: blockPoint = 30; hpGain = 80; break;
+		case 1:
+			blockPoint = 20;
+			hpGain = 25;
+			break;
+		case 2:
+			blockPoint = 20;
+			hpGain = 45;
+			break;
+		case 3:
+			blockPoint = 30;
+			hpGain = 80;
+			break;
 		}
 		break;
 
@@ -121,9 +174,15 @@ Equipment Equipment::GenerateRandomEquipment()
 		caseSize = (rand() % 3) + 1;
 		switch (caseSize)
 		{
-		case 1: blockPoint = 15; break;
-		case 2: blockPoint = 35; break;
-		case 3: blockPoint = 75; break;
+		case 1:
+			blockPoint = 15;
+			break;
+		case 2:
+			blockPoint = 35;
+			break;
+		case 3:
+			blockPoint = 75;
+			break;
 		}
 		break;
 
@@ -131,8 +190,14 @@ Equipment Equipment::GenerateRandomEquipment()
 		caseSize = (rand() % 2) + 2;
 		switch (caseSize)
 		{
-		case 2: blockPoint = 25; counterDamage = 10; break;
-		case 3: blockPoint = 50; counterDamage = 30; break;
+		case 2:
+			blockPoint = 25;
+			counterDamage = 10;
+			break;
+		case 3:
+			blockPoint = 50;
+			counterDamage = 30;
+			break;
 		}
 		break;
 
