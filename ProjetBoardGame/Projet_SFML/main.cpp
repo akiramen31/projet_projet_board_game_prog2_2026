@@ -11,9 +11,6 @@ void Draw();
 void CleanUp();
 
 
-AnimationManager anim = AnimationManager("Assets/Enemy/Pawn.png", { SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2}, 8, 4, 0, 1.f, true, true, "Enemy");
-
-EnemyClass* enemy = new EnemyClass(anim, 100, 100, 20, enemy->DropCoins());
 
 
 namespace MainData
@@ -24,10 +21,9 @@ namespace MainData
 
 int main()
 {
-	Load();
+	Load();	
 
 
-	enemy->GetAnimation().GetSprite().setScale({ 10.f, 10.f });
 	
 
 	while (MainData::window.isOpen())
@@ -89,7 +85,6 @@ void Draw()
 {
 	MainData::window.clear();
 
-	MainData::window.draw(enemy->GetAnimation().GetSprite());
 
 
 

@@ -1,6 +1,7 @@
 #include "Game.h"
 #include "Board.hpp"
 
+
 Board board(sf::Vector2u(SCREEN_WIDTH, SCREEN_HEIGHT));
 sf::View viewBoard(sf::FloatRect({ 0.f, 0.f }, { SCREEN_WIDTH, SCREEN_HEIGHT }));
 sf::View viewPlayer(sf::FloatRect({ 0.f, 0.f }, { SCREEN_WIDTH, SCREEN_HEIGHT }));
