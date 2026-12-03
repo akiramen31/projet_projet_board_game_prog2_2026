@@ -8,6 +8,7 @@ GameView gameView;
 void Game::Load()
 {
 	gameView.viewPlayer = gameView.CreateView(0.25f, board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
+	gameView.viewUI = gameView.CreateView(0.25f, board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewBoard = gameView.CreateView(0.5f, board.GetBoardCenterPosition(), sf::FloatRect({ 0.75f, 0 }, { 0.25f, 0.25f }));
 	gameView.viewMarket = gameView.CreateView(0.25f, board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewBatle = gameView.CreateView(0.25f, board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
