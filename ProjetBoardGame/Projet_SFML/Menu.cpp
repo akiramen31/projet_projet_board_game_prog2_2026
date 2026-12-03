@@ -11,12 +11,11 @@ void Menu::Load()
 	PlayButton.setTexture(PlayButtonTexture);
 	ExitButton.setTexture(ExitButtonTexture);
 
-	PlayButton.setPosition(sf::Vector2f(SCREEN_WIDTH / 8, SCREEN_HEIGHT / 8 - 64));
+	PlayButton = AssetManager::CreateSprite(PlayButtonTexture, sf::Vector2f(SCREEN_WIDTH / 8, SCREEN_HEIGHT / 8 - 64), sf::Vector2f(32, 16));
 	PlayButton.setTextureRect(sf::IntRect({ 0, 0 }, { 64, 32 }));
-	PlayButton.setOrigin(sf::Vector2f(32, 16));
-	ExitButton.setPosition(sf::Vector2f(SCREEN_WIDTH / 8, SCREEN_HEIGHT / 8 + 64));
+
+	ExitButton = AssetManager::CreateSprite(ExitButtonTexture, sf::Vector2f(SCREEN_WIDTH / 8, SCREEN_HEIGHT / 8 + 64), sf::Vector2f(32, 16));
 	ExitButton.setTextureRect(sf::IntRect({ 0, 32 }, { 64, 32 }));
-	ExitButton.setOrigin(sf::Vector2f(32, 16));
 
 	viewCamera.zoom(0.25f);
 	viewCamera.setCenter(sf::Vector2f(SCREEN_WIDTH / 8, SCREEN_HEIGHT / 8));
@@ -33,10 +32,10 @@ void Menu::Update(sf::RenderWindow& _window, float _dt)
 
 	//_window.mapPixelToCoords(mousePos);
 
-	if (Menu::IsPositonInRect(PlayButton.getGlobalBounds(), worldPos))
-	{
-		std::cout << "cccccccccccccc" << std::endl;
-	}
+	//if (Menu::IsPositonInRect(PlayButton.getGlobalBounds(), worldPos))
+	//{
+	//	std::cout << "cccccccccccccc" << std::endl;
+	//}
 	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
 	{
 		//std::cout << "bbbbbbbbbbbbb" << std::endl;
