@@ -72,9 +72,6 @@
     <ClCompile Include="AssetManager.cpp">
       <Filter>Fichiers sources\Tools\AssetManager</Filter>
     </ClCompile>
-    <ClCompile Include="Enemy.cpp">
-      <Filter>Fichiers sources\Entities</Filter>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Common.h">
@@ -104,7 +101,7 @@
     <ClInclude Include="AssetManager.h">
       <Filter>Fichiers sources\Tools\AssetManager</Filter>
     </ClInclude>
-    <ClInclude Include="Enemy.hpp">
+    <ClInclude Include="Equipment.hpp">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
   </ItemGroup>

@@ -1,5 +1,6 @@
 #pragma once
 #include "Common.h"
+#include "Equipment.hpp"
 
 typedef struct Potion
 {
@@ -19,19 +20,23 @@ public:
 	int GetDamage() { return damage; };
 	int GetCoins() { return coins; };
 	int GetCaseIndex() { return caseIndex; };
-
+	Equipment GetEquipmentFromInventory(int _index);
 	float GetVisualDamage() { return visualDamage; };
 
 	void TakeDamage(int _Damage);
 	void UsePotion();
-	int SetCaseIndex(int _caseIndex) { caseIndex = _caseIndex; };
-	int SetDamage(int _equipment1, int _equipment2) { damage = _equipment1 + _equipment2; };
+	void SetCaseIndex(int _caseIndex) { caseIndex = _caseIndex; };
+	void SetDamage(int _equipment1, int _equipment2) { damage = _equipment1 + _equipment2; };
 	void SetHP(int _value) { hp = _value; };
 
+	void SendToInventory(Equipment* _equipment) { equipmentInventory.push_back(*_equipment); };
+
 	std::vector<Potion> potionInventory;
+	std::vector<Equipment> equipmentInventory;
 
 	sf::Sprite GetSprite() { return sprite; };
 	sf::Texture GetTexture() { return texture; };
+
 
 	void Draw(sf::RenderWindow* _window) { _window->draw(sprite); };
 	void Update(float _dt);
@@ -71,7 +76,12 @@ Player::~Player()
 {
 }
 
-inline void Player::TakeDamage(int _Damage)
+Equipment Player::GetEquipmentFromInventory(int _index)
+{
+	return Equipment(equipmentInventory[_index]);
+}
+
+void Player::TakeDamage(int _Damage)
 {
 	hp -= _Damage;
 	if (hp <= 0)

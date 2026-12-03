@@ -1,26 +1,32 @@
 #include "Game.h"
 #include "Board.hpp"
+using namespace Game;
 
 
 Board board(sf::Vector2u(SCREEN_WIDTH, SCREEN_HEIGHT));
-sf::View viewBoard(sf::FloatRect({ 0.f, 0.f }, { SCREEN_WIDTH, SCREEN_HEIGHT }));
-sf::View viewPlayer(sf::FloatRect({ 0.f, 0.f }, { SCREEN_WIDTH, SCREEN_HEIGHT }));
-int val = 0;
+GameView gameView;
 
 void Game::Load()
 {
-	viewBoard.zoom(2.5f);
-	viewPlayer.zoom(2.25f);
-	viewBoard.setCenter(board.GetBoardCenterPosition());
-	viewPlayer.setCenter(board.m_board[val].position);
-	viewBoard.setViewport(sf::FloatRect({ 0.75f, 0 }, { 0.25f, 0.25f }));
+
+	gameView.viewPlayer = gameView.CreateView(0.25f, board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
+	gameView.viewUI = gameView.CreateView(0.25f, board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
+	gameView.viewBoard = gameView.CreateView(0.5f, board.GetBoardCenterPosition(), sf::FloatRect({ 0.75f, 0 }, { 0.25f, 0.25f }));
+	gameView.viewMarket = gameView.CreateView(0.25f, board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
+	gameView.viewBatle = gameView.CreateView(0.25f, board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
+	gameView.viewInventory = gameView.CreateView(0.25f, board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
+	gameView.viewMap = gameView.CreateView(0.25f, board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
+	gameView.viewSmith = gameView.CreateView(0.25f, board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 
 }
 
-void Game::Update(float _dt)
+void Game::Update(sf::RenderWindow& _window, float _dt)
 {
-
 	//if
+
+
+	sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
+	sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
 
 
 	//if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
@@ -37,14 +43,46 @@ void Game::Update(float _dt)
 
 void Game::Draw(sf::RenderWindow& _window)
 {
-	_window.setView(viewPlayer);
+	_window.setView(gameView.viewPlayer);
 	board.draw(_window);
-	_window.setView(viewBoard);
 
+	switch (gameView.inGameState)
+	{
+	case InBoard:
+		_window.setView(gameView.viewBoard);
+		break;
+	case InMarket:
+		_window.setView(gameView.viewMarket);
+		break;
+	case InSmith:
+		_window.setView(gameView.viewSmith);
+		break;
+	case InBatle:
+		_window.setView(gameView.viewBatle);
+		break;
+	case InMap:
+		_window.setView(gameView.viewMap);
+		break;
+	case InInvetory:
+		_window.setView(gameView.viewInventory);
+		break;
+	default:
+		break;
+	}
 	board.draw(_window);
 }
 
 void Game::CleanUp()
 {
 
+}
+
+sf::View GameView::CreateView(float zoom, sf::Vector2f centerPosition, sf::FloatRect viewPort)
+{
+	sf::View tempView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH, SCREEN_HEIGHT }));
+	tempView.zoom(zoom);
+	tempView.setCenter(centerPosition);
+	tempView.setViewport(viewPort);
+
+	return tempView;
 }
