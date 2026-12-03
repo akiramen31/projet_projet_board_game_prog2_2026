@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "Debug\\Inventory.obj",
+            "outputs": [
+                "Debug\\Inventory.hpp.obj.dt.module.json",
+                "Debug\\Inventory.hpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

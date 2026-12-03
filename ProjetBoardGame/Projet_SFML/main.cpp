@@ -3,6 +3,7 @@
 #include "Player.hpp"
 #include "Board.hpp"
 #include "Equipment.hpp"
+#include "EquippedInventory.hpp"
 void Load();
 void PollEvent(MainData& mainData);
 void Update(MainData& mainData);
@@ -17,25 +18,36 @@ int main()
 	mainData.window.setFramerateLimit(60);
 
 	Load();
+	
 	Player* player = new Player(100, 10, "Assets/Enemy/Pawn.png");
+	Equipment* RandomEquipment = new Equipment(Equipment::GenerateRandomEquipment());
+	Equipment* RandomEquipment2 = new Equipment(Equipment::GenerateRandomEquipment());
 
   	srand(_getpid());
 
 	Equipment* EquipmentTest = new Equipment(SWORD, COMMON, 3, 20, 0, 0, 0, false, false);
 	Equipment RandomEquipment = EquipmentTest->GenerateRandomEquipment();
 
-	std::cout << "Type: " << RandomEquipment.GetType() << std::endl;
-	std::cout << "Rarity: " << RandomEquipment.GetRarity() << std::endl;
-	std::cout << "Damage: " << RandomEquipment.GetDamage() << std::endl;
-	std::cout << "Number of cases: " << RandomEquipment.GetCaseSize() << std::endl;
+	InventoryManager* inventoryManager = new InventoryManager();
 
-	//Equipment* Sword2 = new Equipment(SWORD, RARE, 3, 20, 0, 0, 0, false, false);
 
-	//player->SendToInventory(Sword);
-	//player->SendToInventory(Sword2);
-	//player->SetDamage(player->GetEquipmentFromInventory(0).GetDamage(), player->GetEquipmentFromInventory(1).GetDamage());
-	//std::cout << player->GetDamage() << std::endl;
+	inventoryManager->SetEquipmentToCase(RandomEquipment, 0);
+	inventoryManager->SetEquipmentToCase(RandomEquipment2, 3);
+	inventoryManager->ShowCases();
+
+
 	while (mainData.window.isOpen())
+
+	/*std::cout << "Type: " << RandomEquipment->GetType() << std::endl;
+	std::cout << "Rarity: " << RandomEquipment->GetRarity() << std::endl;
+	std::cout << "Damage: " << RandomEquipment->GetDamage() << std::endl;*/
+	std::cout << "Number of cases: " << RandomEquipment->GetCaseSize() << std::endl;
+	std::cout << "Number of cases: " << RandomEquipment2->GetCaseSize() << std::endl;
+
+
+
+
+	while (MainData::window.isOpen())
 	{
 		PollEvent(mainData);
 
