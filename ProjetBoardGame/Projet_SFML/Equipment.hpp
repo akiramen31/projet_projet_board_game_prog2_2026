@@ -95,12 +95,15 @@ Equipment Equipment::GenerateRandomEquipment()
 		{
 		case 1:
 			damage = 10;
+			blockPoint = 10;
 			break;
 		case 2:
 			damage = 25;
+			blockPoint = 15;
 			break;
 		case 3:
 			damage = 50;
+			blockPoint = 30;
 			break;
 		}
 		break;
@@ -137,12 +140,15 @@ Equipment Equipment::GenerateRandomEquipment()
 		{
 		case 1:
 			damage = 10;
+			sweepingEdge = true;
 			break;
 		case 2:
 			damage = 30;
+			sweepingEdge = true;
 			break;
 		case 3:
 			damage = 55;
+			sweepingEdge = true;
 			break;
 		}
 		break;
@@ -153,12 +159,15 @@ Equipment Equipment::GenerateRandomEquipment()
 		{
 		case 1:
 			damage = 45;
+			multiShot = true;
 			break;
 		case 2:
 			damage = 90;
+			multiShot = true;
 			break;
 		case 3:
 			damage = 120;
+			multiShot = true;
 			break;
 		}
 		break;
