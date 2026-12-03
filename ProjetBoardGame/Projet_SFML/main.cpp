@@ -4,7 +4,7 @@
 #include "Board.hpp"
 #include "Enemy.hpp"
 
-#include "Equipment.hpp"
+//#include "Equipment.hpp"
 void Load();
 void PollEvent(MainData& mainData);
 void Update(MainData& mainData);
@@ -13,11 +13,6 @@ void CleanUp();
 
 
 
-namespace MainData
-{
-	sf::RenderWindow window = { sf::VideoMode({ SCREEN_WIDTH, SCREEN_HEIGHT }), "SFML works!" };
-	sf::Clock clock;
-}
 
 
 
@@ -29,10 +24,7 @@ int main()
 
 	Load();
 
-
-  	srand(_getpid());
-
-
+	srand(_getpid());
 
 
 	//Equipment* Sword2 = new Equipment(SWORD, RARE, 3, 20, 0, 0, 0, false, false);
@@ -47,32 +39,21 @@ int main()
 
 
 		Update(mainData);
+
+
 		Draw(mainData);
 
-
-		Update();
-
-
-		Draw();
-		
-	
-		
 	}
 
 	//CleanUp();
-
-	
-
-	}
-
-	//CleanUp();
-
-
 }
+
+
+
 
 void Load()
 {
-	SetGameState(MENU);
+	SetGameState(GAME);
 }
 
 void PollEvent(MainData& mainData)
@@ -109,6 +90,8 @@ void Draw(MainData& _mainData)
 {
 
 	_mainData.window.clear();
+
+
 
 	switch (GetGameState())
 	{

@@ -46,6 +46,9 @@
     <Filter Include="Fichiers sources\Tools\AssetManager">
       <UniqueIdentifier>{6954fe08-7b62-46b9-832b-0c2849984809}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Fichiers sources\Entities\Enemy">
+      <UniqueIdentifier>{a48d62d9-1c2e-40de-b3d2-48c370bdc999}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -71,6 +74,15 @@
     </ClCompile>
     <ClCompile Include="AssetManager.cpp">
       <Filter>Fichiers sources\Tools\AssetManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Enemy.cpp">
+      <Filter>Fichiers sources\Entities\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="Player.cpp">
+      <Filter>Fichiers sources\Entities\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="Equipment.cpp">
+      <Filter>Fichiers d%27en-tête</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -103,6 +115,9 @@
     </ClInclude>
     <ClInclude Include="Equipment.hpp">
       <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="Enemy.hpp">
+      <Filter>Fichiers sources\Entities\Enemy</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
