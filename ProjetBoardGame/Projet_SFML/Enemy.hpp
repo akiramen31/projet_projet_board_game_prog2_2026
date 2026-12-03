@@ -3,18 +3,28 @@
 
 #include "Common.h"
 
+typedef enum EnemyType
+{
+	GOBELIN_KIKI,
+	RAT,
+	SLIME
 
-class Enemy
+}EnemyType;
+
+
+
+class EnemyClass
 {
 public:
 
-	Enemy(string _path, sf::Vector2f _pos, AnimationManager _animation, int _hp, int _maxHp, int _damage);
-	~Enemy();
+	//Constructeur de création de l'ennemi
+	EnemyClass(AnimationManager& _animation, int _hp, int _maxHp, int _damage, int _drop);
+	~EnemyClass();
 
 	int GetHp() { return hp; };
 	int GetMaxHp() { return maxHp; };
 
-	AnimationManager& GetSprite() { return *sprite; };
+	AnimationManager& GetAnimation() { return *spriteAnimation; };
 
 
 	//Gestion des hp de l'ennemi
@@ -26,27 +36,53 @@ public:
 	int GetDamage() { return damage; };
 	void SetDamage(int _damage) { damage = _damage; };
 
+	void ActiveDeadEnemy(bool _dead) { enemyDead = _dead; };
+
+	int DropCoins(){ return maxHp * 0.80f; };
 
 	void Update(float _dt);
 	void Draw(sf::RenderWindow& _window);
 
 
-private:
+protected:
 
-	AnimationManager* sprite;
-	sf::Texture texture;
-
+	AnimationManager* spriteAnimation;
 	int hp;
 	int maxHp;
 
 	int damage;
 
+	int dropCoins;
+
+	bool enemyDead = false;
+
+
+private:
+
 
 
 };
 
-class Boss : public Enemy
+typedef enum BossType
 {
+
+
+
+}BossType;
+
+
+class Boss : public EnemyClass
+{
+public:
+
+
+	void Update(float _dt);
+	void Draw(sf::RenderWindow& _window);
+
+	
+	
+
+private:
 
 
 

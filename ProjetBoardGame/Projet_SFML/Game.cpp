@@ -8,17 +8,18 @@ int val = 0;
 
 void Game::Load()
 {
-	viewBoard.zoom(0.5f);
-	viewPlayer.zoom(0.25f);
+	viewBoard.zoom(2.5f);
+	viewPlayer.zoom(2.25f);
 	viewBoard.setCenter(board.GetBoardCenterPosition());
 	viewPlayer.setCenter(board.m_board[val].position);
 	viewBoard.setViewport(sf::FloatRect({ 0.75f, 0 }, { 0.25f, 0.25f }));
+
 }
 
 void Game::Update(float _dt)
 {
 
-	if
+	//if
 
 
 	//if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))

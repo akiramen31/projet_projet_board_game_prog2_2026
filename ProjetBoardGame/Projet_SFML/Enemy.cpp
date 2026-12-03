@@ -1,32 +1,32 @@
 #include "Enemy.hpp"
 
-Enemy::Enemy(string _path, sf::Vector2f _pos, AnimationManager _animation, int _hp, int _maxHp, int _damage) : texture(_path)
+EnemyClass::EnemyClass(AnimationManager& _animation, int _hp, int _maxHp, int _damage, int _drop)
 {
-	sprite = new AnimationManager(_animation);
+	spriteAnimation = &_animation;
+	hp = _hp;
+	maxHp = _maxHp;
+	damage = _damage;
+	dropCoins = _drop;
 
 }
 
-Enemy::~Enemy()
+EnemyClass::~EnemyClass()
 {
-	delete &sprite;
-	delete& texture;
-	delete& hp;
-	delete& maxHp;
-	delete& damage;
+
 
 }
 
-void Enemy::Update(float _dt)
+void EnemyClass::Update(float _dt)
 {
 	
-	sprite->UpdateAnimation(_dt);
+	spriteAnimation->UpdateAnimation(_dt);
 
 }
 
-void Enemy::Draw(sf::RenderWindow& _window)
+void EnemyClass::Draw(sf::RenderWindow& _window)
 {
 
-	_window.draw(sprite->GetSprite());
+	_window.draw(spriteAnimation->GetSprite());
 
 }
 

@@ -2,12 +2,19 @@
 #include "GameState.h"
 #include "Player.hpp"
 #include "Board.hpp"
+#include "Enemy.hpp"
 
 void Load();
 void PollEvent();
 void Update();
 void Draw();
 void CleanUp();
+
+
+AnimationManager anim = AnimationManager("Assets/Enemy/Pawn.png", { SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2}, 8, 4, 0, 1.f, true, true, "Enemy");
+
+EnemyClass* enemy = new EnemyClass(anim, 100, 100, 20, enemy->DropCoins());
+
 
 namespace MainData
 {
@@ -18,7 +25,10 @@ namespace MainData
 int main()
 {
 	Load();
-	Player* player = new Player(100, 10, "Assets/Enemy/Pawn.png");
+
+
+	enemy->GetAnimation().GetSprite().setScale({ 10.f, 10.f });
+	
 
 	while (MainData::window.isOpen())
 	{
@@ -28,11 +38,20 @@ int main()
 				MainData::window.close();
 		}
 
+		enemy->Update(0.016f);
+
 		Update();
+
+
 		Draw();
+		
+	
+		
 	}
 
-	CleanUp();
+	//CleanUp();
+
+	
 
 }
 
@@ -69,6 +88,11 @@ void Update()
 void Draw()
 {
 	MainData::window.clear();
+
+	MainData::window.draw(enemy->GetAnimation().GetSprite());
+
+
+
 	switch (GetGameState())
 	{
 	case MENU:
