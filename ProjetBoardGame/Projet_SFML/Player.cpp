@@ -13,7 +13,7 @@ Player::Player(int _HP, int _Damage, AnimationManager _animation, string _pathBa
 		potionInventory.push_back(healthPotion);
 	}
 
-	playerSpriteAnimation.GetSprite().setScale({ 10.f, 10.f });
+	//playerSpriteAnimation.GetSprite().setScale({ 2.f, 2.f });
 }
 
 
