@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "Debug\\Graphics.obj",
+            "outputs": [
+                "Debug\\Graphics.hpp.obj.dt.module.json",
+                "Debug\\Graphics.hpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

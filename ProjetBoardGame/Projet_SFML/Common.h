@@ -7,9 +7,10 @@
 #include <map>
 #include <array>
 #include <vector>
+#include <list>
 #include "AssetManager.h"
 #include "Animation.h"
-#include <list>
+#include "GameState.h"
 
 
 #define SCREEN_WIDTH 1920
@@ -46,4 +47,9 @@ enum EquipmentRarity
     LEGENDARY
 };
 
+struct MainData
+{
+    sf::RenderWindow window = { sf::VideoMode({ SCREEN_WIDTH, SCREEN_HEIGHT }), "Board Game" };
+    sf::Clock clock;
+};
 #endif 
