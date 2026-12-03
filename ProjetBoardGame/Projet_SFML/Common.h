@@ -7,11 +7,12 @@
 #include <map>
 #include <array>
 #include <vector>
-#include "AssetManager.h"
-#include "Animation.h"
 #include <list>
 #include <time.h>
 #include <process.h>
+#include "AssetManager.h"
+#include "Animation.h"
+#include "GameState.h"
 
 #define SCREEN_WIDTH 1920
 #define SCREEN_HEIGHT 1080
@@ -42,4 +43,9 @@ enum EquipmentType
     EQUIPMENT_COUNT
 };
 
+struct MainData
+{
+    sf::RenderWindow window = { sf::VideoMode({ SCREEN_WIDTH, SCREEN_HEIGHT }), "Board Game" };
+    sf::Clock clock;
+};
 #endif 

@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "Debug\\Rect.obj",
+            "outputs": [
+                "Debug\\Rect.inl.obj.dt.module.json",
+                "Debug\\Rect.inl.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}
