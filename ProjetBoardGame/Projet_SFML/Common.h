@@ -35,6 +35,10 @@ enum EquipmentType
     AXE,
     MULTISPELL,
     MONOSPELL,
+    HELMET,
+    CHESTPLATE,
+    SHIELD,
+    SPIKE_SHIELD,
     EQUIPMENT_COUNT
 };
 

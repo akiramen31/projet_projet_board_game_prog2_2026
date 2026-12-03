@@ -10,7 +10,7 @@ public:
 
 	EquipmentRarity GetRarity() { return rarity; };
 	EquipmentType GetType() { return type; };
-	
+
 	int GetBonusHP() { return bonusHP; };
 	int GetDamage() { return damage; };
 	int GetBlockPoint() { return blockPoint; };
@@ -71,105 +71,170 @@ Equipment Equipment::GenerateRandomEquipment()
 	bool sweepingEdge = 0;
 	bool multiShot = 0;
 
-    switch (type)
-    {
-    case SWORD:
-        caseSize = (rand() % 3) + 1;
-        switch (caseSize)
-        {
-        case 1:
-            damage = 20;
-            break;
-        case 2:
-            damage = 40;
-            break;
-        case 3:
-            damage = 80;
-            break;
-        }
-        break;
+	switch (type)
+	{
+	case SWORD:
+		caseSize = (rand() % 3) + 1;
+		switch (caseSize)
+		{
+		case 1:
+			damage = 20;
+			break;
+		case 2:
+			damage = 40;
+			break;
+		case 3:
+			damage = 80;
+			break;
+		}
+		break;
 
-    case SCIMITIAR:
-        caseSize = (rand() % 3) + 1;
-        switch (caseSize)
-        {
-        case 1:
-            damage = 10;
-            break;
-        case 2:
-            damage = 25;
-            break;
-        case 3:
-            damage = 50;
-            break;
-        }
-        break;
+	case SCIMITIAR:
+		caseSize = (rand() % 3) + 1;
+		switch (caseSize)
+		{
+		case 1:
+			damage = 10;
+			break;
+		case 2:
+			damage = 25;
+			break;
+		case 3:
+			damage = 50;
+			break;
+		}
+		break;
 
-    case DAGGER:
-        caseSize = (rand() % 2) + 1;
-        switch (caseSize)
-        {
-        case 1:
-            damage = 40;
-            break;
-        case 2:
-            damage = 80;
-            break;
-        }
-        break;
+	case DAGGER:
+		caseSize = (rand() % 2) + 1;
+		switch (caseSize)
+		{
+		case 1:
+			damage = 40;
+			break;
+		case 2:
+			damage = 80;
+			break;
+		}
+		break;
 
-    case SPEAR:
-        caseSize = (rand() % 2) + 3;
-        switch (caseSize)
-        {
-        case 3:
-            damage = 30;
-            break;
-        case 4:
-            damage = 40;
-            break;
-        }
-        break;
+	case SPEAR:
+		caseSize = (rand() % 2) + 3;
+		switch (caseSize)
+		{
+		case 3:
+			damage = 30;
+			break;
+		case 4:
+			damage = 40;
+			break;
+		}
+		break;
 
-    case AXE:
-        caseSize = (rand() % 3) + 1;
-        switch (caseSize)
-        {
-        case 1:
-            damage = 10;
-            break;
-        case 2:
-            damage = 30;
-            break;
-        case 3:
-            damage = 55;
-            break;
-        }
-        break;
+	case AXE:
+		caseSize = (rand() % 3) + 1;
+		switch (caseSize)
+		{
+		case 1:
+			damage = 10;
+			break;
+		case 2:
+			damage = 30;
+			break;
+		case 3:
+			damage = 55;
+			break;
+		}
+		break;
 
-    case MULTISPELL:
-        caseSize = (rand() % 3) + 1;
-        switch (caseSize)
-        {
-        case 1:
-            damage = 45;
-            break;
-        case 2:
-            damage = 90;
-            break;
-        case 3:
-            damage = 120;
-            break;
-        }
-        break;
+	case MULTISPELL:
+		caseSize = (rand() % 3) + 1;
+		switch (caseSize)
+		{
+		case 1:
+			damage = 45;
+			break;
+		case 2:
+			damage = 90;
+			break;
+		case 3:
+			damage = 120;
+			break;
+		}
+		break;
 
-    case MONOSPELL:
-        caseSize = 1;
-        damage = 120;
-        break;
+	case MONOSPELL:
+		caseSize = 1;
+		damage = 120;
+		break;
 
-    default:
-        break;
-    }
-    return Equipment(type, rarity, caseSize, damage, hpGain, blockPoint, counterDamage, false, false);
+	case HELMET:
+		caseSize = (rand() % 3) + 1;
+		switch (caseSize)
+		{
+		case 1:
+			blockPoint = 10;
+			hpGain = 15;
+			break;
+		case 2:
+			blockPoint = 10;
+			hpGain = 30;
+			break;
+		case 3:
+			blockPoint = 20;
+			hpGain = 50;
+			break;
+		}
+		break;
+	case CHESTPLATE:
+		caseSize = (rand() % 3) + 1;
+		switch (caseSize)
+		{
+		case 1:
+			blockPoint = 20;
+			hpGain = 25;
+			break;
+		case 2:
+			blockPoint = 20;
+			hpGain = 45;
+			break;
+		case 3:
+			blockPoint = 30;
+			hpGain = 80;
+			break;
+		}
+		break;
+	case SHIELD:
+		caseSize = (rand() % 3) + 1;
+		switch (caseSize)
+		{
+		case 1:
+			blockPoint = 15;
+			break;
+		case 2:
+			blockPoint = 35;
+			break;
+		case 3:
+			blockPoint = 75;
+			break;
+		}
+		break;
+	case SPIKE_SHIELD:
+		caseSize = (rand() % 3) + 2;
+		switch (caseSize)
+		{
+		case 2:
+			blockPoint = 25;
+			counterDamage = 10;
+			break;
+		case 3:
+			blockPoint = 50;
+			counterDamage = 30;
+			break;
+		}
+		break;
+	default:
+		break;
+	}
+	return Equipment(type, rarity, caseSize, damage, hpGain, blockPoint, counterDamage, false, false);
 }
