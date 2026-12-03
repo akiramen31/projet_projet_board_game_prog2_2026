@@ -17,6 +17,10 @@ void Game::Load()
 
 void Game::Update(float _dt)
 {
+
+	if
+
+
 	//if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
 	//{
 	//	val++;
