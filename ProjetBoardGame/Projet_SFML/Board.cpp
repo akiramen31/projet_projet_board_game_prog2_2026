@@ -136,7 +136,7 @@ void Board::SetBoardPosition(const sf::Vector2f& position)
 	tempPosition.x = cellWidth / 2.f;
 	tempPosition.y = cellHeight / 2.f;
 
-	sf::Vector2f tempPosition2 = { 16.f, 8.f };
+	sf::Vector2f tempPosition2 = { 24.f, 12.f };
 
 	for (size_t i = 1; i <= 10; i++)
 	{
@@ -213,8 +213,8 @@ void Board::draw(sf::RenderWindow& window)
 	}
 
 	sf::Sprite spriteBG(textureBGBack);
-	spriteBG.setOrigin(sf::Vector2f(988 / 2, 267));
-	spriteBG.setPosition(GetBoardCenterPosition());
+	spriteBG.setOrigin(sf::Vector2f(988 / 2, 35));
+	spriteBG.setPosition(sf::Vector2f(SCREEN_WIDTH / 2, 0));
 	window.draw(spriteBG);
 
 
@@ -256,6 +256,9 @@ void Board::draw(sf::RenderWindow& window)
 		spriteTile.setPosition(m_board[i].position);
 		window.draw(spriteTile);
 	}
+
+	spriteBG.setTexture(textureBGFront);
+	window.draw(spriteBG);
 }
 
 int Board::RandomFromVectorCell(const std::vector<Cell>& cells)
