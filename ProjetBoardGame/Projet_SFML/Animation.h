@@ -38,8 +38,8 @@ public:
 	sf::Sprite& GetSprite() { return sprite; };
 	int GetTotalFrame() { return totalFrameByRow; };
 	int GetCurrentFrame() { return currentFrame; };
-	int GetAnimationSpeed() { return animationSpeed; };
-	int GetAnimationTimer() { return animationTimer; };
+	float GetAnimationSpeed() { return animationSpeed; };
+	float GetAnimationTimer() { return animationTimer; };
 	bool GetIsPlayingState() { return isPlaying; };
 	bool GetIsLoopingState() { return isLooping; };
 	int GetNumberState() { return currentState; };
