@@ -8,6 +8,14 @@ typedef struct Potion
 	bool isEmpty = false;
 }Potion;
 
+typedef enum PlayerState
+{
+	IDLE,
+	WALK,
+	ATTACK
+
+}PlayerState;
+
 
 
 class Player
@@ -55,6 +63,8 @@ public:
 	void SetIsMoving(bool _isMoving) { isMoving = _isMoving; };
 	bool GetIsMoving() { return isMoving; };
 
+	void SetCurrentState(PlayerState _state) { state = _state; playerSpriteAnimation.SetCurrentState((int)state); };
+
 private:
 
 	int hp = 100;
@@ -65,6 +75,7 @@ private:
 
 	int caseIndex = 0;
 
+	PlayerState state = IDLE;
 
 	AnimationManager playerSpriteAnimation;
 

@@ -12,7 +12,7 @@ GameView gameView;
 
 namespace PlayerSpace
 {
-	AnimationManager animPlayer = AnimationManager("Assets/Player/Player.png", board.m_board[0].position, 8, 3, 0, 1.f, true, true);
+	AnimationManager animPlayer = AnimationManager("Assets/Player/Player.png", board.m_board[0].position, 4, 3, 32, 59, IDLE, 0.2f, true, true);
 	Player player = Player(100, 20, animPlayer, "Assets/Background/background_3.png");
 
 }
@@ -58,6 +58,9 @@ void Game::Load()
 
 	
 	PlayerSpace::player.GetAnimation().GetSprite().setPosition(board.m_board[0].position);
+	PlayerSpace::player.GetAnimation().GetSprite().setScale({ -1, 1 });
+	
+
 }
 
 void MovePlayer(float _dt)
@@ -86,12 +89,15 @@ void MovePlayer(float _dt)
 
 	if (PlayerSpace::player.GetIsMoving())
 	{
+		PlayerSpace::player.SetCurrentState(WALK);
+
 		PlayerSpace::player.GetAnimation().GetSprite().move({ (distX / 100), (distY / 100) });
 
 		if (PlayerSpace::player.GetAnimation().GetSprite().getPosition().x < board.m_board[nextCase].position.x)
 		{
 			PlayerSpace::player.SetCaseIndex(nextCase);
 			PlayerSpace::player.GetAnimation().GetSprite().setPosition(board.m_board[nextCase].position);
+			PlayerSpace::player.SetCurrentState(IDLE);
 			PlayerSpace::player.SetIsMoving(false);
 		}
 
