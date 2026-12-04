@@ -7,6 +7,12 @@
 #include "Enemy.hpp"
 
 //#include "Equipment.hpp"
+
+#include "Forge.hpp"
+
+sf::Color randomcolor();
+
+
 void Load();
 void PollEvent(MainData& mainData);
 void Update(MainData& mainData);
@@ -28,6 +34,39 @@ int main()
 	srand(_getpid());
 
 
+	Board board(MainData::window.getSize());
+
+
+
+    while (MainData::window.isOpen())
+    {
+		while (const std::optional event = MainData::window.pollEvent())
+		{
+			if (event->is<sf::Event::Closed>())
+				MainData::window.close();
+		}
+		
+		
+		
+   
+
+		Update(2.f);
+
+		
+
+        MainData::window.clear();
+        
+			Draw();
+			
+			forge->DrawForge(MainData::window);
+
+
+		sf::RectangleShape rect(sf::Vector2f(60.f, 60.f));
+		rect.setFillColor(sf::Color::Green);
+		rect.setRotation(sf::degrees(45.f));
+		board.draw(MainData::window, rect);
+
+		
 
 
 	//Equipment* Sword2 = new Equipment(SWORD, RARE, 3, 20, 0, 0, 0, false, false);

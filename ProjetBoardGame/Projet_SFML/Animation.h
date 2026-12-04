@@ -1,6 +1,8 @@
 #ifndef ANIMATION_H
 #define ANIMATION_H
 
+//Loris Start
+
 #include "Common.h"
 
 using namespace std;
@@ -75,3 +77,5 @@ private:
 
 
 #endif 
+
+//Loris End
