@@ -154,13 +154,10 @@
     <ClCompile Include="Animation.cpp" />
     <ClCompile Include="AssetManager.cpp" />
     <ClCompile Include="Board.cpp" />
-<<<<<<< HEAD
     <ClCompile Include="Dice.cpp" />
     <ClCompile Include="Equipment.cpp" />
     <ClCompile Include="EventCell.cpp" />
-=======
     <ClCompile Include="Forge.cpp" />
->>>>>>> Forge
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="GameOver.cpp" />
     <ClCompile Include="GameState.cpp" />
@@ -175,7 +172,6 @@
     <ClInclude Include="AssetManager.h" />
     <ClInclude Include="Board.hpp" />
     <ClInclude Include="Common.h" />
-<<<<<<< HEAD
     <ClInclude Include="Dice.hpp" />
     <ClInclude Include="Equipment.hpp" />
     <ClInclude Include="EventCell.hpp" />
@@ -183,13 +179,8 @@
     <ClInclude Include="GameOver.h" />
     <ClInclude Include="GameState.h" />
     <ClInclude Include="EquippedInventory.hpp" />
-=======
     <ClInclude Include="Forge.hpp" />
-    <ClInclude Include="Game.h" />
-    <ClInclude Include="GameOver.h" />
-    <ClInclude Include="GameState.h" />
     <ClInclude Include="Market.h" />
->>>>>>> Forge
     <ClInclude Include="Menu.h" />
     <ClInclude Include="Player.hpp" />
   </ItemGroup>
