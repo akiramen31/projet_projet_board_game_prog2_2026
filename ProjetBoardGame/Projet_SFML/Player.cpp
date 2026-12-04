@@ -12,6 +12,17 @@ Player::Player(int _HP, int _Damage, AnimationManager _animation, string _pathBa
 		Potion healthPotion;
 		potionInventory.push_back(healthPotion);
 	}
+
+
+	//L'appel d'update animation ici est nécéssaire afin de mettre à jour le golbalBounds de l'animation gérer uniquement dans l'update
+
+	playerSpriteAnimation.UpdateAnimation(0.00001f);
+	sf::Vector2f playerSize = playerSpriteAnimation.GetSprite().getGlobalBounds().size;
+	cout << playerSize.x << endl;
+	playerSpriteAnimation.GetSprite().setOrigin({ playerSize.x / 2 , playerSize.y});
+
+
+
 }
 
 
@@ -24,9 +35,10 @@ void Player::Draw(sf::RenderWindow* _window)
 	_window->draw(playerSpriteAnimation.GetSprite());
 }
 
-void Player::Update(float _dt)
+void Player::Update(float _dt, sf::Vector2f _pos)
 {
-
+	playerSpriteAnimation.UpdateAnimation(_dt);
+	//playerSpriteAnimation.GetSprite().setPosition(_pos);
 }
 
 int Player::GetHP()
@@ -110,11 +122,7 @@ void Player::SendToInventory(Equipment* _equipment)
 }
 
 
-void Player::Update(float _dt, sf::Vector2f _pos)
-{
-	playerSpriteAnimation.UpdateAnimation(_dt);
-	playerSpriteAnimation.GetSprite().setPosition(_pos);
-}
+
 
 void Player::Draw(sf::RenderWindow& _window)
 {
