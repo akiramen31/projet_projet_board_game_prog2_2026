@@ -12,6 +12,8 @@ Board board(sf::Vector2u(SCREEN_WIDTH, SCREEN_HEIGHT));
 GameView gameView;
 EventCellManager eventCellManager;
 
+InventoryManager* inventoryManager = new InventoryManager("Assets/EquippedInventory/BaseUI.png");
+
 namespace PlayerSpace
 {
 	AnimationManager animPlayer = AnimationManager("Assets/Player/Pawn.png", { 0, SCREEN_HEIGHT / 2 }, 8, 4, 0, 1.f, true, true);
@@ -34,13 +36,13 @@ void Game::Load()
 
 
 
-	InventoryManager* inventoryManager = new InventoryManager();
 
 
 	inventoryManager->SetEquipmentToCase(RandomEquipment, 0);
 	inventoryManager->SetEquipmentToCase(RandomEquipment2, 3);
 	inventoryManager->ShowCases();
 
+	//inventoryManager->SetPosition(board.m_board[0].position);
 
 	/*std::cout << "Type: " << RandomEquipment->GetType() << std::endl;
 	std::cout << "Rarity: " << RandomEquipment->GetRarity() << std::endl;
@@ -78,6 +80,9 @@ void Game::Draw(sf::RenderWindow& _window)
 {
 	_window.setView(gameView.viewPlayer);
 	board.draw(_window);
+	//inventoryManager->Draw(_window);
+
+
 
 	switch (gameView.inGameState)
 	{

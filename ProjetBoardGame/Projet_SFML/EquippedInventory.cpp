@@ -1,17 +1,23 @@
 #include "EquippedInventory.hpp"
 
-InventoryManager::InventoryManager()
-{}
+InventoryManager::InventoryManager(string _texturePath) : texture(_texturePath), sprite(texture)
+{
+	float width = texture.getSize().x;
+	float height = texture.getSize().y;
+	sprite.setOrigin(sf::Vector2f(width / 2, height / 2));
+	sprite.setScale(sf::Vector2f(0.50f, 0.50f));
+}
 
 InventoryManager::~InventoryManager()
-{}
+{
+}
 
 
 void InventoryManager::ShowCases()
 {
 	for (int i = 0; i < 6; i++)
 	{
-		std::cout << caseArray[0][i].isUsed<< " ";
+		std::cout << caseArray[0][i].isUsed << " ";
 	}
 	std::cout << std::endl;
 
@@ -28,6 +34,26 @@ void InventoryManager::ShowCases()
 	}
 	std::cout << std::endl;
 
+}
+
+void InventoryManager::SetPosition(sf::Vector2f _position)
+{
+	sprite.setPosition(_position);
+}
+
+sf::Sprite InventoryManager::GetInventorySprite()
+{
+	return sprite;
+}
+
+sf::Texture InventoryManager::GetInventoryTexture()
+{
+	return texture;
+}
+
+void InventoryManager::Draw(sf::RenderWindow& _window)
+{
+	_window.draw(sprite);
 }
 
 void InventoryManager::SetEquipmentToCase(Equipment* _equipment, int _Index)

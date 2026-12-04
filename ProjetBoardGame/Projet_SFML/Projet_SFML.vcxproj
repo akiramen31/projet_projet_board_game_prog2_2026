@@ -154,7 +154,7 @@
     <ClCompile Include="Animation.cpp" />
     <ClCompile Include="AssetManager.cpp" />
     <ClCompile Include="Board.cpp" />
-    <ClCompile Include="EventCell.cpp" />
+    <ClCompile Include="Dice.cpp" />
     <ClCompile Include="Equipment.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="GameOver.cpp" />
@@ -169,8 +169,8 @@
     <ClInclude Include="AssetManager.h" />
     <ClInclude Include="Board.hpp" />
     <ClInclude Include="Common.h" />
+    <ClInclude Include="Dice.hpp" />
     <ClInclude Include="Equipment.hpp" />
-    <ClInclude Include="EventCell.hpp" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="GameOver.h" />
     <ClInclude Include="GameState.h" />
