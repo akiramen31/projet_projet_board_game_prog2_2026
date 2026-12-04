@@ -1,4 +1,5 @@
 #pragma once
+//Entirely made by Kilian other then "int DeactivatedValueTurnLeft;"
 #include "Common.h"
 class Dice
 {

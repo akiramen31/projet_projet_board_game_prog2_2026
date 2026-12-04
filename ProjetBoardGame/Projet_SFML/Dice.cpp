@@ -1,5 +1,6 @@
 #include "Dice.hpp"
 
+//Entirely made by Kilian
 
 Dice::Dice(AnimationManager _animation) : DiceSpriteAnimation(_animation)
 {

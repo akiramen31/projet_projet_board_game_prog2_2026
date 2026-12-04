@@ -1,6 +1,6 @@
 #include "Player.hpp"
 
-
+//Made by Kilian and the move function is made by Loris with the animation thing
 Player::Player(int _HP, int _Damage, AnimationManager _animation, string _pathBattleScene) : playerSpriteAnimation(_animation)
 {
 
@@ -14,7 +14,6 @@ Player::Player(int _HP, int _Damage, AnimationManager _animation, string _pathBa
 	}
 
 
-	//L'appel d'update animation ici est nécéssaire afin de mettre à jour le golbalBounds de l'animation gérer uniquement dans l'update
 
 	playerSpriteAnimation.UpdateAnimation(0.00001f);
 	sf::Vector2f playerSize = playerSpriteAnimation.GetSprite().getGlobalBounds().size;

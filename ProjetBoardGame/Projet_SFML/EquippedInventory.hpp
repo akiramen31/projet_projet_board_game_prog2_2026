@@ -1,5 +1,6 @@
 #pragma once
 
+//Entirely made by Kilian
 #include "Common.h"
 #include "Equipment.hpp"
 typedef struct InventoryCase

@@ -1,5 +1,6 @@
 #include "EquippedInventory.hpp"
 
+//Entirely Made by Kilian
 InventoryManager::InventoryManager(string _texturePath) : texture(_texturePath), sprite(texture)
 {
 	float width = (float)texture.getSize().x;
