@@ -1,14 +1,54 @@
 #include "Game.h"
 #include "Board.hpp"
 #include "EventCard.hpp"
+#include "Player.hpp"
+#include "EquippedInventory.hpp"
+#include "Enemy.hpp"
+
 using namespace Game;
+
 
 Board board(sf::Vector2u(SCREEN_WIDTH, SCREEN_HEIGHT));
 GameView gameView;
 EventManager eventManger;
 
+namespace PlayerSpace
+{
+	AnimationManager animPlayer = AnimationManager("Assets/Player/Pawn.png", { 0, SCREEN_HEIGHT / 2 }, 8, 4, 0, 1.f, true, true);
+	Player player = Player(100, 20, animPlayer, "Assets/Background/background_3.png");
+
+}
+
+
+
+
+
 void Game::Load()
 {
+	//====TEST AREA====
+
+	
+	//Player* player = new Player(100, 10, an "Assets/Enemy/Pawn.png");
+	Equipment* RandomEquipment = new Equipment(Equipment::GenerateRandomEquipment());
+	Equipment* RandomEquipment2 = new Equipment(Equipment::GenerateRandomEquipment());
+
+
+
+	InventoryManager* inventoryManager = new InventoryManager();
+
+
+	inventoryManager->SetEquipmentToCase(RandomEquipment, 0);
+	inventoryManager->SetEquipmentToCase(RandomEquipment2, 3);
+	inventoryManager->ShowCases();
+
+
+	/*std::cout << "Type: " << RandomEquipment->GetType() << std::endl;
+	std::cout << "Rarity: " << RandomEquipment->GetRarity() << std::endl;
+	std::cout << "Damage: " << RandomEquipment->GetDamage() << std::endl;*/
+	std::cout << "Number of cases: " << RandomEquipment->GetCaseSize() << std::endl;
+	std::cout << "Number of cases: " << RandomEquipment2->GetCaseSize() << std::endl;
+	//===============
+
 	gameView.viewPlayer = gameView.CreateView(0.25f, board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewUI = gameView.CreateView(0.25f, board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewBoard = gameView.CreateView(0.5f, board.GetBoardCenterPosition(), sf::FloatRect({ 0.75f, 0 }, { 0.25f, 0.25f }));
@@ -17,10 +57,16 @@ void Game::Load()
 	gameView.viewInventory = gameView.CreateView(0.25f, board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewMap = gameView.CreateView(0.25f, board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewSmith = gameView.CreateView(0.25f, board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
+
+	
+
 }
 
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
+
+
+
 	sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
 	sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
 
@@ -28,6 +74,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 	{
 		SetGameState(MENU);
 	}
+
 }
 
 void Game::Draw(sf::RenderWindow& _window)
@@ -35,6 +82,8 @@ void Game::Draw(sf::RenderWindow& _window)
 	_window.setView(gameView.viewPlayer);
 	board.draw(_window);
 
+	
+	
 	switch (gameView.inGameState)
 	{
 	case InBoard:
@@ -59,6 +108,8 @@ void Game::Draw(sf::RenderWindow& _window)
 		break;
 	}
 	board.draw(_window);
+
+
 }
 
 void Game::CleanUp()

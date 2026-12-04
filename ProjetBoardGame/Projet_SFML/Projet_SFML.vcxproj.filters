@@ -46,6 +46,12 @@
     <Filter Include="Fichiers sources\Tools\AssetManager">
       <UniqueIdentifier>{6954fe08-7b62-46b9-832b-0c2849984809}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Fichiers sources\HUD">
+      <UniqueIdentifier>{4ee4c8fb-eea6-4a5e-85b2-c64e13f08ec7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\Entities\Equipment">
+      <UniqueIdentifier>{eb5de317-d929-407d-a4aa-f60e7a20199e}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -74,6 +80,14 @@
     </ClCompile>
     <ClCompile Include="EventCell.cpp">
       <Filter>Fichiers sources\GameState\Game</Filter>
+    <ClCompile Include="Player.cpp">
+      <Filter>Fichiers sources\Entities\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="EquippedInventory.cpp">
+      <Filter>Fichiers sources\HUD</Filter>
+    </ClCompile>
+    <ClCompile Include="Equipment.cpp">
+      <Filter>Fichiers sources\Entities\Equipment</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -101,8 +115,11 @@
     <ClInclude Include="AssetManager.h">
       <Filter>Fichiers sources\Tools\AssetManager</Filter>
     </ClInclude>
+    <ClInclude Include="EquippedInventory.hpp">
+      <Filter>Fichiers sources\HUD</Filter>
+    </ClInclude>
     <ClInclude Include="Equipment.hpp">
-      <Filter>Fichiers d%27en-tête</Filter>
+      <Filter>Fichiers sources\Entities\Equipment</Filter>
     </ClInclude>
     <ClInclude Include="EventCell.hpp">
       <Filter>Fichiers sources\GameState\Game</Filter>

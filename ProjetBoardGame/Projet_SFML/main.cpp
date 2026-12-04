@@ -3,11 +3,19 @@
 #include "Player.hpp"
 #include "Board.hpp"
 #include "Equipment.hpp"
+#include "EquippedInventory.hpp"
+#include "Enemy.hpp"
+
+//#include "Equipment.hpp"
 void Load();
 void PollEvent(MainData& mainData);
 void Update(MainData& mainData);
 void Draw(MainData& mainData);
 void CleanUp();
+
+
+
+
 
 
 int main()
@@ -17,17 +25,10 @@ int main()
 	mainData.window.setFramerateLimit(60);
 
 	Load();
-	Player* player = new Player(100, 10, "Assets/Enemy/Pawn.png");
+	srand(_getpid());
 
-  	srand(_getpid());
 
-	Equipment* EquipmentTest = new Equipment(SWORD, COMMON, 3, 20, 0, 0, 0, false, false);
-	Equipment RandomEquipment = EquipmentTest->GenerateRandomEquipment();
 
-	std::cout << "Type: " << RandomEquipment.GetType() << std::endl;
-	std::cout << "Rarity: " << RandomEquipment.GetRarity() << std::endl;
-	std::cout << "Damage: " << RandomEquipment.GetDamage() << std::endl;
-	std::cout << "Number of cases: " << RandomEquipment.GetCaseSize() << std::endl;
 
 	//Equipment* Sword2 = new Equipment(SWORD, RARE, 3, 20, 0, 0, 0, false, false);
 
@@ -41,17 +42,21 @@ int main()
 
 
 		Update(mainData);
+
+
 		Draw(mainData);
 
 	}
 
 	//CleanUp();
-
 }
+
+
+
 
 void Load()
 {
-	SetGameState(MENU);
+	SetGameState(GAME);
 }
 
 void PollEvent(MainData& mainData)
@@ -86,7 +91,11 @@ void Update(MainData& _mainData)
 
 void Draw(MainData& _mainData)
 {
+
 	_mainData.window.clear();
+
+
+
 	switch (GetGameState())
 	{
 	case MENU:
