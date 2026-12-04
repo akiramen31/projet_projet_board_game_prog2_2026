@@ -93,6 +93,9 @@
     <ClCompile Include="Dice.cpp">
       <Filter>Fichiers sources\Entities\Dice</Filter>
     </ClCompile>
+    <ClCompile Include="EventCell.cpp">
+      <Filter>Fichiers sources\GameState\Game</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Common.h">
@@ -130,6 +133,9 @@
     </ClInclude>
     <ClInclude Include="Dice.hpp">
       <Filter>Fichiers sources\Entities\Dice</Filter>
+    </ClInclude>
+    <ClInclude Include="EventCell.hpp">
+      <Filter>Fichiers sources\GameState\Game</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
