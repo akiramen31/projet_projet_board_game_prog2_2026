@@ -16,7 +16,7 @@ InventoryManager inventoryManager("Assets/EquippedInventory/BaseUI.png");
 
 namespace PlayerSpace
 {
-	AnimationManager animPlayer = AnimationManager("Assets/Player/Pawn.png", { 0, SCREEN_HEIGHT / 2 }, 8, 4, 0, 1.f, true, true);
+	AnimationManager animPlayer = AnimationManager("Assets/Player/Player.png", board.m_board[0].position, 4, 3, 32, 59, IDLE, 0.2f, true, true);
 	Player player(100, 20, animPlayer, "Assets/Background/background_3.png");
 
 
