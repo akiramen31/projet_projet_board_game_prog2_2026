@@ -12,6 +12,8 @@ Board board(sf::Vector2u(SCREEN_WIDTH, SCREEN_HEIGHT));
 GameView gameView;
 EventCellManager eventCellManager;
 
+InventoryManager* inventoryManager = new InventoryManager("Assets/EquippedInventory/BaseUI.png");
+
 namespace PlayerSpace
 {
 	AnimationManager animPlayer = AnimationManager("Assets/Player/Pawn.png", { 0, SCREEN_HEIGHT / 2 }, 8, 4, 0, 1.f, true, true);
@@ -27,20 +29,20 @@ void Game::Load()
 {
 	//====TEST AREA====
 
-	
+
 	//Player* player = new Player(100, 10, an "Assets/Enemy/Pawn.png");
 	Equipment* RandomEquipment = new Equipment(Equipment::GenerateRandomEquipment());
 	Equipment* RandomEquipment2 = new Equipment(Equipment::GenerateRandomEquipment());
 
 
 
-	InventoryManager* inventoryManager = new InventoryManager();
 
 
 	inventoryManager->SetEquipmentToCase(RandomEquipment, 0);
 	inventoryManager->SetEquipmentToCase(RandomEquipment2, 3);
 	inventoryManager->ShowCases();
 
+	//inventoryManager->SetPosition(board.m_board[0].position);
 
 	/*std::cout << "Type: " << RandomEquipment->GetType() << std::endl;
 	std::cout << "Rarity: " << RandomEquipment->GetRarity() << std::endl;
@@ -58,7 +60,7 @@ void Game::Load()
 	gameView.viewMap = gameView.CreateView(0.25f, board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewSmith = gameView.CreateView(0.25f, board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 
-	
+
 
 }
 
@@ -81,9 +83,10 @@ void Game::Draw(sf::RenderWindow& _window)
 {
 	_window.setView(gameView.viewPlayer);
 	board.draw(_window);
+	//inventoryManager->Draw(_window);
 
-	
-	
+
+
 	switch (gameView.inGameState)
 	{
 	case InBoard:

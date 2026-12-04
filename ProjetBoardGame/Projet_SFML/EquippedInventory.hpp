@@ -13,14 +13,20 @@ typedef struct InventoryCase
 class InventoryManager
 {
 public:
-	InventoryManager();
+	InventoryManager(string _texturePath);
 	~InventoryManager();
 	InventoryCase caseArray[3][6];
 	bool isSecondRowUnlocked = false;
 	bool isThirdRowUnlocked = false;
 	void SetEquipmentToCase(Equipment* _equipment, int _Index);
 	void ShowCases();
-private:
+	void SetPosition(sf::Vector2f _position);
+	sf::Sprite GetInventorySprite();
+	sf::Texture GetInventoryTexture();
+	void Draw(sf::RenderWindow& _window);
 
+private:
+	sf::Texture texture;
+	sf::Sprite sprite;
 };
 
