@@ -13,7 +13,8 @@ Player::Player(int _HP, int _Damage, AnimationManager _animation, string _pathBa
 		potionInventory.push_back(healthPotion);
 	}
 
-	//playerSpriteAnimation.GetSprite().setScale({ 2.f, 2.f });
+	battleSceneSprite.setOrigin({battleSceneSprite.getGlobalBounds().size.x / 2, battleSceneSprite.getGlobalBounds().size.y / 2 });
+
 }
 
 
@@ -56,6 +57,8 @@ void Player::Update(float _dt, sf::Vector2f _pos)
 {
 	playerSpriteAnimation.UpdateAnimation(_dt);
 	playerSpriteAnimation.GetSprite().setPosition(_pos);
+
+	battleSceneSprite.setPosition(playerSpriteAnimation.GetSprite().getPosition());
 }
 
 void Player::Draw(sf::RenderWindow& _window)

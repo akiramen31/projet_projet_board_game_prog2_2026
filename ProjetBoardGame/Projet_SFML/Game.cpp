@@ -9,10 +9,20 @@ using namespace Game;
 Board board(sf::Vector2u(SCREEN_WIDTH, SCREEN_HEIGHT));
 GameView gameView;
 
-AnimationManager animPlayer = AnimationManager("Assets/Player/Pawn.png", { 0, SCREEN_HEIGHT / 2 }, 8, 4, 0, 1.f, true, true);
-Player player = Player(100, 20, animPlayer, "Assets/Background/background_1.png");
+namespace PlayerSpace
+{
+	AnimationManager animPlayer = AnimationManager("Assets/Player/Pawn.png", { 0, SCREEN_HEIGHT / 2 }, 8, 4, 0, 1.f, true, true);
+	Player player = Player(100, 20, animPlayer, "Assets/Background/background_3.png");
 
-AnimationManager AnimPawn = AnimationManager("Assets/Enemy/Pawn.png", { SCREEN_WIDTH / 2,(SCREEN_HEIGHT / 2) - 200 }, 8, 4, 0, 2.f, true, true);
+}
+
+
+namespace EnemyAnimation
+{
+	AnimationManager AnimPawn = AnimationManager("Assets/Enemy/Pawn.png", { SCREEN_WIDTH / 2,(SCREEN_HEIGHT / 2) - 200 }, 8, 4, 0, 2.f, true, true);
+
+
+}
 
 
 void Game::Load()
@@ -33,7 +43,6 @@ void Game::Load()
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
 
-	player.Update(_dt, board.m_board[0].position);
 
 
 	sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
@@ -46,7 +55,6 @@ void Game::Draw(sf::RenderWindow& _window)
 {
 	_window.setView(gameView.viewPlayer);
 	board.draw(_window);
-	player.Draw(_window);
 
 	
 	
