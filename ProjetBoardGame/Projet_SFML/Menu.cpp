@@ -4,7 +4,7 @@ sf::Texture PlayButtonTexture("Assets/MenuButton.png");
 sf::Texture ExitButtonTexture("Assets/MenuButton.png");
 sf::Sprite PlayButton(PlayButtonTexture);
 sf::Sprite ExitButton(ExitButtonTexture);
-sf::View viewCamera(sf::FloatRect({ 0.f, 0.f }, { SCREEN_WIDTH, SCREEN_HEIGHT }));
+sf::View viewCamera(sf::FloatRect({ 0.f, 0.f }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }));
 
 void Menu::Load()
 {
@@ -17,7 +17,6 @@ void Menu::Load()
 	ExitButton = AssetManager::CreateSprite(ExitButtonTexture, sf::Vector2f(SCREEN_WIDTH / 8, SCREEN_HEIGHT / 8 + 64), sf::Vector2f(32, 16));
 	ExitButton.setTextureRect(sf::IntRect({ 0, 32 }, { 64, 32 }));
 
-	viewCamera.zoom(0.25f);
 	viewCamera.setCenter(sf::Vector2f(SCREEN_WIDTH / 8, SCREEN_HEIGHT / 8));
 }
 
@@ -48,6 +47,10 @@ void Menu::Update(sf::RenderWindow& _window, float _dt)
 		{
 			_window.close();
 		}
+	}
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Escape))
+	{
+		//_window.close();
 	}
 }
 

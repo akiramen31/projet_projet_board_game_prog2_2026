@@ -56,7 +56,7 @@ int main()
 
 void Load()
 {
-	SetGameState(GAME);
+	SetGameState(MENU);
 }
 
 void PollEvent(MainData& mainData)
