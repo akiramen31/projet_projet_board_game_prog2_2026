@@ -1,6 +1,6 @@
 #include "Game.h"
 #include "Board.hpp"
-#include "EventCard.hpp"
+#include "EventCell.hpp"
 #include "Player.hpp"
 #include "EquippedInventory.hpp"
 #include "Enemy.hpp"
