@@ -56,7 +56,7 @@ public:
 
 	AnimationManager& GetAnimation() { return playerSpriteAnimation; };
 
-	void MovePlayer(float _dt, int _numberMove, sf::Vector2f _case1, sf::Vector2f _case2);
+	void MovePlayer(float _dt, int _numberMove, sf::View& _view, sf::Vector2f _case1, sf::Vector2f _case2);
 
 
 	void Update(float _dt, sf::Vector2f _pos);

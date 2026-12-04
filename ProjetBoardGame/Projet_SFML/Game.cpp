@@ -66,62 +66,6 @@ void Game::Load()
 
 }
 
-void MovePlayer(float _dt)
-{
-	int currentCase = player.GetCaseIndex();
-	int nextCase = player.GetCaseIndex() + 1;
-	if (nextCase >= 40)
-	{
-		nextCase = 0;
-	}
-
-	player.MoveTimerIncremente(_dt);
-
-	float distX = board.m_board[nextCase].position.x - board.m_board[currentCase].position.x;
-	float distY = board.m_board[nextCase].position.y - board.m_board[currentCase].position.y;
-
-	float dist = sqrt(distX * distX - distY * distY);
-
-	float angle = atan2f(distY, distX);
-
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Z))
-	{
-		if (player.GetMoveTimer() > 0.5f)
-		{
-			player.SetIsMoving(true);
-		}
-
-		player.SetMoveTimer(0.0f);
-	}
-
-	if (player.GetIsMoving())
-	{
-		player.SetCurrentState(WALK);
-
-		player.GetAnimation().GetSprite().move({ (distX / 50), (distY / 50) });
-
-		gameView.viewPlayer.setCenter(player.GetAnimation().GetSprite().getPosition());
-
-		if (player.GetAnimation().GetSprite().getPosition().x < board.m_board[nextCase].position.x)
-		{
-			player.SetCaseIndex(nextCase);
-			player.GetAnimation().GetSprite().setPosition(board.m_board[nextCase].position);
-			player.SetCurrentState(IDLE);
-			player.SetIsMoving(false);
-		}
-	}
-	else
-	{
-		gameView.viewPlayer.setCenter(board.m_board[player.GetCaseIndex()].position);
-	}
-
-
-	
-	player.GetAnimation().GetSprite().setPosition(board.m_board[0].position);
-	player.GetAnimation().GetSprite().setScale({ -1, 1 });
-	
-
-}
 
 
 
@@ -130,7 +74,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 
 
 	
-	player.MovePlayer(_dt, 3, board.m_board[player.GetCaseIndex()].position, board.m_board[player.GetCaseIndex() + 1].position);
+	player.MovePlayer(_dt, 3, gameView.viewPlayer, board.m_board[player.GetCaseIndex()].position, board.m_board[player.GetCaseIndex() + 1].position);
 
 
 

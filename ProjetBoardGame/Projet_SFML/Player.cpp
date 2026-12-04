@@ -131,7 +131,7 @@ void Player::SendToInventory(Equipment* _equipment)
 	equipmentInventory.push_back(*_equipment);
 }
 
-void Player::MovePlayer(float _dt, int _numberMove, sf::Vector2f _case1, sf::Vector2f _case2)
+void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, sf::Vector2f _case1, sf::Vector2f _case2)
 {
 	int currentCase = GetCaseIndex();
 	int nextCase = GetCaseIndex() + 1;
@@ -177,6 +177,10 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::Vector2f _case1, sf::Vec
 				numberMove--;
 			}
 
+		}
+		else
+		{
+			_view.setCenter(_case2);
 		}
 
 	}
