@@ -17,12 +17,7 @@ namespace PlayerSpace
 }
 
 
-namespace EnemyAnimation
-{
-	AnimationManager AnimPawn = AnimationManager("Assets/Enemy/Pawn.png", { SCREEN_WIDTH / 2,(SCREEN_HEIGHT / 2) - 200 }, 8, 4, 0, 2.f, true, true);
 
-
-}
 
 
 void Game::Load()
