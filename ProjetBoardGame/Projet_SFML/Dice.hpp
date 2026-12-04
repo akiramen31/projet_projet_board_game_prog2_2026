@@ -10,7 +10,7 @@ public:
 	void SubtractDiceValue(int _value);
 	void GenerateRandomValue(int _minimum, int _maximum, int _forbiddenValue);
 
-
+	void SetDeactivatedValue(int _value) { DeactivatedValue = _value; DeactivatedValueTurnLeft = 2; };
 
 	void Draw(sf::RenderWindow* _window);
 	AnimationManager& GetAnimation() { return DiceSpriteAnimation; };
@@ -19,9 +19,7 @@ public:
 private:
 	int value;
 	int lastValue;
-	int DesactivatedValue;
+	int DeactivatedValue;
+	int DeactivatedValueTurnLeft;
 	AnimationManager DiceSpriteAnimation;
-
 };
-
-

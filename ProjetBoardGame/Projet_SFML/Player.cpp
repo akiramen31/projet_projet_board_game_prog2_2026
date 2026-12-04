@@ -24,11 +24,6 @@ void Player::Draw(sf::RenderWindow* _window)
 	_window->draw(playerSpriteAnimation.GetSprite());
 }
 
-void Player::Update(float _dt)
-{
-
-}
-
 int Player::GetHP()
 {
 	return hp;
@@ -49,6 +44,16 @@ int Player::GetCoins()
 int Player::GetCaseIndex()
 {
 	return caseIndex;
+}
+
+int Player::GetDiceAmount()
+{
+	return diceAmount;
+}
+
+int Player::GetTurnLeftCursed()
+{
+	return turnLeftCursed;
 }
 
 Equipment Player::GetEquipmentFromInventory(int _index)

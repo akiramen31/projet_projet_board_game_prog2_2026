@@ -21,34 +21,38 @@ public:
 	int GetDamage();
 	int GetCoins();
 	int GetCaseIndex();
+	int GetDiceAmount();
+	int GetTurnLeftCursed();
+	
+
+	void SetHP(int _value);
+	void SetDamage(int _equipment1, int _equipment2);
+	void SetCaseIndex(int _caseIndex);
+	void SetCoin(int _value) { coins = _value; };
+	void SetDiceAmount(int _value) { diceAmount = _value; };
+	void SetTurnLeftCursed(int _value) { turnLeftCursed = _value; };
+
 	Equipment GetEquipmentFromInventory(int _index);
 	float GetVisualDamage();
 	void TakeDamage(int _Damage);
 	void UsePotion();
-  void SetHP(int _value);
- 	void SetDamage(int _equipment1, int _equipment2);
-	void SetCaseIndex(int _caseIndex);
-	void SetCoin(int _value) { coins = _value; };
 
 	void SendToInventory(Equipment* _equipment);
 
 	std::vector<Potion> potionInventory;
 	std::vector<Equipment> equipmentInventory;
 
-
-	void Draw(sf::RenderWindow* _window);
-	void Update(float _dt);
 	AnimationManager& GetAnimation() { return playerSpriteAnimation; };
 
-
-	void Draw(sf::RenderWindow& _window);
 	void Update(float _dt, sf::Vector2f _pos);
+
+	void Draw(sf::RenderWindow* _window);
+	void Draw(sf::RenderWindow& _window);
 
 	void ActivateFight(bool _fight) { isFighting = _fight; };
 
 	int maxHP = 100;
 	bool isAlive = true;
-
 private:
 
 	int hp = 100;
@@ -59,12 +63,13 @@ private:
 
 	int caseIndex = 0;
 
+	int diceAmount = 1;
 
 	AnimationManager playerSpriteAnimation;
 
-	bool isFighting = true; 
+	bool isFighting = true;
 
-
+	int turnLeftCursed;
 };
 
 
