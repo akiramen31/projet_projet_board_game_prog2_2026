@@ -24,7 +24,9 @@ namespace PlayerSpace
 void Game::Load()
 {
 	//====TEST AREA====
-	Player* player = new Player(100, 10, "Assets/Enemy/Pawn.png");
+
+	
+	//Player* player = new Player(100, 10, an "Assets/Enemy/Pawn.png");
 	Equipment* RandomEquipment = new Equipment(Equipment::GenerateRandomEquipment());
 	Equipment* RandomEquipment2 = new Equipment(Equipment::GenerateRandomEquipment());
 

@@ -1,7 +1,7 @@
 #include "Player.hpp"
 
 
-Player::Player(int _HP, int _Damage, AnimationManager _animation, string _pathBattleScene) : playerSpriteAnimation(_animation), textureBattleScene(_pathBattleScene), battleSceneSprite(textureBattleScene)
+Player::Player(int _HP, int _Damage, AnimationManager _animation, string _pathBattleScene) : playerSpriteAnimation(_animation)
 {
 
 	hp = _HP;
@@ -21,7 +21,7 @@ Player::~Player()
 
 void Player::Draw(sf::RenderWindow* _window)
 {
-	_window->draw(sprite);
+	_window->draw(playerSpriteAnimation.GetSprite());
 }
 
 void Player::Update(float _dt)
@@ -109,15 +109,6 @@ void Player::SendToInventory(Equipment* _equipment)
 	equipmentInventory.push_back(*_equipment);
 }
 
-sf::Sprite Player::GetSprite()
-{
-	return sprite;
-}
-
-sf::Texture Player::GetTexture()
-{
-	return texture;
-}
 
 void Player::Update(float _dt, sf::Vector2f _pos)
 {

@@ -107,12 +107,7 @@ Equipment Equipment::GenerateRandomEquipment()
 		case 3:
 			damage = 55;
 			break;
-		case 2:
-			damage = 30;
-			break;
-		case 3:
-			damage = 55;
-			break;
+
 		}
 		break;
 
@@ -130,12 +125,7 @@ Equipment Equipment::GenerateRandomEquipment()
 		case 3:
 			damage = 120;
 			break;
-		case 2:
-			damage = 90;
-			break;
-		case 3:
-			damage = 120;
-			break;
+
 		}
 		break;
 
@@ -200,8 +190,7 @@ Equipment Equipment::GenerateRandomEquipment()
 
 	case SPIKE_SHIELD:
 		caseSize = (rand() % 2) + 2;
-	case SPIKE_SHIELD:
-		caseSize = (rand() % 3) + 2;
+
 		switch (caseSize)
 		{
 		case 2:

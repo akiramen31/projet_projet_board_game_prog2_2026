@@ -34,14 +34,10 @@ public:
 	std::vector<Potion> potionInventory;
 	std::vector<Equipment> equipmentInventory;
 
-	sf::Sprite GetSprite();
-	sf::Texture GetTexture();
-
 
 	void Draw(sf::RenderWindow* _window);
 	void Update(float _dt);
 	AnimationManager& GetAnimation() { return playerSpriteAnimation; };
-	sf::Texture GetTexture() { return texture; };
 
 
 	void Draw(sf::RenderWindow& _window);
@@ -62,17 +58,11 @@ private:
 
 	int caseIndex = 0;
 
-	sf::Texture texture;
-	sf::Sprite sprite;
-};
 
-	sf::Texture texture;
 	AnimationManager playerSpriteAnimation;
 
 	bool isFighting = true; 
 
-	sf::Texture textureBattleScene;
-	sf::Sprite battleSceneSprite;
 
 };
 
