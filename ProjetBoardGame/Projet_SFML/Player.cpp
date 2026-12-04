@@ -133,6 +133,9 @@ void Player::SendToInventory(Equipment* _equipment)
 
 void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, sf::Vector2f _case1, sf::Vector2f _case2)
 {
+	
+
+
 	int currentCase = GetCaseIndex();
 	int nextCase = GetCaseIndex() + 1;
 
@@ -169,7 +172,6 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, sf::Vector2
 
 			if (numberMove == 0)
 			{
-				cout << "test" << endl;
 				SetIsMoving(false);
 			}
 			else
@@ -185,10 +187,13 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, sf::Vector2
 
 	}
 
-	if(numberMove == 0 && GetIsMoving())
-	{ 
+	if (numberMove == 0 && !GetIsMoving())
+	{
 		numberMove = _numberMove;
 	}
+
+
+	cout << numberMove << endl;
 
 	Update(_dt, _case2);
 }

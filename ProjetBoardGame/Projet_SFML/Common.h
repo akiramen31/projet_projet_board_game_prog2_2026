@@ -13,6 +13,7 @@
 #include "AssetManager.h"
 #include "Animation.h"
 #include "GameState.h"
+#include "Board.hpp"
 
 #define SCREEN_WIDTH 1920
 #define SCREEN_HEIGHT 1080

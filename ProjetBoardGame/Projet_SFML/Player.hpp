@@ -2,6 +2,8 @@
 #include "Common.h"
 #include "Equipment.hpp"
 
+
+
 typedef struct Potion
 {
 	float HealthRatio = 0.3f;
@@ -98,7 +100,7 @@ private:
 	float isMoving = false;
 
 	int turnLeftCursed;
-	float numberMove = 0;
+	int numberMove = 0;
 
 };
 
