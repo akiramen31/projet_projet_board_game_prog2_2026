@@ -52,6 +52,9 @@
     <Filter Include="Fichiers sources\Entities\Equipment">
       <UniqueIdentifier>{eb5de317-d929-407d-a4aa-f60e7a20199e}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Fichiers sources\Entities\Dice">
+      <UniqueIdentifier>{368bd41c-f9ca-4350-a955-64bc86ebd41b}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -87,6 +90,9 @@
     <ClCompile Include="Equipment.cpp">
       <Filter>Fichiers sources\Entities\Equipment</Filter>
     </ClCompile>
+    <ClCompile Include="Dice.cpp">
+      <Filter>Fichiers sources\Entities\Dice</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Common.h">
@@ -121,6 +127,9 @@
     </ClInclude>
     <ClInclude Include="Equipment.hpp">
       <Filter>Fichiers sources\Entities\Equipment</Filter>
+    </ClInclude>
+    <ClInclude Include="Dice.hpp">
+      <Filter>Fichiers sources\Entities\Dice</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
