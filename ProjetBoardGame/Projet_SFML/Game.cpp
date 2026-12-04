@@ -14,13 +14,12 @@ EventCellManager eventCellManager;
 
 InventoryManager inventoryManager("Assets/EquippedInventory/BaseUI.png");
 
-namespace PlayerSpace
-{
+
 	AnimationManager animPlayer = AnimationManager("Assets/Player/Player.png", board.m_board[0].position, 4, 3, 32, 59, IDLE, 0.2f, true, true);
 	Player player(100, 20, animPlayer, "Assets/Background/background_3.png");
 
 
-}
+
 
 
 
@@ -32,13 +31,13 @@ void Game::Load()
 	Equipment* RandomEquipment = new Equipment(Equipment::GenerateRandomEquipment());
 	Equipment* RandomEquipment2 = new Equipment(Equipment::GenerateRandomEquipment());
 
-	PlayerSpace::player.SendToInventory(RandomEquipment);
-	PlayerSpace::player.SendToInventory(RandomEquipment2);
+	player.SendToInventory(RandomEquipment);
+	player.SendToInventory(RandomEquipment2);
 
-	inventoryManager.SetEquipmentToCase(&PlayerSpace::player.equipmentInventory[0], 0);
+	inventoryManager.SetEquipmentToCase(&player.equipmentInventory[0], 0);
 	std::cout << "Number of cases: " << RandomEquipment->GetCaseSize() << std::endl;
 
-	inventoryManager.SetEquipmentToCase(&PlayerSpace::player.equipmentInventory[1], 3);
+	inventoryManager.SetEquipmentToCase(&player.equipmentInventory[1], 3);
 	std::cout << "Number of cases: " << RandomEquipment2->GetCaseSize() << std::endl;
 
 	inventoryManager.ShowCases();
@@ -116,14 +115,23 @@ void MovePlayer(float _dt)
 		gameView.viewPlayer.setCenter(board.m_board[PlayerSpace::player.GetCaseIndex()].position);
 	}
 
-	PlayerSpace::player.Update(_dt, board.m_board[PlayerSpace::player.GetCaseIndex()].position);
+
+	
+	player.GetAnimation().GetSprite().setPosition(board.m_board[0].position);
+	player.GetAnimation().GetSprite().setScale({ -1, 1 });
+	
+
 }
+
+
 
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
 
 
-	MovePlayer(_dt);
+	
+	player.MovePlayer(_dt, 3, board.m_board[player.GetCaseIndex()].position, board.m_board[player.GetCaseIndex() + 1].position);
+
 
 
 
@@ -144,8 +152,8 @@ void Game::Draw(sf::RenderWindow& _window)
 
 
 
-	PlayerSpace::player.Draw(_window);
-
+	player.Draw(_window);
+	
 	switch (gameView.inGameState)
 	{
 	case InBoard:

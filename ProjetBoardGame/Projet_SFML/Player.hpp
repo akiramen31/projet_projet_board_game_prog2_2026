@@ -50,12 +50,17 @@ public:
 	std::vector<Potion> potionInventory;
 	std::vector<Equipment> equipmentInventory;
 
+
+
+	void Draw(sf::RenderWindow& _window);
+
 	AnimationManager& GetAnimation() { return playerSpriteAnimation; };
+
+	void MovePlayer(float _dt, int _numberMove, sf::Vector2f _case1, sf::Vector2f _case2);
+
 
 	void Update(float _dt, sf::Vector2f _pos);
 
-	void Draw(sf::RenderWindow* _window);
-	void Draw(sf::RenderWindow& _window);
 
 	void ActivateFight(bool _fight) { isFighting = _fight; };
 
@@ -93,6 +98,8 @@ private:
 	float isMoving = false;
 
 	int turnLeftCursed;
+	float numberMove = 0;
+
 };
 
 
