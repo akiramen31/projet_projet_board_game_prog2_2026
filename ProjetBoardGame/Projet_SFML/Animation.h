@@ -28,8 +28,7 @@ public:
 	void IsLoopingActivate(bool _isLooping) { isLooping = _isLooping; };
 	void SetAnimationSpeed(float _animationSpeed) { animationSpeed = _animationSpeed; };
 	void SetCurrentFrame(int _currentFrame) { currentFrame = _currentFrame; };
-
-
+	void SetCurrentState(int _state) { currentState = _state; };
 
 
 	//La fonction update à appeler dans la boucle while afin d'animer le sprite
@@ -44,8 +43,6 @@ public:
 	bool GetIsPlayingState() { return isPlaying; };
 	bool GetIsLoopingState() { return isLooping; };
 	int GetNumberState() { return currentState; };
-
-	void SetCurrentState(int _state) { currentState = _state; };
 	int GetCurrentState() { return currentState; };
 
 

@@ -91,7 +91,7 @@ void MovePlayer(float _dt)
 	{
 		PlayerSpace::player.SetCurrentState(WALK);
 
-		PlayerSpace::player.GetAnimation().GetSprite().move({ (distX / 100), (distY / 100) });
+		PlayerSpace::player.GetAnimation().GetSprite().move({ (distX / 50), (distY / 50) });
 
 		if (PlayerSpace::player.GetAnimation().GetSprite().getPosition().x < board.m_board[nextCase].position.x)
 		{
