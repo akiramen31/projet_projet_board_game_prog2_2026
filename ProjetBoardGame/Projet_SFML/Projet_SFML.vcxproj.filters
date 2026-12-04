@@ -1,131 +1,132 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <ItemGroup>
-    <Filter Include="Fichiers sources">
-      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
-      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête">
-      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
-      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
-    </Filter>
-    <Filter Include="Fichiers de ressources">
-      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
-      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
-    </Filter>
-    <Filter Include="Fichiers sources\Tools">
-      <UniqueIdentifier>{6384d1d9-9268-48d3-a179-a91ad332d09c}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\GameState">
-      <UniqueIdentifier>{88e63ffe-3457-4155-9364-ed4ed7ff9d15}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Entities">
-      <UniqueIdentifier>{33ddb019-d816-4733-ab31-24237e26c25f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\GameState\Game">
-      <UniqueIdentifier>{d37244ed-a4d9-4e9d-8259-83750b80ded6}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\GameState\GameOver">
-      <UniqueIdentifier>{d7e6cebe-dbcb-4c64-8825-d101abfce5ab}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\GameState\GameState">
-      <UniqueIdentifier>{b3a39fc1-653b-4582-b9b3-c00078b1d06f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\GameState\Menu">
-      <UniqueIdentifier>{a45685f2-4d8e-4ce8-8ede-a5291c9e7cda}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Entities\Board">
-      <UniqueIdentifier>{be5870b7-7268-4f57-9c26-8c882cde754b}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Entities\Player">
-      <UniqueIdentifier>{3a28bbe8-3842-4bb1-945c-bc491d9d3834}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Tools\Animation">
-      <UniqueIdentifier>{d9707692-3e4f-476a-ad25-7063138d34f7}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Tools\AssetManager">
-      <UniqueIdentifier>{6954fe08-7b62-46b9-832b-0c2849984809}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\HUD">
-      <UniqueIdentifier>{4ee4c8fb-eea6-4a5e-85b2-c64e13f08ec7}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Entities\Equipment">
-      <UniqueIdentifier>{eb5de317-d929-407d-a4aa-f60e7a20199e}</UniqueIdentifier>
-    </Filter>
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="main.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="Game.cpp">
-      <Filter>Fichiers sources\GameState\Game</Filter>
-    </ClCompile>
-    <ClCompile Include="GameOver.cpp">
-      <Filter>Fichiers sources\GameState\GameOver</Filter>
-    </ClCompile>
-    <ClCompile Include="GameState.cpp">
-      <Filter>Fichiers sources\GameState\GameState</Filter>
-    </ClCompile>
-    <ClCompile Include="Menu.cpp">
-      <Filter>Fichiers sources\GameState\Menu</Filter>
-    </ClCompile>
-    <ClCompile Include="Board.cpp">
-      <Filter>Fichiers sources\Entities\Board</Filter>
-    </ClCompile>
-    <ClCompile Include="Animation.cpp">
-      <Filter>Fichiers sources\Tools\Animation</Filter>
-    </ClCompile>
-    <ClCompile Include="AssetManager.cpp">
-      <Filter>Fichiers sources\Tools\AssetManager</Filter>
-    </ClCompile>
-    <ClCompile Include="EventCell.cpp">
-      <Filter>Fichiers sources\GameState\Game</Filter>
-    <ClCompile Include="Player.cpp">
-      <Filter>Fichiers sources\Entities\Player</Filter>
-    </ClCompile>
-    <ClCompile Include="EquippedInventory.cpp">
-      <Filter>Fichiers sources\HUD</Filter>
-    </ClCompile>
-    <ClCompile Include="Equipment.cpp">
-      <Filter>Fichiers sources\Entities\Equipment</Filter>
-    </ClCompile>
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="Common.h">
-      <Filter>Fichiers sources\Tools</Filter>
-    </ClInclude>
-    <ClInclude Include="Game.h">
-      <Filter>Fichiers sources\GameState\Game</Filter>
-    </ClInclude>
-    <ClInclude Include="GameOver.h">
-      <Filter>Fichiers sources\GameState\GameOver</Filter>
-    </ClInclude>
-    <ClInclude Include="Menu.h">
-      <Filter>Fichiers sources\GameState\Menu</Filter>
-    </ClInclude>
-    <ClInclude Include="Board.hpp">
-      <Filter>Fichiers sources\Entities\Board</Filter>
-    </ClInclude>
-    <ClInclude Include="Player.hpp">
-      <Filter>Fichiers sources\Entities\Player</Filter>
-    </ClInclude>
-    <ClInclude Include="Animation.h">
-      <Filter>Fichiers sources\Tools\Animation</Filter>
-    </ClInclude>
-    <ClInclude Include="AssetManager.h">
-      <Filter>Fichiers sources\Tools\AssetManager</Filter>
-    </ClInclude>
-    <ClInclude Include="EquippedInventory.hpp">
-      <Filter>Fichiers sources\HUD</Filter>
-    </ClInclude>
-    <ClInclude Include="Equipment.hpp">
-      <Filter>Fichiers sources\Entities\Equipment</Filter>
-    </ClInclude>
-    <ClInclude Include="EventCell.hpp">
-      <Filter>Fichiers sources\GameState\Game</Filter>
-    </ClInclude>
-    <ClInclude Include="GameState.h">
-      <Filter>Fichiers sources\GameState\GameState</Filter>
-    </ClInclude>
-  </ItemGroup>
+	<ItemGroup>
+		<Filter Include="Fichiers sources">
+			<UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+			<Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+		</Filter>
+		<Filter Include="Fichiers d%27en-tête">
+			<UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+			<Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+		</Filter>
+		<Filter Include="Fichiers de ressources">
+			<UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+			<Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+		</Filter>
+		<Filter Include="Fichiers sources\Tools">
+			<UniqueIdentifier>{6384d1d9-9268-48d3-a179-a91ad332d09c}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="Fichiers sources\GameState">
+			<UniqueIdentifier>{88e63ffe-3457-4155-9364-ed4ed7ff9d15}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="Fichiers sources\Entities">
+			<UniqueIdentifier>{33ddb019-d816-4733-ab31-24237e26c25f}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="Fichiers sources\GameState\Game">
+			<UniqueIdentifier>{d37244ed-a4d9-4e9d-8259-83750b80ded6}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="Fichiers sources\GameState\GameOver">
+			<UniqueIdentifier>{d7e6cebe-dbcb-4c64-8825-d101abfce5ab}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="Fichiers sources\GameState\GameState">
+			<UniqueIdentifier>{b3a39fc1-653b-4582-b9b3-c00078b1d06f}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="Fichiers sources\GameState\Menu">
+			<UniqueIdentifier>{a45685f2-4d8e-4ce8-8ede-a5291c9e7cda}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="Fichiers sources\Entities\Board">
+			<UniqueIdentifier>{be5870b7-7268-4f57-9c26-8c882cde754b}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="Fichiers sources\Entities\Player">
+			<UniqueIdentifier>{3a28bbe8-3842-4bb1-945c-bc491d9d3834}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="Fichiers sources\Tools\Animation">
+			<UniqueIdentifier>{d9707692-3e4f-476a-ad25-7063138d34f7}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="Fichiers sources\Tools\AssetManager">
+			<UniqueIdentifier>{6954fe08-7b62-46b9-832b-0c2849984809}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="Fichiers sources\HUD">
+			<UniqueIdentifier>{4ee4c8fb-eea6-4a5e-85b2-c64e13f08ec7}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="Fichiers sources\Entities\Equipment">
+			<UniqueIdentifier>{eb5de317-d929-407d-a4aa-f60e7a20199e}</UniqueIdentifier>
+		</Filter>
+	</ItemGroup>
+	<ItemGroup>
+		<ClCompile Include="main.cpp">
+			<Filter>Fichiers sources</Filter>
+		</ClCompile>
+		<ClCompile Include="Game.cpp">
+			<Filter>Fichiers sources\GameState\Game</Filter>
+		</ClCompile>
+		<ClCompile Include="GameOver.cpp">
+			<Filter>Fichiers sources\GameState\GameOver</Filter>
+		</ClCompile>
+		<ClCompile Include="GameState.cpp">
+			<Filter>Fichiers sources\GameState\GameState</Filter>
+		</ClCompile>
+		<ClCompile Include="Menu.cpp">
+			<Filter>Fichiers sources\GameState\Menu</Filter>
+		</ClCompile>
+		<ClCompile Include="Board.cpp">
+			<Filter>Fichiers sources\Entities\Board</Filter>
+		</ClCompile>
+		<ClCompile Include="Animation.cpp">
+			<Filter>Fichiers sources\Tools\Animation</Filter>
+		</ClCompile>
+		<ClCompile Include="AssetManager.cpp">
+			<Filter>Fichiers sources\Tools\AssetManager</Filter>
+		</ClCompile>
+		<ClCompile Include="EventCell.cpp">
+			<Filter>Fichiers sources\GameState\Game</Filter>
+		</ClCompile>
+		<ClCompile Include="Player.cpp">
+			<Filter>Fichiers sources\Entities\Player</Filter>
+		</ClCompile>
+		<ClCompile Include="EquippedInventory.cpp">
+			<Filter>Fichiers sources\HUD</Filter>
+		</ClCompile>
+		<ClCompile Include="Equipment.cpp">
+			<Filter>Fichiers sources\Entities\Equipment</Filter>
+		</ClCompile>
+	</ItemGroup>
+	<ItemGroup>
+		<ClInclude Include="Common.h">
+			<Filter>Fichiers sources\Tools</Filter>
+		</ClInclude>
+		<ClInclude Include="Game.h">
+			<Filter>Fichiers sources\GameState\Game</Filter>
+		</ClInclude>
+		<ClInclude Include="GameOver.h">
+			<Filter>Fichiers sources\GameState\GameOver</Filter>
+		</ClInclude>
+		<ClInclude Include="Menu.h">
+			<Filter>Fichiers sources\GameState\Menu</Filter>
+		</ClInclude>
+		<ClInclude Include="Board.hpp">
+			<Filter>Fichiers sources\Entities\Board</Filter>
+		</ClInclude>
+		<ClInclude Include="Player.hpp">
+			<Filter>Fichiers sources\Entities\Player</Filter>
+		</ClInclude>
+		<ClInclude Include="Animation.h">
+			<Filter>Fichiers sources\Tools\Animation</Filter>
+		</ClInclude>
+		<ClInclude Include="AssetManager.h">
+			<Filter>Fichiers sources\Tools\AssetManager</Filter>
+		</ClInclude>
+		<ClInclude Include="EquippedInventory.hpp">
+			<Filter>Fichiers sources\HUD</Filter>
+		</ClInclude>
+		<ClInclude Include="Equipment.hpp">
+			<Filter>Fichiers sources\Entities\Equipment</Filter>
+		</ClInclude>
+		<ClInclude Include="EventCell.hpp">
+			<Filter>Fichiers sources\GameState\Game</Filter>
+		</ClInclude>
+		<ClInclude Include="GameState.h">
+			<Filter>Fichiers sources\GameState\GameState</Filter>
+		</ClInclude>
+	</ItemGroup>
 </Project>
