@@ -6,7 +6,11 @@ typedef struct InventoryCase
 	Equipment* equipment = nullptr;
 	bool hasEquipment = false;
 	bool isUsed = false;
-	int index;
+	int index = 0;
+
+	sf::Vector2f position;
+	sf::Texture texture;
+	sf::Sprite sprite{ texture };
 
 }InventoryCase;
 
@@ -16,16 +20,24 @@ public:
 	InventoryManager(string _texturePath);
 	~InventoryManager();
 	InventoryCase caseArray[3][6];
-	bool isSecondRowUnlocked = false;
-	bool isThirdRowUnlocked = false;
+	
+
+
+	void SetSecondRowUnlocked(bool _value);
+	void SetThirdRowUnlocked(bool _value);
+
 	void SetEquipmentToCase(Equipment* _equipment, int _Index);
 	void ShowCases();
 	void SetPosition(sf::Vector2f _position);
+	void InitCasePosition();
+
 	sf::Sprite GetInventorySprite();
 	sf::Texture GetInventoryTexture();
 	void Draw(sf::RenderWindow& _window);
 
 private:
+	bool isSecondRowUnlocked = false;
+	bool isThirdRowUnlocked = false;
 	sf::Texture texture;
 	sf::Sprite sprite;
 };

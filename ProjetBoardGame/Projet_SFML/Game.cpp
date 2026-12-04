@@ -12,12 +12,12 @@ Board board(sf::Vector2u(SCREEN_WIDTH, SCREEN_HEIGHT));
 GameView gameView;
 EventCellManager eventCellManager;
 
-InventoryManager* inventoryManager = new InventoryManager("Assets/EquippedInventory/BaseUI.png");
+InventoryManager inventoryManager("Assets/EquippedInventory/BaseUI.png");
 
 namespace PlayerSpace
 {
 	AnimationManager animPlayer = AnimationManager("Assets/Player/Pawn.png", { 0, SCREEN_HEIGHT / 2 }, 8, 4, 0, 1.f, true, true);
-	Player player = Player(100, 20, animPlayer, "Assets/Background/background_3.png");
+	Player player(100, 20, animPlayer, "Assets/Background/background_3.png");
 
 }
 
@@ -28,34 +28,32 @@ namespace PlayerSpace
 void Game::Load()
 {
 	//====TEST AREA====
-
-
-	//Player* player = new Player(100, 10, an "Assets/Enemy/Pawn.png");
 	Equipment* RandomEquipment = new Equipment(Equipment::GenerateRandomEquipment());
 	Equipment* RandomEquipment2 = new Equipment(Equipment::GenerateRandomEquipment());
 
+	PlayerSpace::player.SendToInventory(RandomEquipment);
+	PlayerSpace::player.SendToInventory(RandomEquipment2);
 
+	inventoryManager.SetEquipmentToCase(&PlayerSpace::player.equipmentInventory[0], 0);
+	std::cout << "Number of cases: " << RandomEquipment->GetCaseSize() << std::endl;
 
+	inventoryManager.SetEquipmentToCase(&PlayerSpace::player.equipmentInventory[1], 3);
+	std::cout << "Number of cases: " << RandomEquipment2->GetCaseSize() << std::endl;
 
-
-	inventoryManager->SetEquipmentToCase(RandomEquipment, 0);
-	inventoryManager->SetEquipmentToCase(RandomEquipment2, 3);
-	inventoryManager->ShowCases();
-
-	//inventoryManager->SetPosition(board.m_board[0].position);
+	inventoryManager.ShowCases();
+	inventoryManager.SetPosition(sf::Vector2f(SCREEN_WIDTH * 2, SCREEN_HEIGHT * 2));
 
 	/*std::cout << "Type: " << RandomEquipment->GetType() << std::endl;
 	std::cout << "Rarity: " << RandomEquipment->GetRarity() << std::endl;
 	std::cout << "Damage: " << RandomEquipment->GetDamage() << std::endl;*/
-	std::cout << "Number of cases: " << RandomEquipment->GetCaseSize() << std::endl;
-	std::cout << "Number of cases: " << RandomEquipment2->GetCaseSize() << std::endl;
+
 	//===============
 
 	gameView.viewPlayer = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewUI = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewBoard = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 }), board.GetBoardCenterPosition(), sf::FloatRect({ 0.75f, 0 }, { 0.25f, 0.25f }));
 	gameView.viewMarket = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
-	gameView.viewBatle = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
+	gameView.viewBattle = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewInventory = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewMap = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewSmith = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
@@ -80,7 +78,7 @@ void Game::Draw(sf::RenderWindow& _window)
 {
 	_window.setView(gameView.viewPlayer);
 	board.draw(_window);
-	//inventoryManager->Draw(_window);
+	inventoryManager.Draw(_window);
 
 
 
@@ -96,13 +94,13 @@ void Game::Draw(sf::RenderWindow& _window)
 	case InSmith:
 		_window.setView(gameView.viewSmith);
 		break;
-	case InBatle:
-		_window.setView(gameView.viewBatle);
+	case InBattle:
+		_window.setView(gameView.viewBattle);
 		break;
 	case InMap:
 		_window.setView(gameView.viewMap);
 		break;
-	case InInvetory:
+	case InInventory:
 		_window.setView(gameView.viewInventory);
 		break;
 	default:
