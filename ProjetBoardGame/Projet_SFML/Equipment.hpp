@@ -37,3 +37,7 @@ private:
 	int blockPoint = 0;
 	int counterDamage = 0;
 };
+
+
+
+

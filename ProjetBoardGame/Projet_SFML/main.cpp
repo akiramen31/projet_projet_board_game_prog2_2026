@@ -4,11 +4,18 @@
 #include "Board.hpp"
 #include "Equipment.hpp"
 #include "EquippedInventory.hpp"
+#include "Enemy.hpp"
+
+//#include "Equipment.hpp"
 void Load();
 void PollEvent(MainData& mainData);
 void Update(MainData& mainData);
 void Draw(MainData& mainData);
 void CleanUp();
+
+
+
+
 
 
 int main()
@@ -21,23 +28,35 @@ int main()
 	srand(_getpid());
 
 
+
+
+	//Equipment* Sword2 = new Equipment(SWORD, RARE, 3, 20, 0, 0, 0, false, false);
+
+	//player->SendToInventory(Sword);
+	//player->SendToInventory(Sword2);
+	//player->SetDamage(player->GetEquipmentFromInventory(0).GetDamage(), player->GetEquipmentFromInventory(1).GetDamage());
+	//std::cout << player->GetDamage() << std::endl;
 	while (mainData.window.isOpen())
 	{
 		PollEvent(mainData);
 
 
 		Update(mainData);
+
+
 		Draw(mainData);
 
 	}
 
 	//CleanUp();
-
 }
+
+
+
 
 void Load()
 {
-	SetGameState(MENU);
+	SetGameState(GAME);
 }
 
 void PollEvent(MainData& mainData)
@@ -72,7 +91,11 @@ void Update(MainData& _mainData)
 
 void Draw(MainData& _mainData)
 {
+
 	_mainData.window.clear();
+
+
+
 	switch (GetGameState())
 	{
 	case MENU:

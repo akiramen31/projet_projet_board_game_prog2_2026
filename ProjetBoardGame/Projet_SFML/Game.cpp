@@ -2,11 +2,24 @@
 #include "Board.hpp"
 #include "Player.hpp"
 #include "EquippedInventory.hpp"
+#include "Enemy.hpp"
 
 using namespace Game;
 
+
 Board board(sf::Vector2u(SCREEN_WIDTH, SCREEN_HEIGHT));
 GameView gameView;
+
+namespace PlayerSpace
+{
+	AnimationManager animPlayer = AnimationManager("Assets/Player/Pawn.png", { 0, SCREEN_HEIGHT / 2 }, 8, 4, 0, 1.f, true, true);
+	Player player = Player(100, 20, animPlayer, "Assets/Background/background_3.png");
+
+}
+
+
+
+
 
 void Game::Load()
 {
@@ -40,23 +53,20 @@ void Game::Load()
 	gameView.viewInventory = gameView.CreateView(0.25f, board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewMap = gameView.CreateView(0.25f, board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewSmith = gameView.CreateView(0.25f, board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
+
+	
+
 }
 
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
+
+
+
 	sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
 	sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
 
-	//if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
-	//{
-	//	val++;
-	//	viewPlayer.setCenter(board.m_board[val].position);
-	//	if (val >= 40)
-	//	{
-	//		val = 0;
-	//	}
-	//}
-	//viewBoard.setRotation(viewBoard.getRotation() + sf::degrees(1.f));
+
 }
 
 void Game::Draw(sf::RenderWindow& _window)
@@ -64,6 +74,8 @@ void Game::Draw(sf::RenderWindow& _window)
 	_window.setView(gameView.viewPlayer);
 	board.draw(_window);
 
+	
+	
 	switch (gameView.inGameState)
 	{
 	case InBoard:
@@ -88,6 +100,8 @@ void Game::Draw(sf::RenderWindow& _window)
 		break;
 	}
 	board.draw(_window);
+
+
 }
 
 void Game::CleanUp()

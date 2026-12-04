@@ -1,6 +1,6 @@
 #include "Animation.h"
 
-AnimationManager::AnimationManager(string _path, sf::Vector2f _pos, int _totalFrameByRow, int _totalLine, int _currentState, float _animationSpeed, bool _isPlaying, bool _isLooping, string _name) : texture(_path), sprite(texture)
+AnimationManager::AnimationManager(string _path, sf::Vector2f _pos, int _totalFrameByRow, int _totalLine, int _currentState, float _animationSpeed, bool _isPlaying, bool _isLooping) : texture(_path), sprite(texture)
 {
 	
 	sprite.setPosition(_pos);
@@ -14,6 +14,21 @@ AnimationManager::AnimationManager(string _path, sf::Vector2f _pos, int _totalFr
 
 }
 
+
+void AnimationManager::SetNewAnimation(string _path, sf::Vector2f _pos, int _totalFrameByRow, int _totalLine, int _currentState, float _animationSpeed, bool _isPlaying, bool _isLooping)
+{
+	texture.loadFromFile(_path);
+	sprite.setTexture(texture);
+	sprite.setPosition(_pos);
+	totalFrameByRow = _totalFrameByRow;
+	totalLine = _totalLine;
+	currentState = _currentState;
+	animationSpeed = _animationSpeed;
+	isPlaying = _isPlaying;
+	isLooping = _isLooping;
+	
+
+}
 
 
 void AnimationManager::UpdateAnimation(float _dt)

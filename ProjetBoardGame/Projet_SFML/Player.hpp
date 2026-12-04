@@ -9,11 +9,12 @@ typedef struct Potion
 }Potion;
 
 
+
 class Player
 {
 public:
 
-	Player(int _HP, int _Damage, std::string _path);
+	Player(int _HP, int _Damage, AnimationManager _animation, string _pathBattleScene);
 	~Player();
 
 	int GetHP();
@@ -39,6 +40,14 @@ public:
 
 	void Draw(sf::RenderWindow* _window);
 	void Update(float _dt);
+	AnimationManager& GetAnimation() { return playerSpriteAnimation; };
+	sf::Texture GetTexture() { return texture; };
+
+
+	void Draw(sf::RenderWindow& _window);
+	void Update(float _dt, sf::Vector2f _pos);
+
+	void ActivateFight(bool _fight) { isFighting = _fight; };
 
 	int maxHP = 100;
 	bool isAlive = true;
@@ -53,7 +62,19 @@ private:
 
 	int caseIndex = 0;
 
-	// texture doit être déclarée avant sprite
 	sf::Texture texture;
 	sf::Sprite sprite;
 };
+
+	sf::Texture texture;
+	AnimationManager playerSpriteAnimation;
+
+	bool isFighting = true; 
+
+	sf::Texture textureBattleScene;
+	sf::Sprite battleSceneSprite;
+
+};
+
+
+
