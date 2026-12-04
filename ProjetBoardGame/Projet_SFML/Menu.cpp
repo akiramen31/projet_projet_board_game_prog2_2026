@@ -11,10 +11,10 @@ void Menu::Load()
 	PlayButton.setTexture(PlayButtonTexture);
 	ExitButton.setTexture(ExitButtonTexture);
 
-	PlayButton = AssetManager::CreateSprite(PlayButtonTexture, sf::Vector2f(SCREEN_WIDTH / 8, SCREEN_HEIGHT / 8 - 64), sf::Vector2f(32, 16));
+	PlayButton = AssetManager::CreateSprite(PlayButtonTexture, sf::Vector2f(SCREEN_WIDTH / 8, SCREEN_HEIGHT / 8 - 64), sf::Vector2f(32, 16), {1.f, 1.f});
 	PlayButton.setTextureRect(sf::IntRect({ 0, 0 }, { 64, 32 }));
 
-	ExitButton = AssetManager::CreateSprite(ExitButtonTexture, sf::Vector2f(SCREEN_WIDTH / 8, SCREEN_HEIGHT / 8 + 64), sf::Vector2f(32, 16));
+	ExitButton = AssetManager::CreateSprite(ExitButtonTexture, sf::Vector2f(SCREEN_WIDTH / 8, SCREEN_HEIGHT / 8 + 64), sf::Vector2f(32, 16), {1.f, 1.f});
 	ExitButton.setTextureRect(sf::IntRect({ 0, 32 }, { 64, 32 }));
 
 	viewCamera.setCenter(sf::Vector2f(SCREEN_WIDTH / 8, SCREEN_HEIGHT / 8));
