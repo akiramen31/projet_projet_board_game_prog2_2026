@@ -44,12 +44,13 @@ public:
 	std::vector<Equipment> equipmentInventory;
 
 
-	void Draw(sf::RenderWindow* _window);
-	void Update(float _dt);
+	void Draw(sf::RenderWindow& _window);
+
 	AnimationManager& GetAnimation() { return playerSpriteAnimation; };
 
+	void MovePlayer(float _dt, int _numberMove, sf::Vector2f _case1, sf::Vector2f _case2);
 
-	void Draw(sf::RenderWindow& _window);
+
 	void Update(float _dt, sf::Vector2f _pos);
 
 	void ActivateFight(bool _fight) { isFighting = _fight; };
@@ -84,6 +85,8 @@ private:
 
 	float moveTimer = 0.0f;
 	float isMoving = false;
+
+	float numberMove = 0;
 
 };
 

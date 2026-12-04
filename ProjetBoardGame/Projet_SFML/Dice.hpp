@@ -10,7 +10,8 @@ public:
 	void SubtractDiceValue(int _value);
 	void GenerateRandomValue(int _minimum, int _maximum, int _forbiddenValue);
 
-
+	int GetValue() { return value; };
+	int GetLastValue() { return lastValue; };
 
 	void Draw(sf::RenderWindow* _window);
 	AnimationManager& GetAnimation() { return DiceSpriteAnimation; };
