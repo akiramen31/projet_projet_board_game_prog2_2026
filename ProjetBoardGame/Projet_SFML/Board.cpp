@@ -129,8 +129,8 @@ void Board::SetBoardPosition(const sf::Vector2f& position)
 	tempPosition.y += cellHeight;
 	m_board[20].position = tempPosition;
 
-	tempPosition.x = cellWidth / 2;
-	tempPosition.y = cellHeight / 2;
+	tempPosition.x = cellWidth / 2.f;
+	tempPosition.y = cellHeight / 2.f;
 
 	sf::Vector2f tempPosition2 = { 16.f, 16.f };
 
