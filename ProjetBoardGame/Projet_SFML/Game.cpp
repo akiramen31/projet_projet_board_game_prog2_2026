@@ -16,7 +16,7 @@ InventoryManager* inventoryManager = new InventoryManager("Assets/EquippedInvent
 
 namespace PlayerSpace
 {
-	AnimationManager animPlayer = AnimationManager("Assets/Player/Pawn.png", { 0, SCREEN_HEIGHT / 2 }, 8, 4, 0, 1.f, true, true);
+	AnimationManager animPlayer = AnimationManager("Assets/Player/Player.png", board.m_board[0].position, 4, 3, 32, 59, IDLE, 0.2f, true, true);
 	Player player = Player(100, 20, animPlayer, "Assets/Background/background_3.png");
 
 }
@@ -59,10 +59,63 @@ void Game::Load()
 	gameView.viewInventory = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewMap = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewSmith = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
+
+
+	
+	PlayerSpace::player.GetAnimation().GetSprite().setPosition(board.m_board[0].position);
+	PlayerSpace::player.GetAnimation().GetSprite().setScale({ -1, 1 });
+	
+
+}
+
+void MovePlayer(float _dt)
+{
+	int currentCase = PlayerSpace::player.GetCaseIndex();
+	int nextCase = PlayerSpace::player.GetCaseIndex() + 1;
+
+	PlayerSpace::player.MoveTimerIncremente(_dt);
+	
+	float distX = board.m_board[nextCase].position.x - board.m_board[currentCase].position.x;
+	float distY = board.m_board[nextCase].position.y - board.m_board[currentCase].position.y;
+
+	float dist = sqrt(distX * distX - distY * distY);
+
+	float angle = atan2f(distY, distX);
+
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Z))
+	{
+		if (PlayerSpace::player.GetMoveTimer() > 0.5f)
+		{
+			PlayerSpace::player.SetIsMoving(true);
+		}
+
+		PlayerSpace::player.SetMoveTimer(0.0f);
+	}
+
+	if (PlayerSpace::player.GetIsMoving())
+	{
+		PlayerSpace::player.SetCurrentState(WALK);
+
+		PlayerSpace::player.GetAnimation().GetSprite().move({ (distX / 50), (distY / 50) });
+
+		if (PlayerSpace::player.GetAnimation().GetSprite().getPosition().x < board.m_board[nextCase].position.x)
+		{
+			PlayerSpace::player.SetCaseIndex(nextCase);
+			PlayerSpace::player.GetAnimation().GetSprite().setPosition(board.m_board[nextCase].position);
+			PlayerSpace::player.SetCurrentState(IDLE);
+			PlayerSpace::player.SetIsMoving(false);
+		}
+
+	}
+
+	PlayerSpace::player.Update(_dt, board.m_board[PlayerSpace::player.GetCaseIndex()].position);
 }
 
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
+
+	
+	MovePlayer(_dt);
 
 
 
@@ -84,6 +137,8 @@ void Game::Draw(sf::RenderWindow& _window)
 
 
 
+	PlayerSpace::player.Draw(_window);
+	
 	switch (gameView.inGameState)
 	{
 	case InBoard:
