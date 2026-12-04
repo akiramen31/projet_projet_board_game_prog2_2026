@@ -6,7 +6,7 @@ Dice::Dice(AnimationManager _animation) : DiceSpriteAnimation(_animation)
 
 	value = 0;
 	lastValue = 0;
-	DesactivatedValue = 0;
+	DeactivatedValue = 0;
 
 }
 
@@ -21,7 +21,7 @@ int Dice::GetDiceValue()
 
 void Dice::GenerateRandomValue(int _minimum, int _maximum, int _forbiddenValue)
 {
-	DesactivatedValue = _forbiddenValue;
+	DeactivatedValue = _forbiddenValue;
 	if (_forbiddenValue < 0)
 	{
 		value = rand() % (_maximum - _minimum + 1) + _minimum;

@@ -29,21 +29,13 @@ void Menu::Update(sf::RenderWindow& _window, float _dt)
 	sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
 	//std::cout << "pos in word" << worldPos.x << " " << worldPos.y << std::endl;
 
-	//_window.mapPixelToCoords(mousePos);
-
-	//if (Menu::IsPositonInRect(PlayButton.getGlobalBounds(), worldPos))
-	//{
-	//	std::cout << "cccccccccccccc" << std::endl;
-	//}
 	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
 	{
-		//std::cout << "bbbbbbbbbbbbb" << std::endl;
-		if (Menu::IsPositonInRect(PlayButton.getGlobalBounds(), worldPos))
+		if (PlayButton.getGlobalBounds().contains(worldPos))
 		{
-			//std::cout << "aaaaaaaaaaaaaaa" << std::endl;
 			SetGameState(GAME);
 		}
-		if (Menu::IsPositonInRect(ExitButton.getGlobalBounds(), worldPos))
+		if (ExitButton.getGlobalBounds().contains(worldPos))
 		{
 			_window.close();
 		}
@@ -65,9 +57,4 @@ void Menu::Draw(sf::RenderWindow& _window)
 void Menu::CleanUp()
 {
 
-}
-
-bool Menu::IsPositonInRect(sf::FloatRect rect, sf::Vector2f pos)
-{
-	return rect.contains(pos);
 }

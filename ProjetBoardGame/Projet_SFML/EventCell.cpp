@@ -29,7 +29,7 @@ EventCellManager::EventCellManager()
 	m_curseEvent.insert({ CurseDiceDeactivate,{ 1 } });
 }
 
-void EventCellManager::DrawBuffEvent(Player& _player)
+void EventCellManager::DrawBuffEvent(Player& _player, Dice& _dice)
 {
 	int totalWeight = 0;
 
@@ -59,10 +59,10 @@ void EventCellManager::DrawBuffEvent(Player& _player)
 		EventCoin(_player, 0, true);
 		break;
 	case BonusBlessing:
-		DrawBlessing(_player);
+		DrawBlessing(_player, _dice);
 		break;
 	case BonusEquipement:
-
+		_player.equipmentInventory.push_back(Equipment::GenerateRandomEquipment());
 		break;
 	case BonusRefillPotions:
 		EventPotion(_player);
@@ -75,7 +75,7 @@ void EventCellManager::DrawBuffEvent(Player& _player)
 	}
 }
 
-void EventCellManager::DrawDebuffEvent(Player& _player)
+void EventCellManager::DrawDebuffEvent(Player& _player, Dice& _dice)
 {
 	int totalWeight = 0;
 
@@ -108,7 +108,7 @@ void EventCellManager::DrawDebuffEvent(Player& _player)
 
 		break;
 	case BonusCurse:
-		DrawCurse(_player);
+		DrawCurse(_player, _dice);
 		break;
 	case BonusEmptyPotions:
 		EventPotion(_player, false);
@@ -124,7 +124,7 @@ void EventCellManager::DrawDebuffEvent(Player& _player)
 	}
 }
 
-void EventCellManager::DrawBlessing(Player& _player)
+void EventCellManager::DrawBlessing(Player& _player, Dice& _dice)
 {
 	int totalWeight = 0;
 
@@ -149,7 +149,7 @@ void EventCellManager::DrawBlessing(Player& _player)
 		EventCoin(_player, 2500);
 		break;
 	case BlessingAddDice:
-
+		EventDice(_player, _dice, true);
 		break;
 	case BlessingUpgradeItem:
 
@@ -165,7 +165,7 @@ void EventCellManager::DrawBlessing(Player& _player)
 	}
 }
 
-void EventCellManager::DrawCurse(Player& _player)
+void EventCellManager::DrawCurse(Player& _player, Dice& _dice)
 {
 	int totalWeight = 0;
 
@@ -196,7 +196,7 @@ void EventCellManager::DrawCurse(Player& _player)
 
 		break;
 	case CurseDiceDeactivate:
-
+		EventDice(_player, _dice, false);
 		break;
 	default:
 		break;
@@ -211,6 +211,18 @@ void EventCellManager::DrawCoinCell(Player& _player)
 	coin += val * 50;
 
 	_player.SetCoin(coin);
+}
+
+void EventCellManager::DrawEventCell(Player& _player, Dice& _dice, bool isBuff)
+{
+	if (isBuff)
+	{
+		DrawBuffEvent(_player, _dice);
+	}
+	else
+	{
+		DrawDebuffEvent(_player, _dice);
+	}
 }
 
 void EventCellManager::EventCoin(Player& _player, int amount, bool isBuff)
@@ -274,5 +286,23 @@ void EventCellManager::EventPotion(Player& _player, bool isBuff, bool changePot)
 				}
 			}
 		}
+	}
+}
+
+void EventCellManager::EventDice(Player& _player, Dice& _dice, bool isBuff)
+{
+	if (isBuff)
+	{
+		//_player.equipmentInventory.push_back();
+	}
+	else
+	{
+		int val = _player.GetTurnLeftCursed();
+		if (val < 2)
+		{
+			val = 2;
+		}
+		_player.SetTurnLeftCursed(val);
+		_dice.SetDeactivatedValue(rand() % 6 + 1);
 	}
 }

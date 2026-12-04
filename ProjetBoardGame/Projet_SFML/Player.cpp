@@ -63,6 +63,16 @@ int Player::GetCaseIndex()
 	return caseIndex;
 }
 
+int Player::GetDiceAmount()
+{
+	return diceAmount;
+}
+
+int Player::GetTurnLeftCursed()
+{
+	return turnLeftCursed;
+}
+
 Equipment Player::GetEquipmentFromInventory(int _index)
 {
 	return Equipment(equipmentInventory[_index]);
