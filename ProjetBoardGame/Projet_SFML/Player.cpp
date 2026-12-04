@@ -30,9 +30,9 @@ Player::~Player()
 {
 }
 
-void Player::Draw(sf::RenderWindow* _window)
+void Player::Draw(sf::RenderWindow& _window)
 {
-	_window->draw(playerSpriteAnimation.GetSprite());
+	_window.draw(playerSpriteAnimation.GetSprite());
 }
 
 void Player::Update(float _dt, sf::Vector2f _pos)
@@ -131,10 +131,64 @@ void Player::SendToInventory(Equipment* _equipment)
 	equipmentInventory.push_back(*_equipment);
 }
 
-
-
-
-void Player::Draw(sf::RenderWindow& _window)
+void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, sf::Vector2f _case1, sf::Vector2f _case2)
 {
-	_window.draw(playerSpriteAnimation.GetSprite()); 
+	int currentCase = GetCaseIndex();
+	int nextCase = GetCaseIndex() + 1;
+
+	MoveTimerIncremente(_dt);
+
+	float distX = _case2.x - _case1.x;
+	float distY = _case2.y - _case1.y;
+
+	float dist = sqrt(distX * distX - distY * distY);
+
+	float angle = atan2f(distY, distX);
+
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Z))
+	{
+		if (GetMoveTimer() > 0.5f)
+		{
+			SetIsMoving(true);
+		}
+
+		SetMoveTimer(0.0f);
+	}
+
+	if (GetIsMoving())
+	{
+		SetCurrentState(WALK);
+
+		GetAnimation().GetSprite().move({ (distX / 50), (distY / 50) });
+
+		if (GetAnimation().GetSprite().getPosition().x < _case2.x)
+		{
+			SetCaseIndex(nextCase);
+			GetAnimation().GetSprite().setPosition(_case2);
+			SetCurrentState(IDLE);
+
+			if (numberMove == 0)
+			{
+				cout << "test" << endl;
+				SetIsMoving(false);
+			}
+			else
+			{
+				numberMove--;
+			}
+
+		}
+		else
+		{
+			_view.setCenter(_case2);
+		}
+
+	}
+
+	if(numberMove == 0 && GetIsMoving())
+	{ 
+		numberMove = _numberMove;
+	}
+
+	Update(_dt, _case2);
 }

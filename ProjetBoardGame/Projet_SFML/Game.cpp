@@ -14,13 +14,12 @@ EventCellManager eventCellManager;
 
 InventoryManager inventoryManager("Assets/EquippedInventory/BaseUI.png");
 
-namespace PlayerSpace
-{
+
 	AnimationManager animPlayer = AnimationManager("Assets/Player/Player.png", board.m_board[0].position, 4, 3, 32, 59, IDLE, 0.2f, true, true);
 	Player player(100, 20, animPlayer, "Assets/Background/background_3.png");
 
 
-}
+
 
 
 
@@ -32,13 +31,13 @@ void Game::Load()
 	Equipment* RandomEquipment = new Equipment(Equipment::GenerateRandomEquipment());
 	Equipment* RandomEquipment2 = new Equipment(Equipment::GenerateRandomEquipment());
 
-	PlayerSpace::player.SendToInventory(RandomEquipment);
-	PlayerSpace::player.SendToInventory(RandomEquipment2);
+	player.SendToInventory(RandomEquipment);
+	player.SendToInventory(RandomEquipment2);
 
-	inventoryManager.SetEquipmentToCase(&PlayerSpace::player.equipmentInventory[0], 0);
+	inventoryManager.SetEquipmentToCase(&player.equipmentInventory[0], 0);
 	std::cout << "Number of cases: " << RandomEquipment->GetCaseSize() << std::endl;
 
-	inventoryManager.SetEquipmentToCase(&PlayerSpace::player.equipmentInventory[1], 3);
+	inventoryManager.SetEquipmentToCase(&player.equipmentInventory[1], 3);
 	std::cout << "Number of cases: " << RandomEquipment2->GetCaseSize() << std::endl;
 
 	inventoryManager.ShowCases();
@@ -61,69 +60,22 @@ void Game::Load()
 
 
 
-	PlayerSpace::player.GetAnimation().GetSprite().setPosition(board.m_board[0].position);
-	PlayerSpace::player.GetAnimation().GetSprite().setScale({ -1, 1 });
+	player.GetAnimation().GetSprite().setPosition(board.m_board[0].position);
+	player.GetAnimation().GetSprite().setScale({ -1, 1 });
 
 
 }
 
-void MovePlayer(float _dt)
-{
-	int currentCase = PlayerSpace::player.GetCaseIndex();
-	int nextCase = PlayerSpace::player.GetCaseIndex() + 1;
-	if (nextCase >= 40)
-	{
-		nextCase = 0;
-	}
 
-	PlayerSpace::player.MoveTimerIncremente(_dt);
 
-	float distX = board.m_board[nextCase].position.x - board.m_board[currentCase].position.x;
-	float distY = board.m_board[nextCase].position.y - board.m_board[currentCase].position.y;
-
-	float dist = sqrt(distX * distX - distY * distY);
-
-	float angle = atan2f(distY, distX);
-
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Z))
-	{
-		if (PlayerSpace::player.GetMoveTimer() > 0.5f)
-		{
-			PlayerSpace::player.SetIsMoving(true);
-		}
-
-		PlayerSpace::player.SetMoveTimer(0.0f);
-	}
-
-	if (PlayerSpace::player.GetIsMoving())
-	{
-		PlayerSpace::player.SetCurrentState(WALK);
-
-		PlayerSpace::player.GetAnimation().GetSprite().move({ (distX / 50), (distY / 50) });
-
-		gameView.viewPlayer.setCenter(PlayerSpace::player.GetAnimation().GetSprite().getPosition());
-
-		if (PlayerSpace::player.GetAnimation().GetSprite().getPosition().x < board.m_board[nextCase].position.x)
-		{
-			PlayerSpace::player.SetCaseIndex(nextCase);
-			PlayerSpace::player.GetAnimation().GetSprite().setPosition(board.m_board[nextCase].position);
-			PlayerSpace::player.SetCurrentState(IDLE);
-			PlayerSpace::player.SetIsMoving(false);
-		}
-	}
-	else
-	{
-		gameView.viewPlayer.setCenter(board.m_board[PlayerSpace::player.GetCaseIndex()].position);
-	}
-
-	PlayerSpace::player.Update(_dt, board.m_board[PlayerSpace::player.GetCaseIndex()].position);
-}
 
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
 
 
-	MovePlayer(_dt);
+	
+	player.MovePlayer(_dt, 3, gameView.viewPlayer, board.m_board[player.GetCaseIndex()].position, board.m_board[player.GetCaseIndex() + 1].position);
+
 
 
 
@@ -144,8 +96,8 @@ void Game::Draw(sf::RenderWindow& _window)
 
 
 
-	PlayerSpace::player.Draw(_window);
-
+	player.Draw(_window);
+	
 	switch (gameView.inGameState)
 	{
 	case InBoard:

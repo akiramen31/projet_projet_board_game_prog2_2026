@@ -12,6 +12,8 @@ public:
 
 	void SetDeactivatedValue(int _value) { DeactivatedValue = _value; DeactivatedValueTurnLeft = 2; };
 
+	int GetValue() { return value; };
+	int GetLastValue() { return lastValue; };
 	void Draw(sf::RenderWindow* _window);
 	AnimationManager& GetAnimation() { return DiceSpriteAnimation; };
 
