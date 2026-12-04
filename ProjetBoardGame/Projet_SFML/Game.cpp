@@ -10,7 +10,7 @@ using namespace Game;
 
 Board board(sf::Vector2u(SCREEN_WIDTH, SCREEN_HEIGHT));
 GameView gameView;
-EventManager eventManger;
+EventCellManager eventCellManager;
 
 namespace PlayerSpace
 {

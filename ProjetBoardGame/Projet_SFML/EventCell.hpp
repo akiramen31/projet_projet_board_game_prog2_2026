@@ -45,10 +45,10 @@ struct Event
 	int probabilityWeight;
 };
 
-class EventManager
+class EventCellManager
 {
 public:
-	EventManager();
+	EventCellManager();
 	void DrawBuffEvent(Player& _player);
 	void DrawDebuffEvent(Player& _player);
 	void DrawBlessing(Player& _player);

@@ -1,6 +1,6 @@
 #include "EventCell.hpp"
 
-EventManager::EventManager()
+EventCellManager::EventCellManager()
 {
 	m_buffEvent.insert({ BonusCoin,{ 3 } });
 	m_buffEvent.insert({ BonusCoinDice,{ 3 } });
@@ -29,7 +29,7 @@ EventManager::EventManager()
 	m_curseEvent.insert({ CurseDiceDeactivate,{ 1 } });
 }
 
-void EventManager::DrawBuffEvent(Player& _player)
+void EventCellManager::DrawBuffEvent(Player& _player)
 {
 	int totalWeight = 0;
 
@@ -75,7 +75,7 @@ void EventManager::DrawBuffEvent(Player& _player)
 	}
 }
 
-void EventManager::DrawDebuffEvent(Player& _player)
+void EventCellManager::DrawDebuffEvent(Player& _player)
 {
 	int totalWeight = 0;
 
@@ -124,7 +124,7 @@ void EventManager::DrawDebuffEvent(Player& _player)
 	}
 }
 
-void EventManager::DrawBlessing(Player& _player)
+void EventCellManager::DrawBlessing(Player& _player)
 {
 	int totalWeight = 0;
 
@@ -165,7 +165,7 @@ void EventManager::DrawBlessing(Player& _player)
 	}
 }
 
-void EventManager::DrawCurse(Player& _player)
+void EventCellManager::DrawCurse(Player& _player)
 {
 	int totalWeight = 0;
 
@@ -203,7 +203,7 @@ void EventManager::DrawCurse(Player& _player)
 	}
 }
 
-void EventManager::DrawCoinCell(Player& _player)
+void EventCellManager::DrawCoinCell(Player& _player)
 {
 	int coin = _player.GetCoins();
 
@@ -213,7 +213,7 @@ void EventManager::DrawCoinCell(Player& _player)
 	_player.SetCoin(coin);
 }
 
-void EventManager::EventCoin(Player& _player, int amount, bool isBuff)
+void EventCellManager::EventCoin(Player& _player, int amount, bool isBuff)
 {
 	int coin = _player.GetCoins();
 
@@ -237,7 +237,7 @@ void EventManager::EventCoin(Player& _player, int amount, bool isBuff)
 	_player.SetCoin(coin);
 }
 
-void EventManager::EventPotion(Player& _player, bool isBuff, bool changePot)
+void EventCellManager::EventPotion(Player& _player, bool isBuff, bool changePot)
 {
 	if (changePot)
 	{
