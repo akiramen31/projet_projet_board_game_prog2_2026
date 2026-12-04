@@ -1,5 +1,6 @@
 #include "Game.h"
 #include "Board.hpp"
+#include "EventCard.hpp"
 #include "Player.hpp"
 #include "EquippedInventory.hpp"
 #include "Enemy.hpp"
@@ -9,6 +10,7 @@ using namespace Game;
 
 Board board(sf::Vector2u(SCREEN_WIDTH, SCREEN_HEIGHT));
 GameView gameView;
+EventManager eventManger;
 
 namespace PlayerSpace
 {
@@ -68,6 +70,10 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 	sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
 	sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
 
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Escape))
+	{
+		SetGameState(MENU);
+	}
 
 }
 

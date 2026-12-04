@@ -25,9 +25,10 @@ public:
 	float GetVisualDamage();
 	void TakeDamage(int _Damage);
 	void UsePotion();
+  void SetHP(int _value);
+ 	void SetDamage(int _equipment1, int _equipment2);
 	void SetCaseIndex(int _caseIndex);
-	void SetDamage(int _equipment1, int _equipment2);
-	void SetHP(int _value);
+	void SetCoin(int _value) { coins = _value; };
 
 	void SendToInventory(Equipment* _equipment);
 
