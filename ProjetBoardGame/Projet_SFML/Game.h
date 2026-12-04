@@ -10,9 +10,9 @@ namespace Game
 		InBoard,
 		InMarket,
 		InSmith,
-		InBatle,
+		InBattle,
 		InMap,
-		InInvetory
+		InInventory
 	};
 
 	class GameView
@@ -24,7 +24,7 @@ namespace Game
 		sf::View viewBoard;
 		sf::View viewMarket;
 		sf::View viewSmith;
-		sf::View viewBatle;
+		sf::View viewBattle;
 		sf::View viewMap;
 		sf::View viewInventory;
 		sf::View CreateView(sf::FloatRect viewSize, sf::Vector2f centerPosition, sf::FloatRect viewPort);
