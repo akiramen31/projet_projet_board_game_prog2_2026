@@ -157,11 +157,13 @@
     <ClCompile Include="Dice.cpp" />
     <ClCompile Include="Equipment.cpp" />
     <ClCompile Include="EventCell.cpp" />
+    <ClCompile Include="Forge.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="GameOver.cpp" />
     <ClCompile Include="GameState.cpp" />
     <ClCompile Include="EquippedInventory.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="Market.cpp" />
     <ClCompile Include="Menu.cpp" />
     <ClCompile Include="Player.cpp" />
   </ItemGroup>
@@ -177,6 +179,8 @@
     <ClInclude Include="GameOver.h" />
     <ClInclude Include="GameState.h" />
     <ClInclude Include="EquippedInventory.hpp" />
+    <ClInclude Include="Forge.hpp" />
+    <ClInclude Include="Market.h" />
     <ClInclude Include="Menu.h" />
     <ClInclude Include="Player.hpp" />
   </ItemGroup>

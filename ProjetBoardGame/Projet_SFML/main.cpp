@@ -7,6 +7,12 @@
 #include "Enemy.hpp"
 
 //#include "Equipment.hpp"
+
+#include "Forge.hpp"
+
+sf::Color randomcolor();
+
+
 void Load();
 void PollEvent(MainData& mainData);
 void Update(MainData& mainData);
@@ -26,6 +32,10 @@ int main()
 
 	Load();
 	srand(_getpid());
+
+
+	Board board(mainData.window.getSize());
+
 
 
 
