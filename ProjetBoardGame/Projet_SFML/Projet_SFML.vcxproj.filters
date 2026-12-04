@@ -72,6 +72,9 @@
     <ClCompile Include="AssetManager.cpp">
       <Filter>Fichiers sources\Tools\AssetManager</Filter>
     </ClCompile>
+    <ClCompile Include="EventCell.cpp">
+      <Filter>Fichiers sources\GameState\Game</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Common.h">
@@ -82,9 +85,6 @@
     </ClInclude>
     <ClInclude Include="GameOver.h">
       <Filter>Fichiers sources\GameState\GameOver</Filter>
-    </ClInclude>
-    <ClInclude Include="GameState.h">
-      <Filter>Fichiers sources\GameState\GameState</Filter>
     </ClInclude>
     <ClInclude Include="Menu.h">
       <Filter>Fichiers sources\GameState\Menu</Filter>
@@ -103,6 +103,12 @@
     </ClInclude>
     <ClInclude Include="Equipment.hpp">
       <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="EventCell.hpp">
+      <Filter>Fichiers sources\GameState\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="GameState.h">
+      <Filter>Fichiers sources\GameState\GameState</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

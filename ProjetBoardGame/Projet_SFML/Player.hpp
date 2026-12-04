@@ -28,6 +28,7 @@ public:
 	void SetCaseIndex(int _caseIndex) { caseIndex = _caseIndex; };
 	void SetDamage(int _equipment1, int _equipment2) { damage = _equipment1 + _equipment2; };
 	void SetHP(int _value) { hp = _value; };
+	void SetCoin(int _value) { coins = _value; };
 
 	void SendToInventory(Equipment* _equipment) { equipmentInventory.push_back(*_equipment); };
 

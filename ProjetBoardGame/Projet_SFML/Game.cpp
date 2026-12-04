@@ -1,9 +1,11 @@
 #include "Game.h"
 #include "Board.hpp"
+#include "EventCard.hpp"
 using namespace Game;
 
 Board board(sf::Vector2u(SCREEN_WIDTH, SCREEN_HEIGHT));
 GameView gameView;
+EventManager eventManger;
 
 void Game::Load()
 {
@@ -22,16 +24,10 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 	sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
 	sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
 
-	//if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
-	//{
-	//	val++;
-	//	viewPlayer.setCenter(board.m_board[val].position);
-	//	if (val >= 40)
-	//	{
-	//		val = 0;
-	//	}
-	//}
-	//viewBoard.setRotation(viewBoard.getRotation() + sf::degrees(1.f));
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Escape))
+	{
+		SetGameState(MENU);
+	}
 }
 
 void Game::Draw(sf::RenderWindow& _window)
