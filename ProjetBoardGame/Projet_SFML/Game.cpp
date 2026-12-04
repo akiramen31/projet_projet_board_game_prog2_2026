@@ -42,7 +42,7 @@ void Game::Load()
 	std::cout << "Number of cases: " << RandomEquipment2->GetCaseSize() << std::endl;
 
 	inventoryManager.ShowCases();
-	inventoryManager.SetPosition(sf::Vector2f(SCREEN_WIDTH * 2, SCREEN_HEIGHT * 2));
+	inventoryManager.SetPosition(sf::Vector2f(SCREEN_WIDTH * 0, SCREEN_HEIGHT * 1));
 
 	/*std::cout << "Type: " << RandomEquipment->GetType() << std::endl;
 	std::cout << "Rarity: " << RandomEquipment->GetRarity() << std::endl;
@@ -55,15 +55,15 @@ void Game::Load()
 	gameView.viewBoard = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 }), board.GetBoardCenterPosition(), sf::FloatRect({ 0.75f, 0 }, { 0.25f, 0.25f }));
 	gameView.viewMarket = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewBattle = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
-	gameView.viewInventory = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
+	gameView.viewInventory = gameView.CreateView(sf::FloatRect({ SCREEN_WIDTH * 0, SCREEN_HEIGHT * 1 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewMap = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewSmith = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 
 
-	
+
 	PlayerSpace::player.GetAnimation().GetSprite().setPosition(board.m_board[0].position);
 	PlayerSpace::player.GetAnimation().GetSprite().setScale({ -1, 1 });
-	
+
 
 }
 
@@ -71,9 +71,13 @@ void MovePlayer(float _dt)
 {
 	int currentCase = PlayerSpace::player.GetCaseIndex();
 	int nextCase = PlayerSpace::player.GetCaseIndex() + 1;
+	if (nextCase >= 40)
+	{
+		nextCase = 0;
+	}
 
 	PlayerSpace::player.MoveTimerIncremente(_dt);
-	
+
 	float distX = board.m_board[nextCase].position.x - board.m_board[currentCase].position.x;
 	float distY = board.m_board[nextCase].position.y - board.m_board[currentCase].position.y;
 
@@ -97,6 +101,8 @@ void MovePlayer(float _dt)
 
 		PlayerSpace::player.GetAnimation().GetSprite().move({ (distX / 50), (distY / 50) });
 
+		gameView.viewPlayer.setCenter(PlayerSpace::player.GetAnimation().GetSprite().getPosition());
+
 		if (PlayerSpace::player.GetAnimation().GetSprite().getPosition().x < board.m_board[nextCase].position.x)
 		{
 			PlayerSpace::player.SetCaseIndex(nextCase);
@@ -104,7 +110,10 @@ void MovePlayer(float _dt)
 			PlayerSpace::player.SetCurrentState(IDLE);
 			PlayerSpace::player.SetIsMoving(false);
 		}
-
+	}
+	else
+	{
+		gameView.viewPlayer.setCenter(board.m_board[PlayerSpace::player.GetCaseIndex()].position);
 	}
 
 	PlayerSpace::player.Update(_dt, board.m_board[PlayerSpace::player.GetCaseIndex()].position);
@@ -113,7 +122,7 @@ void MovePlayer(float _dt)
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
 
-	
+
 	MovePlayer(_dt);
 
 
@@ -132,17 +141,18 @@ void Game::Draw(sf::RenderWindow& _window)
 {
 	_window.setView(gameView.viewPlayer);
 	board.draw(_window);
-	inventoryManager.Draw(_window);
 
 
 
 	PlayerSpace::player.Draw(_window);
-	
+
 	switch (gameView.inGameState)
 	{
 	case InBoard:
 		_window.setView(gameView.viewBoard);
 		board.draw(_window);
+		_window.setView(gameView.viewInventory);
+		inventoryManager.Draw(_window);
 		break;
 	case InMarket:
 		_window.setView(gameView.viewMarket);
