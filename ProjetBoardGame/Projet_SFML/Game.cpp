@@ -60,22 +60,22 @@ void Game::Load()
 
 
 
-	PlayerSpace::player.GetAnimation().GetSprite().setPosition(board.m_board[0].position);
-	PlayerSpace::player.GetAnimation().GetSprite().setScale({ -1, 1 });
+	player.GetAnimation().GetSprite().setPosition(board.m_board[0].position);
+	player.GetAnimation().GetSprite().setScale({ -1, 1 });
 
 
 }
 
 void MovePlayer(float _dt)
 {
-	int currentCase = PlayerSpace::player.GetCaseIndex();
-	int nextCase = PlayerSpace::player.GetCaseIndex() + 1;
+	int currentCase = player.GetCaseIndex();
+	int nextCase = player.GetCaseIndex() + 1;
 	if (nextCase >= 40)
 	{
 		nextCase = 0;
 	}
 
-	PlayerSpace::player.MoveTimerIncremente(_dt);
+	player.MoveTimerIncremente(_dt);
 
 	float distX = board.m_board[nextCase].position.x - board.m_board[currentCase].position.x;
 	float distY = board.m_board[nextCase].position.y - board.m_board[currentCase].position.y;
@@ -86,33 +86,33 @@ void MovePlayer(float _dt)
 
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Z))
 	{
-		if (PlayerSpace::player.GetMoveTimer() > 0.5f)
+		if (player.GetMoveTimer() > 0.5f)
 		{
-			PlayerSpace::player.SetIsMoving(true);
+			player.SetIsMoving(true);
 		}
 
-		PlayerSpace::player.SetMoveTimer(0.0f);
+		player.SetMoveTimer(0.0f);
 	}
 
-	if (PlayerSpace::player.GetIsMoving())
+	if (player.GetIsMoving())
 	{
-		PlayerSpace::player.SetCurrentState(WALK);
+		player.SetCurrentState(WALK);
 
-		PlayerSpace::player.GetAnimation().GetSprite().move({ (distX / 50), (distY / 50) });
+		player.GetAnimation().GetSprite().move({ (distX / 50), (distY / 50) });
 
-		gameView.viewPlayer.setCenter(PlayerSpace::player.GetAnimation().GetSprite().getPosition());
+		gameView.viewPlayer.setCenter(player.GetAnimation().GetSprite().getPosition());
 
-		if (PlayerSpace::player.GetAnimation().GetSprite().getPosition().x < board.m_board[nextCase].position.x)
+		if (player.GetAnimation().GetSprite().getPosition().x < board.m_board[nextCase].position.x)
 		{
-			PlayerSpace::player.SetCaseIndex(nextCase);
-			PlayerSpace::player.GetAnimation().GetSprite().setPosition(board.m_board[nextCase].position);
-			PlayerSpace::player.SetCurrentState(IDLE);
-			PlayerSpace::player.SetIsMoving(false);
+			player.SetCaseIndex(nextCase);
+			player.GetAnimation().GetSprite().setPosition(board.m_board[nextCase].position);
+			player.SetCurrentState(IDLE);
+			player.SetIsMoving(false);
 		}
 	}
 	else
 	{
-		gameView.viewPlayer.setCenter(board.m_board[PlayerSpace::player.GetCaseIndex()].position);
+		gameView.viewPlayer.setCenter(board.m_board[player.GetCaseIndex()].position);
 	}
 
 
