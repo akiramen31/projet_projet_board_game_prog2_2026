@@ -26,9 +26,9 @@ InventoryManager::~InventoryManager()
 
 void InventoryManager::ShowCases()
 {
-	for (int row = 0; row < 3; row++)
+	for (int row = 0; row < MAX_ROW; row++)
 	{
-		for (int col = 0; col < 6; col++)
+		for (int col = 0; col < MAX_COL; col++)
 		{
 			std::cout << caseArray[row][col].isUsed << " ";
 		}
@@ -49,9 +49,9 @@ void InventoryManager::InitCasePosition()
 	caseSprite.setScale(scale);
 	sf::FloatRect bounds = sprite.getGlobalBounds();
 
-	for (int row = 0; row < 3; row++)
+	for (int row = 0; row < MAX_ROW; row++)
 	{
-		for (int col = 0; col < 6; col++)
+		for (int col = 0; col < MAX_COL; col++)
 		{
 			InventoryCase& cell = caseArray[row][col];
 
@@ -77,9 +77,9 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 
 	sf::Vector2f scale = sprite.getScale();
 
-	for (int row = 0; row < 3; row++)
+	for (int row = 0; row < MAX_ROW; row++)
 	{
-		for (int col = 0; col < 6; col++)
+		for (int col = 0; col < MAX_COL; col++)
 		{
 			InventoryCase& cell = caseArray[row][col];
 			if (!cell.hasEquipment) continue;
@@ -103,7 +103,7 @@ void InventoryManager::SetThirdRowUnlocked(bool _value)
 
 void InventoryManager::SetEquipmentToCase(Equipment* _equipment, int _Index)
 {
-	if (_Index < 0 || _Index >= 3 * 6)
+	if (_Index < 0 || _Index >= MAX_ROW * MAX_COL)
 	{
 		std::cout << "Index invalide" << std::endl;
 		return;
@@ -115,18 +115,18 @@ void InventoryManager::SetEquipmentToCase(Equipment* _equipment, int _Index)
 		return;
 	}
 
-	int row = _Index / 6;
-	int col = _Index % 6;
+	int row = _Index / MAX_COL;
+	int col = _Index % MAX_COL;
 	int size = _equipment->GetCaseSize();
 
-	if (size < 1 || col + size > 6)
+	if (size < 1 || col + size > MAX_COL)
 	{
 		std::cout << "Pas assez de place sur la ligne" << std::endl;
 		return;
 	}
 
 	//added && c < 6 to force the safety otherwise visual isn't happy happy
-	for (int c = col; c < col + size && c < 6; c++)
+	for (int c = col; c < col + size && c < MAX_COL; c++)
 	{
 		if (caseArray[row][c].isUsed)
 		{
@@ -146,7 +146,7 @@ void InventoryManager::SetEquipmentToCase(Equipment* _equipment, int _Index)
 	cell.hasEquipment = true;
 
 	//added && c < 6 to force the safety otherwise visual isn't happy happy
-	for (int c = col; c < col + size && c < 6; c++)
+	for (int c = col; c < col + size && c < MAX_COL; c++)
 	{
 		caseArray[row][c].isUsed = true;
 		//We stock the mainCaseAdress instead of stocking the equipment in each cases
@@ -158,4 +158,35 @@ void InventoryManager::SetEquipmentToCase(Equipment* _equipment, int _Index)
 	}
 
 	std::cout << "Equipement placer a: " << _Index << std::endl;
+}
+void InventoryManager::UnequipEquipment(int _Index)
+{
+	if (_Index < 0 || _Index >= MAX_ROW * MAX_COL)
+	{
+		return;
+
+	}
+
+	InventoryCase* main = caseArray[_Index / MAX_COL][_Index % MAX_COL].mainCaseAddress;
+	
+	if (main == nullptr)
+	{
+		return;
+	}
+
+	int mainIndex = main->index;
+	int row = mainIndex / MAX_COL;
+	int col = mainIndex % MAX_COL;
+	int size = main->size;
+
+	for (int i = 0; i < size && col + i < MAX_COL; i++)
+	{
+		InventoryCase& cell = caseArray[row][col + i];
+		cell.hasEquipment = false;
+		cell.isUsed = false;
+		cell.equipment = nullptr;
+		cell.mainCaseAddress = nullptr;
+	}
+
+	main->size = 1;
 }
