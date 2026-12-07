@@ -39,6 +39,42 @@ private:
 	void CellInsert(int index, std::vector<Cell>& cell, int val);
 	const int cellWidth = 72;
 	const int cellHeight = 36;
+
+	//if (textureGoldTile.loadFromFile("Assets/Tiles/Tile_Gold.png", false, rectTexture))
+	//{
+	//}
+	//if (textureBuffTile.loadFromFile("Assets/Tiles/Tile_Buff.png", false, rectTexture))
+	//{
+	//}
+	//if (textureDebuffTile.loadFromFile("Assets/Tiles/Tile_Debuff.png", false, rectTexture))
+	//{
+	//}
+	//if (textureEnemyTile.loadFromFile("Assets/Tiles/Tile_Enemy.png", false, rectTexture))
+	//{
+	//}
+	//if (textureCornerTile.loadFromFile("Assets/Tiles/Tile_Corner.png", false, rectTexture))
+	//{
+	//}
+	//if (textureBGFront.loadFromFile("Assets/Background/Board_BG_Front.png", false))
+	//{
+	//}
+	//if (textureBGBack.loadFromFile("Assets/Background/Board_BG_Back.png", false))
+	//{
+	//}
+
+
+	sf::Texture gold = sf::Texture("Assets/Tiles/Tile_Gold.png");
+	sf::Texture buff = sf::Texture("Assets/Tiles/Tile_Buff.png");
+	sf::Texture debuff = sf::Texture("Assets/Tiles/Tile_Debuff.png");
+	sf::Texture enemy = sf::Texture("Assets/Tiles/Tile_Enemy.png");
+	sf::Texture corner = sf::Texture("Assets/Tiles/Tile_Corner.png");
+	sf::Texture front = sf::Texture("Assets/Background/Board_BG_Front.png");
+	sf::Texture back = sf::Texture("Assets/Background/Board_BG_Back.png");
+
+
+
+
+
 };
 
 //Board::~Board()

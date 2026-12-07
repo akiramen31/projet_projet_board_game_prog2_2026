@@ -142,7 +142,6 @@ void Player::SendToInventory(Equipment* _equipment)
 void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1, std::map<int, Cell>& _m_board)
 {
 
-	_view.setCenter(playerSpriteAnimation.GetSprite().getPosition());
 	int currentCase = GetCaseIndex();
 	int nextCase = currentCase + _numberMove;
 
@@ -182,7 +181,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 
 			if (posPlayer.x > _m_board[nextCase].position.x)
 			{
-				sprite.move({ distX / (50 * _numberMove), distY / (50 * _numberMove) });
+				sprite.move({ distX / (PLAYER_SPEED * _numberMove), distY / (PLAYER_SPEED * _numberMove) });
 				//SetCurrentState(WALK);
 			}
 			else
@@ -202,15 +201,16 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			if (posPlayer.x > _m_board[10].position.x && !GetCase10Travel())
 			{
 				//SetCurrentState(WALK);
-				sprite.move({ tempDistX / (50 * (10 - currentCase)), tempDistY / (50 * (10 - currentCase)) });
+				sprite.move({ tempDistX / (PLAYER_SPEED * (10 - currentCase)), tempDistY / (PLAYER_SPEED * (10 - currentCase)) });
 			}
-			else if (posPlayer.x <= _m_board[nextCase].position.x)
+			else if (posPlayer.x <= _m_board[nextCase].position.x && !GetCase10Travel())
 			{
+				cout << "pamplemouse" << endl;
 				//SetCurrentState(WALK);
 				Case10TravelConfirm(true);
 				tempDistX = _m_board[nextCase].position.x - _m_board[10].position.x;
 				tempDistY = _m_board[nextCase].position.y - _m_board[10].position.y;
-				sprite.move({ tempDistX / (50 * (nextCase - 10)), tempDistY / (50 * (nextCase - 10)) });
+				sprite.move({ tempDistX / (PLAYER_SPEED * (nextCase - currentCase)), tempDistY / (PLAYER_SPEED * (nextCase - currentCase)) });
 				sprite.setScale({ 1, 1 });
 			}
 			else
@@ -231,7 +231,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			if (posPlayer.x < _m_board[20].position.x)
 			{
 				//SetCurrentState(WALK);
-				sprite.move({ tempDistX / (50 * (20 - currentCase)), tempDistY / (50 * (20 - currentCase)) });
+				sprite.move({ tempDistX / (PLAYER_SPEED * (20 - currentCase)), tempDistY / (PLAYER_SPEED * (20 - currentCase)) });
 
 			}
 			else if (posPlayer.x >= _m_board[20].position.x && GetCaseIndex() != 20)
@@ -241,7 +241,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 				tempDistX = _m_board[nextCase].position.x - _m_board[20].position.x;
 				tempDistY = _m_board[nextCase].position.y - _m_board[20].position.y;
 
-				sprite.move({ tempDistX / (50 * (nextCase - 20)), tempDistY / (50 * (nextCase - 20)) });
+				sprite.move({ tempDistX / (PLAYER_SPEED * (nextCase - 20)), tempDistY / (PLAYER_SPEED * (nextCase - 20)) });
 				SetCaseIndex(20);
 			}
 			else
@@ -256,7 +256,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 		{
 			if (posPlayer.x < _m_board[nextCase].position.x)
 			{
-				sprite.move({ distX / (50 * _numberMove), distY / (50 * _numberMove) });
+				sprite.move({ distX / (PLAYER_SPEED * _numberMove), distY / (PLAYER_SPEED * _numberMove) });
 			}
 			else
 			{
@@ -276,7 +276,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 
 			if (posPlayer.x < _m_board[nextCase].position.x)
 			{
-				sprite.move({ tempDistX / (50 * (nextCase - currentCase)), tempDistY / (50 * (nextCase - currentCase)) });
+				sprite.move({ tempDistX / (PLAYER_SPEED * (nextCase - currentCase)), tempDistY / (PLAYER_SPEED * (nextCase - currentCase)) });
 			}
 			else if (posPlayer.x >= _m_board[30].position.x)
 			{
@@ -295,7 +295,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 
 			if (posPlayer.x > _m_board[nextCase].position.x)
 			{
-				sprite.move({ tempDistX / (50 * (40 - currentCase)), tempDistY / (50 * (40 - currentCase)) });
+				sprite.move({ tempDistX / (PLAYER_SPEED * (40 - currentCase)), tempDistY / (PLAYER_SPEED * (40 - currentCase)) });
 			}
 			else //if (posPlayer.x >= _m_board[nextCase].position.x)
 			{
@@ -317,7 +317,11 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 		SetCurrentState(IDLE);
 	}
 
+
 	Update(_dt, playerSpriteAnimation.GetSprite().getPosition());
+
+	_view.setCenter(playerSpriteAnimation.GetSprite().getPosition());
+
 
 	//int currentCase = GetCaseIndex();
 	//int nextCase = GetCaseIndex() + 1;

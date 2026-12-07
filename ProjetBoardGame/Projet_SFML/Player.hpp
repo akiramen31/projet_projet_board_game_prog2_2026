@@ -4,6 +4,8 @@
 //Made by Kilian
 
 
+#define PLAYER_SPEED 20
+
 
 typedef struct Potion
 {
@@ -151,8 +153,6 @@ private:
 
 	///////////////////
 
-	int turnLeftCursed;
-	int numberMove = 0;
 
 	bool case10Travel = false;
 	bool case20Travel = false;
