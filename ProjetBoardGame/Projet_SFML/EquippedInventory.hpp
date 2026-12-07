@@ -1,8 +1,13 @@
 #pragma once
-
 //Entirely made by Kilian
 #include "Common.h"
 #include "Equipment.hpp"
+
+#define CASE_WIDTH 53.f
+#define CASE_HEIGHT 46.f
+#define CASE_HEIGHT_WITH_OFFSET 39
+#define HEADER_HEIGHT 42.f
+
 typedef struct InventoryCase
 {
 
@@ -10,12 +15,12 @@ typedef struct InventoryCase
 	bool hasEquipment = false;
 	bool isUsed = false;
 	int index = 0;
+	int size = 1;
 
+	InventoryCase* mainCaseAddress = nullptr;
 	sf::Vector2f position;
-	sf::Texture texture;
-	sf::Sprite sprite{ texture };
-
 }InventoryCase;
+
 
 class InventoryManager
 {
@@ -23,7 +28,7 @@ public:
 	InventoryManager(string _texturePath);
 	~InventoryManager();
 	InventoryCase caseArray[3][6];
-	
+
 
 
 	void SetSecondRowUnlocked(bool _value);
@@ -43,5 +48,7 @@ private:
 	bool isThirdRowUnlocked = false;
 	sf::Texture texture;
 	sf::Sprite sprite;
+	sf::Texture caseTexture;
+	sf::Sprite caseSprite;
 };
 
