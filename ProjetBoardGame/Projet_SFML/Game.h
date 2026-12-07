@@ -5,14 +5,38 @@
 
 namespace Game
 {
+	enum InGameState
+	{
+		InBoard,
+		InMarket,
+		InSmith,
+		InBattle,
+		InMap,
+		InInventory
+	};
+
+	class GameView
+	{
+	public:
+		InGameState inGameState = InBoard;
+		sf::View viewPlayer;
+		sf::View viewUI;
+		sf::View viewBoard;
+		sf::View viewMarket;
+		sf::View viewSmith;
+		sf::View viewBattle;
+		sf::View viewMap;
+		sf::View viewInventory;
+		sf::View CreateView(sf::FloatRect viewSize, sf::Vector2f centerPosition, sf::FloatRect viewPort);
+	private:
+	};
+
+
 	void Load();
-	void Update(float _dt);
+	void Update(sf::RenderWindow& _window, float _dt);
 	void Draw(sf::RenderWindow& _window);
 	void CleanUp();
 }
-
-
-
 
 
 #endif 

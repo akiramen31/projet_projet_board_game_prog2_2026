@@ -1,7 +1,11 @@
 #include "Board.hpp"
 
+
+
 Board::Board(sf::Vector2u windowSize)
 {
+
+
 	InitBoard();
 	NewBoardRound();
 	SetBoardPosition({ windowSize.x / 2.f, 0.f });
@@ -129,10 +133,10 @@ void Board::SetBoardPosition(const sf::Vector2f& position)
 	tempPosition.y += cellHeight;
 	m_board[20].position = tempPosition;
 
-	tempPosition.x = cellWidth / 2;
-	tempPosition.y = cellHeight / 2;
+	tempPosition.x = cellWidth / 2.f;
+	tempPosition.y = cellHeight / 2.f;
 
-	sf::Vector2f tempPosition2 = { 16.f, 16.f };
+	sf::Vector2f tempPosition2 = { 24.f, 12.f };
 
 	for (size_t i = 1; i <= 10; i++)
 	{
@@ -182,6 +186,9 @@ void Board::draw(sf::RenderWindow& window)
 	sf::Texture textureDebuffTile;
 	sf::Texture textureEnemyTile;
 	sf::Texture textureCornerTile;
+	sf::Texture textureBGFront;
+	sf::Texture textureBGBack;
+
 	sf::IntRect rectTexture({ 0, 18 }, { cellWidth, cellHeight });
 	if (textureGoldTile.loadFromFile("Assets/Tiles/Tile_Gold.png", false, rectTexture))
 	{
@@ -198,6 +205,18 @@ void Board::draw(sf::RenderWindow& window)
 	if (textureCornerTile.loadFromFile("Assets/Tiles/Tile_Corner.png", false, rectTexture))
 	{
 	}
+	if (textureBGFront.loadFromFile("Assets/Background/Board_BG_Front.png", false))
+	{
+	}
+	if (textureBGBack.loadFromFile("Assets/Background/Board_BG_Back.png", false))
+	{
+	}
+
+	sf::Sprite spriteBG(textureBGBack);
+	spriteBG.setOrigin(sf::Vector2f(988 / 2, 35));
+	spriteBG.setPosition(sf::Vector2f(SCREEN_WIDTH / 2, 0));
+	window.draw(spriteBG);
+
 
 	sf::Sprite spriteTile(textureBuffTile);
 	spriteTile.setOrigin({ cellWidth / 2.f, cellHeight / 2.f });
@@ -237,6 +256,9 @@ void Board::draw(sf::RenderWindow& window)
 		spriteTile.setPosition(m_board[i].position);
 		window.draw(spriteTile);
 	}
+
+	spriteBG.setTexture(textureBGFront);
+	window.draw(spriteBG);
 }
 
 int Board::RandomFromVectorCell(const std::vector<Cell>& cells)

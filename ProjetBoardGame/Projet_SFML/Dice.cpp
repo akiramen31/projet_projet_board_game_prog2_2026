@@ -1,0 +1,45 @@
+#include "Dice.hpp"
+
+//Entirely made by Kilian
+
+Dice::Dice(AnimationManager _animation) : DiceSpriteAnimation(_animation)
+{
+
+	value = 0;
+	lastValue = 0;
+	DeactivatedValue = 0;
+
+}
+
+Dice::~Dice()
+{
+}
+
+int Dice::GetDiceValue()
+{
+	return value;
+}
+
+void Dice::GenerateRandomValue(int _minimum, int _maximum, int _forbiddenValue)
+{
+	DeactivatedValue = _forbiddenValue;
+	if (_forbiddenValue < 0)
+	{
+		value = rand() % (_maximum - _minimum + 1) + _minimum;
+	}
+	else
+	{
+		do
+		{
+			value = rand() % (_maximum - _minimum + 1) + _minimum;
+
+		} while (value == _forbiddenValue);
+	}
+
+}
+
+void Dice::Draw(sf::RenderWindow* _window)
+{
+	_window->draw(DiceSpriteAnimation.GetSprite());
+
+}

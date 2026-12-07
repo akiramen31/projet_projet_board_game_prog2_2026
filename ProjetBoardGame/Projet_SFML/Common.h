@@ -7,43 +7,45 @@
 #include <map>
 #include <array>
 #include <vector>
+#include <list>
+#include <time.h>
+#include <process.h>
 #include "AssetManager.h"
 #include "Animation.h"
-#include <list>
-
+#include "GameState.h"
 
 #define SCREEN_WIDTH 1920
 #define SCREEN_HEIGHT 1080
 
-
-enum SlotType
-{
-    CHESTPLATE_SLOT,
-    HELMET_SLOT,
-    SINGLE_HANDED_SLOT,
-    DUAL_HANDED_SLOT,
-    MAGIC_SLOT,
-    NONE_SLOT
-};
-
-// Define the type of the equipement
-enum EquipmentType
-{
-    CHESTPLATE,
-    HELMET,
-    WEAPON,
-    SHIELD,
-    MAGIC,
-    BENEDICTION,
-    NONE_EQUIPMENT_TYPE
-};
 enum EquipmentRarity
 {
     COMMON,
     UNCOMMON,
     RARE,
     EPIC,
-    LEGENDARY
+    LEGENDARY,
+    RARITY_COUNT
 };
 
+enum EquipmentType
+{
+    SWORD,
+    SCIMITIAR,
+    DAGGER,
+    SPEAR,
+    AXE,
+    MULTISPELL,
+    MONOSPELL,
+    HELMET,
+    CHESTPLATE,
+    SHIELD,
+    SPIKE_SHIELD,
+    EQUIPMENT_COUNT
+};
+
+struct MainData
+{
+    sf::RenderWindow window = { sf::VideoMode({ SCREEN_WIDTH, SCREEN_HEIGHT }), "Board Game" };
+    sf::Clock clock;
+};
 #endif 

@@ -11,15 +11,7 @@ typedef enum EnemyType
 
 }EnemyType;
 
-typedef struct BattleScene
-{
-	sf::Texture texture;
-	sf::Sprite sprite;
 
-	BattleScene(string _path) : texture(_path), sprite(texture) {};
-
-
-}BattleScene;
 
 
 
@@ -30,13 +22,13 @@ public:
 	
 
 	//Constructeur de création de l'ennemi
-	EnemyClass(AnimationManager& _animation, int _hp, int _maxHp, int _damage, int _drop);
+	EnemyClass(AnimationManager _animation, int _hp, int _maxHp, int _damage, int _drop);
 	~EnemyClass();
 
 	int GetHp() { return hp; };
 	int GetMaxHp() { return maxHp; };
 
-	AnimationManager& GetAnimation() { return *spriteAnimation; };
+	AnimationManager& GetAnimation() { return spriteAnimation; };
 
 	//Gestion des hp de l'ennemi
 	void SetHp(int _hp) { hp = _hp; };
@@ -61,7 +53,7 @@ public:
 protected:
 
 
-	AnimationManager* spriteAnimation;
+	AnimationManager spriteAnimation;
 	int hp;
 	int maxHp;
 
@@ -70,7 +62,7 @@ protected:
 	int dropCoins;
 
 	bool enemyDead = false;
-	bool enemyInFight = false;
+	bool enemyInFight = true;
 
 
 private:

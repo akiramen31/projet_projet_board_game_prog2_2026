@@ -1,50 +1,138 @@
 #include "Game.h"
 #include "Board.hpp"
+#include "EventCell.hpp"
+#include "Player.hpp"
+#include "EquippedInventory.hpp"
+#include "Enemy.hpp"
+
+using namespace Game;
 
 
 Board board(sf::Vector2u(SCREEN_WIDTH, SCREEN_HEIGHT));
-sf::View viewBoard(sf::FloatRect({ 0.f, 0.f }, { SCREEN_WIDTH, SCREEN_HEIGHT }));
-sf::View viewPlayer(sf::FloatRect({ 0.f, 0.f }, { SCREEN_WIDTH, SCREEN_HEIGHT }));
-int val = 0;
+GameView gameView;
+EventCellManager eventCellManager;
+
+InventoryManager inventoryManager("Assets/EquippedInventory/BaseUI.png");
+
+
+AnimationManager animPlayer = AnimationManager("Assets/Player/Player.png", board.m_board[0].position, 4, 3, 32, 59, IDLE, 0.2f, true, true);
+Player player(100, 20, animPlayer, "Assets/Background/background_3.png");
+
+
+
+
+
+
+
 
 void Game::Load()
 {
-	viewBoard.zoom(2.5f);
-	viewPlayer.zoom(2.25f);
-	viewBoard.setCenter(board.GetBoardCenterPosition());
-	viewPlayer.setCenter(board.m_board[val].position);
-	viewBoard.setViewport(sf::FloatRect({ 0.75f, 0 }, { 0.25f, 0.25f }));
+	//====TEST AREA====
+	Equipment* RandomEquipment = new Equipment(Equipment::GenerateRandomEquipment());
+	Equipment* RandomEquipment2 = new Equipment(Equipment::GenerateRandomEquipment());
+
+	player.SendToInventory(RandomEquipment);
+	player.SendToInventory(RandomEquipment2);
+
+	inventoryManager.SetEquipmentToCase(&player.equipmentInventory[0], 0);
+	std::cout << "Number of cases: " << RandomEquipment->GetCaseSize() << std::endl;
+
+	inventoryManager.SetEquipmentToCase(&player.equipmentInventory[1], 3);
+	std::cout << "Number of cases: " << RandomEquipment2->GetCaseSize() << std::endl;
+
+	inventoryManager.ShowCases();
+	inventoryManager.SetPosition(sf::Vector2f(SCREEN_WIDTH * 1, SCREEN_HEIGHT * 0));
+
+	/*std::cout << "Type: " << RandomEquipment->GetType() << std::endl;
+	std::cout << "Rarity: " << RandomEquipment->GetRarity() << std::endl;
+	std::cout << "Damage: " << RandomEquipment->GetDamage() << std::endl;*/
+
+	//===============
+
+	gameView.viewPlayer = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
+	//gameView.viewPlayer = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[10].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
+	gameView.viewUI = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
+	gameView.viewBoard = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 }), board.GetBoardCenterPosition(), sf::FloatRect({ 0.75f, 0 }, { 0.25f, 0.25f }));
+	gameView.viewMarket = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
+	gameView.viewBattle = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
+	gameView.viewInventory = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), sf::Vector2f(SCREEN_WIDTH * 1, SCREEN_HEIGHT * 0), sf::FloatRect({ -0.33f, 0.33f }, { 1, 1 }));
+	gameView.viewMap = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
+	gameView.viewSmith = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
+
+
+
+	player.GetAnimation().GetSprite().setPosition(board.m_board[0].position);
+	player.GetAnimation().GetSprite().setScale({ -1, 1 });
 
 }
 
-void Game::Update(float _dt)
+
+
+
+void Game::Update(sf::RenderWindow& _window, float _dt)
 {
 
-	//if
+	player.MovePlayer(_dt, 3, gameView.viewPlayer, board.m_board[player.GetCaseIndex()].position, board.m_board[player.GetCaseIndex() + 1].position);
 
 
-	//if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
-	//{
-	//	val++;
-	//	viewPlayer.setCenter(board.m_board[val].position);
-	//	if (val >= 40)
-	//	{
-	//		val = 0;
-	//	}
-	//}
-	//viewBoard.setRotation(viewBoard.getRotation() + sf::degrees(1.f));
+
+	sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
+	sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
+
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Escape))
+	{
+		SetGameState(MENU);
+	}
+
 }
 
 void Game::Draw(sf::RenderWindow& _window)
 {
-	_window.setView(viewPlayer);
+	_window.setView(gameView.viewPlayer);
 	board.draw(_window);
-	_window.setView(viewBoard);
 
-	board.draw(_window);
+
+
+	player.Draw(_window);
+
+	switch (gameView.inGameState)
+	{
+	case InBoard:
+		_window.setView(gameView.viewBoard);
+		board.draw(_window);
+		_window.setView(gameView.viewInventory);
+		inventoryManager.Draw(_window);
+		break;
+	case InMarket:
+		_window.setView(gameView.viewMarket);
+		break;
+	case InSmith:
+		_window.setView(gameView.viewSmith);
+		break;
+	case InBattle:
+		_window.setView(gameView.viewBattle);
+		break;
+	case InMap:
+		_window.setView(gameView.viewMap);
+		break;
+	case InInventory:
+		_window.setView(gameView.viewInventory);
+		break;
+	default:
+		break;
+	}
 }
 
 void Game::CleanUp()
 {
 
+}
+
+sf::View GameView::CreateView(sf::FloatRect viewSize, sf::Vector2f centerPosition, sf::FloatRect viewPort)
+{
+	sf::View tempView(viewSize);
+	tempView.setCenter(centerPosition);
+	tempView.setViewport(viewPort);
+
+	return tempView;
 }

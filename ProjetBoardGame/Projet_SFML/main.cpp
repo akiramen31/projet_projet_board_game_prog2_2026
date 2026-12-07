@@ -2,78 +2,96 @@
 #include "GameState.h"
 #include "Player.hpp"
 #include "Board.hpp"
+#include "Equipment.hpp"
+#include "EquippedInventory.hpp"
 #include "Enemy.hpp"
 
+//#include "Equipment.hpp"
+
+#include "Forge.hpp"
+
+sf::Color randomcolor();
+
+
 void Load();
-void PollEvent();
-void Update();
-void Draw();
+void PollEvent(MainData& mainData);
+void Update(MainData& mainData);
+void Draw(MainData& mainData);
 void CleanUp();
 
 
 
 
-namespace MainData
-{
-	sf::RenderWindow window = { sf::VideoMode({ SCREEN_WIDTH, SCREEN_HEIGHT }), "SFML works!" };
-	sf::Clock clock;
-}
+
 
 int main()
 {
-	Load();	
+	MainData mainData;
+	mainData.window.setKeyRepeatEnabled(false);
+	mainData.window.setFramerateLimit(60);
+
+	Load();
+	srand(_getpid());
 
 
-	
+	Board board(mainData.window.getSize());
 
-	while (MainData::window.isOpen())
+
+
+
+
+	//Equipment* Sword2 = new Equipment(SWORD, RARE, 3, 20, 0, 0, 0, false, false);
+
+	//player->SendToInventory(Sword);
+	//player->SendToInventory(Sword2);
+	//player->SetDamage(player->GetEquipmentFromInventory(0).GetDamage(), player->GetEquipmentFromInventory(1).GetDamage());
+	//std::cout << player->GetDamage() << std::endl;
+	while (mainData.window.isOpen())
 	{
-		while (const std::optional event = MainData::window.pollEvent())
-		{
-			if (event->is<sf::Event::Closed>())
-				MainData::window.close();
-		}
-
-		enemy->Update(0.016f);
-
-		Update();
+		PollEvent(mainData);
 
 
-		Draw();
-		
-	
-		
+		Update(mainData);
+
+
+		Draw(mainData);
+
 	}
 
 	//CleanUp();
-
-	
-
 }
+
+
+
 
 void Load()
 {
-	SetGameState(GAME);
+	SetGameState(MENU);
 }
 
-void PollEvent()
+void PollEvent(MainData& mainData)
 {
-
-
+	while (const std::optional event = mainData.window.pollEvent())
+	{
+		if (event->is<sf::Event::Closed>())
+		{
+			mainData.window.close();
+		}
+	}
 }
 
 
-void Update()
+void Update(MainData& _mainData)
 {
-	float dt = MainData::clock.restart().asSeconds();
+	float dt = _mainData.clock.restart().asSeconds();
 
 	switch (GetGameState())
 	{
 	case MENU:
-		Menu::Update(dt);
+		Menu::Update(_mainData.window, dt);
 		break;
 	case GAME:
-		Game::Update(dt);
+		Game::Update(_mainData.window, dt);
 		break;
 	case GAME_OVER:
 		GameOver::Update(dt);
@@ -81,26 +99,24 @@ void Update()
 	}
 }
 
-void Draw()
+void Draw(MainData& _mainData)
 {
-	MainData::window.clear();
 
+	_mainData.window.clear();
 
 
 
 	switch (GetGameState())
 	{
 	case MENU:
-		Menu::Draw(MainData::window);
+		Menu::Draw(_mainData.window);
 		break;
 	case GAME:
-		Game::Draw(MainData::window);
+		Game::Draw(_mainData.window);
 		break;
 	case GAME_OVER:
-		GameOver::Draw(MainData::window);
+		GameOver::Draw(_mainData.window);
 		break;
 	}
-	MainData::window.display();
+	_mainData.window.display();
 }
-
-

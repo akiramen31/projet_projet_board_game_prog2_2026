@@ -1,6 +1,8 @@
+
+
 #include "Animation.h"
 
-AnimationManager::AnimationManager(string _path, sf::Vector2f _pos, int _totalFrameByRow, int _totalLine, int _currentState, float _animationSpeed, bool _isPlaying, bool _isLooping) : texture(_path), sprite(texture)
+AnimationManager::AnimationManager(string _path, sf::Vector2f _pos, int _totalFrameByRow, int _totalLine, int _frameWidth, int _frameHeight, int _currentState, float _animationSpeed, bool _isPlaying, bool _isLooping) : texture(_path), sprite(texture)
 {
 	
 	sprite.setPosition(_pos);
@@ -12,10 +14,13 @@ AnimationManager::AnimationManager(string _path, sf::Vector2f _pos, int _totalFr
 	currentState = _currentState;
 	totalLine = _totalLine;
 
+	frameWidth = _frameWidth;
+	frameHeight = _frameHeight;
+
 }
 
 
-void AnimationManager::SetNewAnimation(string _path, sf::Vector2f _pos, int _totalFrameByRow, int _totalLine, int _currentState, float _animationSpeed, bool _isPlaying, bool _isLooping)
+void AnimationManager::SetNewAnimation(string _path, sf::Vector2f _pos, int _totalFrameByRow, int _totalLine, int _frameWidth, int _frameHeight, int _currentState, float _animationSpeed, bool _isPlaying, bool _isLooping)
 {
 	texture.loadFromFile(_path);
 	sprite.setTexture(texture);
@@ -27,6 +32,8 @@ void AnimationManager::SetNewAnimation(string _path, sf::Vector2f _pos, int _tot
 	isPlaying = _isPlaying;
 	isLooping = _isLooping;
 	
+	frameWidth = _frameWidth;
+	frameHeight = _frameHeight;
 
 }
 
@@ -63,7 +70,9 @@ void AnimationManager::UpdateAnimation(float _dt)
 
 	sf::Vector2u getTexture = sprite.getTexture().getSize();
 
-	sprite.setTextureRect({ { (int)((getTexture.x / totalFrameByRow) * currentFrame), (int)(currentState * (getTexture.y / totalLine)) },{ (int)(getTexture.x / totalFrameByRow), (int)(getTexture.y / totalLine)} });
+	sprite.setTextureRect({ { frameWidth * currentFrame, frameHeight * currentState },{ frameWidth, frameHeight} });
 
 
 }
+
+

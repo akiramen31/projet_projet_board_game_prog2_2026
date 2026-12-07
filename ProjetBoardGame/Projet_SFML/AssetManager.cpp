@@ -1,11 +1,15 @@
+//Loris start
+
 #include "AssetManager.h"
 
 
-sf::Sprite AssetManager::CreateSprite(sf::Texture& _texture, sf::Vector2f _pos, sf::Vector2f _origin)
+sf::Sprite AssetManager::CreateSprite(sf::Texture& _texture, sf::Vector2f _pos, sf::Vector2f _origin, sf::Vector2f _scale)
 {
 	sf::Sprite sprite(_texture);
 	sprite.setOrigin(_origin);
 	sprite.setPosition(_pos);
+	sprite.setScale(_scale);
+	
 
 	return sprite;
 }
@@ -38,3 +42,5 @@ sf::CircleShape AssetManager::CreateCircle(float _radius, sf::Color _color, sf::
 
 
 }
+
+//Loris End
