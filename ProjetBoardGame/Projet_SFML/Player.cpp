@@ -163,8 +163,15 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 
 		sf::Vector2f posPlayer = sprite.getPosition();
 
-		if (currentCase < 10 && nextCase < 10)
+		if (currentCase < 10 && nextCase < 10 || GetCase30Travel() && nextCase < 40)
 		{
+
+			if (nextCase > 30)
+			{
+				sprite.setScale({ -1, 1 });
+			}
+
+
 			if (posPlayer.x > _m_board[nextCase].position.x)
 			{
 				sprite.move({ distX / (50 * _numberMove), distY / (50 * _numberMove) });
@@ -208,21 +215,6 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 
 
 		}
-		else if (GetCase10Travel() && !GetCase20Travel() && nextCase < 20)
-		{
-			if (posPlayer.x < _m_board[nextCase].position.x)
-			{
-				sprite.move({ distX / (50 * _numberMove), distY / (50 * _numberMove) });
-				//SetCurrentState(WALK);
-			}
-			else
-			{
-				sprite.setPosition(_m_board[nextCase].position);
-				SetCaseIndex(nextCase);
-				SetIsMoving(false);
-				//SetCurrentState(IDLE);
-			}
-		}
 		else if (GetCase10Travel() && !GetCase20Travel() && nextCase > 20)
 		{
 			float tempDistX = _m_board[20].position.x - _m_board[currentCase].position.x;
@@ -252,7 +244,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			}
 
 		}
-		else if (GetCase20Travel() && !GetCase30Travel() && nextCase < 30)
+		else if (GetCase20Travel() && !GetCase30Travel() && nextCase < 30 || (GetCase10Travel() && !GetCase20Travel() && nextCase < 20))
 		{
 			if (posPlayer.x < _m_board[nextCase].position.x)
 			{
@@ -281,20 +273,6 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			else if (posPlayer.x >= _m_board[30].position.x)
 			{
 				Case30TravelConfirm(true);
-				sprite.setPosition(_m_board[nextCase].position);
-				SetCaseIndex(nextCase);
-				SetIsMoving(false);
-			}
-		}
-		else if (GetCase30Travel() && nextCase < 40)
-		{
-			if (posPlayer.x > _m_board[nextCase].position.x)
-			{
-				sprite.setScale({ -1, 1 });
-				sprite.move({ distX / (50 * _numberMove), distY / (50 * _numberMove) });
-			}
-			else
-			{
 				sprite.setPosition(_m_board[nextCase].position);
 				SetCaseIndex(nextCase);
 				SetIsMoving(false);
