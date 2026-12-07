@@ -115,7 +115,7 @@ private:
 
 	//Made by Akira
 	int diceAmount = 1;
-	int turnLeftCursed;
+	int turnLeftCursed = 0;
 	float numberMove = 0;
 	///////////////////
 
