@@ -12,11 +12,11 @@ Board board(sf::Vector2u(SCREEN_WIDTH, SCREEN_HEIGHT));
 GameView gameView;
 EventCellManager eventCellManager;
 
-InventoryManager inventoryManager("Assets/EquippedInventory/BaseUI.png");
 
 
 AnimationManager animPlayer = AnimationManager("Assets/Player/Player.png", board.m_board[0].position, 4, 3, 32, 59, IDLE, 0.2f, true, true);
 Player player(100, 20, animPlayer, "Assets/Background/background_3.png");
+InventoryManager inventoryManager("Assets/EquippedInventory/BaseUI.png");
 
 
 
@@ -41,6 +41,9 @@ void Game::Load()
 	std::cout << "Number of cases: " << RandomEquipment2->GetCaseSize() << std::endl;
 
 	inventoryManager.ShowCases();
+
+
+
 	inventoryManager.SetPosition(sf::Vector2f(SCREEN_WIDTH * 1, SCREEN_HEIGHT * 0));
 
 	/*std::cout << "Type: " << RandomEquipment->GetType() << std::endl;

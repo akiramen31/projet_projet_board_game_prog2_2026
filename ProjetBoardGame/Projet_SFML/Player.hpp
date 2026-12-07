@@ -38,15 +38,18 @@ public:
 	int GetCaseIndex();
 
 	Equipment GetEquipmentFromInventory(int _index);
+	void SendToInventory(Equipment* _equipment);
+
 	float GetVisualDamage();
 	void TakeDamage(int _Damage);
 	void UsePotion();
-	void SendToInventory(Equipment* _equipment);
 	std::vector<Potion> potionInventory;
 	std::vector<Equipment> equipmentInventory;
+	
 	void Draw(sf::RenderWindow& _window);
-	AnimationManager& GetAnimation() { return playerSpriteAnimation; };
 	void Update(float _dt, sf::Vector2f _pos);
+	AnimationManager& GetAnimation() { return playerSpriteAnimation; };
+
 	int maxHP = 100;
 	bool isAlive = true;
 	//////////////////

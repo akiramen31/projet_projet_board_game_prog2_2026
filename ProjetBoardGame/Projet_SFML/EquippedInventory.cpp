@@ -1,12 +1,22 @@
 #include "EquippedInventory.hpp"
 
+
+
+
 //Entirely Made by Kilian
-InventoryManager::InventoryManager(string _texturePath) : texture(_texturePath), sprite(texture)
+InventoryManager::InventoryManager(string _texturePath) : texture(_texturePath), sprite(texture), caseSprite(caseTexture)
 {
 	float width = (float)texture.getSize().x;
 	float height = (float)texture.getSize().y;
 	sprite.setOrigin(sf::Vector2f(width / 2.f, height / 2.f));
 	sprite.setScale(sf::Vector2f(0.50f, 0.50f));
+
+	if (!caseTexture.loadFromFile("Assets/EquippedInventory/ItemContainer.png"))
+	{
+		std::cout << "Impossible de charger ItemContainer.png" << std::endl;
+		return;
+	}
+
 	InitCasePosition();
 }
 
@@ -16,9 +26,9 @@ InventoryManager::~InventoryManager()
 
 void InventoryManager::ShowCases()
 {
-	for (int row = 0; row < 3; row++)
+	for (int row = 0; row < MAX_ROW; row++)
 	{
-		for (int col = 0; col < 6; col++)
+		for (int col = 0; col < MAX_COL; col++)
 		{
 			std::cout << caseArray[row][col].isUsed << " ";
 		}
@@ -34,24 +44,19 @@ void InventoryManager::SetPosition(sf::Vector2f _position)
 
 void InventoryManager::InitCasePosition()
 {
-	float headerHeight = 42.f;
-	float caseWidth = 53.f;
-	float caseHeight = 46.f;
 
 	sf::Vector2f scale = sprite.getScale();
+	caseSprite.setScale(scale);
 	sf::FloatRect bounds = sprite.getGlobalBounds();
 
-	for (int row = 0; row < 3; row++)
+	for (int row = 0; row < MAX_ROW; row++)
 	{
-		for (int col = 0; col < 6; col++)
+		for (int col = 0; col < MAX_COL; col++)
 		{
 			InventoryCase& cell = caseArray[row][col];
 
-			cell.position.x = bounds.position.x + col * caseWidth * scale.x;
-			cell.position.y = bounds.position.y + (headerHeight + row * caseHeight) * scale.y;
-
-			cell.sprite.setPosition(cell.position + sf::Vector2f(1.f * scale.x, 3.5f * scale.y));
-			cell.sprite.setScale(scale);
+			cell.position.x = bounds.position.x + col * CASE_WIDTH * scale.x;
+			cell.position.y = bounds.position.y + (HEADER_HEIGHT + row * CASE_HEIGHT) * scale.y;
 		}
 	}
 }
@@ -70,14 +75,18 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 {
 	_window.draw(sprite);
 
-	for (int row = 0; row < 3; row++)
+	sf::Vector2f scale = sprite.getScale();
+
+	for (int row = 0; row < MAX_ROW; row++)
 	{
-		for (int col = 0; col < 6; col++)
+		for (int col = 0; col < MAX_COL; col++)
 		{
-			if (caseArray[row][col].hasEquipment)
-			{
-				_window.draw(caseArray[row][col].sprite);
-			}
+			InventoryCase& cell = caseArray[row][col];
+			if (!cell.hasEquipment) continue;
+			//-2 for the offset on X
+			caseSprite.setTextureRect(sf::IntRect({ 0, 0 }, { (int)CASE_WIDTH * cell.size - 2, (int)CASE_HEIGHT_WITH_OFFSET }));
+			caseSprite.setPosition(cell.position + sf::Vector2f(scale.x, 3.5f * scale.y));
+			_window.draw(caseSprite);
 		}
 	}
 }
@@ -94,7 +103,7 @@ void InventoryManager::SetThirdRowUnlocked(bool _value)
 
 void InventoryManager::SetEquipmentToCase(Equipment* _equipment, int _Index)
 {
-	if (_Index < 0 || _Index >= 3 * 6)
+	if (_Index < 0 || _Index >= MAX_ROW * MAX_COL)
 	{
 		std::cout << "Index invalide" << std::endl;
 		return;
@@ -106,17 +115,18 @@ void InventoryManager::SetEquipmentToCase(Equipment* _equipment, int _Index)
 		return;
 	}
 
-	int row = _Index / 6;
-	int col = _Index % 6;
+	int row = _Index / MAX_COL;
+	int col = _Index % MAX_COL;
 	int size = _equipment->GetCaseSize();
 
-	if (size < 1 || col + size > 6)
+	if (size < 1 || col + size > MAX_COL)
 	{
 		std::cout << "Pas assez de place sur la ligne" << std::endl;
 		return;
 	}
 
-	for (int c = col; c < col + size; c++)
+	//added && c < 6 to force the safety otherwise visual isn't happy happy
+	for (int c = col; c < col + size && c < MAX_COL; c++)
 	{
 		if (caseArray[row][c].isUsed)
 		{
@@ -127,20 +137,56 @@ void InventoryManager::SetEquipmentToCase(Equipment* _equipment, int _Index)
 
 	InventoryCase& cell = caseArray[row][col];
 
-	if (!cell.texture.loadFromFile("Assets/EquippedInventory/ItemContainer.png"))
-	{
-		std::cout << "Impossible de charger ItemContainer.png" << std::endl;
-		return;
-	}
+	caseSprite.setTexture(caseTexture);
 
-	cell.sprite.setTextureRect(sf::IntRect({ 0, 0 }, { 53 * size - 2, 39 }));
+	caseSprite.setTextureRect(sf::IntRect({ 0, 0 }, { 53 * size - 2, 39 }));
+	cell.size = _equipment->GetCaseSize();
 	cell.equipment = _equipment;
+
 	cell.hasEquipment = true;
 
-	for (int c = col; c < col + size; c++)
+	//added && c < 6 to force the safety otherwise visual isn't happy happy
+	for (int c = col; c < col + size && c < MAX_COL; c++)
 	{
 		caseArray[row][c].isUsed = true;
+		//We stock the mainCaseAdress instead of stocking the equipment in each cases
+		if (!caseArray[row][c].hasEquipment)
+		{
+			caseArray[row][c].mainCaseAddress = &caseArray[row][col];
+
+		}
 	}
 
 	std::cout << "Equipement placer a: " << _Index << std::endl;
+}
+void InventoryManager::UnequipEquipment(int _Index)
+{
+	if (_Index < 0 || _Index >= MAX_ROW * MAX_COL)
+	{
+		return;
+
+	}
+
+	InventoryCase* main = caseArray[_Index / MAX_COL][_Index % MAX_COL].mainCaseAddress;
+	
+	if (main == nullptr)
+	{
+		return;
+	}
+
+	int mainIndex = main->index;
+	int row = mainIndex / MAX_COL;
+	int col = mainIndex % MAX_COL;
+	int size = main->size;
+
+	for (int i = 0; i < size && col + i < MAX_COL; i++)
+	{
+		InventoryCase& cell = caseArray[row][col + i];
+		cell.hasEquipment = false;
+		cell.isUsed = false;
+		cell.equipment = nullptr;
+		cell.mainCaseAddress = nullptr;
+	}
+
+	main->size = 1;
 }
