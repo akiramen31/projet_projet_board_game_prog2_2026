@@ -27,22 +27,34 @@ public:
 	//Made by Kilian
 	Player(int _HP, int _Damage, AnimationManager _animation, string _pathBattleScene);
 	~Player();
+
+	// Basic attributes setters for the player
 	void SetHP(int _value);
 	void SetDamage(int _equipment1, int _equipment2);
 	void SetCaseIndex(int _caseIndex);
 	void SetCoin(int _value) { coins = _value; };
 
+	// Basic attributes getter for the player
 	int GetHP();
 	int GetDamage();
 	int GetCoins();
 	int GetCaseIndex();
 
+	// Function to retrieve a specific equipment from the player's inventory based on the provided index.
 	Equipment GetEquipmentFromInventory(int _index);
+
+	// Function to add equipment to the player's inventory, allowing for future management and usage of equipment items.
 	void SendToInventory(Equipment* _equipment);
 
 	float GetVisualDamage();
+	// function to make the player take damages
 	void TakeDamage(int _Damage);
+
+	// function to make the player consumme a full potion
 	void UsePotion();
+
+
+	// the 2 vectors below are the player's inventory for potions and equipment, allowing for management and usage of these items during gameplay.
 	std::vector<Potion> potionInventory;
 	std::vector<Equipment> equipmentInventory;
 	

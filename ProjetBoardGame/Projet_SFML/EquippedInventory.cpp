@@ -150,7 +150,7 @@ void InventoryManager::SetEquipmentToCase(Equipment* _equipment, int _Index)
 	// Set the equipment to the case and mark the used cases
 	InventoryCase& cell = caseArray[row][col];
 	caseSprite.setTexture(caseTexture);
-	caseSprite.setTextureRect(sf::IntRect({ 0, 0 }, { CASE_WIDTH * size - 2, CASE_HEIGHT_WITH_OFFSET }));
+	caseSprite.setTextureRect(sf::IntRect({ 0, 0 }, { (int)CASE_WIDTH * size - 2, (int)CASE_HEIGHT_WITH_OFFSET }));
 
 	cell.size = size;
 	cell.index = _Index;

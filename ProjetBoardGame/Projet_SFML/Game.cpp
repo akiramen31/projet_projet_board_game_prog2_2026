@@ -39,12 +39,11 @@ void Game::Load()
 
 	inventoryManager.SetEquipmentToCase(&player.equipmentInventory[1], 3);
 	std::cout << "Number of cases: " << RandomEquipment2->GetCaseSize() << std::endl;
+
 	inventoryManager.ShowCases();
 
-
-	inventoryManager.UnequipEquipment(0);
-	inventoryManager.UnequipEquipment(3);
-	inventoryManager.ShowCases();
+	/*inventoryManager.UnequipEquipment(0);
+	inventoryManager.UnequipEquipment(3);*/
 
 
 

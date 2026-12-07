@@ -3,10 +3,12 @@
 //Made by Kilian and the move function is made by Loris with the animation thing
 Player::Player(int _HP, int _Damage, AnimationManager _animation, string _pathBattleScene) : playerSpriteAnimation(_animation)
 {
-
+	// Base stats of the player
 	hp = _HP;
 	maxHP = _HP;
 	damage = _Damage;
+
+	// Adding 2 potions to the player's inventory at the creation of the player, each potion restores 30% of the player's maximum health
 	for (int i = 0; i < 2; i++)
 	{
 		Potion healthPotion;
@@ -40,6 +42,7 @@ void Player::Update(float _dt, sf::Vector2f _pos)
 	//playerSpriteAnimation.GetSprite().setPosition(_pos);
 }
 
+// Baic getters and setters for the player's attributes, including health, damage, coins, and inventory management.
 int Player::GetHP()
 {
 	return hp;
@@ -82,6 +85,8 @@ float Player::GetVisualDamage()
 	return visualDamage;
 }
 
+
+// Function to handle the player taking damage, updating health and alive status accordingly.
 void Player::TakeDamage(int _Damage)
 {
 	hp -= _Damage;
@@ -92,6 +97,7 @@ void Player::TakeDamage(int _Damage)
 	}
 }
 
+// Function to use a potion from the player's inventory, restoring health based on the potion's health ration
 void Player::UsePotion()
 {
 	for (int i = 0; i < potionInventory.size(); i++)
@@ -99,6 +105,7 @@ void Player::UsePotion()
 		if (!potionInventory[i].isEmpty)
 		{
 			SetHP((int)(hp + (maxHP * potionInventory[i].HealthRatio)));
+			// Make sure that the player's health does not exceed the maximum health after using a potion
 			if (hp > maxHP)
 			{
 				hp = maxHP;
@@ -115,6 +122,7 @@ void Player::SetCaseIndex(int _caseIndex)
 }
 
 
+//Test function before having real equipment and inventory system, it will be replaced by a more complex function that takes into account the equipment's stats and effects on the player's damage.
 void Player::SetDamage(int _equipment1, int _equipment2)
 {
 	damage = _equipment1 + _equipment2;
@@ -125,6 +133,7 @@ void Player::SetHP(int _value)
 	hp = _value;
 }
 
+// Function to add equipment to the player's inventory, allowing for future management and usage of equipment items.
 void Player::SendToInventory(Equipment* _equipment)
 {
 	equipmentInventory.push_back(*_equipment);
