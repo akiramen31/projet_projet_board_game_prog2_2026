@@ -79,7 +79,11 @@ void Game::Load()
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
 
-	player.MovePlayer(_dt, 3, gameView.viewPlayer, board.m_board[player.GetCaseIndex()].position, board.m_board[player.GetCaseIndex() + 1].position);
+
+
+	
+	player.MovePlayer(_dt, 3, gameView.viewPlayer, player.GetCaseIndex(), board.m_board);
+
 
 
 

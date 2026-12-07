@@ -13,7 +13,9 @@ Board::Board(sf::Vector2u windowSize)
 
 void Board::InitBoard()
 {
+	
 	m_board.insert({ 0,{ sf::Vector2f(0.f, 0.f), Market } });
+
 	m_board.insert({ 5,{ sf::Vector2f(0.f, 0.f), Buff } });
 	m_board.insert({ 7,{ sf::Vector2f(0.f, 0.f), Buff } });
 	m_board.insert({ 9,{ sf::Vector2f(0.f, 0.f), Debuff } });

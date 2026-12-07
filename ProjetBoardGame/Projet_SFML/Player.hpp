@@ -2,6 +2,9 @@
 #include "Common.h"
 #include "Equipment.hpp"
 //Made by Kilian
+
+
+
 typedef struct Potion
 {
 	float HealthRatio = 0.3f;
@@ -59,6 +62,11 @@ public:
 	std::vector<Equipment> equipmentInventory;
 	
 	void Draw(sf::RenderWindow& _window);
+
+
+	void MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1, std::map<int, Cell>& _m_board);
+
+
 	void Update(float _dt, sf::Vector2f _pos);
 	AnimationManager& GetAnimation() { return playerSpriteAnimation; };
 
@@ -98,6 +106,16 @@ public:
 	void SetCurrentState(PlayerState _state) { state = _state; playerSpriteAnimation.SetCurrentState((int)state); };
 	//////////////////////
 
+	void Case10TravelConfirm(bool _confirm) { case10Travel = _confirm; };
+	void Case20TravelConfirm(bool _confirm) { case20Travel = _confirm; };
+	void Case30TravelConfirm(bool _confirm) { case30Travel = _confirm; };
+
+	bool GetCase10Travel() { return case10Travel; };
+	bool GetCase20Travel() { return case20Travel; };
+	bool GetCase30Travel() { return case30Travel; };
+
+
+
 private:
 	//Made by Kilian
 	int hp = 100;
@@ -133,6 +151,12 @@ private:
 
 	///////////////////
 
+	int turnLeftCursed;
+	int numberMove = 0;
+
+	bool case10Travel = false;
+	bool case20Travel = false;
+	bool case30Travel = false;
 
 };
 
