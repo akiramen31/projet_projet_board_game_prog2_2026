@@ -284,7 +284,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			float tempDistY = _m_board[30].position.y - _m_board[currentCase].position.y;
 			//nextCase = 30;
 
-			if (!isForge)
+			//if (!isForge)
 			{
 
 				if (posPlayer.x < _m_board[30].position.x)
