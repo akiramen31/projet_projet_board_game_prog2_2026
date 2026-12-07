@@ -4,10 +4,12 @@
 
 
 //Entirely Made by Kilian
+
 InventoryManager::InventoryManager(string _texturePath) : texture(_texturePath), sprite(texture), caseSprite(caseTexture)
 {
 	float width = (float)texture.getSize().x;
 	float height = (float)texture.getSize().y;
+
 	sprite.setOrigin(sf::Vector2f(width / 2.f, height / 2.f));
 	sprite.setScale(sf::Vector2f(0.50f, 0.50f));
 
@@ -26,6 +28,7 @@ InventoryManager::~InventoryManager()
 
 void InventoryManager::ShowCases()
 {
+	//Console visualization of the inventory cases
 	for (int row = 0; row < MAX_ROW; row++)
 	{
 		for (int col = 0; col < MAX_COL; col++)
@@ -44,11 +47,12 @@ void InventoryManager::SetPosition(sf::Vector2f _position)
 
 void InventoryManager::InitCasePosition()
 {
-
+	// Initialize the positions of the inventory cases based on the inventory sprite's position and scale
 	sf::Vector2f scale = sprite.getScale();
 	caseSprite.setScale(scale);
 	sf::FloatRect bounds = sprite.getGlobalBounds();
 
+	// Placing the position of the cases based on the inventory sprite's position and scale
 	for (int row = 0; row < MAX_ROW; row++)
 	{
 		for (int col = 0; col < MAX_COL; col++)
@@ -77,6 +81,7 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 
 	sf::Vector2f scale = sprite.getScale();
 
+	// Draw the background of the equipped equipment cases
 	for (int row = 0; row < MAX_ROW; row++)
 	{
 		for (int col = 0; col < MAX_COL; col++)
@@ -86,6 +91,7 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 			{
 				continue;
 			}
+
 			//-2 for the offset on X
 			caseSprite.setTextureRect(sf::IntRect({ 0, 0 }, { (int)CASE_WIDTH * cell.size - 2, (int)CASE_HEIGHT_WITH_OFFSET }));
 			caseSprite.setPosition(cell.position + sf::Vector2f(scale.x, 3.5f * scale.y));
@@ -112,6 +118,7 @@ void InventoryManager::SetEquipmentToCase(Equipment* _equipment, int _Index)
 		return;
 	}
 
+	//Checking if the equipment can be placed in the second or third row and if they fit in the available space
 	if ((!isSecondRowUnlocked && _Index > 5) || (!isThirdRowUnlocked && _Index > 11))
 	{
 		std::cout << "Vous n'avez pas accez a cette ligne" << std::endl;
@@ -122,6 +129,8 @@ void InventoryManager::SetEquipmentToCase(Equipment* _equipment, int _Index)
 	int col = _Index % MAX_COL;
 	int size = _equipment->GetCaseSize();
 
+
+	 // checking if there is enough space in the row for the equipment to be placed
 	if (size < 1 || col + size > MAX_COL)
 	{
 		std::cout << "Pas assez de place sur la ligne" << std::endl;
@@ -138,11 +147,11 @@ void InventoryManager::SetEquipmentToCase(Equipment* _equipment, int _Index)
 		}
 	}
 
+	// Set the equipment to the case and mark the used cases
 	InventoryCase& cell = caseArray[row][col];
-
 	caseSprite.setTexture(caseTexture);
+	caseSprite.setTextureRect(sf::IntRect({ 0, 0 }, { CASE_WIDTH * size - 2, CASE_HEIGHT_WITH_OFFSET }));
 
-	caseSprite.setTextureRect(sf::IntRect({ 0, 0 }, { 53 * size - 2, 39 }));
 	cell.size = size;
 	cell.index = _Index;
 	cell.equipment = _equipment;
@@ -151,6 +160,7 @@ void InventoryManager::SetEquipmentToCase(Equipment* _equipment, int _Index)
 	//added && c < 6 to force the safety otherwise visual isn't happy happy
 	for (int c = col; c < col + size && c < MAX_COL; c++)
 	{
+		// Mark the used cases and set the main case address for the equiment
 		caseArray[row][c].isUsed = true;
 		caseArray[row][c].mainCaseAddress = &cell;
 	}
@@ -162,6 +172,7 @@ void InventoryManager::SetEquipmentToCase(Equipment* _equipment, int _Index)
 
 void InventoryManager::UnequipEquipment(int _Index)
 {
+	// Checking if the Index is in the valid range of the inventory cases
 	if (_Index < 0 || _Index >= MAX_ROW * MAX_COL)
 	{
 		return;
@@ -170,9 +181,12 @@ void InventoryManager::UnequipEquipment(int _Index)
 
 	int row = _Index / MAX_COL;
 	int col = _Index % MAX_COL;
+
 	InventoryCase& selectedCell = caseArray[row][col];
+
 	InventoryCase* main = selectedCell.mainCaseAddress;
 
+	// Checking if the selected case is the main case of the equipment or if it is a case that is a part of the equipment
 	if (main == nullptr)
 	{
 		if (!selectedCell.hasEquipment)
@@ -182,10 +196,15 @@ void InventoryManager::UnequipEquipment(int _Index)
 		main = &selectedCell;
 	}
 
+	
 	int mainIndex = main->index;
+	
 	row = mainIndex / MAX_COL;
+	
 	col = mainIndex % MAX_COL;
 	int size = main->size;
+
+	// Mark the used cases as not used and remove the equipment from the main case
 
 	for (int i = 0; i < size && col + i < MAX_COL; i++)
 	{

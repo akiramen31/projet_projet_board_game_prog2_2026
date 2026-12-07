@@ -32,25 +32,40 @@ public:
 	InventoryCase caseArray[MAX_ROW][MAX_COL];
 
 
-
+	// Setters for the second and third rows of the inventory
 	void SetSecondRowUnlocked(bool _value);
 	void SetThirdRowUnlocked(bool _value);
 
-	void SetEquipmentToCase(Equipment* _equipment, int _Index);
-	void UnequipEquipment(int _Index);
-	void ShowCases();
+
 	void SetPosition(sf::Vector2f _position);
+
+	// Kinda the function to equip an equipment to a case in the inventory, it will check if the case is available and if the equipment can fit in the case
+	void SetEquipmentToCase(Equipment* _equipment, int _Index);
+	
+	void UnequipEquipment(int _Index);
+
+	// visualize the cases in the console for debugging purposes
+	void ShowCases();
+
+	// Initialize the position of the cases based on the inventory sprite's position and scale
 	void InitCasePosition();
 
+	// Getters for the inventory sprite and texture
 	sf::Sprite GetInventorySprite();
 	sf::Texture GetInventoryTexture();
+
 	void Draw(sf::RenderWindow& _window);
 
 private:
+	// Flags to determine if the second and third rows of the inventory are unlocked
 	bool isSecondRowUnlocked = false;
 	bool isThirdRowUnlocked = false;
+
+	// Sprite and texture of the inventory background
 	sf::Texture texture;
 	sf::Sprite sprite;
+
+	// Sprite and texture of the case that has equipment in it, used to draw the background of the equipped equipment cases
 	sf::Texture caseTexture;
 	sf::Sprite caseSprite;
 };
