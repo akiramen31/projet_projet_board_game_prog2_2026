@@ -158,6 +158,15 @@ private:
 	bool case20Travel = false;
 	bool case30Travel = false;
 
+	//Check to know if the player travel the fountain location
+	bool fountainTravel = false;
+
+	//can use these bool to put player in forge or market
+
+	bool isMarket = false;
+	bool isForge = false;
+
+	int stepCount = 0;
 };
 
 

@@ -83,6 +83,7 @@ void Game::Draw(sf::RenderWindow& _window)
 
 	player.Draw(_window);
 
+
 	switch (gameView.inGameState)
 	{
 	case InBoard:

@@ -141,7 +141,7 @@ void Player::SendToInventory(Equipment* _equipment)
 
 void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1, std::map<int, Cell>& _m_board)
 {
-
+	numberMove = _numberMove;
 	int currentCase = GetCaseIndex();
 	int nextCase = currentCase + _numberMove;
 
@@ -158,6 +158,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 		SetMoveTimer(0.0f);
 	}
 
+	cout << stepCount << endl;
 
 	if (GetIsMoving())
 	{
@@ -181,11 +182,13 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 
 			if (posPlayer.x > _m_board[nextCase].position.x)
 			{
-				sprite.move({ distX / (PLAYER_SPEED * _numberMove), distY / (PLAYER_SPEED * _numberMove) });
+				sprite.move({ distX / (PLAYER_SPEED * numberMove), distY / (PLAYER_SPEED * numberMove) });
+		
 				//SetCurrentState(WALK);
 			}
 			else
 			{
+				stepCount += _numberMove;
 				sprite.setPosition(_m_board[nextCase].position);
 				SetCaseIndex(nextCase);
 				SetIsMoving(false);
@@ -195,36 +198,48 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 		}
 		else if (currentCase < 10 && nextCase > 10)
 		{
-			nextCase = 10;
 			float tempDistX = _m_board[10].position.x - _m_board[_case1].position.x;
 			float tempDistY = _m_board[10].position.y - _m_board[_case1].position.y;
-			if (posPlayer.x > _m_board[10].position.x && !GetCase10Travel())
+
+
+			if (posPlayer.x > _m_board[10].position.x && !fountainTravel)
 			{
 				//SetCurrentState(WALK);
 				sprite.move({ tempDistX / (PLAYER_SPEED * (10 - currentCase)), tempDistY / (PLAYER_SPEED * (10 - currentCase)) });
-			}
-			else if (posPlayer.x <= _m_board[nextCase].position.x && !GetCase10Travel())
-			{
-				cout << "pamplemouse" << endl;
-				//SetCurrentState(WALK);
-				Case10TravelConfirm(true);
-				tempDistX = _m_board[nextCase].position.x - _m_board[10].position.x;
-				tempDistY = _m_board[nextCase].position.y - _m_board[10].position.y;
-				sprite.move({ tempDistX / (PLAYER_SPEED * (nextCase - currentCase)), tempDistY / (PLAYER_SPEED * (nextCase - currentCase)) });
-				sprite.setScale({ 1, 1 });
+				
 			}
 			else
 			{
-				//SetCurrentState(IDLE);
-				SetCaseIndex(nextCase);
-				sprite.setPosition(_m_board[nextCase].position);
-				SetIsMoving(false);
+				fountainTravel = true;
 			}
 
+
+			if (fountainTravel)
+			{
+				if (posPlayer.x <= _m_board[nextCase].position.x)
+				{
+
+					tempDistX = _m_board[nextCase].position.x - _m_board[10].position.x;
+					tempDistY = _m_board[nextCase].position.y - _m_board[10].position.y;
+					sprite.move({ tempDistX / (PLAYER_SPEED * (nextCase - 10)), tempDistY / (PLAYER_SPEED * (nextCase - 10)) });
+					sprite.setScale({ 1, 1 });
+
+				}
+				else
+				{
+					Case10TravelConfirm(true);
+					stepCount += (nextCase - currentCase);
+					//SetCurrentState(IDLE);
+					SetCaseIndex(nextCase);
+					sprite.setPosition(_m_board[nextCase].position);
+					SetIsMoving(false);
+				}
+			}
 
 		}
 		else if (GetCase10Travel() && !GetCase20Travel() && nextCase > 20)
 		{
+
 			float tempDistX = _m_board[20].position.x - _m_board[currentCase].position.x;
 			float tempDistY = _m_board[20].position.y - _m_board[currentCase].position.y;
 
@@ -236,34 +251,29 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			}
 			else if (posPlayer.x >= _m_board[20].position.x && GetCaseIndex() != 20)
 			{
-				SetCaseIndex(20);
-
-				tempDistX = _m_board[nextCase].position.x - _m_board[20].position.x;
-				tempDistY = _m_board[nextCase].position.y - _m_board[20].position.y;
-
-				sprite.move({ tempDistX / (PLAYER_SPEED * (nextCase - 20)), tempDistY / (PLAYER_SPEED * (nextCase - 20)) });
-				SetCaseIndex(20);
-			}
-			else
-			{
-
+				stepCount += (20 - currentCase);
 				Case20TravelConfirm(true);
 				SetIsMoving(false);
+				SetCaseIndex(20);
+				numberMove = (nextCase - 20);
 			}
+		
 
 		}
 		else if (GetCase20Travel() && !GetCase30Travel() && nextCase < 30 || (GetCase10Travel() && !GetCase20Travel() && nextCase < 20))
 		{
+
+
 			if (posPlayer.x < _m_board[nextCase].position.x)
 			{
-				sprite.move({ distX / (PLAYER_SPEED * _numberMove), distY / (PLAYER_SPEED * _numberMove) });
+				sprite.move({ distX / (PLAYER_SPEED * numberMove), distY / (PLAYER_SPEED * numberMove) });
 			}
 			else
 			{
+				stepCount += _numberMove;
 				sprite.setPosition(_m_board[nextCase].position);
 				SetCaseIndex(nextCase);
 				SetIsMoving(false);
-				cout << "deuxieme test" << endl;
 
 			}
 
@@ -272,19 +282,29 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 		{
 			float tempDistX = _m_board[30].position.x - _m_board[currentCase].position.x;
 			float tempDistY = _m_board[30].position.y - _m_board[currentCase].position.y;
-			nextCase = 30;
+			//nextCase = 30;
 
-			if (posPlayer.x < _m_board[nextCase].position.x)
+			if (!isForge)
 			{
-				sprite.move({ tempDistX / (PLAYER_SPEED * (nextCase - currentCase)), tempDistY / (PLAYER_SPEED * (nextCase - currentCase)) });
+
+				if (posPlayer.x < _m_board[30].position.x)
+				{
+					sprite.move({ tempDistX / (PLAYER_SPEED * (30 - currentCase)), tempDistY / (PLAYER_SPEED * (30 - currentCase)) });
+				}
+				else if (posPlayer.x >= _m_board[30].position.x)
+				{
+					stepCount += (30 - currentCase);
+
+					numberMove = nextCase - 30;
+					Case30TravelConfirm(true);
+					sprite.setPosition(_m_board[30].position);
+					SetCaseIndex(30);
+					SetIsMoving(false);
+					isForge = true;
+				}
 			}
-			else if (posPlayer.x >= _m_board[30].position.x)
-			{
-				Case30TravelConfirm(true);
-				sprite.setPosition(_m_board[nextCase].position);
-				SetCaseIndex(nextCase);
-				SetIsMoving(false);
-			}
+			
+
 		}
 		else if (GetCase30Travel() && nextCase > 40)
 		{
@@ -299,6 +319,8 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			}
 			else //if (posPlayer.x >= _m_board[nextCase].position.x)
 			{
+				stepCount += 40 - currentCase;
+
 				sprite.setPosition(_m_board[nextCase].position);
 				SetIsMoving(false);
 				SetCaseIndex(nextCase);
@@ -306,6 +328,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 				Case10TravelConfirm(false);
 				Case20TravelConfirm(false);
 				Case30TravelConfirm(false);
+				fountainTravel = false;
 			}
 
 		}
