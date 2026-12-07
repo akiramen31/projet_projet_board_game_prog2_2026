@@ -19,7 +19,7 @@ Player::Player(int _HP, int _Damage, AnimationManager _animation, string _pathBa
 	playerSpriteAnimation.UpdateAnimation(0.00001f);
 	sf::Vector2f playerSize = playerSpriteAnimation.GetSprite().getGlobalBounds().size;
 	cout << playerSize.x << endl;
-	playerSpriteAnimation.GetSprite().setOrigin({ playerSize.x / 2 , playerSize.y});
+	playerSpriteAnimation.GetSprite().setOrigin({ playerSize.x / 2 , playerSize.y });
 
 
 
@@ -131,69 +131,262 @@ void Player::SendToInventory(Equipment* _equipment)
 	equipmentInventory.push_back(*_equipment);
 }
 
-void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, sf::Vector2f _case1, sf::Vector2f _case2)
+void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1, std::map<int, Cell>& _m_board)
 {
-	
 
-
+	_view.setCenter(playerSpriteAnimation.GetSprite().getPosition());
 	int currentCase = GetCaseIndex();
-	int nextCase = GetCaseIndex() + 1;
+	int nextCase = currentCase + _numberMove;
 
-	MoveTimerIncremente(_dt);
-
-	float distX = _case2.x - _case1.x;
-	float distY = _case2.y - _case1.y;
-
-	float dist = sqrt(distX * distX - distY * distY);
-
-	float angle = atan2f(distY, distX);
+	moveTimer += _dt;
 
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Z))
 	{
 		if (GetMoveTimer() > 0.5f)
 		{
 			SetIsMoving(true);
+			SetCurrentState(WALK);
 		}
 
 		SetMoveTimer(0.0f);
 	}
 
+
 	if (GetIsMoving())
 	{
-		SetCurrentState(WALK);
+		float distX = _m_board[nextCase].position.x - _m_board[currentCase].position.x;
+		float distY = _m_board[nextCase].position.y - _m_board[currentCase].position.y;
 
-		GetAnimation().GetSprite().move({ (distX / 50), (distY / 50) });
+		float dist = sqrtf(distX * distX - distY * distY);
 
-		if (GetAnimation().GetSprite().getPosition().x < _case2.x)
+		sf::Sprite& sprite = playerSpriteAnimation.GetSprite();
+
+		sf::Vector2f posPlayer = sprite.getPosition();
+
+		if (currentCase < 10 && nextCase < 10)
 		{
-			SetCaseIndex(nextCase);
-			GetAnimation().GetSprite().setPosition(_case2);
-			SetCurrentState(IDLE);
-
-			if (numberMove == 0)
+			if (posPlayer.x > _m_board[nextCase].position.x)
 			{
-				SetIsMoving(false);
+				sprite.move({ distX / (50 * _numberMove), distY / (50 * _numberMove) });
+				//SetCurrentState(WALK);
 			}
 			else
 			{
-				numberMove--;
+				sprite.setPosition(_m_board[nextCase].position);
+				SetCaseIndex(nextCase);
+				SetIsMoving(false);
+				//SetCurrentState(IDLE);
 			}
 
 		}
-		else
+		else if (currentCase < 10 && nextCase > 10)
 		{
-			_view.setCenter(_case2);
+			nextCase = 10;
+			float tempDistX = _m_board[10].position.x - _m_board[_case1].position.x;
+			float tempDistY = _m_board[10].position.y - _m_board[_case1].position.y;
+			if (posPlayer.x > _m_board[10].position.x && !GetCase10Travel())
+			{
+				//SetCurrentState(WALK);
+				sprite.move({ tempDistX / (50 * (10 - currentCase)), tempDistY / (50 * (10 - currentCase)) });
+			}
+			else if (posPlayer.x <= _m_board[nextCase].position.x)
+			{
+				//SetCurrentState(WALK);
+				Case10TravelConfirm(true);
+				tempDistX = _m_board[nextCase].position.x - _m_board[10].position.x;
+				tempDistY = _m_board[nextCase].position.y - _m_board[10].position.y;
+				sprite.move({ tempDistX / (50 * (nextCase - 10)), tempDistY / (50 * (nextCase - 10)) });
+				sprite.setScale({ 1, 1 });
+			}
+			else
+			{
+				//SetCurrentState(IDLE);
+				SetCaseIndex(nextCase);
+				sprite.setPosition(_m_board[nextCase].position);
+				SetIsMoving(false);
+			}
+
+
+		}
+		else if (GetCase10Travel() && !GetCase20Travel() && nextCase < 20)
+		{
+			if (posPlayer.x < _m_board[nextCase].position.x)
+			{
+				sprite.move({ distX / (50 * _numberMove), distY / (50 * _numberMove) });
+				//SetCurrentState(WALK);
+			}
+			else
+			{
+				sprite.setPosition(_m_board[nextCase].position);
+				SetCaseIndex(nextCase);
+				SetIsMoving(false);
+				//SetCurrentState(IDLE);
+			}
+		}
+		else if (GetCase10Travel() && !GetCase20Travel() && nextCase > 20)
+		{
+			float tempDistX = _m_board[20].position.x - _m_board[currentCase].position.x;
+			float tempDistY = _m_board[20].position.y - _m_board[currentCase].position.y;
+
+			if (posPlayer.x < _m_board[20].position.x)
+			{
+				//SetCurrentState(WALK);
+				sprite.move({ tempDistX / (50 * (20 - currentCase)), tempDistY / (50 * (20 - currentCase)) });
+
+			}
+			else if (posPlayer.x >= _m_board[20].position.x && GetCaseIndex() != 20)
+			{
+				SetCaseIndex(20);
+
+				tempDistX = _m_board[nextCase].position.x - _m_board[20].position.x;
+				tempDistY = _m_board[nextCase].position.y - _m_board[20].position.y;
+
+				sprite.move({ tempDistX / (50 * (nextCase - 20)), tempDistY / (50 * (nextCase - 20)) });
+				SetCaseIndex(20);
+			}
+			else
+			{
+
+				Case20TravelConfirm(true);
+				SetIsMoving(false);
+			}
+
+		}
+		else if (GetCase20Travel() && !GetCase30Travel() && nextCase < 30)
+		{
+			if (posPlayer.x < _m_board[nextCase].position.x)
+			{
+				sprite.move({ distX / (50 * _numberMove), distY / (50 * _numberMove) });
+			}
+			else
+			{
+				sprite.setPosition(_m_board[nextCase].position);
+				SetCaseIndex(nextCase);
+				SetIsMoving(false);
+				cout << "deuxieme test" << endl;
+
+			}
+
+		}
+		else if (!GetCase30Travel() && nextCase > 30)
+		{
+			float tempDistX = _m_board[30].position.x - _m_board[currentCase].position.x;
+			float tempDistY = _m_board[30].position.y - _m_board[currentCase].position.y;
+			nextCase = 30;
+
+			if (posPlayer.x < _m_board[nextCase].position.x)
+			{
+				sprite.move({ tempDistX / (50 * (nextCase - currentCase)), tempDistY / (50 * (nextCase - currentCase)) });
+			}
+			else if (posPlayer.x >= _m_board[30].position.x)
+			{
+				Case30TravelConfirm(true);
+				sprite.setPosition(_m_board[nextCase].position);
+				SetCaseIndex(nextCase);
+				SetIsMoving(false);
+			}
+		}
+		else if (GetCase30Travel() && nextCase < 40)
+		{
+			if (posPlayer.x > _m_board[nextCase].position.x)
+			{
+				sprite.setScale({ -1, 1 });
+				sprite.move({ distX / (50 * _numberMove), distY / (50 * _numberMove) });
+			}
+			else
+			{
+				sprite.setPosition(_m_board[nextCase].position);
+				SetCaseIndex(nextCase);
+				SetIsMoving(false);
+			}
+		}
+		else if (GetCase30Travel() && nextCase > 40)
+		{
+			nextCase = 0;
+
+			float tempDistX = _m_board[nextCase].position.x - _m_board[currentCase].position.x;
+			float tempDistY = _m_board[nextCase].position.y - _m_board[currentCase].position.y;
+
+			if (posPlayer.x > _m_board[nextCase].position.x)
+			{
+				sprite.move({ tempDistX / (50 * (40 - currentCase)), tempDistY / (50 * (40 - currentCase)) });
+			}
+			else //if (posPlayer.x >= _m_board[nextCase].position.x)
+			{
+				sprite.setPosition(_m_board[nextCase].position);
+				SetIsMoving(false);
+				SetCaseIndex(nextCase);
+
+				Case10TravelConfirm(false);
+				Case20TravelConfirm(false);
+				Case30TravelConfirm(false);
+			}
+
 		}
 
-	}
 
-	if (numberMove == 0 && !GetIsMoving())
+	}
+	else
 	{
-		numberMove = _numberMove;
+		SetCurrentState(IDLE);
 	}
 
+	Update(_dt, playerSpriteAnimation.GetSprite().getPosition());
 
-	cout << numberMove << endl;
+	//int currentCase = GetCaseIndex();
+	//int nextCase = GetCaseIndex() + 1;
 
-	Update(_dt, _case2);
+	//MoveTimerIncremente(_dt);
+
+	////float distX = _case2.x - _case1.x;
+	////float distY = _case2.y - _case1.y;
+
+	//float dist = sqrt(distX * distX - distY * distY);
+
+	//float angle = atan2f(distY, distX);
+
+
+
+	//if (GetIsMoving())
+	//{
+	//	SetCurrentState(WALK);
+
+	//	if()
+
+
+
+	//	/*GetAnimation().GetSprite().move({ (distX / 50), (distY / 50) });
+
+	//	if (GetAnimation().GetSprite().getPosition().x < _case2.x)
+	//	{
+	//		SetCaseIndex(nextCase);
+	//		GetAnimation().GetSprite().setPosition(_case2);
+	//		SetCurrentState(IDLE);
+
+	//		if (numberMove == 0)
+	//		{
+	//			SetIsMoving(false);
+	//		}
+	//		else
+	//		{
+	//			numberMove--;
+	//		}
+
+	//	}
+	//	else
+	//	{
+	//		_view.setCenter(_case2);
+	//	}*/
+
+	//}
+
+	//if (numberMove == 0 && !GetIsMoving())
+	//{
+	//	numberMove = _numberMove;
+	//}
+
+
+	//cout << numberMove << endl;
+
+	//Update(_dt, _case2);
 }

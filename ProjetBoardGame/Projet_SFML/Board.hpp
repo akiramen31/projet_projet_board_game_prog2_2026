@@ -18,6 +18,7 @@ struct Cell
 {
 	sf::Vector2f position;
 	CellType type;
+	
 };
 
 class Board
