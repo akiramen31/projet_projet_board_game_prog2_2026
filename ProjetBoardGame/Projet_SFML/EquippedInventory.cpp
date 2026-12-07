@@ -82,7 +82,10 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 		for (int col = 0; col < MAX_COL; col++)
 		{
 			InventoryCase& cell = caseArray[row][col];
-			if (!cell.hasEquipment) continue;
+			if (!cell.hasEquipment)
+			{
+				continue;
+			}
 			//-2 for the offset on X
 			caseSprite.setTextureRect(sf::IntRect({ 0, 0 }, { (int)CASE_WIDTH * cell.size - 2, (int)CASE_HEIGHT_WITH_OFFSET }));
 			caseSprite.setPosition(cell.position + sf::Vector2f(scale.x, 3.5f * scale.y));
@@ -140,25 +143,23 @@ void InventoryManager::SetEquipmentToCase(Equipment* _equipment, int _Index)
 	caseSprite.setTexture(caseTexture);
 
 	caseSprite.setTextureRect(sf::IntRect({ 0, 0 }, { 53 * size - 2, 39 }));
-	cell.size = _equipment->GetCaseSize();
+	cell.size = size;
+	cell.index = _Index;
 	cell.equipment = _equipment;
-
 	cell.hasEquipment = true;
 
 	//added && c < 6 to force the safety otherwise visual isn't happy happy
 	for (int c = col; c < col + size && c < MAX_COL; c++)
 	{
 		caseArray[row][c].isUsed = true;
-		//We stock the mainCaseAdress instead of stocking the equipment in each cases
-		if (!caseArray[row][c].hasEquipment)
-		{
-			caseArray[row][c].mainCaseAddress = &caseArray[row][col];
-
-		}
+		caseArray[row][c].mainCaseAddress = &cell;
 	}
 
 	std::cout << "Equipement placer a: " << _Index << std::endl;
 }
+
+
+
 void InventoryManager::UnequipEquipment(int _Index)
 {
 	if (_Index < 0 || _Index >= MAX_ROW * MAX_COL)
@@ -167,16 +168,23 @@ void InventoryManager::UnequipEquipment(int _Index)
 
 	}
 
-	InventoryCase* main = caseArray[_Index / MAX_COL][_Index % MAX_COL].mainCaseAddress;
-	
+	int row = _Index / MAX_COL;
+	int col = _Index % MAX_COL;
+	InventoryCase& selectedCell = caseArray[row][col];
+	InventoryCase* main = selectedCell.mainCaseAddress;
+
 	if (main == nullptr)
 	{
-		return;
+		if (!selectedCell.hasEquipment)
+		{
+			return;
+		}
+		main = &selectedCell;
 	}
 
 	int mainIndex = main->index;
-	int row = mainIndex / MAX_COL;
-	int col = mainIndex % MAX_COL;
+	row = mainIndex / MAX_COL;
+	col = mainIndex % MAX_COL;
 	int size = main->size;
 
 	for (int i = 0; i < size && col + i < MAX_COL; i++)
