@@ -116,6 +116,8 @@ public:
 	bool GetCase20Travel() { return case20Travel; };
 	bool GetCase30Travel() { return case30Travel; };
 
+	int GetSemiTurnCount() { return semiTurnCount; };
+	void IncrementeSemiTurnCount() { semiTurnCount++; };
 
 
 private:
@@ -167,6 +169,10 @@ private:
 	bool isForge = false;
 
 	int stepCount = 0;
+
+	int semiTurnCount = 0;
+
+
 };
 
 

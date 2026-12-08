@@ -364,8 +364,8 @@ void EventCellManager::MarketCase(Player& _player)
 {
 	if (!travelMarket)
 	{
-
-
+		_player.IncrementeSemiTurnCount();
+		travelMarket = true;
 	}
 }
 
