@@ -44,10 +44,9 @@ void Player::Draw(sf::RenderWindow& _window)
 	_window.draw(playerSpriteAnimation.GetSprite());
 }
 
-void Player::Update(float _dt, sf::Vector2f _pos)
+void Player::Update(float _dt)
 {
 	playerSpriteAnimation.UpdateAnimation(_dt);
-	//playerSpriteAnimation.GetSprite().setPosition(_pos);
 }
 
 // Baic getters and setters for the player's attributes, including health, damage, coins, and inventory management.
@@ -167,7 +166,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 		SetMoveTimer(0.0f);
 	}
 
-	cout << stepCount << endl;
+	//cout << stepCount << endl;
 
 	if (GetIsMoving())
 	{
@@ -355,10 +354,6 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 	{
 		SetCurrentState(IDLE);
 	}
-
-
-	Update(_dt, playerSpriteAnimation.GetSprite().getPosition());
-
 	_view.setCenter(playerSpriteAnimation.GetSprite().getPosition());
 
 

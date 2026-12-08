@@ -114,6 +114,9 @@
     <ClCompile Include="LootableEquipment.cpp">
       <Filter>Fichiers sources\Entities\Equipment\LootableEquipment</Filter>
     </ClCompile>
+    <ClCompile Include="CombatScene.cpp">
+      <Filter>Fichiers sources\GameState\Game</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Common.h">
@@ -168,6 +171,9 @@
     </ClInclude>
     <ClInclude Include="Fountain.hpp">
       <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="CombatScene.hpp">
+      <Filter>Fichiers sources\GameState\Game</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

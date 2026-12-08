@@ -80,7 +80,7 @@ public:
 	void MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1, std::map<int, Cell>& _m_board);
 
 
-	void Update(float _dt, sf::Vector2f _pos);
+	void Update(float _dt);
 	AnimationManager& GetAnimation() { return playerSpriteAnimation; };
 
 	int numberMove = 0;
