@@ -15,6 +15,11 @@ AnimationManager animPlayer = AnimationManager("Assets/Player/Player.png", board
 Player player(100, 20, animPlayer, "Assets/Background/background_3.png");
 InventoryManager inventoryManager("Assets/EquippedInventory/BaseUI.png");
 
+
+AnimationManager animDice = AnimationManager("Assets/Dice.png", {0, 0}, 6, 1, 20, 20, 0, 0.2f, true, true);
+Dice dice(animDice);
+
+
 void Game::Load()
 {
 	//====TEST AREA====
@@ -64,7 +69,20 @@ void Game::Load()
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
 
-	player.MovePlayer(_dt, 4, gameView.viewPlayer, player.GetCaseIndex(), board.m_board);
+	dice.GetAnimation().UpdateAnimation(_dt);
+	dice.GetAnimation().GetSprite().setPosition({player.GetAnimation().GetSprite().getPosition().x, player.GetAnimation().GetSprite().getPosition().y - 50.f });
+	cout << dice.GetAnimation().GetSprite().getPosition().y << endl;
+	cout << player.GetAnimation().GetSprite().getPosition().y << endl;
+
+	if (KEY(KEY_CHOICE::Z))
+	{
+		dice.GenerateRandomValue(1, 6, dice.GetLastValue());
+	}
+
+
+	cout << dice.GetDiceValue();
+	player.MovePlayer(_dt, dice.GetDiceValue(), gameView.viewPlayer, player.GetCaseIndex(), board.m_board);
+
 
 	sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
 	sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
@@ -82,7 +100,7 @@ void Game::Draw(sf::RenderWindow& _window)
 	board.draw(_window);
 
 	player.Draw(_window);
-
+	dice.Draw(_window);
 
 	switch (gameView.inGameState)
 	{

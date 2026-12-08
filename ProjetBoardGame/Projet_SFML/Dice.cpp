@@ -40,8 +40,8 @@ void Dice::GenerateRandomValue(int _minimum, int _maximum, int _forbiddenValue)
 
 }
 
-void Dice::Draw(sf::RenderWindow* _window)
+void Dice::Draw(sf::RenderWindow& _window)
 {
-	_window->draw(DiceSpriteAnimation.GetSprite());
+	_window.draw(DiceSpriteAnimation.GetSprite());
 
 }

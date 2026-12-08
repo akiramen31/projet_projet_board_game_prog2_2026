@@ -16,13 +16,13 @@ public:
 
 	int GetValue() { return value; };
 	int GetLastValue() { return lastValue; };
-	void Draw(sf::RenderWindow* _window);
+	void Draw(sf::RenderWindow& _window);
 	AnimationManager& GetAnimation() { return DiceSpriteAnimation; };
 
 
 private:
 	int value;
-	int lastValue;
+	int lastValue = 0;
 	int DeactivatedValue;
 	int DeactivatedValueTurnLeft;
 	AnimationManager DiceSpriteAnimation;
