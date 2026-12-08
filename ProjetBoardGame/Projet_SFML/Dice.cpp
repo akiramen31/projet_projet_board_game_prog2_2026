@@ -40,8 +40,37 @@ void Dice::GenerateRandomValue(int _minimum, int _maximum, int _forbiddenValue)
 
 }
 
+void Dice::Update(float _dt)
+{
+	DiceSpriteAnimation.UpdateAnimation(_dt);
+}
+
+
+
+
 void Dice::Draw(sf::RenderWindow& _window)
 {
 	_window.draw(DiceSpriteAnimation.GetSprite());
+
+}
+
+
+int Dice::GetDiceValue(int _currentFrame)
+{
+	switch (_currentFrame)
+	{
+	case 0:
+		return 3;
+	case 1:
+		return 4;
+	case 2:
+		return 2;
+	case 3:
+		return 1;
+	case 4:
+		return 5;
+	case 5:
+		return 6;
+	}
 
 }

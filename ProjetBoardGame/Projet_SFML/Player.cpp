@@ -140,7 +140,7 @@ void Player::SendToInventory(Equipment* _equipment)
 }
 
 //Made by Loris
-void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1, std::map<int, Cell>& _m_board)
+void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1, std::map<int, Cell>& _m_board, bool _diceThrow)
 {
 	numberMove = _numberMove;
 	int currentCase = GetCaseIndex();
@@ -148,8 +148,9 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 
 	moveTimer += _dt;
 
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Z))
+	if(_diceThrow)
 	{
+
 		if (GetMoveTimer() > 0.5f)
 		{
 			SetIsMoving(true);

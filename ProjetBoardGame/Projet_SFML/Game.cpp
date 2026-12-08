@@ -16,7 +16,7 @@ Player player(100, 20, animPlayer, "Assets/Background/background_3.png");
 InventoryManager inventoryManager("Assets/EquippedInventory/BaseUI.png");
 
 
-AnimationManager animDice = AnimationManager("Assets/Dice.png", {0, 0}, 6, 1, 20, 20, 0, 0.2f, true, true);
+AnimationManager animDice = AnimationManager("Assets/Dice.png", board.m_board[0].position, 6, 1, 19, 20, 0, 0.05f, true, true);
 Dice dice(animDice);
 
 
@@ -64,7 +64,9 @@ void Game::Load()
 	player.GetAnimation().GetSprite().setScale({ -1, 1 });
 
 	dice.GetAnimation().UpdateAnimation(0.000001f);
-	dice.GetAnimation().GetSprite().setOrigin({dice.GetAnimation().GetSprite().getGlobalBounds().size.x, dice.GetAnimation().GetSprite().getGlobalBounds().size.y });
+	dice.GetAnimation().GetSprite().setOrigin({dice.GetAnimation().GetSprite().getGlobalBounds().size.x / 2, dice.GetAnimation().GetSprite().getGlobalBounds().size.y / 2});
+
+
 
 	board.NewBoardRound();
 }
@@ -72,20 +74,43 @@ void Game::Load()
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
 
-	dice.GetAnimation().GetSprite().setPosition({player.GetAnimation().GetSprite().getPosition().x, player.GetAnimation().GetSprite().getPosition().y - 300.f });
-	dice.GetAnimation().UpdateAnimation(_dt);
+
+	sf::Vector2f posPlayer = player.GetAnimation().GetSprite().getPosition();
+	dice.GetAnimation().GetSprite().setPosition({posPlayer.x, posPlayer.y - 70.f });
+
 
 	cout << dice.GetAnimation().GetSprite().getPosition().y << endl;
-	cout << player.GetAnimation().GetSprite().getPosition().y << endl;
+	cout << posPlayer.y << endl;
 
-	if (KEY(KEY_CHOICE::Z))
+	if (KEY(KEY_CHOICE::Space))
 	{
-		dice.GenerateRandomValue(1, 6, dice.GetLastValue());
+		if (!dice.GetPlayAnimationState())
+		{
+			dice.SetPlayAnimationDice(true);
+		}
+
+
 	}
+
+	if (dice.GetPlayAnimationState())
+	{
+		dice.IncrementeTimerDice(_dt);
+		dice.Update(_dt);
+
+		if (dice.GetTimerDice() > 1.f)
+		{
+			dice.IncrementeTimerDice(-dice.GetTimerDice());
+			dice.SetPlayAnimationDice(false);
+
+		}
+
+	}
+
+	player.MovePlayer(_dt, dice.GetDiceValue(dice.GetAnimation().GetCurrentFrame()), gameView.viewPlayer, player.GetCaseIndex(), board.m_board, (!dice.GetPlayAnimationState() && dice.GetTimerDice() < 1.f));
+
 
 
 	cout << dice.GetDiceValue();
-	player.MovePlayer(_dt, dice.GetDiceValue(), gameView.viewPlayer, player.GetCaseIndex(), board.m_board);
 
 
 	sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
