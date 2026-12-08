@@ -5,19 +5,29 @@
 
 //Entirely Made by Kilian
 
-InventoryManager::InventoryManager(string _texturePath) : texture(_texturePath), sprite(texture), caseSprite(caseTexture)
+InventoryManager::InventoryManager(string _texturePath) : textureEquiped(_texturePath), spriteEquiped(textureEquiped), spriteCell(textureCell), spriteInventory(textureInventory)
 {
-	float width = (float)texture.getSize().x;
-	float height = (float)texture.getSize().y;
+	float height = (float)textureEquiped.getSize().y;
 
-	sprite.setOrigin(sf::Vector2f(width / 2.f, height / 2.f));
+	spriteEquiped.setOrigin(sf::Vector2f(0, height));
 	//sprite.setScale(sf::Vector2f(0.50f, 0.50f));
 
-	if (!caseTexture.loadFromFile("Assets/EquippedInventory/ItemContainer2.png"))
+	if (!textureCell.loadFromFile("Assets/EquippedInventory/ItemContainer2.png", true))
 	{
 		std::cout << "Impossible de charger ItemContainer.png" << std::endl;
 		return;
 	}
+
+
+	if (!textureInventory.loadFromFile("Assets/EquippedInventory/Baseinventory.png", true))
+	{
+		std::cout << "Impossible de charger Baseinventory.png" << std::endl;
+		return;
+	}
+
+	spriteInventory.setTexture(textureInventory, true);
+
+	spriteInventory.setOrigin(sf::Vector2f(textureInventory.getSize().x, 0));
 
 	InitCasePosition();
 }
@@ -41,16 +51,18 @@ void InventoryManager::ShowCases()
 
 void InventoryManager::SetPosition(sf::Vector2f _position)
 {
-	sprite.setPosition(_position + sf::Vector2f(-300, 150));
+	spriteEquiped.setPosition(_position + sf::Vector2f(-240, 135));
+	spriteInventory.setPosition(_position + sf::Vector2f(240, -135));
+	//spriteInventory.setPosition( sf::Vector2f(SCREEN_WIDTH/2, SCREEN_HEIGHT/2));
 	InitCasePosition();
 }
 
 void InventoryManager::InitCasePosition()
 {
 	// Initialize the positions of the inventory cases based on the inventory sprite's position and scale
-	sf::Vector2f scale = sprite.getScale();
-	caseSprite.setScale(scale);
-	sf::FloatRect bounds = sprite.getGlobalBounds();
+	sf::Vector2f scale = spriteEquiped.getScale();
+	spriteCell.setScale(scale);
+	sf::FloatRect bounds = spriteEquiped.getGlobalBounds();
 
 	// Placing the position of the cases based on the inventory sprite's position and scale
 	for (int row = 0; row < MAX_ROW; row++)
@@ -59,27 +71,28 @@ void InventoryManager::InitCasePosition()
 		{
 			InventoryCase& cell = caseArray[row][col];
 
-			cell.position.x = bounds.position.x + col * CASE_WIDTH * scale.x;
-			cell.position.y = bounds.position.y + (HEADER_HEIGHT + row * CASE_HEIGHT) * scale.y;
+			cell.position.x = bounds.position.x + col * CELL_WIDTH * scale.x;
+			cell.position.y = bounds.position.y + (HEADER_HEIGHT + row * CELL_HEIGHT) * scale.y;
 		}
 	}
 }
 
 sf::Sprite InventoryManager::GetInventorySprite()
 {
-	return sprite;
+	return spriteEquiped;
 }
 
 sf::Texture InventoryManager::GetInventoryTexture()
 {
-	return texture;
+	return textureEquiped;
 }
 
 void InventoryManager::Draw(sf::RenderWindow& _window)
 {
-	_window.draw(sprite);
+	_window.draw(spriteEquiped);
+	_window.draw(spriteInventory);
 
-	sf::Vector2f scale = sprite.getScale();
+	sf::Vector2f scale = spriteEquiped.getScale();
 
 	// Draw the background of the equipped equipment cases
 	for (int row = 0; row < MAX_ROW; row++)
@@ -93,18 +106,18 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 			}
 
 			//-2 for the offset on X
-			caseSprite.setTextureRect(sf::IntRect({ 0, 0 }, { (int)CASE_WIDTH * cell.size - 2, (int)CASE_HEIGHT_WITH_OFFSET }));
-			caseSprite.setPosition(cell.position + sf::Vector2f(scale.x, 3.5f * scale.y));
-			_window.draw(caseSprite);
+			spriteCell.setTextureRect(sf::IntRect({ 0, 0 }, { (int)CELL_WIDTH * cell.size - 2, (int)CELL_HEIGHT_WITH_OFFSET }));
+			spriteCell.setPosition(cell.position + sf::Vector2f(scale.x, 3.5f * scale.y));
+			_window.draw(spriteCell);
 		}
 	}
 	if (isEquipementTaken)
 	{
 		sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
 		sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
-		caseSprite.setTextureRect(sf::IntRect({ 0, 0 }, { (int)CASE_WIDTH * equipementTaken->GetCaseSize(), (int)CASE_HEIGHT_WITH_OFFSET }));
-		caseSprite.setPosition(worldPos);
-		_window.draw(caseSprite);
+		spriteCell.setTextureRect(sf::IntRect({ 0, 0 }, { (int)CELL_WIDTH * equipementTaken->GetCaseSize(), (int)CELL_HEIGHT_WITH_OFFSET }));
+		spriteCell.setPosition(worldPos);
+		_window.draw(spriteCell);
 	}
 }
 
@@ -140,7 +153,7 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt)
 
 			if (!isEquipementTaken)
 			{
-				sf::IntRect rect = sf::IntRect({ int(cell.position.x),int(cell.position.y) }, { (int)CASE_WIDTH * cell.size - 2, (int)CASE_HEIGHT_WITH_OFFSET });
+				sf::IntRect rect = sf::IntRect({ int(cell.position.x),int(cell.position.y) }, { (int)CELL_WIDTH * cell.size - 2, (int)CELL_HEIGHT_WITH_OFFSET });
 				if (rect.contains(sf::Vector2i(worldPos.x, worldPos.y)))
 				{
 					if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
@@ -156,18 +169,51 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt)
 
 }
 
-int InventoryManager::GetCellIndexAtPosition(sf::Vector2f position)
+int InventoryManager::GetCellIndexAtPosition(sf::Vector2f _position)
 {
 	for (int row = 0; row < MAX_ROW; row++)
 	{
 		for (int col = 0; col < MAX_COL; col++)
 		{
 			InventoryCase& cell = caseArray[row][col];
-			sf::IntRect rect = sf::IntRect({ int(cell.position.x),int(cell.position.y) }, { (int)CASE_WIDTH * cell.size - 2, (int)CASE_HEIGHT_WITH_OFFSET });
-			if (rect.contains(sf::Vector2i(position)))
+			sf::IntRect rect = sf::IntRect({ int(cell.position.x),int(cell.position.y) }, { (int)CELL_WIDTH * cell.size - 2, (int)CELL_HEIGHT_WITH_OFFSET });
+			if (rect.contains(sf::Vector2i(_position)))
 			{
 				std::cout << "cell index " << col + row * MAX_COL << std::endl;
 				return col + row * MAX_COL;
+			}
+		}
+	}
+	return -1;
+}
+
+bool InventoryManager::SetEquipmentToInventory(Equipment* _equipment, int _index)
+{
+	if (_index < 0)
+	{
+		return false;
+	}
+	if (true)
+	{
+
+	}
+
+	return true;
+}
+
+int InventoryManager::GetInventoryIndexAtPosition(sf::Vector2f _position)
+{
+	sf::FloatRect floatRect = spriteInventory.getGlobalBounds();
+
+	for (int row = 0; row < ROW_INVENTORY; row++)
+	{
+		for (int col = 0; col < COL_INVENTORY; col++)
+		{
+			sf::IntRect rect = sf::IntRect({ int(floatRect.position.x + col * CELL_WIDTH_INVENTORY), int(floatRect.position.y + row * CELL_HEIGHT_INVENTORY) }, { int(CELL_WIDTH_INVENTORY), int(CELL_HEIGHT_INVENTORY) });
+			if (rect.contains(sf::Vector2i(_position)))
+			{
+				std::cout << "cell index " << col + row * COL_INVENTORY << std::endl;
+				return col + row * COL_INVENTORY;
 			}
 		}
 	}
@@ -224,8 +270,8 @@ bool InventoryManager::SetEquipmentToCase(Equipment* _equipment, int _Index)
 
 	// Set the equipment to the case and mark the used cases
 	InventoryCase& cell = caseArray[row][col];
-	caseSprite.setTexture(caseTexture);
-	caseSprite.setTextureRect(sf::IntRect({ 0, 0 }, { (int)CASE_WIDTH * size - 2, (int)CASE_HEIGHT_WITH_OFFSET }));
+	spriteCell.setTexture(textureCell);
+	spriteCell.setTextureRect(sf::IntRect({ 0, 0 }, { (int)CELL_WIDTH * size - 2, (int)CELL_HEIGHT_WITH_OFFSET }));
 
 	cell.size = size;
 	cell.index = _Index;

@@ -2,17 +2,23 @@
 #include "Common.h"
 #include "Equipment.hpp"
 
-#define CASE_WIDTH 60.f
-#define CASE_HEIGHT 60.f
-#define CASE_HEIGHT_WITH_OFFSET 60
-#define HEADER_HEIGHT 60.f
+#define CELL_WIDTH 30.f
+#define CELL_HEIGHT 30.f
+#define CELL_HEIGHT_WITH_OFFSET 30
+#define HEADER_HEIGHT 30.f
 
 #define MAX_COL 6
 #define MAX_ROW 3
+
+#define CELL_WIDTH_INVENTORY 60.f
+#define CELL_HEIGHT_INVENTORY 30.f
+#define COL_INVENTORY 2
+#define ROW_INVENTORY 18
+
+
 #pragma region Kilian
 typedef struct InventoryCase
 {
-
 	Equipment* equipment = nullptr;
 	bool hasEquipment = false;
 	bool isUsed = false;
@@ -59,8 +65,13 @@ public:
 	void Draw(sf::RenderWindow& _window);
 #pragma endregion
 
+#pragma region Akira
 	void Update(sf::RenderWindow& _window, float _dt);
-	int GetCellIndexAtPosition(sf::Vector2f position);
+	int GetCellIndexAtPosition(sf::Vector2f _position);
+
+	bool SetEquipmentToInventory(Equipment* _equipment, int _Index);
+	int GetInventoryIndexAtPosition(sf::Vector2f _position);
+#pragma endregion
 
 private:
 #pragma region Kilian
@@ -71,16 +82,21 @@ private:
 
 
 	// Sprite and texture of the inventory background
-	sf::Texture texture;
-	sf::Sprite sprite;
+	sf::Texture textureEquiped;
+	sf::Sprite spriteEquiped;
 
 	// Sprite and texture of the case that has equipment in it, used to draw the background of the equipped equipment cases
-	sf::Texture caseTexture;
-	sf::Sprite caseSprite;
+	sf::Texture textureCell;
+	sf::Sprite spriteCell;
 #pragma endregion
+#pragma region Akira
 
 	Equipment* equipementTaken;
 	bool isEquipementTaken = false;
 
-};
+	sf::Texture textureInventory;
+	sf::Sprite spriteInventory;
 
+	map<int, Equipment&> m_Inventory;
+#pragma endregion
+};
