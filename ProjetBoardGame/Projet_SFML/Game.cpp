@@ -63,14 +63,18 @@ void Game::Load()
 	player.GetAnimation().GetSprite().setPosition(board.m_board[0].position);
 	player.GetAnimation().GetSprite().setScale({ -1, 1 });
 
+	dice.GetAnimation().UpdateAnimation(0.000001f);
+	dice.GetAnimation().GetSprite().setOrigin({dice.GetAnimation().GetSprite().getGlobalBounds().size.x, dice.GetAnimation().GetSprite().getGlobalBounds().size.y });
+
 	board.NewBoardRound();
 }
 
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
 
+	dice.GetAnimation().GetSprite().setPosition({player.GetAnimation().GetSprite().getPosition().x, player.GetAnimation().GetSprite().getPosition().y - 300.f });
 	dice.GetAnimation().UpdateAnimation(_dt);
-	dice.GetAnimation().GetSprite().setPosition({player.GetAnimation().GetSprite().getPosition().x, player.GetAnimation().GetSprite().getPosition().y - 50.f });
+
 	cout << dice.GetAnimation().GetSprite().getPosition().y << endl;
 	cout << player.GetAnimation().GetSprite().getPosition().y << endl;
 
@@ -101,6 +105,7 @@ void Game::Draw(sf::RenderWindow& _window)
 
 	player.Draw(_window);
 	dice.Draw(_window);
+	
 
 	switch (gameView.inGameState)
 	{
