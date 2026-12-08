@@ -10,9 +10,6 @@
 
 #include "Forge.hpp"
 
-sf::Color randomcolor();
-
-
 void Load();
 void PollEvent(MainData& mainData);
 void Update(MainData& mainData);
@@ -29,16 +26,9 @@ int main()
 	MainData mainData;
 	mainData.window.setKeyRepeatEnabled(false);
 	mainData.window.setFramerateLimit(60);
-
-	Load();
 	srand(_getpid());
 
-
-	Board board(mainData.window.getSize());
-
-
-
-
+	Load();
 
 	//Equipment* Sword2 = new Equipment(SWORD, RARE, 3, 20, 0, 0, 0, false, false);
 
