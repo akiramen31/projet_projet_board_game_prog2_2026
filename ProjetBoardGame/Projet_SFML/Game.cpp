@@ -64,7 +64,7 @@ void Game::Load()
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
 
-	player.MovePlayer(_dt, 3, gameView.viewPlayer, player.GetCaseIndex(), board.m_board);
+	player.MovePlayer(_dt, 4, gameView.viewPlayer, player.GetCaseIndex(), board.m_board);
 
 	sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
 	sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);

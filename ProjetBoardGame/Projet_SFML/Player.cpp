@@ -139,6 +139,7 @@ void Player::SendToInventory(Equipment* _equipment)
 	equipmentInventory.push_back(*_equipment);
 }
 
+//Made by Loris
 void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1, std::map<int, Cell>& _m_board)
 {
 	numberMove = _numberMove;
@@ -162,6 +163,14 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 
 	if (GetIsMoving())
 	{
+		float speed = PLAYER_SPEED;
+
+		if (numberMove > 3)
+		{
+			speed -= (numberMove * 2);
+		}
+
+
 		float distX = _m_board[nextCase].position.x - _m_board[currentCase].position.x;
 		float distY = _m_board[nextCase].position.y - _m_board[currentCase].position.y;
 
@@ -182,7 +191,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 
 			if (posPlayer.x > _m_board[nextCase].position.x)
 			{
-				sprite.move({ distX / (PLAYER_SPEED * numberMove), distY / (PLAYER_SPEED * numberMove) });
+				sprite.move({ distX / (speed * numberMove), distY / (speed * numberMove) });
 		
 				//SetCurrentState(WALK);
 			}
@@ -196,7 +205,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			}
 
 		}
-		else if (currentCase < 10 && nextCase > 10)
+		else if (currentCase < 10 && nextCase >= 10)
 		{
 			float tempDistX = _m_board[10].position.x - _m_board[_case1].position.x;
 			float tempDistY = _m_board[10].position.y - _m_board[_case1].position.y;
@@ -205,7 +214,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			if (posPlayer.x > _m_board[10].position.x && !fountainTravel)
 			{
 				//SetCurrentState(WALK);
-				sprite.move({ tempDistX / (PLAYER_SPEED * (10 - currentCase)), tempDistY / (PLAYER_SPEED * (10 - currentCase)) });
+				sprite.move({ tempDistX / (speed * (10 - currentCase)), tempDistY / (speed * (10 - currentCase)) });
 				
 			}
 			else
@@ -221,7 +230,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 
 					tempDistX = _m_board[nextCase].position.x - _m_board[10].position.x;
 					tempDistY = _m_board[nextCase].position.y - _m_board[10].position.y;
-					sprite.move({ tempDistX / (PLAYER_SPEED * (nextCase - 10)), tempDistY / (PLAYER_SPEED * (nextCase - 10)) });
+					sprite.move({ tempDistX / (speed * (nextCase - 10)), tempDistY / (speed * (nextCase - 10)) });
 					sprite.setScale({ 1, 1 });
 
 				}
@@ -237,7 +246,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			}
 
 		}
-		else if (GetCase10Travel() && !GetCase20Travel() && nextCase > 20)
+		else if (GetCase10Travel() && !GetCase20Travel() && nextCase >= 20)
 		{
 
 			float tempDistX = _m_board[20].position.x - _m_board[currentCase].position.x;
@@ -246,7 +255,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			if (posPlayer.x < _m_board[20].position.x)
 			{
 				//SetCurrentState(WALK);
-				sprite.move({ tempDistX / (PLAYER_SPEED * (20 - currentCase)), tempDistY / (PLAYER_SPEED * (20 - currentCase)) });
+				sprite.move({ tempDistX / (speed * (20 - currentCase)), tempDistY / (speed * (20 - currentCase)) });
 
 			}
 			else if (posPlayer.x >= _m_board[20].position.x && GetCaseIndex() != 20)
@@ -266,7 +275,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 
 			if (posPlayer.x < _m_board[nextCase].position.x)
 			{
-				sprite.move({ distX / (PLAYER_SPEED * numberMove), distY / (PLAYER_SPEED * numberMove) });
+				sprite.move({ distX / (speed * numberMove), distY / (speed * numberMove) });
 			}
 			else
 			{
@@ -278,18 +287,17 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			}
 
 		}
-		else if (!GetCase30Travel() && nextCase > 30)
+		else if (!GetCase30Travel() && nextCase >= 30)
 		{
 			float tempDistX = _m_board[30].position.x - _m_board[currentCase].position.x;
 			float tempDistY = _m_board[30].position.y - _m_board[currentCase].position.y;
-			//nextCase = 30;
 
 			//if (!isForge)
 			{
 
 				if (posPlayer.x < _m_board[30].position.x)
 				{
-					sprite.move({ tempDistX / (PLAYER_SPEED * (30 - currentCase)), tempDistY / (PLAYER_SPEED * (30 - currentCase)) });
+					sprite.move({ tempDistX / (speed * (30 - currentCase)), tempDistY / (speed * (30 - currentCase)) });
 				}
 				else if (posPlayer.x >= _m_board[30].position.x)
 				{
@@ -306,7 +314,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			
 
 		}
-		else if (GetCase30Travel() && nextCase > 40)
+		else if (GetCase30Travel() && nextCase >= 40)
 		{
 			nextCase = 0;
 
@@ -315,7 +323,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 
 			if (posPlayer.x > _m_board[nextCase].position.x)
 			{
-				sprite.move({ tempDistX / (PLAYER_SPEED * (40 - currentCase)), tempDistY / (PLAYER_SPEED * (40 - currentCase)) });
+				sprite.move({ tempDistX / (speed * (40 - currentCase)), tempDistY / (speed * (40 - currentCase)) });
 			}
 			else //if (posPlayer.x >= _m_board[nextCase].position.x)
 			{
@@ -346,60 +354,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 	_view.setCenter(playerSpriteAnimation.GetSprite().getPosition());
 
 
-	//int currentCase = GetCaseIndex();
-	//int nextCase = GetCaseIndex() + 1;
-
-	//MoveTimerIncremente(_dt);
-
-	////float distX = _case2.x - _case1.x;
-	////float distY = _case2.y - _case1.y;
-
-	//float dist = sqrt(distX * distX - distY * distY);
-
-	//float angle = atan2f(distY, distX);
-
-
-
-	//if (GetIsMoving())
-	//{
-	//	SetCurrentState(WALK);
-
-	//	if()
-
-
-
-	//	/*GetAnimation().GetSprite().move({ (distX / 50), (distY / 50) });
-
-	//	if (GetAnimation().GetSprite().getPosition().x < _case2.x)
-	//	{
-	//		SetCaseIndex(nextCase);
-	//		GetAnimation().GetSprite().setPosition(_case2);
-	//		SetCurrentState(IDLE);
-
-	//		if (numberMove == 0)
-	//		{
-	//			SetIsMoving(false);
-	//		}
-	//		else
-	//		{
-	//			numberMove--;
-	//		}
-
-	//	}
-	//	else
-	//	{
-	//		_view.setCenter(_case2);
-	//	}*/
-
-	//}
-
-	//if (numberMove == 0 && !GetIsMoving())
-	//{
-	//	numberMove = _numberMove;
-	//}
-
-
-	//cout << numberMove << endl;
-
-	//Update(_dt, _case2);
+	
 }
+
+//////////////////////////
