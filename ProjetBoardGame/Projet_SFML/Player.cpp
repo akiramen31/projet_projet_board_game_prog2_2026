@@ -357,7 +357,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 	}
 	_view.setCenter(playerSpriteAnimation.GetSprite().getPosition());
 
-
+	
 	
 }
 

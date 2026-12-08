@@ -87,12 +87,12 @@ void Game::Load()
 	player.GetAnimation().GetSprite().setScale({ -1, 1 });
 
 	dice.GetAnimation().UpdateAnimation(0.000001f);
-	dice.GetAnimation().GetSprite().setOrigin({dice.GetAnimation().GetSprite().getGlobalBounds().size.x / 2, dice.GetAnimation().GetSprite().getGlobalBounds().size.y / 2});
+	dice.GetAnimation().GetSprite().setOrigin({ dice.GetAnimation().GetSprite().getGlobalBounds().size.x / 2, dice.GetAnimation().GetSprite().getGlobalBounds().size.y / 2 });
 
 
 
 	board.NewBoardRound();
-	gameView.inGameState = InBattle;
+	gameView.inGameState = InBoard;
 }
 
 void Game::Update(sf::RenderWindow& _window, float _dt)
@@ -100,43 +100,11 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 
 
 
-	sf::Vector2f posPlayer = player.GetAnimation().GetSprite().getPosition();
-	dice.GetAnimation().GetSprite().setPosition({posPlayer.x, posPlayer.y - 70.f });
-
-
-	cout << dice.GetAnimation().GetSprite().getPosition().y << endl;
-	cout << posPlayer.y << endl;
-
-	if (KEY(KEY_CHOICE::Space))
-	{
-		if (!dice.GetPlayAnimationState())
-		{
-			dice.SetPlayAnimationDice(true);
-		}
-
-
-	}
-
-	if (dice.GetPlayAnimationState())
-	{
-		dice.IncrementeTimerDice(_dt);
-		dice.Update(_dt);
-
-		if (dice.GetTimerDice() > 1.f)
-		{
-			dice.IncrementeTimerDice(-dice.GetTimerDice());
-			dice.SetPlayAnimationDice(false);
-
-		}
-
-	}
-
-	player.MovePlayer(_dt, dice.GetDiceValue(dice.GetAnimation().GetCurrentFrame()), gameView.viewPlayer, player.GetCaseIndex(), board.m_board, (!dice.GetPlayAnimationState() && dice.GetTimerDice() < 1.f));
-
 
 
 	sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
 	sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
+		sf::Vector2f posPlayer = player.GetAnimation().GetSprite().getPosition();
 
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Escape))
 	{
@@ -146,6 +114,38 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 	switch (gameView.inGameState)
 	{
 	case InBoard:
+		dice.GetAnimation().GetSprite().setPosition({ posPlayer.x, posPlayer.y - 70.f });
+
+
+		cout << dice.GetAnimation().GetSprite().getPosition().y << endl;
+		cout << posPlayer.y << endl;
+
+		if (KEY(KEY_CHOICE::Space))
+		{
+			if (!dice.GetPlayAnimationState())
+			{
+				dice.SetPlayAnimationDice(true);
+			}
+
+
+		}
+
+		if (dice.GetPlayAnimationState())
+		{
+			dice.IncrementeTimerDice(_dt);
+			dice.Update(_dt);
+
+			if (dice.GetTimerDice() > 1.f)
+			{
+				dice.IncrementeTimerDice(-dice.GetTimerDice());
+				dice.SetPlayAnimationDice(false);
+
+			}
+
+		}
+
+		player.MovePlayer(_dt, dice.GetDiceValue(dice.GetAnimation().GetCurrentFrame()), gameView.viewPlayer, player.GetCaseIndex(), board.m_board, (!dice.GetPlayAnimationState() && dice.GetTimerDice() < 1.f));
+		player.Update(_dt);
 		//player.MovePlayer(_dt, 4, gameView.viewPlayer, player.GetCaseIndex(), board.m_board);
 		break;
 	case InMarket:
@@ -174,7 +174,7 @@ void Game::Draw(sf::RenderWindow& _window)
 
 	player.Draw(_window);
 	dice.Draw(_window);
-	
+
 
 	switch (gameView.inGameState)
 	{
