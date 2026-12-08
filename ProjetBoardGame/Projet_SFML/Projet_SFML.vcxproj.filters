@@ -164,14 +164,9 @@
     <ClInclude Include="EquipmentDataManager.hpp">
       <Filter>Fichiers sources\Entities\Equipment\InventoryDataManager</Filter>
     </ClInclude>
-    </ClInclude>
     <ClInclude Include="LootableEquipment.hpp">
     </ClInclude>
-    </ClInclude>
-      
     <ClInclude Include="Fountain.hpp">
-    </ClInclude>
-      
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
   </ItemGroup>
