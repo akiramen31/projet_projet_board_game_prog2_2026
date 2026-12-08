@@ -175,6 +175,7 @@
     <ClInclude Include="Dice.hpp" />
     <ClInclude Include="Equipment.hpp" />
     <ClInclude Include="EventCell.hpp" />
+    <ClInclude Include="Fountain.hpp" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="GameOver.h" />
     <ClInclude Include="GameState.h" />
