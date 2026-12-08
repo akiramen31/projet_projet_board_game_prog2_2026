@@ -15,7 +15,6 @@ InventoryManager inventoryManager("Assets/EquippedInventory/BaseUI.png");
 
 AnimationManager animPlayer = AnimationManager("Assets/Player/Player.png", board.m_board[0].position, 4, 3, 32, 59, IDLE, 0.2f, true, true);
 Player player(100, 20, animPlayer, "Assets/Background/background_3.png");
-BattleManager battleManager(sf::Vector2f(SCREEN_WIDTH * 1, SCREEN_HEIGHT * 1));
 
 void Game::Load()
 {
@@ -59,10 +58,6 @@ void Game::Load()
 	player.GetAnimation().GetSprite().setScale({ -1, 1 });
 
 	board.NewBoardRound();
-
-	battleManager.Load();
-
-	battleManager.StartBattle(player);
 }
 
 void Game::Update(sf::RenderWindow& _window, float _dt)
