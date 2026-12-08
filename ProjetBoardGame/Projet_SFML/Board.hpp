@@ -23,12 +23,15 @@ struct Cell
 class Board
 {
 public:
-	Board(sf::Vector2u windowSize);
+	Board();
 	//~Board();
 
+
+
 	void InitBoard();
+	void InitRandCell();
 	void NewBoardRound();
-	void SetBoardPosition(const sf::Vector2f& position);
+	void SetBoardPosition();
 	sf::Vector2f GetBoardCenterPosition();
 	void draw(sf::RenderWindow& window);
 	std::map<int, Cell> m_board;
