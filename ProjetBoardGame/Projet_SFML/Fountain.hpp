@@ -1,3 +1,4 @@
+#pragma once
 #ifndef FOUNTAIN_H
 #define FOUNTAIN_H
 

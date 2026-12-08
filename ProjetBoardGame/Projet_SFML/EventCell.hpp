@@ -1,4 +1,16 @@
+// Biggest part made by : Akira
+//
+// Modification by : xxxx
+//	- modification : 
+//
+// Modification by : xxxx
+//	- modification :
+// 
+//
+
 #pragma once
+#ifndef EVENTCELL_HPP
+#define EVENTCELL_HPP
 #include "Common.h"
 #include "Player.hpp"
 #include "Equipment.hpp"
@@ -93,3 +105,5 @@ private:
 #pragma endregion
 
 };
+
+#endif

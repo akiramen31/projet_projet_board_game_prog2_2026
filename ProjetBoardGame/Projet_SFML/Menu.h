@@ -1,3 +1,14 @@
+// Biggest part made by : Akira
+//
+// Modification by :
+//	- modification :
+//
+// Modification by :
+//	- modification :
+// 
+//
+
+#pragma once
 #ifndef MENU_H
 #define MENU_H
 

@@ -1,6 +1,14 @@
+// Biggest part made by : Kilian
+//
+// Modification by : Loris
+//	- modification : Move and animation
+//
+// Modification by : Akira
+//	- modification : Malediction and dice
+// 
+//
 #include "Player.hpp"
 
-//Made by Kilian and the move function is made by Loris with the animation thing
 Player::Player(int _HP, int _Damage, AnimationManager _animation, string _pathBattleScene) : playerSpriteAnimation(_animation)
 {
 	// Base stats of the player

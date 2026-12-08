@@ -1,3 +1,13 @@
+// Biggest part made by : Alice
+//
+// Modification by : xxxx
+//	- modification : 
+//
+// Modification by : xxxx
+//	- modification :
+// 
+//
+
 #include "LootableEquipment.hpp"
 
 vector<DroppableEquipment> LootableEquipmentManager::lootableEquipment;

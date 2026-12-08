@@ -1,5 +1,15 @@
+// Biggest part made by : Loris
+//
+// Modification by : xxxx
+//	- modification : 
+//
+// Modification by : xxxx
+//	- modification :
+// 
+//
 //Loris Start
 
+#pragma once
 #ifndef ASSET_MANAGER_H
 #define ASSET_MANAGER_H
 

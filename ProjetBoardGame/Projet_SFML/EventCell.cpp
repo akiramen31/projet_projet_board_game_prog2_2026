@@ -1,3 +1,13 @@
+// Biggest part made by : Akira
+//
+// Modification by : xxxx
+//	- modification : 
+//
+// Modification by : xxxx
+//	- modification :
+// 
+//
+
 #include "EventCell.hpp"
 
 EventCellManager::EventCellManager()

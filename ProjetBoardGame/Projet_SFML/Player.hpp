@@ -1,9 +1,20 @@
+// Biggest part made by : Kilian
+//
+// Modification by : Loris
+//	- modification : Move and animation
+//
+// Modification by : Akira
+//	- modification : Malediction and dice
+// 
+//
+
 #pragma once
+#ifndef PLAYER_HPP
+#define PLAYER_HPP
 #include "Common.h"
 #include "Equipment.hpp"
+
 //Made by Kilian
-
-
 #define PLAYER_SPEED 20
 
 
@@ -72,6 +83,7 @@ public:
 	void Update(float _dt, sf::Vector2f _pos);
 	AnimationManager& GetAnimation() { return playerSpriteAnimation; };
 
+	int numberMove = 0;
 	int maxHP = 100;
 	bool isAlive = true;
 	//////////////////
@@ -84,16 +96,6 @@ public:
 	void SetDiceAmount(int _value) { diceAmount = _value; };
 	void SetTurnLeftCursed(int _value) { turnLeftCursed = _value; };
 	////////////////
-
-
-
-
-
-
-
-
-
-
 
 	//Made by Loris
 	void MovePlayer(float _dt, int _numberMove, sf::View& _view, sf::Vector2f _case1, sf::Vector2f _case2);
@@ -174,5 +176,4 @@ private:
 
 };
 
-
-
+#endif

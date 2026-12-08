@@ -1,4 +1,12 @@
-// Alice work
+// Biggest part made by : Alice
+//
+// Modification by : xxxx
+//	- modification : 
+//
+// Modification by : xxxx
+//	- modification :
+// 
+//
 
 #include "EquipmentDataManager.hpp"
 

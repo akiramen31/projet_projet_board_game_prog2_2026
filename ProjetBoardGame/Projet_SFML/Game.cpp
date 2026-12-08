@@ -20,36 +20,28 @@ void Game::Load()
 	static EquipmentDataManager equipmentDataManager;
 	static LootableEquipmentManager lootableEquipmentManager = LootableEquipmentManager(&equipmentDataManager);
 	Equipment::LoadEquipmentLink(&equipmentDataManager, &lootableEquipmentManager);
-	
+
 
 	//====TEST AREA====
-	Equipment* RandomEquipment = new Equipment(lootableEquipmentManager.LootableEquipmentManager::LootRandomEquipment());
-	Equipment* RandomEquipment2 = new Equipment(lootableEquipmentManager.LootableEquipmentManager::LootRandomEquipment());
+	//Equipment* RandomEquipment = new Equipment(lootableEquipmentManager.LootableEquipmentManager::LootRandomEquipment());
+	//Equipment* RandomEquipment2 = new Equipment(lootableEquipmentManager.LootableEquipmentManager::LootRandomEquipment());
 
-	player.SendToInventory(RandomEquipment);
-	player.SendToInventory(RandomEquipment2);
+	//player.SendToInventory(RandomEquipment);
+	//player.SendToInventory(RandomEquipment2);
 
-	inventoryManager.SetEquipmentToCase(&player.equipmentInventory[0], 0);
-	std::cout << "Number of cases: " << RandomEquipment->GetCaseSize() << std::endl;
+	//inventoryManager.SetEquipmentToCase(&player.equipmentInventory[0], 0);
+	//std::cout << "Number of cases: " << RandomEquipment->GetCaseSize() << std::endl;
 
-	inventoryManager.SetEquipmentToCase(&player.equipmentInventory[1], 3);
-	std::cout << "Number of cases: " << RandomEquipment2->GetCaseSize() << std::endl;
+	//inventoryManager.SetEquipmentToCase(&player.equipmentInventory[1], 3);
+	//std::cout << "Number of cases: " << RandomEquipment2->GetCaseSize() << std::endl;
 
-	inventoryManager.ShowCases();
+	//inventoryManager.ShowCases();
 
-	/*inventoryManager.UnequipEquipment(0);
-	inventoryManager.UnequipEquipment(3);*/
-
-	inventoryManager.SetPosition(sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 0.5));
-
-
-
-	/*std::cout << "Type: " << RandomEquipment->GetType() << std::endl;
-	std::cout << "Rarity: " << RandomEquipment->GetRarity() << std::endl;
-	std::cout << "Damage: " << RandomEquipment->GetDamage() << std::endl;*/
-
+	//inventoryManager.UnequipEquipment(0);
+	//inventoryManager.UnequipEquipment(3);
 	//===============
 
+	inventoryManager.SetPosition(sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 0.5));
 	gameView.viewPlayer = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	//gameView.viewPlayer = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[10].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewUI = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));

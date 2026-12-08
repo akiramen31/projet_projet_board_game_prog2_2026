@@ -1,4 +1,16 @@
+// made by : Kilian and Loris see the delimitation
+//
+// Modification by : xxxx
+//	- modification : 
+//
+// Modification by : xxxx
+//	- modification :
+// 
+//
+
 #pragma once
+#ifndef DICE_HPP
+#define DICE_HPP
 //Entirely made by Kilian other then "int DeactivatedValueTurnLeft;"
 #include "Common.h"
 class Dice
@@ -27,3 +39,5 @@ private:
 	int DeactivatedValueTurnLeft;
 	AnimationManager DiceSpriteAnimation;
 };
+
+#endif

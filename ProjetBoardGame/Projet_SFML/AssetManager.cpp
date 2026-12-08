@@ -1,4 +1,12 @@
-//Loris start
+// Biggest part made by : Loris
+//
+// Modification by : xxxx
+//	- modification : 
+//
+// Modification by : xxxx
+//	- modification :
+// 
+//
 
 #include "AssetManager.h"
 
@@ -42,5 +50,3 @@ sf::CircleShape AssetManager::CreateCircle(float _radius, sf::Color _color, sf::
 
 
 }
-
-//Loris End

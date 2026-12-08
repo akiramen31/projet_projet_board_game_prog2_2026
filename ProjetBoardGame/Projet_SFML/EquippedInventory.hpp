@@ -1,4 +1,14 @@
-#pragma once
+// Biggest part made by : Kilian
+//
+// Modification by :
+//	- modification :
+//
+// Modification by :
+//	- modification :
+// 
+//
+
+#pragma once // IR ALICE ADD DEFINE IFNDEF
 //Entirely made by Kilian
 #include "Common.h"
 #include "Equipment.hpp"
@@ -69,4 +79,3 @@ private:
 	sf::Texture caseTexture;
 	sf::Sprite caseSprite;
 };
-

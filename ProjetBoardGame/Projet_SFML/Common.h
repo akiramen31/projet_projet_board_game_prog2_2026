@@ -1,3 +1,13 @@
+// Biggest part made by : Alice
+//
+// Modification by : Loris
+//	- modification : MainData
+//
+// Modification by : xxxx
+//	- modification :
+// 
+//
+#pragma once
 #ifndef COMMON_H
 #define COMMON_H
 

@@ -1,5 +1,16 @@
-#pragma once
+// Made by : Alice and Kilian
+//
+// Modification by : xxxx
+//	- modification : 
+//
+// Modification by : xxxx
+//	- modification :
+// 
+//
 
+#pragma once
+#ifndef EQUIPMENT_HPP
+#define EQUIPMENT_HPP
 #include "LootableEquipment.hpp"
 
 // Worked by Kilian and Alice (for the random generate weapon and agregation)
@@ -44,3 +55,5 @@ private:
 	int bonusHP = 0;
 	int counterDamage = 0;
 };
+
+#endif

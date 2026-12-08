@@ -1,3 +1,13 @@
+// Biggest part made by : Kilian
+//
+// Modification by :
+//	- modification :
+//
+// Modification by :
+//	- modification :
+// 
+//
+
 #include "EquippedInventory.hpp"
 
 //Entirely Made by Kilian

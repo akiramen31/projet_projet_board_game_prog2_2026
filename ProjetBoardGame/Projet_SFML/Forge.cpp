@@ -1,3 +1,12 @@
+// Biggest part made by : Loris
+//
+// Modification by : xxxx
+//	- modification : 
+//
+// Modification by : xxxx
+//	- modification :
+// 
+//
 //Made by Loris
 
 #include "Forge.hpp"

@@ -1,3 +1,13 @@
+// Biggest part made by : Loris
+//
+// Modification by : xxxx
+//	- modification : 
+//
+// Modification by : xxxx
+//	- modification :
+// 
+//
+#pragma once
 #ifndef ANIMATION_H
 #define ANIMATION_H
 

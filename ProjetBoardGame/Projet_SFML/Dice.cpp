@@ -1,14 +1,23 @@
+// made by : Kilian and Loris see the delimitation
+//
+// Modification by : xxxx
+//	- modification : 
+//
+// Modification by : xxxx
+//	- modification :
+// 
+//
+
 #include "Dice.hpp"
 
 //Entirely made by Kilian
 
 Dice::Dice(AnimationManager _animation) : DiceSpriteAnimation(_animation)
 {
-
 	value = 0;
 	lastValue = 0;
 	DeactivatedValue = 0;
-
+	DeactivatedValueTurnLeft = 0;
 }
 
 Dice::~Dice()
@@ -45,3 +54,4 @@ void Dice::Draw(sf::RenderWindow* _window)
 	_window->draw(DiceSpriteAnimation.GetSprite());
 
 }
+// end of Kilian work

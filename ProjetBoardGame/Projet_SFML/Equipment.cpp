@@ -1,12 +1,22 @@
+// Biggest part made by : Alice
+//
+// Modification by : xxxx
+//	- modification : 
+//
+// Modification by : xxxx
+//	- modification :
+// 
+//
+
 #include "Equipment.hpp"
 #include "LootableEquipment.hpp"
-
-// Entirely made by Kilian
 
 EquipmentDataManager* Equipment::equipmentDataManager = nullptr;
 LootableEquipmentManager* Equipment::lootableEquipmentManager = nullptr;
 
-//Function to create an equipment with the specified attributes, initializing its properties such as type, rarity, case size, damage, bonus health, block points, counter damage, and special abilities (sweeping edge and multi-shot).
+
+// Modified by Alice + surcharge too so we can call it with a DroppableEquipment type or hand made 
+// !!!Atention if you make it by hand you need to delete the coresponding equipment in lootableEquipment vector
 Equipment::Equipment(EquipmentName _name, int _caseSize, EquipmentRarity _rarity)
 {
 	name = _name;
@@ -90,8 +100,3 @@ void Equipment::LoadEquipmentLink(EquipmentDataManager* _equipmentDataManager, L
 }
 
 Equipment::~Equipment() {}
-
-//static Equipment GenerateRandomEquipment()
-//{
-//	return;
-//}
