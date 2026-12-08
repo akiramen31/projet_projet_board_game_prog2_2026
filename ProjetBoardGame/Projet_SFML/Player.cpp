@@ -165,10 +165,10 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 	{
 		float speed = PLAYER_SPEED;
 
-		/*if (numberMove > 3)
+		if (numberMove > 3)
 		{
-			speed *= ((numberMove - 2) / 2);
-		}*/
+			speed -= (numberMove * 2);
+		}
 
 
 		float distX = _m_board[nextCase].position.x - _m_board[currentCase].position.x;
