@@ -134,7 +134,6 @@ private:
 	//Made by Akira
 	int diceAmount = 1;
 	int turnLeftCursed = 0;
-	float numberMove = 0;
 	///////////////////
 
 
@@ -151,7 +150,6 @@ private:
 
 	///////////////////
 
-	int turnLeftCursed;
 	int numberMove = 0;
 
 	bool case10Travel = false;

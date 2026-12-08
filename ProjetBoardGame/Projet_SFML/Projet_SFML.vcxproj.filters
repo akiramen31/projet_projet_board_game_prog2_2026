@@ -55,6 +55,12 @@
     <Filter Include="Fichiers sources\Entities\Dice">
       <UniqueIdentifier>{368bd41c-f9ca-4350-a955-64bc86ebd41b}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Fichiers sources\Entities\Equipment\InventoryDataManager">
+      <UniqueIdentifier>{034ed034-a6c6-4926-8111-67122439ed49}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\Entities\Equipment\LootableEquipment">
+      <UniqueIdentifier>{c124c9c7-13ca-4d15-8570-b66ef584ae49}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -102,6 +108,12 @@
     <ClCompile Include="Forge.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
+    <ClCompile Include="EquipmentDataManager.cpp">
+      <Filter>Fichiers sources\Entities\Equipment\InventoryDataManager</Filter>
+    </ClCompile>
+    <ClCompile Include="LootableEquipment.cpp">
+      <Filter>Fichiers sources\Entities\Equipment\LootableEquipment</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Common.h">
@@ -147,6 +159,12 @@
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
     <ClInclude Include="Forge.hpp">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="EquipmentDataManager.hpp">
+      <Filter>Fichiers sources\Entities\Equipment\InventoryDataManager</Filter>
+    </ClInclude>
+    <ClInclude Include="LootableEquipment.hpp">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
   </ItemGroup>
