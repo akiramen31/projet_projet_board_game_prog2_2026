@@ -139,6 +139,7 @@ void Player::SendToInventory(Equipment* _equipment)
 	equipmentInventory.push_back(*_equipment);
 }
 
+//Made by Loris
 void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1, std::map<int, Cell>& _m_board)
 {
 	numberMove = _numberMove;
@@ -353,60 +354,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 	_view.setCenter(playerSpriteAnimation.GetSprite().getPosition());
 
 
-	//int currentCase = GetCaseIndex();
-	//int nextCase = GetCaseIndex() + 1;
-
-	//MoveTimerIncremente(_dt);
-
-	////float distX = _case2.x - _case1.x;
-	////float distY = _case2.y - _case1.y;
-
-	//float dist = sqrt(distX * distX - distY * distY);
-
-	//float angle = atan2f(distY, distX);
-
-
-
-	//if (GetIsMoving())
-	//{
-	//	SetCurrentState(WALK);
-
-	//	if()
-
-
-
-	//	/*GetAnimation().GetSprite().move({ (distX / 50), (distY / 50) });
-
-	//	if (GetAnimation().GetSprite().getPosition().x < _case2.x)
-	//	{
-	//		SetCaseIndex(nextCase);
-	//		GetAnimation().GetSprite().setPosition(_case2);
-	//		SetCurrentState(IDLE);
-
-	//		if (numberMove == 0)
-	//		{
-	//			SetIsMoving(false);
-	//		}
-	//		else
-	//		{
-	//			numberMove--;
-	//		}
-
-	//	}
-	//	else
-	//	{
-	//		_view.setCenter(_case2);
-	//	}*/
-
-	//}
-
-	//if (numberMove == 0 && !GetIsMoving())
-	//{
-	//	numberMove = _numberMove;
-	//}
-
-
-	//cout << numberMove << endl;
-
-	//Update(_dt, _case2);
+	
 }
+
+//////////////////////////
