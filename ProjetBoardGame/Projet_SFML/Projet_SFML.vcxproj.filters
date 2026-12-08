@@ -22,6 +22,9 @@
     <Filter Include="Fichiers sources\Entities">
       <UniqueIdentifier>{33ddb019-d816-4733-ab31-24237e26c25f}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Fichiers sources\GameState\Game">
+      <UniqueIdentifier>{d37244ed-a4d9-4e9d-8259-83750b80ded6}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Fichiers sources\GameState\GameOver">
       <UniqueIdentifier>{d7e6cebe-dbcb-4c64-8825-d101abfce5ab}</UniqueIdentifier>
     </Filter>
@@ -58,16 +61,13 @@
     <Filter Include="Fichiers sources\Entities\Equipment\LootableEquipment">
       <UniqueIdentifier>{c124c9c7-13ca-4d15-8570-b66ef584ae49}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Fichiers sources\Entities\Equipment\InventoryDataManager\Game">
-      <UniqueIdentifier>{d37244ed-a4d9-4e9d-8259-83750b80ded6}</UniqueIdentifier>
-    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
     <ClCompile Include="Game.cpp">
-      <Filter>Fichiers sources\Entities\Equipment\InventoryDataManager\Game</Filter>
+      <Filter>Fichiers sources\GameState\Game</Filter>
     </ClCompile>
     <ClCompile Include="GameOver.cpp">
       <Filter>Fichiers sources\GameState\GameOver</Filter>
@@ -100,7 +100,7 @@
       <Filter>Fichiers sources\Entities\Dice</Filter>
     </ClCompile>
     <ClCompile Include="EventCell.cpp">
-      <Filter>Fichiers sources\Entities\Equipment\InventoryDataManager\Game</Filter>
+      <Filter>Fichiers sources\GameState\Game</Filter>
     </ClCompile>
     <ClCompile Include="Market.cpp">
       <Filter>Fichiers sources</Filter>
@@ -114,16 +114,13 @@
     <ClCompile Include="LootableEquipment.cpp">
       <Filter>Fichiers sources\Entities\Equipment\LootableEquipment</Filter>
     </ClCompile>
-    <ClCompile Include="Enemy.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Common.h">
       <Filter>Fichiers sources\Tools</Filter>
     </ClInclude>
     <ClInclude Include="Game.h">
-      <Filter>Fichiers sources\Entities\Equipment\InventoryDataManager\Game</Filter>
+      <Filter>Fichiers sources\GameState\Game</Filter>
     </ClInclude>
     <ClInclude Include="GameOver.h">
       <Filter>Fichiers sources\GameState\GameOver</Filter>
@@ -156,7 +153,7 @@
       <Filter>Fichiers sources\Entities\Dice</Filter>
     </ClInclude>
     <ClInclude Include="EventCell.hpp">
-      <Filter>Fichiers sources\Entities\Equipment\InventoryDataManager\Game</Filter>
+      <Filter>Fichiers sources\GameState\Game</Filter>
     </ClInclude>
     <ClInclude Include="Market.h">
       <Filter>Fichiers d%27en-tête</Filter>
@@ -167,14 +164,10 @@
     <ClInclude Include="EquipmentDataManager.hpp">
       <Filter>Fichiers sources\Entities\Equipment\InventoryDataManager</Filter>
     </ClInclude>
+    <ClInclude Include="LootableEquipment.hpp">
+    </ClInclude>
     <ClInclude Include="Fountain.hpp">
       <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="Enemy.hpp">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="LootableEquipment.hpp">
-      <Filter>Fichiers sources\Entities\Equipment\LootableEquipment</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
