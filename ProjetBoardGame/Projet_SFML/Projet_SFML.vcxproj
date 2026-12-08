@@ -155,6 +155,7 @@
     <ClCompile Include="AssetManager.cpp" />
     <ClCompile Include="Board.cpp" />
     <ClCompile Include="Dice.cpp" />
+    <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="Equipment.cpp" />
     <ClCompile Include="EventCell.cpp" />
     <ClCompile Include="Forge.cpp" />
@@ -173,6 +174,7 @@
     <ClInclude Include="Board.hpp" />
     <ClInclude Include="Common.h" />
     <ClInclude Include="Dice.hpp" />
+    <ClInclude Include="Enemy.hpp" />
     <ClInclude Include="Equipment.hpp" />
     <ClInclude Include="EventCell.hpp" />
     <ClInclude Include="Game.h" />
