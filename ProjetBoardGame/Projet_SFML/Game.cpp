@@ -4,7 +4,7 @@
 #include "Player.hpp"
 #include "EquippedInventory.hpp"
 #include "Enemy.hpp"
-
+#include "CombatScene.hpp"
 using namespace Game;
 
 Board board;
@@ -13,7 +13,15 @@ EventCellManager eventCellManager;
 
 AnimationManager animPlayer = AnimationManager("Assets/Player/Player.png", board.m_board[0].position, 4, 3, 32, 59, IDLE, 0.15f, true, true);
 Player player(100, 20, animPlayer, "Assets/Background/background_3.png");
+
+AnimationManager animGoblin = AnimationManager("Assets/Enemy/animation_marche_goblin.png", sf::Vector2f(0, 0), 4, 1, 26, 40, IDLE, 0.15f, true, true);
+AnimationManager animGoblinShaman = AnimationManager("Assets/Enemy/animation_marche_goblinplume.png", sf::Vector2f(0, 0), 4, 1, 26, 48, IDLE, 0.15f, true, true);
+AnimationManager animBossKing = AnimationManager("Assets/Enemy/Boss_King.png", sf::Vector2f(0, 0), 11, 1, 181, 125, IDLE, 0.15f, true, true);
+
+
+
 InventoryManager inventoryManager("Assets/EquippedInventory/BaseUI.png");
+CombatScene combatScene;
 
 void Game::Load()
 {
@@ -34,9 +42,17 @@ void Game::Load()
 
 	/*inventoryManager.UnequipEquipment(0);
 	inventoryManager.UnequipEquipment(3);*/
+	EnemyClass* enemy = new EnemyClass(animGoblin, GOBLIN);
+	EnemyClass* enemy2 = new EnemyClass(animGoblinShaman, GOBLIN_SHAMAN);
+	EnemyClass* enemy3 = new EnemyClass(animBossKing, BOSS_RAT_KING);
+	EnemyClass* enemy4 = new EnemyClass(animGoblin, GOBLIN);
+	combatScene.SendEnemyToCombat(*enemy);
+	combatScene.SendEnemyToCombat(*enemy2);
+	combatScene.SendEnemyToCombat(*enemy3);
+	combatScene.SendEnemyToCombat(*enemy4);
 
 	inventoryManager.SetPosition(sf::Vector2f(SCREEN_WIDTH * 1, SCREEN_HEIGHT * 0));
-
+	combatScene.setPosition(sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 1.5));
 
 
 	/*std::cout << "Type: " << RandomEquipment->GetType() << std::endl;
@@ -50,7 +66,7 @@ void Game::Load()
 	gameView.viewUI = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewBoard = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 }), board.GetBoardCenterPosition(), sf::FloatRect({ 0.75f, 0 }, { 0.25f, 0.25f }));
 	gameView.viewMarket = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
-	gameView.viewBattle = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH /4, SCREEN_HEIGHT/4 }), sf::Vector2f(SCREEN_WIDTH *1.5, SCREEN_HEIGHT *1.5), sf::FloatRect({ 0, 0 }, { 1, 1 }));
+	gameView.viewBattle = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 1.5), sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewInventory = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 0.5), sf::FloatRect({ -0.33f, 0.33f }, { 1, 1 }));
 	gameView.viewMap = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewSmith = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
@@ -59,15 +75,18 @@ void Game::Load()
 	player.GetAnimation().GetSprite().setScale({ -1, 1 });
 
 	board.NewBoardRound();
+	gameView.inGameState = InBattle;
 }
 
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
 
 	player.MovePlayer(_dt, 4, gameView.viewPlayer, player.GetCaseIndex(), board.m_board);
-
+	
 	sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
 	sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
+
+	combatScene.Update(_window, _dt);
 
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Escape))
 	{
@@ -100,6 +119,8 @@ void Game::Draw(sf::RenderWindow& _window)
 		break;
 	case InBattle:
 		_window.setView(gameView.viewBattle);
+
+		combatScene.Draw(_window);
 		break;
 	case InMap:
 		_window.setView(gameView.viewMap);

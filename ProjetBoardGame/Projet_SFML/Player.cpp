@@ -159,7 +159,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 		SetMoveTimer(0.0f);
 	}
 
-	cout << stepCount << endl;
+	//cout << stepCount << endl;
 
 	if (GetIsMoving())
 	{
