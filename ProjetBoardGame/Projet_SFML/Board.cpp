@@ -1,34 +1,26 @@
 #include "Board.hpp"
 
-
-
-Board::Board(sf::Vector2u windowSize)
+Board::Board()
 {
-
-
-	InitBoard();
 	NewBoardRound();
-	SetBoardPosition({ windowSize.x / 2.f, 0.f });
 }
 
 void Board::InitBoard()
 {
-	
-	m_board.insert({ 0,{ sf::Vector2f(0.f, 0.f), Market } });
-
-	m_board.insert({ 5,{ sf::Vector2f(0.f, 0.f), Buff } });
-	m_board.insert({ 7,{ sf::Vector2f(0.f, 0.f), Buff } });
-	m_board.insert({ 9,{ sf::Vector2f(0.f, 0.f), Debuff } });
-	m_board.insert({ 10,{ sf::Vector2f(0.f, 0.f), Fountain } });
-	m_board.insert({ 15,{ sf::Vector2f(0.f, 0.f), Buff } });
-	m_board.insert({ 20,{ sf::Vector2f(0.f, 0.f), Smith } });
-	m_board.insert({ 25,{ sf::Vector2f(0.f, 0.f), Buff } });
-	m_board.insert({ 30,{ sf::Vector2f(0.f, 0.f), MiniBoss } });
-	m_board.insert({ 35,{ sf::Vector2f(0.f, 0.f), Buff } });
-	m_board.insert({ 38,{ sf::Vector2f(0.f, 0.f), Debuff } });
+	m_board.emplace(0, Cell{ sf::Vector2f(0.f, 0.f), Market });
+	m_board.emplace(5, Cell{ sf::Vector2f(0.f, 0.f), Buff });
+	m_board.emplace(7, Cell{ sf::Vector2f(0.f, 0.f), Buff });
+	m_board.emplace(9, Cell{ sf::Vector2f(0.f, 0.f), Debuff });
+	m_board.emplace(10, Cell{ sf::Vector2f(0.f, 0.f), Fountain });
+	m_board.emplace(15, Cell{ sf::Vector2f(0.f, 0.f), Buff });
+	m_board.emplace(20, Cell{ sf::Vector2f(0.f, 0.f), Smith });
+	m_board.emplace(25, Cell{ sf::Vector2f(0.f, 0.f), Buff });
+	m_board.emplace(30, Cell{ sf::Vector2f(0.f, 0.f), MiniBoss });
+	m_board.emplace(35, Cell{ sf::Vector2f(0.f, 0.f), Buff });
+	m_board.emplace(38, Cell{ sf::Vector2f(0.f, 0.f), Debuff });
 }
 
-void Board::NewBoardRound()
+void Board::InitRandCell()
 {
 	std::vector<Cell> cells;
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Gold });
@@ -40,18 +32,15 @@ void Board::NewBoardRound()
 
 	int val;
 
-	val = RandomFromVectorCell(cells);
-	CellInsert(1, cells, val);
-	val = RandomFromVectorCell(cells);
-	CellInsert(2, cells, val);
-	val = RandomFromVectorCell(cells);
-	CellInsert(3, cells, val);
-	val = RandomFromVectorCell(cells);
-	CellInsert(4, cells, val);
-	val = RandomFromVectorCell(cells);
-	CellInsert(6, cells, val);
-	val = RandomFromVectorCell(cells);
-	CellInsert(8, cells, val);
+	for (size_t i = 1; i < 9; i++)
+	{
+		if (i == 5 || i == 7)
+		{
+			continue;
+		}
+		val = RandomFromVectorCell(cells);
+		CellInsert(i, cells, val);
+	}
 
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Gold });
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
@@ -62,22 +51,15 @@ void Board::NewBoardRound()
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Debuff });
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Debuff });
 
-	val = RandomFromVectorCell(cells);
-	CellInsert(11, cells, val);
-	val = RandomFromVectorCell(cells);
-	CellInsert(12, cells, val);
-	val = RandomFromVectorCell(cells);
-	CellInsert(13, cells, val);
-	val = RandomFromVectorCell(cells);
-	CellInsert(14, cells, val);
-	val = RandomFromVectorCell(cells);
-	CellInsert(16, cells, val);
-	val = RandomFromVectorCell(cells);
-	CellInsert(17, cells, val);
-	val = RandomFromVectorCell(cells);
-	CellInsert(18, cells, val);
-	val = RandomFromVectorCell(cells);
-	CellInsert(19, cells, val);
+	for (size_t i = 11; i < 20; i++)
+	{
+		if (i == 15)
+		{
+			continue;
+		}
+		val = RandomFromVectorCell(cells);
+		CellInsert(i, cells, val);
+	}
 
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Gold });
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Gold });
@@ -88,22 +70,15 @@ void Board::NewBoardRound()
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Debuff });
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Debuff });
 
-	val = RandomFromVectorCell(cells);
-	CellInsert(21, cells, val);
-	val = RandomFromVectorCell(cells);
-	CellInsert(22, cells, val);
-	val = RandomFromVectorCell(cells);
-	CellInsert(23, cells, val);
-	val = RandomFromVectorCell(cells);
-	CellInsert(24, cells, val);
-	val = RandomFromVectorCell(cells);
-	CellInsert(26, cells, val);
-	val = RandomFromVectorCell(cells);
-	CellInsert(27, cells, val);
-	val = RandomFromVectorCell(cells);
-	CellInsert(28, cells, val);
-	val = RandomFromVectorCell(cells);
-	CellInsert(29, cells, val);
+	for (size_t i = 21; i < 30; i++)
+	{
+		if (i == 25)
+		{
+			continue;
+		}
+		val = RandomFromVectorCell(cells);
+		CellInsert(i, cells, val);
+	}
 
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Gold });
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Gold });
@@ -113,25 +88,28 @@ void Board::NewBoardRound()
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Debuff });
 	cells.push_back({ sf::Vector2f(0.f, 0.f),Debuff });
 
-	val = RandomFromVectorCell(cells);
-	CellInsert(31, cells, val);
-	val = RandomFromVectorCell(cells);
-	CellInsert(32, cells, val);
-	val = RandomFromVectorCell(cells);
-	CellInsert(33, cells, val);
-	val = RandomFromVectorCell(cells);
-	CellInsert(34, cells, val);
-	val = RandomFromVectorCell(cells);
-	CellInsert(36, cells, val);
-	val = RandomFromVectorCell(cells);
-	CellInsert(37, cells, val);
-	val = RandomFromVectorCell(cells);
-	CellInsert(39, cells, val);
+	for (size_t i = 31; i < 40; i++)
+	{
+		if (i == 35 || i == 38)
+		{
+			continue;
+		}
+		val = RandomFromVectorCell(cells);
+		CellInsert(i, cells, val);
+	}
 }
 
-void Board::SetBoardPosition(const sf::Vector2f& position)
+void Board::NewBoardRound()
 {
-	sf::Vector2f tempPosition = position;
+	m_board.clear();
+	InitBoard();
+	InitRandCell();
+	SetBoardPosition();
+}
+
+void Board::SetBoardPosition()
+{
+	sf::Vector2f tempPosition = sf::Vector2f(SCREEN_WIDTH / 2, 0);
 	tempPosition.y += cellHeight;
 	m_board[20].position = tempPosition;
 
@@ -140,37 +118,25 @@ void Board::SetBoardPosition(const sf::Vector2f& position)
 
 	sf::Vector2f tempPosition2 = { 24.f, 12.f };
 
-	for (size_t i = 1; i <= 10; i++)
+	m_board[19].position = { m_board[20].position.x - tempPosition.x - tempPosition2.x, m_board[20].position.y + tempPosition.y + tempPosition2.y };
+	m_board[21].position = { m_board[20].position.x + tempPosition.x + tempPosition2.x, m_board[20].position.y + tempPosition.y + tempPosition2.y };
+
+	for (size_t i = 2; i < 10; i++)
 	{
-		if (i == 1)
-		{
-			m_board[19].position = { m_board[20].position.x - tempPosition.x - tempPosition2.x, m_board[20].position.y + tempPosition.y + tempPosition2.y };
-			m_board[21].position = { m_board[20].position.x + tempPosition.x + tempPosition2.x, m_board[20].position.y + tempPosition.y + tempPosition2.y };
-		}
-		else if (i == 10)
-		{
-			m_board[10].position = { m_board[11].position.x - tempPosition.x - tempPosition2.x, m_board[11].position.y + tempPosition.y + tempPosition2.y };
-			m_board[30].position = { m_board[29].position.x + tempPosition.x + tempPosition2.x, m_board[29].position.y + tempPosition.y + tempPosition2.y };
-		}
-		else
-		{
 			m_board[20 - i].position = { m_board[21 - i].position.x - tempPosition.x, m_board[21 - i].position.y + tempPosition.y };
 			m_board[20 + i].position = { m_board[19 + i].position.x + tempPosition.x, m_board[19 + i].position.y + tempPosition.y };
-		}
 	}
 
-	for (size_t i = 1; i < 10; i++)
+	m_board[10].position = { m_board[11].position.x - tempPosition.x - tempPosition2.x, m_board[11].position.y + tempPosition.y + tempPosition2.y };
+	m_board[30].position = { m_board[29].position.x + tempPosition.x + tempPosition2.x, m_board[29].position.y + tempPosition.y + tempPosition2.y };
+
+	m_board[9].position = { m_board[10].position.x + tempPosition.x + tempPosition2.x, m_board[10].position.y + tempPosition.y + tempPosition2.y };
+	m_board[31].position = { m_board[30].position.x - tempPosition.x - tempPosition2.x, m_board[30].position.y + tempPosition.y + tempPosition2.y };
+
+	for (size_t i = 2; i < 10; i++)
 	{
-		if (i == 1)
-		{
-			m_board[9].position = { m_board[10].position.x + tempPosition.x + tempPosition2.x, m_board[10].position.y + tempPosition.y + tempPosition2.y };
-			m_board[31].position = { m_board[30].position.x - tempPosition.x - tempPosition2.x, m_board[30].position.y + tempPosition.y + tempPosition2.y };
-		}
-		else
-		{
 			m_board[10 - i].position = { m_board[11 - i].position.x + tempPosition.x, m_board[11 - i].position.y + tempPosition.y };
 			m_board[30 + i].position = { m_board[29 + i].position.x - tempPosition.x, m_board[29 + i].position.y + tempPosition.y };
-		}
 	}
 
 	m_board[0].position = { m_board[1].position.x + tempPosition.x + tempPosition2.x, m_board[1].position.y + tempPosition.y + tempPosition2.y };
@@ -252,6 +218,6 @@ int Board::RandomFromVectorCell(const std::vector<Cell>& cells)
 
 void Board::CellInsert(int index, std::vector<Cell>& cell, int val)
 {
-	m_board.insert({ index, cell[val] });
+	m_board.emplace(index, cell[val]);
 	cell.erase(cell.begin() + val);
 }

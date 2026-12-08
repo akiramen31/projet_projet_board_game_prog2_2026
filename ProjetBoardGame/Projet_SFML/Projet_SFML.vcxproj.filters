@@ -43,9 +43,6 @@
     <Filter Include="Fichiers sources\Tools\Animation">
       <UniqueIdentifier>{d9707692-3e4f-476a-ad25-7063138d34f7}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Fichiers sources\Tools\AssetManager">
-      <UniqueIdentifier>{6954fe08-7b62-46b9-832b-0c2849984809}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Fichiers sources\HUD">
       <UniqueIdentifier>{4ee4c8fb-eea6-4a5e-85b2-c64e13f08ec7}</UniqueIdentifier>
     </Filter>
@@ -54,6 +51,12 @@
     </Filter>
     <Filter Include="Fichiers sources\Entities\Dice">
       <UniqueIdentifier>{368bd41c-f9ca-4350-a955-64bc86ebd41b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\Entities\Enemy">
+      <UniqueIdentifier>{2d272f7f-99c9-4d92-a6cc-f70012bfb0d1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\Tools\Animation\AssetManager">
+      <UniqueIdentifier>{6954fe08-7b62-46b9-832b-0c2849984809}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -79,7 +82,7 @@
       <Filter>Fichiers sources\Tools\Animation</Filter>
     </ClCompile>
     <ClCompile Include="AssetManager.cpp">
-      <Filter>Fichiers sources\Tools\AssetManager</Filter>
+      <Filter>Fichiers sources\Tools\Animation\AssetManager</Filter>
     </ClCompile>
     <ClCompile Include="Player.cpp">
       <Filter>Fichiers sources\Entities\Player</Filter>
@@ -101,6 +104,9 @@
     </ClCompile>
     <ClCompile Include="Forge.cpp">
       <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Enemy.cpp">
+      <Filter>Fichiers sources\Entities\Enemy</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -129,7 +135,7 @@
       <Filter>Fichiers sources\Tools\Animation</Filter>
     </ClInclude>
     <ClInclude Include="AssetManager.h">
-      <Filter>Fichiers sources\Tools\AssetManager</Filter>
+      <Filter>Fichiers sources\Tools\Animation\AssetManager</Filter>
     </ClInclude>
     <ClInclude Include="EquippedInventory.hpp">
       <Filter>Fichiers sources\HUD</Filter>
@@ -148,6 +154,9 @@
     </ClInclude>
     <ClInclude Include="Forge.hpp">
       <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="Enemy.hpp">
+      <Filter>Fichiers sources\Entities\Enemy</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
