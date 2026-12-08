@@ -7,23 +7,15 @@
 
 using namespace Game;
 
-
-Board board(sf::Vector2u(SCREEN_WIDTH, SCREEN_HEIGHT));
+Board board;
 GameView gameView;
 EventCellManager eventCellManager;
 
 InventoryManager inventoryManager("Assets/EquippedInventory/BaseUI.png");
 
-
 AnimationManager animPlayer = AnimationManager("Assets/Player/Player.png", board.m_board[0].position, 4, 3, 32, 59, IDLE, 0.2f, true, true);
 Player player(100, 20, animPlayer, "Assets/Background/background_3.png");
-
-
-
-
-
-
-
+BattleManager battleManager(sf::Vector2f(SCREEN_WIDTH * 1, SCREEN_HEIGHT * 1));
 
 void Game::Load()
 {
@@ -43,6 +35,8 @@ void Game::Load()
 	inventoryManager.ShowCases();
 	inventoryManager.SetPosition(sf::Vector2f(SCREEN_WIDTH * 1, SCREEN_HEIGHT * 0));
 
+
+
 	/*std::cout << "Type: " << RandomEquipment->GetType() << std::endl;
 	std::cout << "Rarity: " << RandomEquipment->GetRarity() << std::endl;
 	std::cout << "Damage: " << RandomEquipment->GetDamage() << std::endl;*/
@@ -54,8 +48,8 @@ void Game::Load()
 	gameView.viewUI = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewBoard = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 }), board.GetBoardCenterPosition(), sf::FloatRect({ 0.75f, 0 }, { 0.25f, 0.25f }));
 	gameView.viewMarket = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
-	gameView.viewBattle = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
-	gameView.viewInventory = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), sf::Vector2f(SCREEN_WIDTH * 1, SCREEN_HEIGHT * 0), sf::FloatRect({ -0.33f, 0.33f }, { 1, 1 }));
+	gameView.viewBattle = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH /4, SCREEN_HEIGHT/4 }), sf::Vector2f(SCREEN_WIDTH *1.5, SCREEN_HEIGHT *1.5), sf::FloatRect({ 0, 0 }, { 1, 1 }));
+	gameView.viewInventory = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 0.5), sf::FloatRect({ -0.33f, 0.33f }, { 1, 1 }));
 	gameView.viewMap = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewSmith = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 
@@ -64,10 +58,12 @@ void Game::Load()
 	player.GetAnimation().GetSprite().setPosition(board.m_board[0].position);
 	player.GetAnimation().GetSprite().setScale({ -1, 1 });
 
+	board.NewBoardRound();
+
+	battleManager.Load();
+
+	battleManager.StartBattle(player);
 }
-
-
-
 
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
@@ -90,8 +86,6 @@ void Game::Draw(sf::RenderWindow& _window)
 {
 	_window.setView(gameView.viewPlayer);
 	board.draw(_window);
-
-
 
 	player.Draw(_window);
 
