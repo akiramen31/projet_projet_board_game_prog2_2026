@@ -9,10 +9,21 @@
 //
 
 #pragma once
-#ifndef DICE_HPP
-#define DICE_HPP
+
 //Entirely made by Kilian other then "int DeactivatedValueTurnLeft;"
 #include "Common.h"
+
+enum DiceValue
+{
+	THREE,
+	FOUR,
+	TWO,
+	ONE,
+	FIVE,
+	SIX
+};
+
+
 class Dice
 {
 public:
@@ -28,16 +39,29 @@ public:
 
 	int GetValue() { return value; };
 	int GetLastValue() { return lastValue; };
-	void Draw(sf::RenderWindow* _window);
+
+	void Update(float _dt);
+	void Draw(sf::RenderWindow& _window);
 	AnimationManager& GetAnimation() { return DiceSpriteAnimation; };
 
+	bool GetPlayAnimationState() { return playAnimation; };
+	float GetTimerDice() { return timerDice; };
+
+	void SetPlayAnimationDice(bool _state) { playAnimation = _state; };
+	void IncrementeTimerDice(float _dt) { timerDice += _dt; };
+
+	int GetDiceValue(int _currentFrame);
 
 private:
 	int value;
-	int lastValue;
+	int lastValue = 0;
 	int DeactivatedValue;
 	int DeactivatedValueTurnLeft;
 	AnimationManager DiceSpriteAnimation;
+	float timerDice = 0.0f;
+	bool playAnimation = false;
+
+
+
 };
 
-#endif

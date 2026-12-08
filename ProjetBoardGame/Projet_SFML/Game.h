@@ -4,6 +4,10 @@
 
 #include "Common.h"
 
+#define KEY sf::Keyboard::isKeyPressed
+#define KEY_CHOICE sf::Keyboard::Key
+
+
 namespace Game
 {
 	enum InGameState

@@ -368,13 +368,14 @@ void EventCellManager::StartCase(Player& _player)
 	travelForge = false;
 	travelFountain = false;
 	travelMarket = false;
+	_player.IncrementeSemiTurnCount();
 }
 
 void EventCellManager::MarketCase(Player& _player)
 {
 	if (!travelMarket)
 	{
-		_player.IncrementeSemiTurnCount();
+		
 		travelMarket = true;
 	}
 }
@@ -383,7 +384,7 @@ void EventCellManager::ForgeCase(Player& _player)
 {
 	if (!travelForge)
 	{
-
+		_player.IncrementeSemiTurnCount();
 
 	}
 }

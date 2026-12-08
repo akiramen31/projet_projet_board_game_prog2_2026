@@ -23,6 +23,11 @@ AnimationManager animBossKing = AnimationManager("Assets/Enemy/Boss_King.png", s
 InventoryManager inventoryManager("Assets/EquippedInventory/BaseUI.png");
 CombatScene combatScene;
 
+
+AnimationManager animDice = AnimationManager("Assets/Dice.png", board.m_board[0].position, 6, 1, 19, 20, 0, 0.05f, true, true);
+Dice dice(animDice);
+
+
 void Game::Load()
 {
 	static EquipmentDataManager equipmentDataManager;
@@ -81,12 +86,55 @@ void Game::Load()
 	player.GetAnimation().GetSprite().setPosition(board.m_board[0].position);
 	player.GetAnimation().GetSprite().setScale({ -1, 1 });
 
+	dice.GetAnimation().UpdateAnimation(0.000001f);
+	dice.GetAnimation().GetSprite().setOrigin({dice.GetAnimation().GetSprite().getGlobalBounds().size.x / 2, dice.GetAnimation().GetSprite().getGlobalBounds().size.y / 2});
+
+
+
 	board.NewBoardRound();
 	gameView.inGameState = InBattle;
 }
 
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
+
+
+
+	sf::Vector2f posPlayer = player.GetAnimation().GetSprite().getPosition();
+	dice.GetAnimation().GetSprite().setPosition({posPlayer.x, posPlayer.y - 70.f });
+
+
+	cout << dice.GetAnimation().GetSprite().getPosition().y << endl;
+	cout << posPlayer.y << endl;
+
+	if (KEY(KEY_CHOICE::Space))
+	{
+		if (!dice.GetPlayAnimationState())
+		{
+			dice.SetPlayAnimationDice(true);
+		}
+
+
+	}
+
+	if (dice.GetPlayAnimationState())
+	{
+		dice.IncrementeTimerDice(_dt);
+		dice.Update(_dt);
+
+		if (dice.GetTimerDice() > 1.f)
+		{
+			dice.IncrementeTimerDice(-dice.GetTimerDice());
+			dice.SetPlayAnimationDice(false);
+
+		}
+
+	}
+
+	player.MovePlayer(_dt, dice.GetDiceValue(dice.GetAnimation().GetCurrentFrame()), gameView.viewPlayer, player.GetCaseIndex(), board.m_board, (!dice.GetPlayAnimationState() && dice.GetTimerDice() < 1.f));
+
+
+
 	sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
 	sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
 
@@ -125,7 +173,8 @@ void Game::Draw(sf::RenderWindow& _window)
 	board.draw(_window);
 
 	player.Draw(_window);
-
+	dice.Draw(_window);
+	
 
 	switch (gameView.inGameState)
 	{

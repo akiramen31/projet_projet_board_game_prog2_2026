@@ -77,7 +77,7 @@ public:
 	void Draw(sf::RenderWindow& _window);
 
 
-	void MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1, std::map<int, Cell>& _m_board);
+	void MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1, std::map<int, Cell>& _m_board, bool _diceThrow);
 
 
 	void Update(float _dt);
