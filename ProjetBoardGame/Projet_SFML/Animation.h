@@ -46,6 +46,8 @@ public:
 	bool GetIsLoopingState() { return isLooping; };
 	int GetNumberState() { return currentState; };
 	int GetCurrentState() { return currentState; };
+	int GetFrameWidth() { return frameWidth; };
+	int GetFrameHeight() { return frameHeight; };
 
 
 private:
