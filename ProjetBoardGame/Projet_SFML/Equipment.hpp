@@ -1,45 +1,46 @@
 #pragma once
 
-#include "Common.h"
+#include "LootableEquipment.hpp"
 
-// Entirely made by Kilian
+// Worked by Kilian and Alice (for the random generate weapon and agregation)
 class Equipment
 {
 public:
-	Equipment(EquipmentType _type, EquipmentRarity _rarity, int _caseSize, int _damage, int _hpGain, int _blockPoint, int _counterDamage, bool _sweepingEdge, bool _multiShot);
+	Equipment(EquipmentName _name, int _caseSize, EquipmentRarity _rarity);
+	Equipment(DroppableEquipment _droppableEquipment);
 	~Equipment();
+	static void LoadEquipmentLink(EquipmentDataManager* _equipmentDataManager, LootableEquipmentManager* _lootableEquipmentManager);
 
-	EquipmentRarity GetRarity() { return rarity; };
-	EquipmentType GetType() { return type; };
-	// Basic getters for the equipment's attributes, allowing for retrieval of its properties such as rarity, type, bonus health, damage, block points, case size, and counter damage.
-	int GetBonusHP() { return bonusHP; };
-	int GetDamage() { return damage; };
-	int GetBlockPoint() { return blockPoint; };
+
+	EquipmentName GetName() { return name; };
 	int GetCaseSize() { return caseSize; };
+	EquipmentRarity GetRarity() { return rarity; };
+	// Basic getters for the equipment's attributes, allowing for retrieval of its properties such as rarity, type, bonus health, damage, block points, case size, and counter damage.
+	
+	int GetBonusHP() { return bonusHP; };
+	int GetMainDamage() { return mainDamage; };
+	int GetSecondDamage() { return secondDamage; };
+	int GetBlockPoint() { return blockPoint; };
 	int GetCounterDamage() { return counterDamage; };
 
 	// Basic setters for the equipment's attributes, allowing for modification of its properties such as rarity, type, bonus health, damage, block points, case size, and counter damage.
-	void SetHPGain(int _hpGain) { bonusHP = _hpGain; };
-	void SetBlockPoint(int _blockPoint) { blockPoint = _blockPoint; };
-	void SetCounterDamage(int _counterDamage) { counterDamage = _counterDamage; };
-	void SetDamage(int _damagePoint) { damage = _damagePoint; };
+	void SetArmorStats(int _reductionDamage, int _counterDamage, int _hpGain) { blockPoint = _reductionDamage; counterDamage = _counterDamage; bonusHP = _hpGain; };
+	void SetWeaponStats(int _mainDamagePoint, int _secondDamagepoint, int _reducedDamage) { mainDamage = _mainDamagePoint; secondDamage = _secondDamagepoint; blockPoint = _reducedDamage; };
 
-	static Equipment GenerateRandomEquipment();
+	vector<DroppableEquipment> droppableEquipment;
 
-	bool sweepingEdge = false;
-	bool multiShot = false;
+	static EquipmentDataManager* equipmentDataManager;
+	static LootableEquipmentManager* lootableEquipmentManager;
+
 
 private:
 	EquipmentRarity rarity;
-	EquipmentType type;
+	EquipmentName name;
 	int caseSize = 1;
 
-	int damage = 0;
-	int bonusHP = 0;
+	int mainDamage = 0;
+	int secondDamage = 0;
 	int blockPoint = 0;
+	int bonusHP = 0;
 	int counterDamage = 0;
 };
-
-
-
-

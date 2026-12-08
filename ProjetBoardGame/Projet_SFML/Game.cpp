@@ -17,9 +17,14 @@ InventoryManager inventoryManager("Assets/EquippedInventory/BaseUI.png");
 
 void Game::Load()
 {
+	static EquipmentDataManager equipmentDataManager;
+	static LootableEquipmentManager lootableEquipmentManager = LootableEquipmentManager(&equipmentDataManager);
+	Equipment::LoadEquipmentLink(&equipmentDataManager, &lootableEquipmentManager);
+	
+
 	//====TEST AREA====
-	Equipment* RandomEquipment = new Equipment(Equipment::GenerateRandomEquipment());
-	Equipment* RandomEquipment2 = new Equipment(Equipment::GenerateRandomEquipment());
+	Equipment* RandomEquipment = new Equipment(lootableEquipmentManager.LootableEquipmentManager::LootRandomEquipment());
+	Equipment* RandomEquipment2 = new Equipment(lootableEquipmentManager.LootableEquipmentManager::LootRandomEquipment());
 
 	player.SendToInventory(RandomEquipment);
 	player.SendToInventory(RandomEquipment2);

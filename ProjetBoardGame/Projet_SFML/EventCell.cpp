@@ -62,7 +62,7 @@ void EventCellManager::DrawBuffEvent(Player& _player, Dice& _dice)
 		DrawBlessing(_player, _dice);
 		break;
 	case BonusEquipement:
-		_player.equipmentInventory.push_back(Equipment::GenerateRandomEquipment());
+		//_player.equipmentInventory.push_back(Equipment::GenerateRandomEquipment()); // IR TO WORK ADD THE NEW GENERATE EQUIPMENT
 		break;
 	case BonusRefillPotions:
 		EventPotion(_player);

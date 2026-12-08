@@ -157,12 +157,14 @@
     <ClCompile Include="Dice.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="Equipment.cpp" />
+    <ClCompile Include="EquipmentDataManager.cpp" />
     <ClCompile Include="EventCell.cpp" />
     <ClCompile Include="Forge.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="GameOver.cpp" />
     <ClCompile Include="GameState.cpp" />
     <ClCompile Include="EquippedInventory.cpp" />
+    <ClCompile Include="LootableEquipment.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Market.cpp" />
     <ClCompile Include="Menu.cpp" />
@@ -176,6 +178,7 @@
     <ClInclude Include="Dice.hpp" />
     <ClInclude Include="Enemy.hpp" />
     <ClInclude Include="Equipment.hpp" />
+    <ClInclude Include="EquipmentDataManager.hpp" />
     <ClInclude Include="EventCell.hpp" />
     <ClInclude Include="Fountain.hpp" />
     <ClInclude Include="Game.h" />
@@ -183,6 +186,7 @@
     <ClInclude Include="GameState.h" />
     <ClInclude Include="EquippedInventory.hpp" />
     <ClInclude Include="Forge.hpp" />
+    <ClInclude Include="LootableEquipment.hpp" />
     <ClInclude Include="Market.h" />
     <ClInclude Include="Menu.h" />
     <ClInclude Include="Player.hpp" />
