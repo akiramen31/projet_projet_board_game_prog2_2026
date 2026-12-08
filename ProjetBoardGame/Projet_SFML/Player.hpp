@@ -2,6 +2,11 @@
 #include "Common.h"
 #include "Equipment.hpp"
 //Made by Kilian
+
+
+#define PLAYER_SPEED 20
+
+
 typedef struct Potion
 {
 	float HealthRatio = 0.3f;
@@ -27,26 +32,46 @@ public:
 	//Made by Kilian
 	Player(int _HP, int _Damage, AnimationManager _animation, string _pathBattleScene);
 	~Player();
+
+	// Basic attributes setters for the player
 	void SetHP(int _value);
 	void SetDamage(int _equipment1, int _equipment2);
 	void SetCaseIndex(int _caseIndex);
 	void SetCoin(int _value) { coins = _value; };
 
+	// Basic attributes getter for the player
 	int GetHP();
 	int GetDamage();
 	int GetCoins();
 	int GetCaseIndex();
 
+	// Function to retrieve a specific equipment from the player's inventory based on the provided index.
 	Equipment GetEquipmentFromInventory(int _index);
-	float GetVisualDamage();
-	void TakeDamage(int _Damage);
-	void UsePotion();
+
+	// Function to add equipment to the player's inventory, allowing for future management and usage of equipment items.
 	void SendToInventory(Equipment* _equipment);
+
+	float GetVisualDamage();
+	// function to make the player take damages
+	void TakeDamage(int _Damage);
+
+	// function to make the player consumme a full potion
+	void UsePotion();
+
+
+	// the 2 vectors below are the player's inventory for potions and equipment, allowing for management and usage of these items during gameplay.
 	std::vector<Potion> potionInventory;
 	std::vector<Equipment> equipmentInventory;
+	
 	void Draw(sf::RenderWindow& _window);
-	AnimationManager& GetAnimation() { return playerSpriteAnimation; };
+
+
+	void MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1, std::map<int, Cell>& _m_board);
+
+
 	void Update(float _dt, sf::Vector2f _pos);
+	AnimationManager& GetAnimation() { return playerSpriteAnimation; };
+
 	int maxHP = 100;
 	bool isAlive = true;
 	//////////////////
@@ -83,6 +108,16 @@ public:
 	void SetCurrentState(PlayerState _state) { state = _state; playerSpriteAnimation.SetCurrentState((int)state); };
 	//////////////////////
 
+	void Case10TravelConfirm(bool _confirm) { case10Travel = _confirm; };
+	void Case20TravelConfirm(bool _confirm) { case20Travel = _confirm; };
+	void Case30TravelConfirm(bool _confirm) { case30Travel = _confirm; };
+
+	bool GetCase10Travel() { return case10Travel; };
+	bool GetCase20Travel() { return case20Travel; };
+	bool GetCase30Travel() { return case30Travel; };
+
+
+
 private:
 	//Made by Kilian
 	int hp = 100;
@@ -100,7 +135,7 @@ private:
 
 	//Made by Akira
 	int diceAmount = 1;
-	int turnLeftCursed;
+	int turnLeftCursed = 0;
 	float numberMove = 0;
 	///////////////////
 
@@ -119,6 +154,19 @@ private:
 	///////////////////
 
 
+	bool case10Travel = false;
+	bool case20Travel = false;
+	bool case30Travel = false;
+
+	//Check to know if the player travel the fountain location
+	bool fountainTravel = false;
+
+	//can use these bool to put player in forge or market
+
+	bool isMarket = false;
+	bool isForge = false;
+
+	int stepCount = 0;
 };
 
 

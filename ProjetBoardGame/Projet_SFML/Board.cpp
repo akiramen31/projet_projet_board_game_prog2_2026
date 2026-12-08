@@ -149,44 +149,24 @@ sf::Vector2f Board::GetBoardCenterPosition()
 
 void Board::draw(sf::RenderWindow& window)
 {
-	sf::Texture textureGoldTile;
+	/*sf::Texture textureGoldTile;
 	sf::Texture textureBuffTile;
 	sf::Texture textureDebuffTile;
 	sf::Texture textureEnemyTile;
 	sf::Texture textureCornerTile;
 	sf::Texture textureBGFront;
-	sf::Texture textureBGBack;
+	sf::Texture textureBGBack;*/
 
 	sf::IntRect rectTexture({ 0, 18 }, { cellWidth, cellHeight });
-	if (textureGoldTile.loadFromFile("Assets/Tiles/Tile_Gold.png", false, rectTexture))
-	{
-	}
-	if (textureBuffTile.loadFromFile("Assets/Tiles/Tile_Buff.png", false, rectTexture))
-	{
-	}
-	if (textureDebuffTile.loadFromFile("Assets/Tiles/Tile_Debuff.png", false, rectTexture))
-	{
-	}
-	if (textureEnemyTile.loadFromFile("Assets/Tiles/Tile_Enemy.png", false, rectTexture))
-	{
-	}
-	if (textureCornerTile.loadFromFile("Assets/Tiles/Tile_Corner.png", false, rectTexture))
-	{
-	}
-	if (textureBGFront.loadFromFile("Assets/Background/Board_BG_Front.png", false))
-	{
-	}
-	if (textureBGBack.loadFromFile("Assets/Background/Board_BG_Back.png", false))
-	{
-	}
 
-	sf::Sprite spriteBG(textureBGBack);
+
+	sf::Sprite spriteBG(back);
 	spriteBG.setOrigin(sf::Vector2f(988 / 2, 35));
 	spriteBG.setPosition(sf::Vector2f(SCREEN_WIDTH / 2, 0));
 	window.draw(spriteBG);
 
 
-	sf::Sprite spriteTile(textureBuffTile);
+	sf::Sprite spriteTile(buff);
 	spriteTile.setOrigin({ cellWidth / 2.f, cellHeight / 2.f });
 
 
@@ -195,37 +175,38 @@ void Board::draw(sf::RenderWindow& window)
 		switch (m_board[i].type)
 		{
 		case Market:
-			spriteTile.setTexture(textureCornerTile);
+			spriteTile.setTexture(corner);
 			break;
 		case Smith:
-			spriteTile.setTexture(textureCornerTile);
+			spriteTile.setTexture(corner);
 			break;
 		case Enemy:
-			spriteTile.setTexture(textureEnemyTile);
+			spriteTile.setTexture(enemy);
 			break;
 		case Buff:
-			spriteTile.setTexture(textureBuffTile);
+			spriteTile.setTexture(buff);
 			break;
 		case Debuff:
-			spriteTile.setTexture(textureDebuffTile);
+			spriteTile.setTexture(debuff);
 			break;
 		case Gold:
-			spriteTile.setTexture(textureGoldTile);
+			spriteTile.setTexture(gold);
 			break;
 		case MiniBoss:
-			spriteTile.setTexture(textureCornerTile);
+			spriteTile.setTexture(corner);
 			break;
 		case Fountain:
-			spriteTile.setTexture(textureCornerTile);
+			spriteTile.setTexture(corner);
 			break;
 		default:
 			break;
 		}
+		spriteTile.setOrigin({ spriteTile.getGlobalBounds().size.x / 2, spriteTile.getGlobalBounds().size.y / 2 });
 		spriteTile.setPosition(m_board[i].position);
 		window.draw(spriteTile);
 	}
 
-	spriteBG.setTexture(textureBGFront);
+	spriteBG.setTexture(front);
 	window.draw(spriteBG);
 }
 

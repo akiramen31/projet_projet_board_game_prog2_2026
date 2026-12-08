@@ -11,10 +11,9 @@ Board board;
 GameView gameView;
 EventCellManager eventCellManager;
 
-InventoryManager inventoryManager("Assets/EquippedInventory/BaseUI.png");
-
-AnimationManager animPlayer = AnimationManager("Assets/Player/Player.png", board.m_board[0].position, 4, 3, 32, 59, IDLE, 0.2f, true, true);
+AnimationManager animPlayer = AnimationManager("Assets/Player/Player.png", board.m_board[0].position, 4, 3, 32, 59, IDLE, 0.15f, true, true);
 Player player(100, 20, animPlayer, "Assets/Background/background_3.png");
+InventoryManager inventoryManager("Assets/EquippedInventory/BaseUI.png");
 
 void Game::Load()
 {
@@ -32,6 +31,10 @@ void Game::Load()
 	std::cout << "Number of cases: " << RandomEquipment2->GetCaseSize() << std::endl;
 
 	inventoryManager.ShowCases();
+
+	/*inventoryManager.UnequipEquipment(0);
+	inventoryManager.UnequipEquipment(3);*/
+
 	inventoryManager.SetPosition(sf::Vector2f(SCREEN_WIDTH * 1, SCREEN_HEIGHT * 0));
 
 
@@ -52,8 +55,6 @@ void Game::Load()
 	gameView.viewMap = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewSmith = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 
-
-
 	player.GetAnimation().GetSprite().setPosition(board.m_board[0].position);
 	player.GetAnimation().GetSprite().setScale({ -1, 1 });
 
@@ -63,9 +64,7 @@ void Game::Load()
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
 
-	player.MovePlayer(_dt, 3, gameView.viewPlayer, board.m_board[player.GetCaseIndex()].position, board.m_board[player.GetCaseIndex() + 1].position);
-
-
+	player.MovePlayer(_dt, 4, gameView.viewPlayer, player.GetCaseIndex(), board.m_board);
 
 	sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
 	sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
@@ -83,6 +82,7 @@ void Game::Draw(sf::RenderWindow& _window)
 	board.draw(_window);
 
 	player.Draw(_window);
+
 
 	switch (gameView.inGameState)
 	{

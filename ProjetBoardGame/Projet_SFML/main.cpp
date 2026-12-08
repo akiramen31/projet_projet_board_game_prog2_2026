@@ -2,8 +2,6 @@
 #include "GameState.h"
 #include "Player.hpp"
 #include "Board.hpp"
-#include "Equipment.hpp"
-#include "EquippedInventory.hpp"
 #include "Enemy.hpp"
 
 //#include "Equipment.hpp"
@@ -30,12 +28,6 @@ int main()
 
 	Load();
 
-	//Equipment* Sword2 = new Equipment(SWORD, RARE, 3, 20, 0, 0, 0, false, false);
-
-	//player->SendToInventory(Sword);
-	//player->SendToInventory(Sword2);
-	//player->SetDamage(player->GetEquipmentFromInventory(0).GetDamage(), player->GetEquipmentFromInventory(1).GetDamage());
-	//std::cout << player->GetDamage() << std::endl;
 	while (mainData.window.isOpen())
 	{
 		PollEvent(mainData);

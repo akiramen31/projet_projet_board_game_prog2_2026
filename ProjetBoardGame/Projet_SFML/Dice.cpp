@@ -20,6 +20,8 @@ int Dice::GetDiceValue()
 	return value;
 }
 
+
+// Function to subtract a specified value from the current dice value, allowing for adjustments to the dice's outcome based on game mechanics or player actions.
 void Dice::GenerateRandomValue(int _minimum, int _maximum, int _forbiddenValue)
 {
 	DeactivatedValue = _forbiddenValue;

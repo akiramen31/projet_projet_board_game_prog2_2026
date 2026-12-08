@@ -1,6 +1,9 @@
 #include "Equipment.hpp"
 #include <cstdlib>
 
+// Entirely made by Kilian
+
+//Function to create an equipment with the specified attributes, initializing its properties such as type, rarity, case size, damage, bonus health, block points, counter damage, and special abilities (sweeping edge and multi-shot).
 Equipment::Equipment(EquipmentType _type, EquipmentRarity _rarity, int _caseSize, int _damage, int _hpGain, int _blockPoint, int _counterDamage, bool _sweepingEdge, bool _multiShot)
 {
 	type = _type;
@@ -18,6 +21,7 @@ Equipment::~Equipment()
 {
 }
 
+//Dummy function in wait for Alice's function to generate random equipment, this function creates a random equipment item with attributes based on its type and rarity, allowing for diverse gameplay experiences.
 Equipment Equipment::GenerateRandomEquipment()
 {
 	EquipmentType type = static_cast<EquipmentType>(rand() % EQUIPMENT_COUNT);

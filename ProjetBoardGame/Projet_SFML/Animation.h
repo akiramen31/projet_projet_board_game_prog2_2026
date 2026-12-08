@@ -1,7 +1,7 @@
 #ifndef ANIMATION_H
 #define ANIMATION_H
 
-//Loris Start
+//Made by Loris
 
 #include "Common.h"
 
