@@ -51,30 +51,39 @@ void CombatScene::SendEnemyToCombat(EnemyClass _enemy)
 void CombatScene::setPosition(sf::Vector2f _position)
 {
 	backgroundSprite.setPosition(_position);
+	playerSpawn = ImageToWorld({ 139.f, 225.f });
 	SetShadowsPosition();
 }
 
-void CombatScene::Update(sf::RenderWindow& _window, float _dt)
+void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player)
 {
 	for (int i = 0; i < enemies.size(); i++)
 	{
-		int width = enemies[i].GetAnimation().GetSprite().getTexture().getSize().x;
-		int height = enemies[i].GetAnimation().GetSprite().getTexture().getSize().y;
+		int width = enemies[i].GetAnimation().GetFrameWidth();
+		int height = enemies[i].GetAnimation().GetFrameHeight();
 
-		enemies[i].GetAnimation().GetSprite().setOrigin(sf::Vector2f(width / 8.f, height));
+		enemies[i].GetAnimation().GetSprite().setOrigin(sf::Vector2f(width / 2.f, height));
 		enemies[i].GetAnimation().GetSprite().setScale(sf::Vector2f(-1.f, 1.f));
 		enemies[i].Update(_dt);
 	}
+	_player.GetAnimation().GetSprite().setScale(sf::Vector2f(1.f, 1.f));
+	_player.GetAnimation().GetSprite().setPosition(playerSpawn);
 }
 
-void CombatScene::Draw(sf::RenderWindow& _window)
+void CombatScene::Draw(sf::RenderWindow& _window, Player& _player)
 {
 	_window.draw(backgroundSprite);
+
 	for (int i = 0; i < enemies.size(); i++)
 	{
 		shadowSprite.setPosition(enemySpawns[i]);
 		enemies[i].GetAnimation().GetSprite().setPosition(enemySpawns[i]);
 		_window.draw(shadowSprite);
+
 		_window.draw(enemies[i].GetAnimation().GetSprite());
 	}
+
+		shadowSprite.setPosition(playerSpawn);
+		_window.draw(shadowSprite);
+
 }

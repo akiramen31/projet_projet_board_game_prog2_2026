@@ -44,8 +44,9 @@ void Game::Load()
 	inventoryManager.UnequipEquipment(3);*/
 	EnemyClass* enemy = new EnemyClass(animGoblin, GOBLIN);
 	EnemyClass* enemy2 = new EnemyClass(animGoblinShaman, GOBLIN_SHAMAN);
-	EnemyClass* enemy3 = new EnemyClass(animBossKing, BOSS_RAT_KING);
+	EnemyClass* enemy3 = new EnemyClass(animGoblinShaman, GOBLIN_SHAMAN);
 	EnemyClass* enemy4 = new EnemyClass(animGoblin, GOBLIN);
+
 	combatScene.SendEnemyToCombat(*enemy);
 	combatScene.SendEnemyToCombat(*enemy2);
 	combatScene.SendEnemyToCombat(*enemy3);
@@ -80,17 +81,34 @@ void Game::Load()
 
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
-
-	player.MovePlayer(_dt, 4, gameView.viewPlayer, player.GetCaseIndex(), board.m_board);
-	
 	sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
 	sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
-
-	combatScene.Update(_window, _dt);
 
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Escape))
 	{
 		SetGameState(MENU);
+	}
+
+	switch (gameView.inGameState)
+	{
+	case InBoard:
+		//player.MovePlayer(_dt, 4, gameView.viewPlayer, player.GetCaseIndex(), board.m_board);
+		break;
+	case InMarket:
+		break;
+	case InSmith:
+
+		break;
+	case InBattle:
+		combatScene.Update(_window, _dt, player);
+		player.Update(_dt);
+		break;
+	case InMap:
+		break;
+	case InInventory:
+		break;
+	default:
+		break;
 	}
 
 }
@@ -120,7 +138,8 @@ void Game::Draw(sf::RenderWindow& _window)
 	case InBattle:
 		_window.setView(gameView.viewBattle);
 
-		combatScene.Draw(_window);
+		combatScene.Draw(_window, player);
+		player.Draw(_window);
 		break;
 	case InMap:
 		_window.setView(gameView.viewMap);

@@ -82,8 +82,6 @@ void EnemyClass::Draw(sf::RenderWindow& _window)
 {
 	if (enemyInFight)
 	{
-
-
 		_window.draw(spriteAnimation.GetSprite());
 	}
 

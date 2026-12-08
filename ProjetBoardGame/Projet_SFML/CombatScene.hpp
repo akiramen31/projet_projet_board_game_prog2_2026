@@ -1,6 +1,7 @@
 #pragma once
 #include "Common.h"
 #include "Enemy.hpp"
+#include "Player.hpp"
 
 class CombatScene
 {
@@ -9,6 +10,7 @@ public:
 	~CombatScene();
 
 	sf::Vector2f playerSpawn;
+
 	std::vector<sf::Vector2f> enemySpawns;
 	std::vector<EnemyClass> enemies;
 
@@ -18,8 +20,8 @@ public:
 	sf::Vector2f ImageToWorld(sf::Vector2f _pixel);
 
 	void Load();
-	void Update(sf::RenderWindow& _window, float _dt);
-	void Draw(sf::RenderWindow& _window);
+	void Update(sf::RenderWindow& _window, float _dt, Player& _player);
+	void Draw(sf::RenderWindow& _window, Player& _player);
 
 private:
 	sf::Sprite backgroundSprite;
