@@ -43,6 +43,14 @@ enum CurseEvent
 	CurseDiceDeactivate
 };
 
+enum CornerEvent
+{
+	TheFountains,
+	TheMarket,
+	TheForge,
+	TheStart
+};
+
 struct Event
 {
 	int probabilityWeight;
@@ -68,4 +76,20 @@ private:
 	void EventCoin(Player& _player, int amount = 0, bool isBuff = true);
 	void EventPotion(Player& _player, bool isBuff = true, bool addPot = false);
 	void EventDice(Player& _player, Dice& _dice, bool isBuff = true);
+
+	bool travelFountain = false;
+	bool travelMarket = false;
+	bool travelForge = false;
+	bool travelStart = false;
+
+#pragma region CornerCase
+
+	void CheckCornerCase(CornerEvent _event, Player& _player);
+	void ForgeCase(Player& _player);
+	void MarketCase(Player& _player);
+	void FountainCase(Player& _player);
+	void StartCase(Player& _player);
+
+#pragma endregion
+
 };

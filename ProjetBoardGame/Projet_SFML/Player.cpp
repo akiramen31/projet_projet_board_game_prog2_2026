@@ -139,10 +139,10 @@ void Player::SendToInventory(Equipment* _equipment)
 	equipmentInventory.push_back(*_equipment);
 }
 
+//Made by Loris
 void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1, std::map<int, Cell>& _m_board)
 {
-
-	_view.setCenter(playerSpriteAnimation.GetSprite().getPosition());
+	numberMove = _numberMove;
 	int currentCase = GetCaseIndex();
 	int nextCase = currentCase + _numberMove;
 
@@ -159,9 +159,18 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 		SetMoveTimer(0.0f);
 	}
 
+	cout << stepCount << endl;
 
 	if (GetIsMoving())
 	{
+		float speed = PLAYER_SPEED;
+
+		if (numberMove > 3)
+		{
+			speed -= (numberMove * 2);
+		}
+
+
 		float distX = _m_board[nextCase].position.x - _m_board[currentCase].position.x;
 		float distY = _m_board[nextCase].position.y - _m_board[currentCase].position.y;
 
@@ -182,11 +191,13 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 
 			if (posPlayer.x > _m_board[nextCase].position.x)
 			{
-				sprite.move({ distX / (50 * _numberMove), distY / (50 * _numberMove) });
+				sprite.move({ distX / (speed * numberMove), distY / (speed * numberMove) });
+		
 				//SetCurrentState(WALK);
 			}
 			else
 			{
+				stepCount += _numberMove;
 				sprite.setPosition(_m_board[nextCase].position);
 				SetCaseIndex(nextCase);
 				SetIsMoving(false);
@@ -194,99 +205,116 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			}
 
 		}
-		else if (currentCase < 10 && nextCase > 10)
+		else if (currentCase < 10 && nextCase >= 10)
 		{
-			nextCase = 10;
 			float tempDistX = _m_board[10].position.x - _m_board[_case1].position.x;
 			float tempDistY = _m_board[10].position.y - _m_board[_case1].position.y;
-			if (posPlayer.x > _m_board[10].position.x && !GetCase10Travel())
+
+
+			if (posPlayer.x > _m_board[10].position.x && !fountainTravel)
 			{
 				//SetCurrentState(WALK);
-				sprite.move({ tempDistX / (50 * (10 - currentCase)), tempDistY / (50 * (10 - currentCase)) });
-			}
-			else if (posPlayer.x <= _m_board[nextCase].position.x)
-			{
-				//SetCurrentState(WALK);
-				Case10TravelConfirm(true);
-				tempDistX = _m_board[nextCase].position.x - _m_board[10].position.x;
-				tempDistY = _m_board[nextCase].position.y - _m_board[10].position.y;
-				sprite.move({ tempDistX / (50 * (nextCase - 10)), tempDistY / (50 * (nextCase - 10)) });
-				sprite.setScale({ 1, 1 });
+				sprite.move({ tempDistX / (speed * (10 - currentCase)), tempDistY / (speed * (10 - currentCase)) });
+				
 			}
 			else
 			{
-				//SetCurrentState(IDLE);
-				SetCaseIndex(nextCase);
-				sprite.setPosition(_m_board[nextCase].position);
-				SetIsMoving(false);
+				fountainTravel = true;
 			}
 
 
+			if (fountainTravel)
+			{
+				if (posPlayer.x <= _m_board[nextCase].position.x)
+				{
+
+					tempDistX = _m_board[nextCase].position.x - _m_board[10].position.x;
+					tempDistY = _m_board[nextCase].position.y - _m_board[10].position.y;
+					sprite.move({ tempDistX / (speed * (nextCase - 10)), tempDistY / (speed * (nextCase - 10)) });
+					sprite.setScale({ 1, 1 });
+
+				}
+				else
+				{
+					Case10TravelConfirm(true);
+					stepCount += (nextCase - currentCase);
+					//SetCurrentState(IDLE);
+					SetCaseIndex(nextCase);
+					sprite.setPosition(_m_board[nextCase].position);
+					SetIsMoving(false);
+				}
+			}
+
 		}
-		else if (GetCase10Travel() && !GetCase20Travel() && nextCase > 20)
+		else if (GetCase10Travel() && !GetCase20Travel() && nextCase >= 20)
 		{
+
 			float tempDistX = _m_board[20].position.x - _m_board[currentCase].position.x;
 			float tempDistY = _m_board[20].position.y - _m_board[currentCase].position.y;
 
 			if (posPlayer.x < _m_board[20].position.x)
 			{
 				//SetCurrentState(WALK);
-				sprite.move({ tempDistX / (50 * (20 - currentCase)), tempDistY / (50 * (20 - currentCase)) });
+				sprite.move({ tempDistX / (speed * (20 - currentCase)), tempDistY / (speed * (20 - currentCase)) });
 
 			}
 			else if (posPlayer.x >= _m_board[20].position.x && GetCaseIndex() != 20)
 			{
-				SetCaseIndex(20);
-
-				tempDistX = _m_board[nextCase].position.x - _m_board[20].position.x;
-				tempDistY = _m_board[nextCase].position.y - _m_board[20].position.y;
-
-				sprite.move({ tempDistX / (50 * (nextCase - 20)), tempDistY / (50 * (nextCase - 20)) });
-				SetCaseIndex(20);
-			}
-			else
-			{
-
+				stepCount += (20 - currentCase);
 				Case20TravelConfirm(true);
 				SetIsMoving(false);
+				SetCaseIndex(20);
+				numberMove = (nextCase - 20);
 			}
+		
 
 		}
 		else if (GetCase20Travel() && !GetCase30Travel() && nextCase < 30 || (GetCase10Travel() && !GetCase20Travel() && nextCase < 20))
 		{
+
+
 			if (posPlayer.x < _m_board[nextCase].position.x)
 			{
-				sprite.move({ distX / (50 * _numberMove), distY / (50 * _numberMove) });
+				sprite.move({ distX / (speed * numberMove), distY / (speed * numberMove) });
 			}
 			else
 			{
+				stepCount += _numberMove;
 				sprite.setPosition(_m_board[nextCase].position);
 				SetCaseIndex(nextCase);
 				SetIsMoving(false);
-				cout << "deuxieme test" << endl;
 
 			}
 
 		}
-		else if (!GetCase30Travel() && nextCase > 30)
+		else if (!GetCase30Travel() && nextCase >= 30)
 		{
 			float tempDistX = _m_board[30].position.x - _m_board[currentCase].position.x;
 			float tempDistY = _m_board[30].position.y - _m_board[currentCase].position.y;
-			nextCase = 30;
 
-			if (posPlayer.x < _m_board[nextCase].position.x)
+			//if (!isForge)
 			{
-				sprite.move({ tempDistX / (50 * (nextCase - currentCase)), tempDistY / (50 * (nextCase - currentCase)) });
+
+				if (posPlayer.x < _m_board[30].position.x)
+				{
+					sprite.move({ tempDistX / (speed * (30 - currentCase)), tempDistY / (speed * (30 - currentCase)) });
+				}
+				else if (posPlayer.x >= _m_board[30].position.x)
+				{
+					stepCount += (30 - currentCase);
+
+					numberMove = nextCase - 30;
+					Case30TravelConfirm(true);
+					sprite.setPosition(_m_board[30].position);
+					SetCaseIndex(30);
+					SetIsMoving(false);
+					isForge = true;
+				}
 			}
-			else if (posPlayer.x >= _m_board[30].position.x)
-			{
-				Case30TravelConfirm(true);
-				sprite.setPosition(_m_board[nextCase].position);
-				SetCaseIndex(nextCase);
-				SetIsMoving(false);
-			}
+			
+
 		}
-		else if (GetCase30Travel() && nextCase > 40)
+		else if (GetCase30Travel() && nextCase >= 40)
 		{
 			nextCase = 0;
 
@@ -295,10 +323,12 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 
 			if (posPlayer.x > _m_board[nextCase].position.x)
 			{
-				sprite.move({ tempDistX / (50 * (40 - currentCase)), tempDistY / (50 * (40 - currentCase)) });
+				sprite.move({ tempDistX / (speed * (40 - currentCase)), tempDistY / (speed * (40 - currentCase)) });
 			}
 			else //if (posPlayer.x >= _m_board[nextCase].position.x)
 			{
+				stepCount += 40 - currentCase;
+
 				sprite.setPosition(_m_board[nextCase].position);
 				SetIsMoving(false);
 				SetCaseIndex(nextCase);
@@ -306,6 +336,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 				Case10TravelConfirm(false);
 				Case20TravelConfirm(false);
 				Case30TravelConfirm(false);
+				fountainTravel = false;
 			}
 
 		}
@@ -317,62 +348,13 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 		SetCurrentState(IDLE);
 	}
 
+
 	Update(_dt, playerSpriteAnimation.GetSprite().getPosition());
 
-	//int currentCase = GetCaseIndex();
-	//int nextCase = GetCaseIndex() + 1;
-
-	//MoveTimerIncremente(_dt);
-
-	////float distX = _case2.x - _case1.x;
-	////float distY = _case2.y - _case1.y;
-
-	//float dist = sqrt(distX * distX - distY * distY);
-
-	//float angle = atan2f(distY, distX);
+	_view.setCenter(playerSpriteAnimation.GetSprite().getPosition());
 
 
-
-	//if (GetIsMoving())
-	//{
-	//	SetCurrentState(WALK);
-
-	//	if()
-
-
-
-	//	/*GetAnimation().GetSprite().move({ (distX / 50), (distY / 50) });
-
-	//	if (GetAnimation().GetSprite().getPosition().x < _case2.x)
-	//	{
-	//		SetCaseIndex(nextCase);
-	//		GetAnimation().GetSprite().setPosition(_case2);
-	//		SetCurrentState(IDLE);
-
-	//		if (numberMove == 0)
-	//		{
-	//			SetIsMoving(false);
-	//		}
-	//		else
-	//		{
-	//			numberMove--;
-	//		}
-
-	//	}
-	//	else
-	//	{
-	//		_view.setCenter(_case2);
-	//	}*/
-
-	//}
-
-	//if (numberMove == 0 && !GetIsMoving())
-	//{
-	//	numberMove = _numberMove;
-	//}
-
-
-	//cout << numberMove << endl;
-
-	//Update(_dt, _case2);
+	
 }
+
+//////////////////////////

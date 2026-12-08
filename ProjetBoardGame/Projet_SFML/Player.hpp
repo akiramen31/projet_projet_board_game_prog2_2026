@@ -4,6 +4,8 @@
 //Made by Kilian
 
 
+#define PLAYER_SPEED 20
+
 
 typedef struct Potion
 {
@@ -114,6 +116,8 @@ public:
 	bool GetCase20Travel() { return case20Travel; };
 	bool GetCase30Travel() { return case30Travel; };
 
+	int GetSemiTurnCount() { return semiTurnCount; };
+	void IncrementeSemiTurnCount() { semiTurnCount++; };
 
 
 private:
@@ -150,11 +154,23 @@ private:
 
 	///////////////////
 
-	int numberMove = 0;
 
 	bool case10Travel = false;
 	bool case20Travel = false;
 	bool case30Travel = false;
+
+	//Check to know if the player travel the fountain location
+	bool fountainTravel = false;
+
+	//can use these bool to put player in forge or market
+
+	bool isMarket = false;
+	bool isForge = false;
+
+	int stepCount = 0;
+
+	int semiTurnCount = 0;
+
 
 };
 

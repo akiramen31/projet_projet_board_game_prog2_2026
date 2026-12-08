@@ -1,7 +1,7 @@
 #ifndef ANIMATION_H
 #define ANIMATION_H
 
-//Loris Start
+//Made by Loris
 
 #include "Common.h"
 
@@ -46,6 +46,8 @@ public:
 	bool GetIsLoopingState() { return isLooping; };
 	int GetNumberState() { return currentState; };
 	int GetCurrentState() { return currentState; };
+	int GetFrameWidth() { return frameWidth; };
+	int GetFrameHeight() { return frameHeight; };
 
 
 private:

@@ -306,3 +306,76 @@ void EventCellManager::EventDice(Player& _player, Dice& _dice, bool isBuff)
 		_dice.SetDeactivatedValue(rand() % 6 + 1);
 	}
 }
+
+
+void EventCellManager::CheckCornerCase(CornerEvent _event, Player& _player)
+{
+	switch (_event)
+	{
+	case TheFountains:
+		FountainCase(_player);
+		break;
+
+	case TheForge:
+		ForgeCase(_player);
+		break;
+
+	case TheMarket:
+		MarketCase(_player);
+		break;
+
+	case TheStart:
+		StartCase(_player);
+		break;
+
+	default:
+		break;
+	}
+
+
+}
+
+#pragma region CornerCase
+
+void EventCellManager::FountainCase(Player& _player)
+{
+	if (!travelFountain)
+	{
+		for (int i = 0; i < _player.potionInventory.size(); i++)
+		{
+			if (_player.potionInventory[i].isEmpty)
+			{
+				_player.potionInventory[i].isEmpty = false;
+			}
+		}
+
+		travelFountain = true;
+	}
+}
+
+void EventCellManager::StartCase(Player& _player)
+{
+	travelForge = false;
+	travelFountain = false;
+	travelMarket = false;
+}
+
+void EventCellManager::MarketCase(Player& _player)
+{
+	if (!travelMarket)
+	{
+		_player.IncrementeSemiTurnCount();
+		travelMarket = true;
+	}
+}
+
+void EventCellManager::ForgeCase(Player& _player)
+{
+	if (!travelForge)
+	{
+
+
+	}
+}
+
+#pragma endregion
