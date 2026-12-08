@@ -1,15 +1,15 @@
 #pragma once
-//Entirely made by Kilian
 #include "Common.h"
 #include "Equipment.hpp"
 
-#define CASE_WIDTH 53.f
-#define CASE_HEIGHT 46.f
-#define CASE_HEIGHT_WITH_OFFSET 39
-#define HEADER_HEIGHT 42.f
+#define CASE_WIDTH 60.f
+#define CASE_HEIGHT 60.f
+#define CASE_HEIGHT_WITH_OFFSET 60
+#define HEADER_HEIGHT 60.f
 
 #define MAX_COL 6
 #define MAX_ROW 3
+#pragma region Kilian
 typedef struct InventoryCase
 {
 
@@ -22,11 +22,13 @@ typedef struct InventoryCase
 	InventoryCase* mainCaseAddress = nullptr;
 	sf::Vector2f position;
 }InventoryCase;
-
+#pragma endregion
 
 class InventoryManager
 {
 public:
+#pragma region Kilian
+
 	InventoryManager(string _texturePath);
 	~InventoryManager();
 	InventoryCase caseArray[MAX_ROW][MAX_COL];
@@ -40,8 +42,8 @@ public:
 	void SetPosition(sf::Vector2f _position);
 
 	// Kinda the function to equip an equipment to a case in the inventory, it will check if the case is available and if the equipment can fit in the case
-	void SetEquipmentToCase(Equipment* _equipment, int _Index);
-	
+	bool SetEquipmentToCase(Equipment* _equipment, int _Index);
+
 	void UnequipEquipment(int _Index);
 
 	// visualize the cases in the console for debugging purposes
@@ -55,11 +57,18 @@ public:
 	sf::Texture GetInventoryTexture();
 
 	void Draw(sf::RenderWindow& _window);
+#pragma endregion
+
+	void Update(sf::RenderWindow& _window, float _dt);
+	int GetCellIndexAtPosition(sf::Vector2f position);
 
 private:
+#pragma region Kilian
+
 	// Flags to determine if the second and third rows of the inventory are unlocked
 	bool isSecondRowUnlocked = false;
 	bool isThirdRowUnlocked = false;
+
 
 	// Sprite and texture of the inventory background
 	sf::Texture texture;
@@ -68,5 +77,10 @@ private:
 	// Sprite and texture of the case that has equipment in it, used to draw the background of the equipped equipment cases
 	sf::Texture caseTexture;
 	sf::Sprite caseSprite;
+#pragma endregion
+
+	Equipment* equipementTaken;
+	bool isEquipementTaken = false;
+
 };
 

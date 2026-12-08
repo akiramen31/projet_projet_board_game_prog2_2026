@@ -162,7 +162,7 @@
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="GameOver.cpp" />
     <ClCompile Include="GameState.cpp" />
-    <ClCompile Include="EquippedInventory.cpp" />
+    <ClCompile Include="Inventory.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Market.cpp" />
     <ClCompile Include="Menu.cpp" />
@@ -180,7 +180,7 @@
     <ClInclude Include="Game.h" />
     <ClInclude Include="GameOver.h" />
     <ClInclude Include="GameState.h" />
-    <ClInclude Include="EquippedInventory.hpp" />
+    <ClInclude Include="Inventory.hpp" />
     <ClInclude Include="Forge.hpp" />
     <ClInclude Include="Market.h" />
     <ClInclude Include="Menu.h" />

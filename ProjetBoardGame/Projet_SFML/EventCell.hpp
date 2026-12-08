@@ -2,7 +2,7 @@
 #include "Common.h"
 #include "Player.hpp"
 #include "Equipment.hpp"
-#include "EquippedInventory.hpp"
+#include "Inventory.hpp"
 #include "Dice.hpp"
 
 enum BuffEvent
