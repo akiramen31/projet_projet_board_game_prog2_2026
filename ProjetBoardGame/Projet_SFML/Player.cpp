@@ -259,41 +259,67 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 
 }
 
-void Player::Update(float _dt, Dice& _dice, sf::View& _playerView, map<int, Cell>& _m_board)
+void Player::Update(float _dt, Dice& _dice, sf::View& _playerView, map<int, Cell>& _m_board, int scene)
 {
 	sf::Vector2f posPlayer = GetAnimation().GetSprite().getPosition();
-	_dice.GetAnimation().GetSprite().setPosition({ posPlayer.x, posPlayer.y - 70.f });
-
-
-	cout << _dice.GetAnimation().GetSprite().getPosition().y << endl;
-	cout << posPlayer.y << endl;
-
-	if (KEY(KEY_CHOICE::Space))
+	// inBoard
+	if (scene == 0)
 	{
-		if (!_dice.GetPlayAnimationState())
+		_dice.GetAnimation().GetSprite().setPosition({ posPlayer.x, posPlayer.y - 70.f });
+		cout << _dice.GetAnimation().GetSprite().getPosition().y << endl;
+		cout << posPlayer.y << endl;
+
+		if (KEY(KEY_CHOICE::Space))
 		{
-			_dice.SetPlayAnimationDice(true);
+			if (!_dice.GetPlayAnimationState())
+			{
+				_dice.SetPlayAnimationDice(true);
+			}
 		}
 
-
-	}
-
-	if (_dice.GetPlayAnimationState())
-	{
-		_dice.IncrementeTimerDice(_dt);
-		_dice.Update(_dt);
-
-		if (_dice.GetTimerDice() > 1.f)
+		if (_dice.GetPlayAnimationState())
 		{
-			_dice.IncrementeTimerDice(-_dice.GetTimerDice());
-			_dice.SetPlayAnimationDice(false);
+			_dice.IncrementeTimerDice(_dt);
+			_dice.Update(_dt);
+
+			if (_dice.GetTimerDice() > 1.f)
+			{
+				_dice.IncrementeTimerDice(-_dice.GetTimerDice());
+				_dice.SetPlayAnimationDice(false);
+
+			}
 
 		}
 
+		//MovePlayer()
+		MovePlayer(_dt, _dice.GetDiceValue(_dice.GetAnimation().GetCurrentFrame()), _playerView, GetCaseIndex(), _m_board, (!_dice.GetPlayAnimationState() && _dice.GetTimerDice() < 1.f));
+
+	}
+	else if (scene == 3)
+	{
+		if (KEY(KEY_CHOICE::Space))
+		{
+			if (!_dice.GetPlayAnimationState())
+			{
+				_dice.SetPlayAnimationDice(true);
+			}
+		}
+
+		if (_dice.GetPlayAnimationState())
+		{
+			_dice.IncrementeTimerDice(_dt);
+			_dice.Update(_dt);
+
+			if (_dice.GetTimerDice() > 1.f)
+			{
+				_dice.IncrementeTimerDice(-_dice.GetTimerDice());
+				_dice.SetPlayAnimationDice(false);
+
+			}
+
+		}
 	}
 
-	//MovePlayer()
-	MovePlayer(_dt, _dice.GetDiceValue(_dice.GetAnimation().GetCurrentFrame()), _playerView, GetCaseIndex(), _m_board, (!_dice.GetPlayAnimationState() && _dice.GetTimerDice() < 1.f));
 
 
 	playerSpriteAnimation.UpdateAnimation(_dt);

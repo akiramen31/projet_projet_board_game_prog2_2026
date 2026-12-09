@@ -11,7 +11,7 @@ Board board;
 GameView gameView;
 EventCellManager eventCellManager;
 
-AnimationManager animPlayer = AnimationManager("Assets/Player/Player.png", board.m_board[0].position, 4, 3, 32, 59, IDLE, 0.15f, true, true);
+AnimationManager animPlayer = AnimationManager("Assets/Player/Player.png", board.m_board[0].position, 4, 3, 25, 59, IDLE, 0.15f, true, true);
 Player player(100, 20, animPlayer, "Assets/Background/background_3.png");
 
 AnimationManager animGoblin = AnimationManager("Assets/Enemy/animation_marche_goblin.png", sf::Vector2f(0, 0), 4, 1, 26, 40, IDLE, 0.15f, true, true);
@@ -115,7 +115,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 	{
 	case InBoard:
 	
-		player.Update(_dt, dice, gameView.viewPlayer, board.m_board);
+		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, InBoard);
 		//player.MovePlayer(_dt, 4, gameView.viewPlayer, player.GetCaseIndex(), board.m_board);
 		break;
 	case InMarket:
@@ -124,8 +124,8 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 
 		break;
 	case InBattle:
-		combatScene.Update(_window, _dt, player);
-		player.Update(_dt, dice, gameView.viewPlayer, board.m_board);
+		combatScene.Update(_window, _dt, player, dice);
+		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, InBattle);
 		break;
 	case InMap:
 		break;
@@ -163,7 +163,7 @@ void Game::Draw(sf::RenderWindow& _window)
 	case InBattle:
 		_window.setView(gameView.viewBattle);
 
-		combatScene.Draw(_window, player);
+		combatScene.Draw(_window, player, dice);
 		player.Draw(_window);
 		break;
 	case InMap:
