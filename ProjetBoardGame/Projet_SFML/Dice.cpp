@@ -33,6 +33,7 @@ int Dice::GetDiceValue()
 // Function to subtract a specified value from the current dice value, allowing for adjustments to the dice's outcome based on game mechanics or player actions.
 void Dice::GenerateRandomValue(int _minimum, int _maximum, int _forbiddenValue)
 {
+
 	DeactivatedValue = _forbiddenValue;
 	if (_forbiddenValue < 0)
 	{
@@ -42,6 +43,7 @@ void Dice::GenerateRandomValue(int _minimum, int _maximum, int _forbiddenValue)
 	{
 		do
 		{
+			
 			value = rand() % (_maximum - _minimum + 1) + _minimum;
 
 		} while (value == _forbiddenValue);
@@ -49,10 +51,85 @@ void Dice::GenerateRandomValue(int _minimum, int _maximum, int _forbiddenValue)
 
 }
 
-void Dice::Update(float _dt)
+void Dice::DisplayDiceValue(float _dt, bool _condition)
 {
-	DiceSpriteAnimation.UpdateAnimation(_dt);
+	IncrementeTimerDice(_dt);
+
+	if (_condition)
+	{
+		if (GetTimerDice() > 1.5f)
+		{
+			IncrementeTimerDice(-GetTimerDice());
+		}
+
+	}
+
+	if (GetTimerDice() < 1.f)
+	{
+		SetPlayAnimationDice(true);
+	}
+
+
+	if (GetPlayAnimationState())
+	{
+		DiceSpriteAnimation.UpdateAnimation(_dt);
+
+		if (GetTimerDice() > 1.5f)
+		{
+			int forbidden = GetLastValue();
+
+			if (!forbidden)
+			{
+				forbidden = 1;
+			}
+
+			GenerateRandomValue(1, 6, forbidden);
+
+			SetPlayAnimationDice(false);
+			DiceSpriteAnimation.SetCurrentFrame(GetDiceValue(GetValue()));
+			DiceSpriteAnimation.UpdateAnimation(0.0000001f);
+
+		}
+
+	}
+
+
+
 }
+
+
+//void Dice::Update(float _dt, sf::Vector2f _pos, bool _playAnimationCondition)
+//{
+//	GetAnimation().GetSprite().setPosition(_pos);
+//
+//	if (KEY(KEY_CHOICE::Space) && !_playAnimationCondition)
+//	{
+//		if (!GetPlayAnimationState())
+//		{
+//			SetPlayAnimationDice(true);
+//			DiceSpriteAnimation.SetCurrentFrame(rand() % 6);
+//		}
+//
+//
+//	}
+//
+//	if (GetPlayAnimationState())
+//	{
+//		IncrementeTimerDice(_dt);
+//		DiceSpriteAnimation.UpdateAnimation(_dt);
+//
+//		if (GetTimerDice() > 1.f)
+//		{
+//			IncrementeTimerDice(-GetTimerDice());
+//			SetPlayAnimationDice(false);
+//
+//		}
+//
+//	}
+//
+//
+//	//DiceSpriteAnimation.UpdateAnimation(_dt);
+//}
 
 
 
@@ -70,18 +147,20 @@ int Dice::GetDiceValue(int _currentFrame)
 {
 	switch (_currentFrame)
 	{
-	case 0:
-		return 3;
 	case 1:
-		return 4;
+		return 3;
 	case 2:
 		return 2;
 	case 3:
-		return 1;
+		return 0;
 	case 4:
-		return 5;
+		return 1;
 	case 5:
-		return 6;
+		return 4;
+	case 6:
+		return 5;
+	default:
+		return 0;
 	}
 
 }
