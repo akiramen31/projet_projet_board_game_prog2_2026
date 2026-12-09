@@ -104,7 +104,7 @@ private:
 	Equipment* equipementTaken;
 	bool isEquipementTaken = false;
 
-	bool isInventoryShown = true;
+	bool isInventoryShown = false;
 	bool isKeyPressed = false;
 
 	sf::Texture textureInventory;
