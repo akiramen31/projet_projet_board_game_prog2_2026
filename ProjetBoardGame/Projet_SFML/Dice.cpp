@@ -51,8 +51,58 @@ void Dice::GenerateRandomValue(int _minimum, int _maximum, int _forbiddenValue)
 
 }
 
+//void Dice::DisplayDiceValue(float _dt, bool _condition)
+//{
+//	IncrementeTimerDice(_dt);
+//
+//	if (_condition)
+//	{
+//		if (GetTimerDice() > 1.5f)
+//		{
+//			IncrementeTimerDice(-GetTimerDice());
+//		}
+//
+//	}
+//
+//
+//	if (GetTimerDice() < 0.1f)
+//	{
+//		SetPlayAnimationDice(true);
+//	}
+//
+//
+//	if (GetPlayAnimationState())
+//	{
+//		DiceSpriteAnimation.UpdateAnimation(_dt);
+//
+//		if (GetTimerDice() > 1.5f)
+//		{
+//			int forbidden = GetLastValue();
+//
+//			if (!forbidden)
+//			{
+//				forbidden = 1;
+//			}
+//
+//			GenerateRandomValue(1, 6, forbidden);
+//
+//			SetPlayAnimationDice(false);
+//			DiceSpriteAnimation.SetCurrentFrame(GetDiceValue(GetValue()));
+//			DiceSpriteAnimation.UpdateAnimation(0.0000001f);
+//
+//		}
+//
+//	}
+//
+//
+//
+//}
+
 void Dice::DisplayDiceValue(float _dt, bool _condition)
 {
+	//int state = 0;
+	//int numberFrame = 8;
+
 	IncrementeTimerDice(_dt);
 
 	if (_condition)
@@ -63,6 +113,12 @@ void Dice::DisplayDiceValue(float _dt, bool _condition)
 		}
 
 	}
+	else if (GetTimerDice() > 3.5f)
+	{
+		DiceSpriteAnimation.SetCurrentState(0);
+		DiceSpriteAnimation.SetTotalFrame(8);
+		DiceSpriteAnimation.IsLoopingActivate(true);
+	}
 
 
 	if (GetTimerDice() < 0.1f)
@@ -70,10 +126,15 @@ void Dice::DisplayDiceValue(float _dt, bool _condition)
 		SetPlayAnimationDice(true);
 	}
 
+		
 
 	if (GetPlayAnimationState())
 	{
-		DiceSpriteAnimation.UpdateAnimation(_dt);
+		if (DiceSpriteAnimation.GetCurrentState() != 1)
+		{
+			DiceSpriteAnimation.SetCurrentState(1);
+			DiceSpriteAnimation.SetTotalFrame(3);
+		}
 
 		if (GetTimerDice() > 1.5f)
 		{
@@ -87,50 +148,17 @@ void Dice::DisplayDiceValue(float _dt, bool _condition)
 			GenerateRandomValue(1, 6, forbidden);
 
 			SetPlayAnimationDice(false);
-			DiceSpriteAnimation.SetCurrentFrame(GetDiceValue(GetValue()));
-			DiceSpriteAnimation.UpdateAnimation(0.0000001f);
-
+			
+			
+			DiceSpriteAnimation.SetCurrentState(GetValue() + 1);
+			DiceSpriteAnimation.IsLoopingActivate(false);
 		}
 
 	}
 
-
+	DiceSpriteAnimation.UpdateAnimation(_dt);
 
 }
-
-
-//void Dice::Update(float _dt, sf::Vector2f _pos, bool _playAnimationCondition)
-//{
-//	GetAnimation().GetSprite().setPosition(_pos);
-//
-//	if (KEY(KEY_CHOICE::Space) && !_playAnimationCondition)
-//	{
-//		if (!GetPlayAnimationState())
-//		{
-//			SetPlayAnimationDice(true);
-//			DiceSpriteAnimation.SetCurrentFrame(rand() % 6);
-//		}
-//
-//
-//	}
-//
-//	if (GetPlayAnimationState())
-//	{
-//		IncrementeTimerDice(_dt);
-//		DiceSpriteAnimation.UpdateAnimation(_dt);
-//
-//		if (GetTimerDice() > 1.f)
-//		{
-//			IncrementeTimerDice(-GetTimerDice());
-//			SetPlayAnimationDice(false);
-//
-//		}
-//
-//	}
-//
-//
-//	//DiceSpriteAnimation.UpdateAnimation(_dt);
-//}
 
 
 

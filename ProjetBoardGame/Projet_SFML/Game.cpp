@@ -24,7 +24,7 @@ InventoryManager inventoryManager("Assets/EquippedInventory/BaseUI.png");
 CombatScene combatScene;
 
 
-AnimationManager animDice = AnimationManager("Assets/Dice.png", board.m_board[0].position, 6, 1, 19, 20, 0, 0.05f, true, true);
+AnimationManager animDice = AnimationManager("Assets/DDE.png", board.m_board[0].position, 8, 8, 32, 32, 0, 0.05f, true, true);
 Dice dice(animDice);
 
 
