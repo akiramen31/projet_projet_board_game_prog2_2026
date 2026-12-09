@@ -81,7 +81,7 @@ public:
 	void MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1, std::map<int, Cell>& _m_board, bool _diceThrow);
 
 
-	void Update(float _dt, Dice& _dice, sf::View& _playerView, map<int, Cell>& _m_board);
+	void Update(float _dt, Dice& _dice, sf::View& _playerView, map<int, Cell>& _m_board, int scene);
 	AnimationManager& GetAnimation() { return playerSpriteAnimation; };
 
 	int numberMove = 0;
