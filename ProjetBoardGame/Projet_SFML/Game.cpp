@@ -92,16 +92,11 @@ void Game::Load()
 
 
 	board.NewBoardRound();
-	gameView.inGameState = InBattle;
+	gameView.inGameState = InBoard;
 }
 
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
-
-
-
-
-
 	sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
 	sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
 		
@@ -115,7 +110,10 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 	{
 	case InBoard:
 	
-		player.Update(_dt, dice, gameView.viewPlayer, board.m_board);
+		//dice.Update(_dt, { player.GetAnimation().GetSprite().getPosition().x, player.GetAnimation().GetSprite().getPosition().y - 70.f }, player.GetIsMoving());
+		dice.GetAnimation().GetSprite().setPosition({ player.GetAnimation().GetSprite().getPosition().x, player.GetAnimation().GetSprite().getPosition().y - 70.f });
+		dice.DisplayDiceValue(_dt, (KEY(KEY_CHOICE::Space)));
+		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
 		//player.MovePlayer(_dt, 4, gameView.viewPlayer, player.GetCaseIndex(), board.m_board);
 		break;
 	case InMarket:
@@ -125,7 +123,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 		break;
 	case InBattle:
 		combatScene.Update(_window, _dt, player);
-		player.Update(_dt, dice, gameView.viewPlayer, board.m_board);
+		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
 		break;
 	case InMap:
 		break;
