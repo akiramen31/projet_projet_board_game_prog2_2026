@@ -69,15 +69,25 @@ public:
 	void Update(sf::RenderWindow& _window, float _dt);
 	int GetCellIndexAtPosition(sf::Vector2f _position);
 
+	std::string EquipementDataToString(Equipment* _equipement, bool isSizeNeeded = true);
+
 	bool SetEquipmentToInventory(Equipment* _equipment, int _Index);
 	int GetInventoryIndexAtPosition(sf::Vector2f _position);
+	int GetFirstInventoryFree();
+	void SendToInventory(Equipment* _equipment);
+
+	bool IsEquipementInHand();
+	Equipment* GetEquipementInHand();
+	void SetEquipementInHand(Equipment* _equipment);
+
+	void ChangeStateShownInventory();
 #pragma endregion
 
 private:
 #pragma region Kilian
 
 	// Flags to determine if the second and third rows of the inventory are unlocked
-	bool isSecondRowUnlocked = false;
+	bool isSecondRowUnlocked = true;
 	bool isThirdRowUnlocked = false;
 
 
@@ -94,9 +104,20 @@ private:
 	Equipment* equipementTaken;
 	bool isEquipementTaken = false;
 
+	bool isInventoryShown = true;
+	bool isKeyPressed = false;
+
 	sf::Texture textureInventory;
 	sf::Sprite spriteInventory;
 
-	map<int, Equipment&> m_Inventory;
+	sf::Texture textureScroll;
+	sf::Sprite spriteScroll;
+
+	sf::Font font;
+
+	int scrollHeigthMax = 0;
+	int scrollHeigthMin = 0;
+
+	map<int, Equipment*> m_Inventory;
 #pragma endregion
 };

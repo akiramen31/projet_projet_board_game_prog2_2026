@@ -5,7 +5,7 @@
 
 //Entirely Made by Kilian
 
-InventoryManager::InventoryManager(string _texturePath) : textureEquiped(_texturePath), spriteEquiped(textureEquiped), spriteCell(textureCell), spriteInventory(textureInventory)
+InventoryManager::InventoryManager(string _texturePath) : textureEquiped(_texturePath), spriteEquiped(textureEquiped), spriteCell(textureCell), spriteInventory(textureInventory), spriteScroll(textureScroll), equipementTaken(nullptr)
 {
 	float height = (float)textureEquiped.getSize().y;
 
@@ -24,10 +24,23 @@ InventoryManager::InventoryManager(string _texturePath) : textureEquiped(_textur
 		std::cout << "Impossible de charger Baseinventory.png" << std::endl;
 		return;
 	}
-
 	spriteInventory.setTexture(textureInventory, true);
+	spriteInventory.setOrigin(sf::Vector2f(float(textureInventory.getSize().x), 0.f));
 
-	spriteInventory.setOrigin(sf::Vector2f(textureInventory.getSize().x, 0));
+	if (!textureScroll.loadFromFile("Assets/EquippedInventory/ScrollButton.png", true))
+	{
+		std::cout << "Impossible de charger Baseinventory.png" << std::endl;
+		return;
+	}
+
+	spriteScroll.setTexture(textureScroll, true);
+	spriteScroll.setOrigin(sf::Vector2f(float(textureScroll.getSize().x), float(textureScroll.getSize().y / 2)));
+
+	if (!font.openFromFile(FONT))
+	{
+		std::cout << "Impossible de charger " << FONT << std::endl;
+		return;
+	}
 
 	InitCasePosition();
 }
@@ -53,7 +66,11 @@ void InventoryManager::SetPosition(sf::Vector2f _position)
 {
 	spriteEquiped.setPosition(_position + sf::Vector2f(-240, 135));
 	spriteInventory.setPosition(_position + sf::Vector2f(240, -135));
-	//spriteInventory.setPosition( sf::Vector2f(SCREEN_WIDTH/2, SCREEN_HEIGHT/2));
+	spriteScroll.setPosition(_position + sf::Vector2f(240, -135));
+
+	scrollHeigthMax = int(_position.y + 135);
+	scrollHeigthMin = int(_position.y - 135);
+
 	InitCasePosition();
 }
 
@@ -90,7 +107,11 @@ sf::Texture InventoryManager::GetInventoryTexture()
 void InventoryManager::Draw(sf::RenderWindow& _window)
 {
 	_window.draw(spriteEquiped);
-	_window.draw(spriteInventory);
+
+	if (isInventoryShown)
+	{
+		_window.draw(spriteInventory);
+	}
 
 	sf::Vector2f scale = spriteEquiped.getScale();
 
@@ -106,11 +127,49 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 			}
 
 			//-2 for the offset on X
-			spriteCell.setTextureRect(sf::IntRect({ 0, 0 }, { (int)CELL_WIDTH * cell.size - 2, (int)CELL_HEIGHT_WITH_OFFSET }));
-			spriteCell.setPosition(cell.position + sf::Vector2f(scale.x, 3.5f * scale.y));
+			spriteCell.setTextureRect(sf::IntRect({ 0, 0 }, { (int)CELL_WIDTH * cell.size, (int)CELL_HEIGHT }));
+			spriteCell.setPosition(cell.position);
 			_window.draw(spriteCell);
 		}
 	}
+
+	if (isInventoryShown)
+	{
+		sf::FloatRect floatRect = spriteInventory.getGlobalBounds();
+
+		sf::RectangleShape shape;
+		shape.setFillColor(sf::Color::Black);
+		sf::IntRect rect;
+		sf::Text text(font);
+		text.setCharacterSize(25);
+		text.setScale(sf::Vector2f(0.25, 0.25));
+		//text.
+
+		for (int row = 0; row < ROW_INVENTORY; row++)
+		{
+			for (int col = 0; col < COL_INVENTORY; col++)
+			{
+				int index = col + row * COL_INVENTORY;
+
+				if ((m_Inventory.find(index) != m_Inventory.end()))
+				{
+					rect = sf::IntRect({ int(floatRect.position.x + col * CELL_WIDTH_INVENTORY), int(floatRect.position.y + row * CELL_HEIGHT_INVENTORY) }, { int(CELL_WIDTH_INVENTORY), int(CELL_HEIGHT_INVENTORY) });
+					shape.setPosition(sf::Vector2f(rect.position));
+					shape.setSize(sf::Vector2f(rect.size));
+					_window.draw(shape);
+
+
+					text.setPosition(sf::Vector2f(float(rect.position.x + rect.size.x / 2), float(rect.position.y)));
+					text.setString(EquipementDataToString(m_Inventory[index]));
+
+					_window.draw(text);
+				}
+			}
+		}
+		_window.draw(spriteScroll);
+	}
+
+
 	if (isEquipementTaken)
 	{
 		sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
@@ -123,6 +182,19 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 
 void InventoryManager::Update(sf::RenderWindow& _window, float _dt)
 {
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::I))
+	{
+		if(!isKeyPressed)
+		{
+			ChangeStateShownInventory();
+			isKeyPressed = true;
+		}
+	}
+	else
+	{
+		isKeyPressed = false;
+	}
+
 	sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
 	sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
 
@@ -130,43 +202,99 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt)
 	{
 		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Right))
 		{
-			if (SetEquipmentToCase(equipementTaken, GetCellIndexAtPosition(worldPos)))
+			if (spriteEquiped.getGlobalBounds().contains(worldPos))
 			{
-				isEquipementTaken = false;
+				if (SetEquipmentToCase(equipementTaken, GetCellIndexAtPosition(worldPos)))
+				{
+					isEquipementTaken = false;
+				}
 			}
-			else
+			else if (spriteInventory.getGlobalBounds().contains(worldPos) && isInventoryShown)
 			{
-				isEquipementTaken = true;
+				if (SetEquipmentToInventory(equipementTaken, GetInventoryIndexAtPosition(worldPos)))
+				{
+					std::cout << "put at index invetory " << GetInventoryIndexAtPosition(worldPos) << std::endl;
+					isEquipementTaken = false;
+				}
 			}
 		}
 	}
-
-	for (int row = 0; row < MAX_ROW; row++)
+	else
 	{
-		for (int col = 0; col < MAX_COL; col++)
+		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
 		{
-			InventoryCase& cell = caseArray[row][col];
-			if (!cell.hasEquipment)
+			if (spriteEquiped.getGlobalBounds().contains(worldPos))
 			{
-				continue;
-			}
-
-			if (!isEquipementTaken)
-			{
-				sf::IntRect rect = sf::IntRect({ int(cell.position.x),int(cell.position.y) }, { (int)CELL_WIDTH * cell.size - 2, (int)CELL_HEIGHT_WITH_OFFSET });
-				if (rect.contains(sf::Vector2i(worldPos.x, worldPos.y)))
+				for (int row = 0; row < MAX_ROW; row++)
 				{
-					if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
+					for (int col = 0; col < MAX_COL; col++)
 					{
-						equipementTaken = cell.equipment;
-						UnequipEquipment(cell.index);
-						isEquipementTaken = true;
+						InventoryCase& cell = caseArray[row][col];
+						if (!cell.hasEquipment)
+						{
+							continue;
+						}
+
+						sf::IntRect rect = sf::IntRect({ int(cell.position.x),int(cell.position.y) }, { (int)CELL_WIDTH * cell.size - 2, (int)CELL_HEIGHT_WITH_OFFSET });
+						if (rect.contains(sf::Vector2i(int(worldPos.x), int(worldPos.y))))
+						{
+							equipementTaken = cell.equipment;
+							UnequipEquipment(cell.index);
+							isEquipementTaken = true;
+						}
+					}
+				}
+			}
+			else if (spriteInventory.getGlobalBounds().contains(worldPos) && isInventoryShown)
+			{
+				sf::FloatRect floatRect = spriteInventory.getGlobalBounds();
+
+				for (int row = 0; row < ROW_INVENTORY; row++)
+				{
+					for (int col = 0; col < COL_INVENTORY; col++)
+					{
+						sf::IntRect rect = sf::IntRect({ int(floatRect.position.x + col * CELL_WIDTH_INVENTORY), int(floatRect.position.y + row * CELL_HEIGHT_INVENTORY) }, { int(CELL_WIDTH_INVENTORY), int(CELL_HEIGHT_INVENTORY) });
+						if (rect.contains(sf::Vector2i(worldPos)))
+						{
+							int index = col + row * COL_INVENTORY;
+							if ((m_Inventory.find(index) != m_Inventory.end()))
+							{
+								std::cout << "taken at index invetory " << index << std::endl;
+								equipementTaken = m_Inventory.at(index);
+								m_Inventory.erase(index);
+								isEquipementTaken = true;
+							}
+						}
 					}
 				}
 			}
 		}
 	}
 
+	if (isInventoryShown)
+	{
+		sf::FloatRect scrollRect = sf::FloatRect({ spriteScroll.getGlobalBounds().position.x, float(scrollHeigthMin) }, { spriteScroll.getGlobalBounds().size.x, float(scrollHeigthMax - scrollHeigthMin) });
+		if (scrollRect.contains(worldPos))
+		{
+			if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
+			{
+				if (worldPos.y > scrollHeigthMax)
+				{
+					spriteScroll.setPosition(sf::Vector2f(spriteScroll.getPosition().x, float(scrollHeigthMax)));
+				}
+				else if (worldPos.y < scrollHeigthMin)
+				{
+					spriteScroll.setPosition(sf::Vector2f(spriteScroll.getPosition().x, float(scrollHeigthMin)));
+				}
+				else
+				{
+					spriteScroll.setPosition(sf::Vector2f(spriteScroll.getPosition().x, worldPos.y));
+				}
+			}
+
+			spriteInventory.setOrigin(sf::Vector2f(float(spriteInventory.getOrigin().x), float(-(spriteInventory.getPosition().y - spriteScroll.getPosition().y))));
+		}
+	}
 }
 
 int InventoryManager::GetCellIndexAtPosition(sf::Vector2f _position)
@@ -179,7 +307,6 @@ int InventoryManager::GetCellIndexAtPosition(sf::Vector2f _position)
 			sf::IntRect rect = sf::IntRect({ int(cell.position.x),int(cell.position.y) }, { (int)CELL_WIDTH * cell.size - 2, (int)CELL_HEIGHT_WITH_OFFSET });
 			if (rect.contains(sf::Vector2i(_position)))
 			{
-				std::cout << "cell index " << col + row * MAX_COL << std::endl;
 				return col + row * MAX_COL;
 			}
 		}
@@ -187,18 +314,52 @@ int InventoryManager::GetCellIndexAtPosition(sf::Vector2f _position)
 	return -1;
 }
 
+std::string InventoryManager::EquipementDataToString(Equipment* _equipement, bool isSizeNeeded)
+{
+	std::string tempString;
+
+	if (isSizeNeeded)
+	{
+		tempString += "Size " + std::to_string(_equipement->GetCaseSize()) + "\n";
+	}	if (_equipement->GetDamage() > 0)
+	{
+		if (_equipement->GetDamage() > 999)
+		{
+			tempString += "Damage 1k\n";
+		}
+		else
+		{
+			tempString += "Damage " + std::to_string(_equipement->GetDamage()) + "\n";
+		}
+	}
+	if (_equipement->GetBlockPoint() > 0)
+	{
+		tempString += "Block " + std::to_string(_equipement->GetBlockPoint()) + "\n";
+	}
+	if (_equipement->GetBonusHP() > 0)
+	{
+		tempString += "HP " + std::to_string(_equipement->GetBonusHP()) + "\n";
+	}
+	if (_equipement->GetCounterDamage() > 0)
+	{
+		tempString += "Counter " + std::to_string(_equipement->GetCounterDamage()) + "\n";
+	}
+
+	return tempString;
+}
+
 bool InventoryManager::SetEquipmentToInventory(Equipment* _equipment, int _index)
 {
-	if (_index < 0)
+	if (_index < 0 || _index >= ROW_INVENTORY * COL_INVENTORY)
 	{
 		return false;
 	}
-	if (true)
+	if ((m_Inventory.find(_index) == m_Inventory.end()))
 	{
-
+		m_Inventory.emplace(_index, _equipment);
+		return true;
 	}
-
-	return true;
+	return false;
 }
 
 int InventoryManager::GetInventoryIndexAtPosition(sf::Vector2f _position)
@@ -212,12 +373,59 @@ int InventoryManager::GetInventoryIndexAtPosition(sf::Vector2f _position)
 			sf::IntRect rect = sf::IntRect({ int(floatRect.position.x + col * CELL_WIDTH_INVENTORY), int(floatRect.position.y + row * CELL_HEIGHT_INVENTORY) }, { int(CELL_WIDTH_INVENTORY), int(CELL_HEIGHT_INVENTORY) });
 			if (rect.contains(sf::Vector2i(_position)))
 			{
-				std::cout << "cell index " << col + row * COL_INVENTORY << std::endl;
+				//std::cout << "cell index " << col + row * COL_INVENTORY << std::endl;
 				return col + row * COL_INVENTORY;
 			}
 		}
 	}
 	return -1;
+}
+
+int InventoryManager::GetFirstInventoryFree()
+{
+	for (size_t i = 0; i < ROW_INVENTORY * COL_INVENTORY; i++)
+	{
+		if ((m_Inventory.find(i) == m_Inventory.end()))
+		{
+			return i;
+		}
+	}
+	return -1;
+}
+
+void InventoryManager::SendToInventory(Equipment* _equipment)
+{
+	SetEquipmentToInventory(_equipment, GetFirstInventoryFree());
+}
+
+bool InventoryManager::IsEquipementInHand()
+{
+	return isEquipementTaken;
+}
+
+Equipment* InventoryManager::GetEquipementInHand()
+{
+	return equipementTaken;
+}
+
+void InventoryManager::SetEquipementInHand(Equipment* _equipment)
+{
+	equipementTaken = _equipment;
+}
+
+void InventoryManager::ChangeStateShownInventory()
+{
+	if (isInventoryShown)
+	{
+		isInventoryShown = false;
+		std::cout << "false" << std::endl;
+	}
+	else
+	{
+		isInventoryShown = true;
+		spriteScroll.setPosition(sf::Vector2f(spriteScroll.getPosition().x, float(scrollHeigthMin)));
+		std::cout << "true" << std::endl;
+	}
 }
 
 void InventoryManager::SetSecondRowUnlocked(bool _value)
