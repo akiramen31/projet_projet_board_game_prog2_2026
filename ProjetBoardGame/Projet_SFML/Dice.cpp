@@ -64,7 +64,8 @@ void Dice::DisplayDiceValue(float _dt, bool _condition)
 
 	}
 
-	if (GetTimerDice() < 1.f)
+
+	if (GetTimerDice() < 0.1f)
 	{
 		SetPlayAnimationDice(true);
 	}

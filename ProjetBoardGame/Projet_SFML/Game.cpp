@@ -123,7 +123,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 
 		break;
 	case InBattle:
-		combatScene.Update(_window, _dt, player);
+		combatScene.Update(_window, _dt, player, dice);
 		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
 
 		break;
