@@ -5,6 +5,8 @@
 #include "EquippedInventory.hpp"
 #include "Enemy.hpp"
 #include "CombatScene.hpp"
+
+
 using namespace Game;
 
 Board board;
@@ -26,6 +28,8 @@ CombatScene combatScene;
 
 AnimationManager animDice = AnimationManager("Assets/DDE.png", board.m_board[0].position, 8, 8, 32, 32, 0, 0.05f, true, true);
 Dice dice(animDice);
+
+MarketPlace market;
 
 
 void Game::Load()
@@ -89,10 +93,12 @@ void Game::Load()
 	dice.GetAnimation().UpdateAnimation(0.000001f);
 	dice.GetAnimation().GetSprite().setOrigin({ dice.GetAnimation().GetSprite().getGlobalBounds().size.x / 2, dice.GetAnimation().GetSprite().getGlobalBounds().size.y / 2 });
 
+	
+	
 
 
 	board.NewBoardRound();
-	gameView.inGameState = InBoard;
+	gameView.inGameState = InMarket;
 }
 
 void Game::Update(sf::RenderWindow& _window, float _dt)
@@ -118,6 +124,9 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 		//player.MovePlayer(_dt, 4, gameView.viewPlayer, player.GetCaseIndex(), board.m_board);
 		break;
 	case InMarket:
+
+		
+
 		break;
 	case InSmith:
 
@@ -155,7 +164,9 @@ void Game::Draw(sf::RenderWindow& _window)
 		inventoryManager.Draw(_window);
 		break;
 	case InMarket:
+		market.Draw(_window);
 		_window.setView(gameView.viewMarket);
+
 		break;
 	case InSmith:
 		_window.setView(gameView.viewSmith);

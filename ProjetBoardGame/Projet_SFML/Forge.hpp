@@ -46,7 +46,7 @@ private:
 
 	sf::Sprite spriteHUD;
 
-	vector<HUDForge> hudForge;
+	std::vector<HUDForge> hudForge;
 
 
 	bool forgeIsActive = true;
