@@ -46,15 +46,15 @@ BlackSmith::BlackSmith() : textureBlackSmithBackGround("Assets/BlackSmith/IDEA_O
 	upgradeButtonSprite.setOrigin(sf::Vector2f(textureUpgradeButton.getSize().x / 2.f, textureUpgradeButton.getSize().y / 2.f));
 
 	sf::Vector2i upgradeButtonPos = sf::Vector2i(45, 60);
-	sf::Vector2i equipmentBeforeUpgradePos = sf::Vector2i(-180, -70);
-	sf::Vector2i equipmentAfterUpgradePos = sf::Vector2i(45, 60);
-	sf::Vector2i costContainerPos = sf::Vector2i(45, 60);
+	sf::Vector2i equipmentBeforeUpgradePos = sf::Vector2i(-165, -70);
+	sf::Vector2i equipmentAfterUpgradePos = sf::Vector2i(45, -70);
+	sf::Vector2i costContainerPos = sf::Vector2i(-60, -70);
 
 
 	blackSmithBackgroundSprite.setPosition(sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 1.5));
 	equipmentSlotBeforeUpgradeSprite.setPosition(sf::Vector2f(((SCREEN_WIDTH * 1.5) + equipmentBeforeUpgradePos.x), (SCREEN_HEIGHT * 1.5) + equipmentBeforeUpgradePos.y));
-	equipmentSlotAfterUpgradeSprite.setPosition(sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 1.5));
-	costContainerSprite.setPosition(sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 1.5));
+	equipmentSlotAfterUpgradeSprite.setPosition(sf::Vector2f((SCREEN_WIDTH * 1.5) + equipmentAfterUpgradePos.x, (SCREEN_HEIGHT * 1.5) + equipmentAfterUpgradePos.y));
+	costContainerSprite.setPosition(sf::Vector2f((SCREEN_WIDTH * 1.5) + costContainerPos.x, (SCREEN_HEIGHT * 1.5) + costContainerPos.y));
 	upgradeButtonSprite.setPosition(sf::Vector2f(((SCREEN_WIDTH * 1.5) + upgradeButtonPos.x), ((SCREEN_HEIGHT * 1.5) + upgradeButtonPos.y)));
 
 
@@ -76,5 +76,7 @@ void BlackSmith::DrawBlackSmith(sf::RenderWindow& _window)
 	_window.draw(blackSmithBackgroundSprite);
 	_window.draw(upgradeButtonSprite);
 	_window.draw(equipmentSlotBeforeUpgradeSprite);
+	_window.draw(equipmentSlotAfterUpgradeSprite);
+	_window.draw(costContainerSprite);
 
 }
