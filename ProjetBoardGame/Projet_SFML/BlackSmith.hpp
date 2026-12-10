@@ -36,6 +36,7 @@ public:
 	BlackSmith();
 	~BlackSmith();
 
+	
 	void DrawBlackSmith(sf::RenderWindow& _window);
 
 private:
