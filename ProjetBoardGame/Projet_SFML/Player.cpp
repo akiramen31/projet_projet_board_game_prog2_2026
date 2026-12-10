@@ -15,6 +15,7 @@ Player::Player(int _HP, int _Damage, AnimationManager _animation, string _pathBa
 	hp = _HP;
 	maxHP = _HP;
 	damage = _Damage;
+	blockPoint = 0;
 
 	// Adding 2 potions to the player's inventory at the creation of the player, each potion restores 30% of the player's maximum health
 	for (int i = 0; i < 2; i++)
@@ -27,7 +28,6 @@ Player::Player(int _HP, int _Damage, AnimationManager _animation, string _pathBa
 
 	playerSpriteAnimation.UpdateAnimation(0.00001f);
 	sf::Vector2f playerSize = playerSpriteAnimation.GetSprite().getGlobalBounds().size;
-	cout << playerSize.x << endl;
 	playerSpriteAnimation.GetSprite().setOrigin({ playerSize.x / 2 , playerSize.y });
 
 
@@ -65,7 +65,6 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 		SetMoveTimer(0.0f);
 	}
 
-	//cout << stepCount << endl;
 
 	if (GetIsMoving())
 	{
@@ -284,11 +283,6 @@ int Player::GetHP()
 	return hp;
 }
 
-
-int Player::GetDamage()
-{
-	return damage;
-}
 
 
 int Player::GetCoins()

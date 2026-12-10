@@ -52,6 +52,7 @@ public:
 	void SetDamage(int _equipment1, int _equipment2);
 	void SetCaseIndex(int _caseIndex);
 	void SetCoin(int _value) { coins = _value; };
+	void SetBlockPoint(int _value) { blockPoint = _value; };
 
 	// Basic attributes getter for the player
 	int GetHP();
@@ -134,7 +135,7 @@ private:
 	int damage = 25;
 
 	int caseIndex = 0;
-
+	int blockPoint = 0;
 	AnimationManager playerSpriteAnimation;
 	///////////////////
 

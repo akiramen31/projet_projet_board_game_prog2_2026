@@ -128,16 +128,10 @@ void EnemyClass::Update(float _dt, int combatPhase)
 {
 	spriteAnimation.UpdateAnimation(_dt);
 
-	if (combatPhase == 0)
+	if (hp <= 0)
 	{
-		std::cout << "Phase 0" << std::endl;
+		ActiveDeadEnemy(true);
 	}
-	else if (combatPhase == 1)
-	{
-		std::cout << "Phase 1" << std::endl;
-
-	}
-
 
 }
 

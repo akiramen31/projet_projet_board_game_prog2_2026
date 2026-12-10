@@ -52,7 +52,26 @@ public:
 
 	//Gestion des hp de l'ennemi
 	void SetHp(int _hp) { hp = _hp; };
-	void TakeOffHp(int _hp) { hp -= _hp; };
+	void TakeOffHp(int _Value) {
+		if (isBlocking)
+		{
+			hp = hp - _Value - blockPoint;
+			if (hp < 0)
+			{
+				hp = 0;
+			}
+		}
+		else
+		{
+			hp = hp - _Value;
+			if (hp < 0)
+			{
+				hp = 0;
+			}
+		}
+		std::cout << "Enemy HP after taking damage: " << GetHp() << std::endl;
+
+	};
 	void AddHp(int _hp) { hp += _hp; };
 
 
@@ -62,6 +81,7 @@ public:
 	void ActivateFight(bool _activate) { enemyInFight = _activate; };
 
 	void ActiveDeadEnemy(bool _dead) { enemyDead = _dead; };
+	bool GetEnemyDead() { return enemyDead; };
 	int DropCoins() { return (int)(maxHp * 0.80f); };
 	void Update(float _dt, int combatPhase);
 	void Draw(sf::RenderWindow& _window);

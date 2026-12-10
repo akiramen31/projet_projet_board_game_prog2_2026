@@ -16,8 +16,12 @@ Player player(100, 20, animPlayer, "Assets/Background/background_3.png");
 InventoryManager inventoryManager("Assets/EquippedInventory/BaseUI_2.png");
 
 AnimationManager animGoblin = AnimationManager("Assets/Enemy/Sprite_Sheet_Goblin.png", sf::Vector2f(0, 0), 4, 2, 40, 40, IDLE_ENEMY, 0.15f, true, true);
-AnimationManager animGoblinShaman = AnimationManager("Assets/Enemy/SpriteSheet_GoblinShaman.png", sf::Vector2f(0, 0), 4, 1, 40, 48, IDLE_ENEMY, 0.15f, true, true);
+AnimationManager animGoblinShaman = AnimationManager("Assets/Enemy/Sprite_Sheet_GoblinShaman.png", sf::Vector2f(0, 0), 4, 1, 40, 48, IDLE_ENEMY, 0.15f, true, true);
+AnimationManager animRat = AnimationManager("Assets/Enemy/Sprite_Sheet_Rat.png", sf::Vector2f(0, 0), 4, 2, 102, 39, IDLE_ENEMY, 0.15f, true, true);
 AnimationManager animBossKing = AnimationManager("Assets/Enemy/animation_miniboss_rat_attaque.png", sf::Vector2f(0, 0), 11, 1, 181, 125, IDLE_ENEMY, 0.15f, true, true);
+AnimationManager animBunnySlime = AnimationManager("Assets/Enemy/Bunny_Slime_Anim.png", sf::Vector2f(0, 0), 7, 2, 64, 64, IDLE_ENEMY, 0.15f, true, true);
+
+
 
 
 CombatScene combatScene;
@@ -52,8 +56,8 @@ void Game::Load()
 	inventoryManager.SendToInventory(RandomEquipment);
 	inventoryManager.SendToInventory(RandomEquipment2);
 
-	EnemyClass* enemy = new EnemyClass(animGoblin, GOBLIN);
-	EnemyClass* enemy2 = new EnemyClass(animGoblinShaman, GOBLIN_SHAMAN);
+	EnemyClass* enemy = new EnemyClass(animRat, ENRAGED_RAT);
+	EnemyClass* enemy2 = new EnemyClass(animBunnySlime, SLIME_BEAR);
 	EnemyClass* enemy3 = new EnemyClass(animGoblinShaman, GOBLIN_SHAMAN);
 	EnemyClass* enemy4 = new EnemyClass(animGoblin, GOBLIN);
 
@@ -131,7 +135,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 
 		break;
 	case InBattle:
-		combatScene.Update(_window, _dt, player, dice);
+		combatScene.Update(_window, _dt, player, dice, inventoryManager);
 		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
 
 		break;
