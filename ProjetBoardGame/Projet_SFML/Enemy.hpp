@@ -6,9 +6,13 @@
 
 typedef enum EnemyType
 {
-	GOBELIN_KIKI,
-	RAT,
-	SLIME
+	GOBLIN,
+	GOBLIN_SHAMAN,
+	ENRAGED_RAT,
+	SLIME_BEAR,
+	MINI_BOSS_GOBLIN,
+	MINI_BOSS_CURSED_SLIME,
+	BOSS_RAT_KING,
 
 }EnemyType;
 
@@ -23,7 +27,7 @@ public:
 	
 
 	//Constructeur de création de l'ennemi
-	EnemyClass(AnimationManager _animation, int _hp, int _maxHp, int _damage, int _drop);
+	EnemyClass(AnimationManager _animation, EnemyType _type);
 	~EnemyClass();
 
 	int GetHp() { return hp; };
@@ -34,7 +38,7 @@ public:
 	//Gestion des hp de l'ennemi
 	void SetHp(int _hp) { hp = _hp; };
 	void TakeOffHp(int _hp) { hp -= _hp; };
-	void AddHp(int _hp) { hp += hp; };
+	void AddHp(int _hp) { hp += _hp; };
 
 
 	int GetDamage() { return damage; };
@@ -43,13 +47,9 @@ public:
 	void ActivateFight(bool _activate) { enemyInFight = _activate; };
 
 	void ActiveDeadEnemy(bool _dead) { enemyDead = _dead; };
-
 	int DropCoins(){ return (int)(maxHp * 0.80f); };
-
 	void Update(float _dt);
 	void Draw(sf::RenderWindow& _window);
-
-
 
 protected:
 
@@ -57,42 +57,13 @@ protected:
 	AnimationManager spriteAnimation;
 	int hp;
 	int maxHp;
-
+	int blockPoint;
 	int damage;
 
 	int dropCoins;
 
 	bool enemyDead = false;
-	bool enemyInFight = true;
-
-
-private:
-
-
-
-};
-
-typedef enum BossType
-{
-
-
-
-}BossType;
-
-
-class Boss : public EnemyClass
-{
-public:
-
-
-	void Update(float _dt);
-	void Draw(sf::RenderWindow& _window);
-
-	
-	
-
-private:
-
+	bool enemyInFight = false;
 
 
 };

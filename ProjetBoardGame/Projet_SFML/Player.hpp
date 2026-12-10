@@ -13,10 +13,13 @@
 #define PLAYER_HPP
 #include "Common.h"
 #include "Equipment.hpp"
+#include "Dice.hpp"
+#include "Game.h"
+
 
 //Made by Kilian
 #define PLAYER_SPEED 20
-
+#define MARGE 5.f
 
 typedef struct Potion
 {
@@ -77,10 +80,10 @@ public:
 	void Draw(sf::RenderWindow& _window);
 
 
-	void MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1, std::map<int, Cell>& _m_board);
+	void MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1, std::map<int, Cell>& _m_board, bool _diceThrow);
 
+	void Update(float _dt, Dice& _dice, sf::View& _playerView, map<int, Cell>& _m_board, int scene);
 
-	void Update(float _dt, sf::Vector2f _pos);
 	AnimationManager& GetAnimation() { return playerSpriteAnimation; };
 
 	int numberMove = 0;

@@ -9,10 +9,23 @@
 //
 
 #pragma once
-#ifndef DICE_HPP
-#define DICE_HPP
+
 //Entirely made by Kilian other then "int DeactivatedValueTurnLeft;"
 #include "Common.h"
+
+
+
+enum DiceValue
+{
+	THREE,
+	FOUR,
+	TWO,
+	ONE,
+	FIVE,
+	SIX
+};
+
+
 class Dice
 {
 public:
@@ -24,20 +37,35 @@ public:
 	void SubtractDiceValue(int _value);
 	void GenerateRandomValue(int _minimum, int _maximum, int _forbiddenValue);
 
+	void DisplayDiceValue(float _dt, bool _condition);
+
 	void SetDeactivatedValue(int _value) { DeactivatedValue = _value; DeactivatedValueTurnLeft = 2; };
 
 	int GetValue() { return value; };
 	int GetLastValue() { return lastValue; };
-	void Draw(sf::RenderWindow* _window);
+
+	void Update(float _dt, sf::Vector2f _pos, bool _playAnimationCondition);
+	void Draw(sf::RenderWindow& _window);
 	AnimationManager& GetAnimation() { return DiceSpriteAnimation; };
 
+	bool GetPlayAnimationState() { return playAnimation; };
+	float GetTimerDice() { return timerDice; };
+
+	void SetPlayAnimationDice(bool _state) { playAnimation = _state; };
+	void IncrementeTimerDice(float _dt) { timerDice += _dt; };
+
+	int GetDiceValue(int _currentFrame);
 
 private:
 	int value;
-	int lastValue;
+	int lastValue = 0;
 	int DeactivatedValue;
 	int DeactivatedValueTurnLeft;
 	AnimationManager DiceSpriteAnimation;
+	float timerDice = 2.0f;
+	bool playAnimation = false;
+
+
+
 };
 
-#endif

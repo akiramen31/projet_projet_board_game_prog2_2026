@@ -12,6 +12,7 @@
 #ifndef LOOTABLEEQUIPMENT_HPP
 #define LOOTABLEEQUIPMENT_HPP
 
+
 #include "EquipmentDataManager.hpp"
 
 class LootableEquipmentManager
