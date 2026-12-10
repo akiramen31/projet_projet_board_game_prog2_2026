@@ -129,7 +129,7 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 
 			spriteContainer.setTextureRect(sf::IntRect({ 0, int(CELL_HEIGHT_WITH_OFFSET * (cell.size - 1) )}, { (int)CELL_WIDTH * cell.size, (int)CELL_HEIGHT }));
 			spriteContainer.setPosition(cell.position);
-			//SetTextureFromRarity(cell.equipment->GetRarity());
+			SetTextureFromRarity(cell.equipment->GetRarity());
 			_window.draw(spriteContainer);
 		}
 	}
@@ -177,7 +177,7 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 		sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
 		spriteContainer.setTextureRect(sf::IntRect({ 0, int(CELL_HEIGHT_WITH_OFFSET * (equipementTaken->GetCaseSize() - 1)) }, { (int)CELL_WIDTH * equipementTaken->GetCaseSize(), (int)CELL_HEIGHT_WITH_OFFSET }));
 		spriteContainer.setPosition(worldPos);
-		//SetTextureFromRarity(equipementTaken->GetRarity());
+		SetTextureFromRarity(equipementTaken->GetRarity());
 		_window.draw(spriteContainer);
 	}
 }
@@ -406,19 +406,19 @@ void InventoryManager::SetTextureFromRarity(EquipmentRarity _rarity)
 	switch (_rarity)
 	{
 	case COMMON_RARITY:
-		spriteContainer.setTexture(textureContainer0, true);
+		spriteContainer.setTexture(textureContainer0);
 		break;
 	case UNCOMMON_RARITY:
-		spriteContainer.setTexture(textureContainer1, true);
+		spriteContainer.setTexture(textureContainer1);
 		break;
 	case RARE_RARITY:
-		spriteContainer.setTexture(textureContainer2, true);
+		spriteContainer.setTexture(textureContainer2);
 		break;
 	case EPIC_RARITY:
-		spriteContainer.setTexture(textureContainer3, true);
+		spriteContainer.setTexture(textureContainer3);
 		break;
 	case LEGENDARY_RARITY:
-		spriteContainer.setTexture(textureContainer4, true);
+		spriteContainer.setTexture(textureContainer4);
 		break;
 	default:
 		break;
