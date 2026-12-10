@@ -29,8 +29,7 @@ enum CellType
 struct Cell
 {
 	sf::Vector2f position;
-	CellType type;
-	
+	CellType type = GOLD;
 };
 
 class Board

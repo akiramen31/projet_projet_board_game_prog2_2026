@@ -24,8 +24,6 @@ EventCellManager::EventCellManager()
 	m_debuffEvent.insert({ BONUS_BATTLE,{ 2 } });
 	m_debuffEvent.insert({ BONUS_CURSE,{ 1 } });
 	m_debuffEvent.insert({ BONUS_EMPTY_POTIONS,{ 1 } });
-	m_debuffEvent.insert({ BONUS_EQUIPEMENT_LOCK,{ 1 } });
-	m_debuffEvent.insert({ BONUS_CELL_LOCK,{ 1 } });
 
 	m_blessingEvent.insert({ BLESSING_COIN,{ 2 } });
 	m_blessingEvent.insert({ BLESSING_ADD_DICE,{ 1 } });
@@ -113,6 +111,7 @@ void EventCellManager::DrawDebuffEvent(Player& _player, Dice& _dice, InventoryMa
 	switch (index)
 	{
 	case BONUS_LOST_VALUE:
+
 		break;
 	case BONUS_LOST_COIN:
 		EventCoin(_player, 0, false);
@@ -125,12 +124,6 @@ void EventCellManager::DrawDebuffEvent(Player& _player, Dice& _dice, InventoryMa
 		break;
 	case BONUS_EMPTY_POTIONS:
 		EventPotion(_player, false);
-		break;
-	case BONUS_EQUIPEMENT_LOCK:
-
-		break;
-	case BONUS_CELL_LOCK:
-
 		break;
 	default:
 		break;

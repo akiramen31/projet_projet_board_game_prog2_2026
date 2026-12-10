@@ -35,8 +35,6 @@ enum DebuffEvent
 	BONUS_BATTLE,
 	BONUS_CURSE, //done
 	BONUS_EMPTY_POTIONS, //done
-	BONUS_EQUIPEMENT_LOCK,
-	BONUS_CELL_LOCK
 };
 
 enum BlessingEvent
