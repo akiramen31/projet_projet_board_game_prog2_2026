@@ -169,8 +169,8 @@ private:
 
 	//can use these bool to put player in forge or market
 
-	bool isMarket = false;
-	bool isForge = false;
+	bool isInMarket = false;
+	bool isInBlackSmith = false;
 
 	int stepCount = 0;
 

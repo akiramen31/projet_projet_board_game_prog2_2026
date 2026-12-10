@@ -22,7 +22,7 @@ enum BuffEvent
 	BonusCoin, //done
 	BonusCoinDice, //done
 	BonusBlessing, //done
-	BonusEquipement,
+	BonusEquipement, 
 	BonusRefillPotions, //done
 	BonusAddPotion //done
 };

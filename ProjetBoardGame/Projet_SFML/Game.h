@@ -12,18 +12,17 @@ namespace Game
 {
 	enum InGameState
 	{
-		InBoard,
-		InMarket,
-		InSmith,
-		InBattle,
-		InMap,
-		InInventory
+		IN_BOARD,
+		IN_MARKET,
+		IN_SMITH,
+		IN_BATTLE,
+		//IN_MAP,
 	};
 
 	class GameView
 	{
 	public:
-		InGameState inGameState = InBoard;
+		InGameState inGameState = IN_BOARD;
 		sf::View viewPlayer;
 		sf::View viewUI;
 		sf::View viewBoard;

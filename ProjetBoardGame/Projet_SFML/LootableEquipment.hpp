@@ -20,6 +20,7 @@ class LootableEquipmentManager
 public:
 	LootableEquipmentManager(EquipmentDataManager* _EquipmentDataManager); 
 	~LootableEquipmentManager();
+	void LoadLootableEquipmentManager(EquipmentDataManager* _equipmentDataManager);
 	DroppableEquipment LootRandomEquipment();
 	void DeleteEquipmentFromLootTable(vector<DroppableEquipment> _startingEquipment);
 	void DeleteEquipmentFromLootTable(DroppableEquipment _deleteEquipment);

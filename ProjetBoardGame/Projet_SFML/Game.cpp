@@ -5,6 +5,7 @@
 #include "Inventory.hpp"
 #include "Enemy.hpp"
 #include "CombatScene.hpp"
+#include "BlackSmith.hpp"
 using namespace Game;
 
 Board board;
@@ -21,36 +22,28 @@ AnimationManager animBossKing = AnimationManager("Assets/Enemy/Boss_King.png", s
 
 
 CombatScene combatScene;
-
+BlackSmith blackSmith;
 
 AnimationManager animDice = AnimationManager("Assets/DDE.png", board.m_board[0].position, 8, 8, 32, 32, 0, 0.05f, true, true);
 Dice dice(animDice);
 
+static EquipmentDataManager equipmentDataManager;
+static LootableEquipmentManager lootableEquipmentManager = LootableEquipmentManager(&equipmentDataManager);
 
 void Game::Load()
 {
-	static EquipmentDataManager equipmentDataManager;
-	static LootableEquipmentManager lootableEquipmentManager = LootableEquipmentManager(&equipmentDataManager);
+	lootableEquipmentManager.LoadLootableEquipmentManager(&equipmentDataManager);
 	Equipment::LoadEquipmentLink(&equipmentDataManager, &lootableEquipmentManager);
 
 	//====TEST AREA====
-	//Equipment* RandomEquipment = new Equipment(lootableEquipmentManager.LootableEquipmentManager::LootRandomEquipment());
-	//Equipment* RandomEquipment2 = new Equipment(lootableEquipmentManager.LootableEquipmentManager::LootRandomEquipment());
+	Equipment* RandomEquipment = new Equipment(lootableEquipmentManager.LootableEquipmentManager::LootRandomEquipment());
+	Equipment* RandomEquipment2 = new Equipment(lootableEquipmentManager.LootableEquipmentManager::LootRandomEquipment());
 
-	//player.SendToInventory(RandomEquipment);
-	//player.SendToInventory(RandomEquipment2);
-
-	//inventoryManager.SetEquipmentToCase(&player.equipmentInventory[0], 0);
-	//std::cout << "Number of cases: " << RandomEquipment->GetCaseSize() << std::endl;
-
-	//inventoryManager.SetEquipmentToCase(&player.equipmentInventory[1], 3);
-	//std::cout << "Number of cases: " << RandomEquipment2->GetCaseSize() << std::endl;
-
+	inventoryManager.SendToInventory(RandomEquipment);
+	inventoryManager.SendToInventory(RandomEquipment2);
 
 	inventoryManager.ShowCases();
 
-	//inventoryManager.SendToInventory(RandomEquipment);
-	//inventoryManager.SendToInventory(RandomEquipment2);
 
 	/*inventoryManager.UnequipEquipment(0);
 	inventoryManager.UnequipEquipment(3);*/
@@ -82,7 +75,7 @@ void Game::Load()
 	gameView.viewBattle = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 1.5), sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewInventory = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 0.5), sf::FloatRect({ 0,0 }, { 1, 1 }));
 	gameView.viewMap = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
-	gameView.viewSmith = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
+	gameView.viewSmith = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4}), sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 1.5), sf::FloatRect({ 0, 0 }, { 1, 1 }));
 
 	player.GetAnimation().GetSprite().setPosition(board.m_board[0].position);
 	player.GetAnimation().GetSprite().setScale({ -1, 1 });
@@ -93,12 +86,11 @@ void Game::Load()
 
 
 	board.NewBoardRound();
-	gameView.inGameState = InBoard;
+	gameView.inGameState = IN_BOARD;
 }
 
 void Game::PollEvent(sf::RenderWindow& _window)
-{
-}
+{}
 
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
@@ -107,17 +99,21 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 
 	sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
 	sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
-		
+
 
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Escape))
 	{
 		SetGameState(MENU);
 	}
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::F))
+	{
+		gameView.inGameState = IN_SMITH;
+	}
 
 	switch (gameView.inGameState)
 	{
-	case InBoard:
-	
+	case IN_BOARD:
+
 		//dice.Update(_dt, { player.GetAnimation().GetSprite().getPosition().x, player.GetAnimation().GetSprite().getPosition().y - 70.f }, player.GetIsMoving());
 		dice.GetAnimation().GetSprite().setPosition({ player.GetAnimation().GetSprite().getPosition().x, player.GetAnimation().GetSprite().getPosition().y - 70.f });
 		dice.DisplayDiceValue(_dt, (KEY(KEY_CHOICE::Space)));
@@ -125,20 +121,18 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 
 		//player.MovePlayer(_dt, 4, gameView.viewPlayer, player.GetCaseIndex(), board.m_board);
 		break;
-	case InMarket:
+	case IN_MARKET:
 		break;
-	case InSmith:
+	case IN_SMITH:
 
 		break;
-	case InBattle:
+	case IN_BATTLE:
 		combatScene.Update(_window, _dt, player, dice);
 		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
 
 		break;
-	case InMap:
-		break;
-	case InInventory:
-		break;
+		//case IN_MAP:
+		//	break;
 	default:
 		break;
 	}
@@ -156,29 +150,27 @@ void Game::Draw(sf::RenderWindow& _window)
 
 	switch (gameView.inGameState)
 	{
-	case InBoard:
+	case IN_BOARD:
 		_window.setView(gameView.viewBoard);
 		board.draw(_window);
 		_window.setView(gameView.viewInventory);
 		inventoryManager.Draw(_window);
 		break;
-	case InMarket:
+	case IN_MARKET:
 		_window.setView(gameView.viewMarket);
+		_window.setView(gameView.viewInventory);
+		inventoryManager.Draw(_window);
 		break;
-	case InSmith:
+	case IN_SMITH:
 		_window.setView(gameView.viewSmith);
+		blackSmith.DrawBlackSmith(_window);
+		_window.setView(gameView.viewInventory);
+		inventoryManager.Draw(_window);
 		break;
-	case InBattle:
+	case IN_BATTLE:
 		_window.setView(gameView.viewBattle);
-
 		combatScene.Draw(_window, player, dice);
 		player.Draw(_window);
-		break;
-	case InMap:
-		_window.setView(gameView.viewMap);
-		break;
-	case InInventory:
-		_window.setView(gameView.viewInventory);
 		break;
 	default:
 		break;

@@ -14,7 +14,10 @@ vector<DroppableEquipment> LootableEquipmentManager::lootableEquipment;
 
 LootableEquipmentManager::LootableEquipmentManager(EquipmentDataManager* _equipmentDataManager)
 {
+}
 
+void LootableEquipmentManager::LoadLootableEquipmentManager(EquipmentDataManager* _equipmentDataManager)
+{
 	//demiTurnNbr = nullptr; // IR ALICE
 	bool flagExcludedValue = false;
 	DroppableEquipment tempEquipment;
@@ -54,7 +57,6 @@ LootableEquipmentManager::LootableEquipmentManager(EquipmentDataManager* _equipm
 		}
 	}
 }
-
 LootableEquipmentManager::~LootableEquipmentManager()
 {}
 
@@ -76,124 +78,138 @@ DroppableEquipment LootableEquipmentManager::LootRandomEquipment()
 		tempDroppedEquipment.size = 1;
 		tempDroppedEquipment.equipmentRarity = LEGENDARY_RARITY;
 	}
-	//return a bugged item to tell team there's no more item
-	bool flagItemAvailable = false; // to delete
-	EquipmentRarity tempRarity = LEGENDARY_RARITY;
-	int randomValue = ((rand() % 21) + 1);
-	// FROM IR ALICE TO
-	/*if (*demiTurnNbr == 1)
+	else
 	{
-		tempRarity = COMMON_RARITY;
-	}
-	if (*demiTurnNbr == 2)
-	{
-		if (tempRarity < 17)
-		{
-			tempRarity = UNCOMMON_RARITY;
-		}
-		else
+		//return a bugged item to tell team there's no more item
+		bool flagItemAvailable = false; // to delete
+		EquipmentRarity tempRarity = LEGENDARY_RARITY;
+		int randomValue = ((rand() % 21) + 1);
+		// FROM IR ALICE TO
+		/*if (*demiTurnNbr == 1)
 		{
 			tempRarity = COMMON_RARITY;
 		}
-	}
-	if (*demiTurnNbr == 3)
-	{
-		if (tempRarity < 5)
+		if (*demiTurnNbr == 2)
 		{
-			tempRarity = COMMON_RARITY;
+			if (tempRarity < 17)
+			{
+				tempRarity = UNCOMMON_RARITY;
+			}
+			else
+			{
+				tempRarity = COMMON_RARITY;
+			}
 		}
-		else if (tempRarity < 19)
+		if (*demiTurnNbr == 3)
 		{
-			tempRarity = UNCOMMON_RARITY;
+			if (tempRarity < 5)
+			{
+				tempRarity = COMMON_RARITY;
+			}
+			else if (tempRarity < 19)
+			{
+				tempRarity = UNCOMMON_RARITY;
+			}
+			else
+			{
+				tempRarity = RARE_RARITY;
+			}
 		}
-		else
+		if (*demiTurnNbr == 4)
 		{
-			tempRarity = RARE_RARITY;
+			if (tempRarity < 18)
+			{
+				tempRarity = UNCOMMON_RARITY;
+			}
+			else
+			{
+				tempRarity = RARE_RARITY;
+			}
 		}
-	}
-	if (*demiTurnNbr == 4)
-	{
-		if (tempRarity < 18)
+		if (*demiTurnNbr == 5)
 		{
-			tempRarity = UNCOMMON_RARITY;
+			if (tempRarity < 16)
+			{
+				tempRarity = UNCOMMON_RARITY;
+			}
+			else
+			{
+				tempRarity = RARE_RARITY;
+			}
 		}
-		else
+		if (*demiTurnNbr == 6)
 		{
-			tempRarity = RARE_RARITY;
+			if (tempRarity < 9)
+			{
+				tempRarity = UNCOMMON_RARITY;
+			}
+			else if (tempRarity < 19)
+			{
+				tempRarity = RARE_RARITY;
+			}
+			else
+			{
+				tempRarity = EPIC_RARITY;
+			}
 		}
-	}
-	if (*demiTurnNbr == 5)
-	{
-		if (tempRarity < 16)
+		if (*demiTurnNbr == 7)
 		{
-			tempRarity = UNCOMMON_RARITY;
+			if (tempRarity < 5)
+			{
+				tempRarity = EPIC_RARITY;
+			}
+			else
+			{
+				tempRarity = RARE_RARITY;
+			}
 		}
-		else
+		if (*demiTurnNbr == 8)
 		{
-			tempRarity = RARE_RARITY;
-		}
-	}
-	if (*demiTurnNbr == 6)
-	{
-		if (tempRarity < 9)
-		{
-			tempRarity = UNCOMMON_RARITY;
-		}
-		else if (tempRarity < 19)
-		{
-			tempRarity = RARE_RARITY;
-		}
-		else
-		{
-			tempRarity = EPIC_RARITY;
-		}
-	}
-	if (*demiTurnNbr == 7)
-	{
-		if (tempRarity < 5)
-		{
-			tempRarity = EPIC_RARITY;
-		}
-		else
-		{
-			tempRarity = RARE_RARITY;
-		}
-	}
-	if (*demiTurnNbr == 8)
-	{
-		if (tempRarity < 9)
-		{
-			tempRarity = EPIC_RARITY;
-		}
-		else
-		{
-			tempRarity = RARE_RARITY;
-		}
-	}*/
-	// TO IR ALICE
+			if (tempRarity < 9)
+			{
+				tempRarity = EPIC_RARITY;
+			}
+			else
+			{
+				tempRarity = RARE_RARITY;
+			}
+		}*/
+		// TO IR ALICE
 
-	// Get the index of the item we drop
-	int index = rand() % (lootableEquipment.size() + 1);
-	//get his iterator to delete him after we store his info
-	vector<DroppableEquipment>::iterator iteratorDroppableEquipment = (lootableEquipment.begin() + index);
-	// Store him with COMMON as a rarity by default
-	tempDroppedEquipment = lootableEquipment[index];
-	// Delete him from the vector so we don't drop it
-	lootableEquipment.erase(iteratorDroppableEquipment);
+		// Get the index of the item we drop
+		int index = rand() % (lootableEquipment.size());
+		//get his iterator to delete him after we store his info
+		vector<DroppableEquipment>::iterator iteratorDroppableEquipment = (lootableEquipment.begin() + index);
+		// Store him with COMMON as a rarity by default
+		tempDroppedEquipment = lootableEquipment[index];
+		// Delete him from the vector so we don't drop it
+		lootableEquipment.erase(iteratorDroppableEquipment);
 
 
-	tempDroppedEquipment.equipmentRarity = tempRarity;
+		tempDroppedEquipment.equipmentRarity = tempRarity;
+	}
 	return tempDroppedEquipment;
 
 }
 void LootableEquipmentManager::DeleteEquipmentFromLootTable(DroppableEquipment _deleteEquipment)
 {
-	for (unsigned int i = 0 ; i < lootableEquipment.size(); i++)
+	//for (unsigned int i = 0 ; i < lootableEquipment.size(); i++)
+	//{
+	//	if (lootableEquipment[i] == _deleteEquipment)
+	//	{
+	//		vector<DroppableEquipment>::iterator iteratorDroppableEquipment = (lootableEquipment.begin() + i);
+	//		lootableEquipment.erase(iteratorDroppableEquipment);
+	//	}
+	//}
+	for (auto it = lootableEquipment.begin(); it != lootableEquipment.end(); )
 	{
-		if (lootableEquipment[i] == _deleteEquipment)
+		if (*it == _deleteEquipment) 
 		{
-			vector<DroppableEquipment>::iterator iteratorDroppableEquipment = (lootableEquipment.begin() + i);
-			lootableEquipment.erase(iteratorDroppableEquipment);
+			it = lootableEquipment.erase(it); 
+		}
+		else
+		{
+			++it;
 		}
 	}
 }
