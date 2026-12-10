@@ -1,25 +1,38 @@
 #include "Inventory.hpp"
 
-
-
-
-//Entirely Made by Kilian
-
-InventoryManager::InventoryManager(string _texturePath) : textureEquiped(_texturePath), spriteEquiped(textureEquiped), spriteCell(textureCell), spriteInventory(textureInventory), spriteScroll(textureScroll), equipementTaken(nullptr)
+InventoryManager::InventoryManager(string _texturePath) : textureEquiped(_texturePath), spriteEquiped(textureEquiped), spriteContainer(textureContainer0), spriteInventory(textureInventory), spriteScroll(textureScroll), equipementTaken(nullptr)
 {
-	float height = (float)textureEquiped.getSize().y;
+	spriteEquiped.setOrigin(sf::Vector2f(0, float(textureEquiped.getSize().y)));
 
-	spriteEquiped.setOrigin(sf::Vector2f(0, height));
-	//sprite.setScale(sf::Vector2f(0.50f, 0.50f));
-
-	if (!textureCell.loadFromFile("Assets/EquippedInventory/ItemContainer2.png", true))
+	if (!textureContainer0.loadFromFile("Assets/EquippedInventory/ItemContainer_0.png"))
 	{
-		std::cout << "Impossible de charger ItemContainer.png" << std::endl;
+		std::cout << "Impossible de charger ItemContainer_0.png" << std::endl;
 		return;
 	}
+	if (!textureContainer1.loadFromFile("Assets/EquippedInventory/ItemContainer_1.png"))
+	{
+		std::cout << "Impossible de charger ItemContainer_1.png" << std::endl;
+		return;
+	}
+	if (!textureContainer2.loadFromFile("Assets/EquippedInventory/ItemContainer_2.png"))
+	{
+		std::cout << "Impossible de charger ItemContainer_2.png" << std::endl;
+		return;
+	}
+	if (!textureContainer3.loadFromFile("Assets/EquippedInventory/ItemContainer_3.png"))
+	{
+		std::cout << "Impossible de charger ItemContainer_3.png" << std::endl;
+		return;
+	}
+	if (!textureContainer4.loadFromFile("Assets/EquippedInventory/ItemContainer_4.png"))
+	{
+		std::cout << "Impossible de charger ItemContainer_4.png" << std::endl;
+		return;
+	}
+	spriteContainer.setTexture(textureContainer2, true);
 
 
-	if (!textureInventory.loadFromFile("Assets/EquippedInventory/Baseinventory.png", true))
+	if (!textureInventory.loadFromFile("Assets/EquippedInventory/Baseinventory.png"))
 	{
 		std::cout << "Impossible de charger Baseinventory.png" << std::endl;
 		return;
@@ -27,7 +40,7 @@ InventoryManager::InventoryManager(string _texturePath) : textureEquiped(_textur
 	spriteInventory.setTexture(textureInventory, true);
 	spriteInventory.setOrigin(sf::Vector2f(float(textureInventory.getSize().x), 0.f));
 
-	if (!textureScroll.loadFromFile("Assets/EquippedInventory/ScrollButton.png", true))
+	if (!textureScroll.loadFromFile("Assets/EquippedInventory/ScrollButton.png"))
 	{
 		std::cout << "Impossible de charger Baseinventory.png" << std::endl;
 		return;
@@ -77,8 +90,6 @@ void InventoryManager::SetPosition(sf::Vector2f _position)
 void InventoryManager::InitCasePosition()
 {
 	// Initialize the positions of the inventory cases based on the inventory sprite's position and scale
-	sf::Vector2f scale = spriteEquiped.getScale();
-	spriteCell.setScale(scale);
 	sf::FloatRect bounds = spriteEquiped.getGlobalBounds();
 
 	// Placing the position of the cases based on the inventory sprite's position and scale
@@ -88,21 +99,11 @@ void InventoryManager::InitCasePosition()
 		{
 			InventoryCase& cell = caseArray[row][col];
 
-			cell.position.x = bounds.position.x + col * CELL_WIDTH * scale.x;
-			cell.position.y = bounds.position.y + (HEADER_HEIGHT + row * CELL_HEIGHT) * scale.y;
+			cell.position.x = bounds.position.x + col * CELL_WIDTH;
+			cell.position.y = bounds.position.y + (HEADER_HEIGHT + row * CELL_HEIGHT);
 		}
 	}
 }
-
-//sf::Sprite InventoryManager::GetInventorySprite()
-//{
-//	return spriteEquiped;
-//}
-//
-//sf::Texture InventoryManager::GetInventoryTexture()
-//{
-//	return textureEquiped;
-//}
 
 void InventoryManager::Draw(sf::RenderWindow& _window)
 {
@@ -126,10 +127,10 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 				continue;
 			}
 
-			//-2 for the offset on X
-			spriteCell.setTextureRect(sf::IntRect({ 0, 0 }, { (int)CELL_WIDTH * cell.size, (int)CELL_HEIGHT }));
-			spriteCell.setPosition(cell.position);
-			_window.draw(spriteCell);
+			spriteContainer.setTextureRect(sf::IntRect({ 0, int(CELL_HEIGHT_WITH_OFFSET * (cell.size - 1) )}, { (int)CELL_WIDTH * cell.size, (int)CELL_HEIGHT }));
+			spriteContainer.setPosition(cell.position);
+			//SetTextureFromRarity(cell.equipment->GetRarity());
+			_window.draw(spriteContainer);
 		}
 	}
 
@@ -174,9 +175,10 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 	{
 		sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
 		sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
-		spriteCell.setTextureRect(sf::IntRect({ 0, 0 }, { (int)CELL_WIDTH * equipementTaken->GetCaseSize(), (int)CELL_HEIGHT_WITH_OFFSET }));
-		spriteCell.setPosition(worldPos);
-		_window.draw(spriteCell);
+		spriteContainer.setTextureRect(sf::IntRect({ 0, int(CELL_HEIGHT_WITH_OFFSET * (equipementTaken->GetCaseSize() - 1)) }, { (int)CELL_WIDTH * equipementTaken->GetCaseSize(), (int)CELL_HEIGHT_WITH_OFFSET }));
+		spriteContainer.setPosition(worldPos);
+		//SetTextureFromRarity(equipementTaken->GetRarity());
+		_window.draw(spriteContainer);
 	}
 }
 
@@ -399,6 +401,30 @@ int InventoryManager::GetFirstInventoryFree()
 	return -1;
 }
 
+void InventoryManager::SetTextureFromRarity(EquipmentRarity _rarity)
+{
+	switch (_rarity)
+	{
+	case COMMON_RARITY:
+		spriteContainer.setTexture(textureContainer0, true);
+		break;
+	case UNCOMMON_RARITY:
+		spriteContainer.setTexture(textureContainer1, true);
+		break;
+	case RARE_RARITY:
+		spriteContainer.setTexture(textureContainer2, true);
+		break;
+	case EPIC_RARITY:
+		spriteContainer.setTexture(textureContainer3, true);
+		break;
+	case LEGENDARY_RARITY:
+		spriteContainer.setTexture(textureContainer4, true);
+		break;
+	default:
+		break;
+	}
+}
+
 void InventoryManager::SendToInventory(Equipment* _equipment)
 {
 	SetEquipmentToInventory(_equipment, GetFirstInventoryFree());
@@ -582,8 +608,6 @@ bool InventoryManager::SetEquipmentToCase(Equipment* _equipment, int _Index)
 
 	// Set the equipment to the case and mark the used cases
 	InventoryCase& cell = caseArray[row][col];
-	spriteCell.setTexture(textureCell);
-	spriteCell.setTextureRect(sf::IntRect({ 0, 0 }, { (int)CELL_WIDTH * size - 2, (int)CELL_HEIGHT_WITH_OFFSET }));
 
 	cell.size = size;
 	cell.index = _Index;

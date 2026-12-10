@@ -6,7 +6,7 @@
 
 //#include "Equipment.hpp"
 
-#include "Forge.hpp"
+#include "BlackSmith.hpp"
 
 void Load();
 void PollEvent(MainData& mainData);

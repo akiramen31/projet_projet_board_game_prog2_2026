@@ -144,6 +144,7 @@ private:
 	//Made by Akira
 	int diceAmount = 1;
 	int turnLeftCursed = 0;
+	int lockedValue = -1;
 	///////////////////
 
 
@@ -170,8 +171,8 @@ private:
 
 	//can use these bool to put player in forge or market
 
-	bool isMarket = false;
-	bool isForge = false;
+	bool isInMarket = false;
+	bool isInBlackSmith = false;
 
 	int stepCount = 0;
 

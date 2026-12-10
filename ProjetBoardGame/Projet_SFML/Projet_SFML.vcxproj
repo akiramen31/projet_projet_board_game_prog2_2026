@@ -160,7 +160,7 @@
     <ClCompile Include="Equipment.cpp" />
     <ClCompile Include="EquipmentDataManager.cpp" />
     <ClCompile Include="EventCell.cpp" />
-    <ClCompile Include="Forge.cpp" />
+    <ClCompile Include="BlackSmith.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="GameOver.cpp" />
     <ClCompile Include="GameState.cpp" />
@@ -187,7 +187,7 @@
     <ClInclude Include="GameOver.h" />
     <ClInclude Include="GameState.h" />
     <ClInclude Include="Inventory.hpp" />
-    <ClInclude Include="Forge.hpp" />
+    <ClInclude Include="BlackSmith.hpp" />
     <ClInclude Include="LootableEquipment.hpp" />
     <ClInclude Include="Market.h" />
     <ClInclude Include="Menu.h" />

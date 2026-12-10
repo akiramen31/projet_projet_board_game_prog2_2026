@@ -15,6 +15,15 @@
 #define COL_INVENTORY 2
 #define ROW_INVENTORY 18
 
+enum Blessing
+{
+
+};
+
+enum Curse
+{
+
+};
 
 #pragma region Kilian
 typedef struct InventoryCase
@@ -24,6 +33,8 @@ typedef struct InventoryCase
 	bool isUsed = false;
 	int index = 0;
 	int size = 1;
+
+	int cursedFor = 0;
 
 	InventoryCase* mainCaseAddress = nullptr;
 	sf::Vector2f position;
@@ -53,11 +64,12 @@ public:
 	//sf::Sprite GetInventorySprite();
 	//sf::Texture GetInventoryTexture();
 
-	void Draw(sf::RenderWindow& _window);
 #pragma endregion
 
 #pragma region Akira
 	void Update(sf::RenderWindow& _window, float _dt);
+	void Draw(sf::RenderWindow& _window);
+
 	void SendToInventory(Equipment* _equipment);
 	bool IsEquipementInHand();
 	void SetIsEquipementInHand(bool _state);
@@ -89,8 +101,8 @@ private:
 	sf::Sprite spriteEquiped;
 
 	// Sprite and texture of the case that has equipment in it, used to draw the background of the equipped equipment cases
-	sf::Texture textureCell;
-	sf::Sprite spriteCell;
+	sf::Texture textureContainer0;
+	sf::Sprite spriteContainer;
 #pragma endregion
 #pragma region Akira
 
@@ -101,6 +113,8 @@ private:
 	bool SetEquipmentToInventory(Equipment* _equipment, int _Index);
 	int GetInventoryIndexAtPosition(sf::Vector2f _position);
 	int GetFirstInventoryFree();
+
+	void SetTextureFromRarity(EquipmentRarity _rarity);
 
 	Equipment* equipementTaken;
 	bool isEquipementTaken = false;
@@ -113,6 +127,12 @@ private:
 
 	sf::Texture textureScroll;
 	sf::Sprite spriteScroll;
+
+	sf::Texture textureContainer1;
+	sf::Texture textureContainer2;
+	sf::Texture textureContainer3;
+	sf::Texture textureContainer4;
+
 
 	sf::Font font;
 

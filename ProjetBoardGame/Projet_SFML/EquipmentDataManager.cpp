@@ -190,15 +190,15 @@ int EquipmentDataManager::GetEquipmentInfo(EquipmentName _name, int _size, Equip
 	case AXE:
 	case MULTISPELL:
 	case MONOSPELL:
-		if (_info == WEAPON_FIRST_TARGET_DAMAGE)
+		if ((EquipmentInfo)_info == (EquipmentInfo)WEAPON_FIRST_TARGET_DAMAGE)
 		{
 			return equipmentData[(equipmentDataID + WEAPON_FIRST_TARGET_DAMAGE + _rarity)];
 		}
-		if (_info == WEAPON_SPLIT_DAMAGE)
+		if ((EquipmentInfo)_info == (EquipmentInfo)WEAPON_SPLIT_DAMAGE)
 		{
 			return equipmentData[(equipmentDataID + WEAPON_SPLIT_DAMAGE + _rarity)];
 		}
-		if (_info == WEAPON_REDUCTION_DAMAGE)
+		if ((EquipmentInfo)_info == (EquipmentInfo)WEAPON_REDUCTION_DAMAGE)
 		{
 			return equipmentData[(equipmentDataID + WEAPON_REDUCTION_DAMAGE + _rarity)];
 		}
@@ -207,15 +207,15 @@ int EquipmentDataManager::GetEquipmentInfo(EquipmentName _name, int _size, Equip
 	case CHESTPLATE:
 	case SHIELD:
 	case SPIKE_SHIELD:
-		if (_info == ARMOR_REDUCTION_DAMAGE)
+		if ((EquipmentInfo)_info == (EquipmentInfo)ARMOR_REDUCTION_DAMAGE)
 		{
 			return equipmentData[(equipmentDataID + ARMOR_REDUCTION_DAMAGE + _rarity)];
 		}
-		if (_info == ARMOR_COUNTER_DAMAGE)
+		if ((EquipmentInfo)_info == (EquipmentInfo)ARMOR_COUNTER_DAMAGE)
 		{
 			return equipmentData[(equipmentDataID + ARMOR_COUNTER_DAMAGE + _rarity)];
 		}
-		if (_info == ARMOR_HP_GAIN)
+		if ((EquipmentInfo)_info == (EquipmentInfo)ARMOR_HP_GAIN)
 		{
 			return equipmentData[(equipmentDataID + ARMOR_HP_GAIN + _rarity)];
 		}
@@ -285,15 +285,15 @@ int EquipmentDataManager::GetEquipmentInfo(DroppableEquipment _droppableEquipmen
 	case AXE:
 	case MULTISPELL:
 	case MONOSPELL:
-		if (_info == WEAPON_FIRST_TARGET_DAMAGE)
+		if ((EquipmentInfo)_info == (EquipmentInfo)WEAPON_FIRST_TARGET_DAMAGE)
 		{
 			return equipmentData[(equipmentDataID + WEAPON_FIRST_TARGET_DAMAGE + _droppableEquipment.equipmentRarity)];
 		}
-		if (_info == WEAPON_SPLIT_DAMAGE)
+		if ((EquipmentInfo)_info == (EquipmentInfo)WEAPON_SPLIT_DAMAGE)
 		{
 			return equipmentData[(equipmentDataID + WEAPON_SPLIT_DAMAGE + _droppableEquipment.equipmentRarity)];
 		}
-		if (_info == WEAPON_REDUCTION_DAMAGE)
+		if ((EquipmentInfo)_info == (EquipmentInfo)WEAPON_REDUCTION_DAMAGE)
 		{
 			return equipmentData[(equipmentDataID + WEAPON_REDUCTION_DAMAGE + _droppableEquipment.equipmentRarity)];
 		}
@@ -302,15 +302,15 @@ int EquipmentDataManager::GetEquipmentInfo(DroppableEquipment _droppableEquipmen
 	case CHESTPLATE:
 	case SHIELD:
 	case SPIKE_SHIELD:
-		if (_info == ARMOR_REDUCTION_DAMAGE)
+		if ((EquipmentInfo)_info == (EquipmentInfo)ARMOR_REDUCTION_DAMAGE)
 		{
 			return equipmentData[(equipmentDataID + ARMOR_REDUCTION_DAMAGE + _droppableEquipment.equipmentRarity)];
 		}
-		if (_info == ARMOR_COUNTER_DAMAGE)
+		if ((EquipmentInfo)_info == (EquipmentInfo)ARMOR_COUNTER_DAMAGE)
 		{
 			return equipmentData[(equipmentDataID + ARMOR_COUNTER_DAMAGE + _droppableEquipment.equipmentRarity)];
 		}
-		if (_info == ARMOR_HP_GAIN)
+		if ((EquipmentInfo)_info == (EquipmentInfo)ARMOR_HP_GAIN)
 		{
 			return equipmentData[(equipmentDataID + ARMOR_HP_GAIN + _droppableEquipment.equipmentRarity)];
 		}
