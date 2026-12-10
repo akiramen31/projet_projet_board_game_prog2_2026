@@ -79,7 +79,7 @@ public:
 	void ChangeStateShownInventory();
 
 	std::vector <Equipment*> EquipmentAtCol(int _row);
-	Equipment* GetEquipedEquipementAtIndex(int _index);
+	Equipment* GetEquipedEquipementAtIndex(int _index, bool unequip = true);
 	int GetRandomEquipedEquipementIndex();
 #pragma endregion
 
