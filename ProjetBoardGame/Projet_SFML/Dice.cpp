@@ -43,7 +43,7 @@ void Dice::GenerateRandomValue(int _minimum, int _maximum, int _forbiddenValue)
 	{
 		do
 		{
-			
+
 			value = rand() % (_maximum - _minimum + 1) + _minimum;
 
 		} while (value == _forbiddenValue);
@@ -105,28 +105,34 @@ void Dice::DisplayDiceValue(float _dt, bool _condition)
 
 	IncrementeTimerDice(_dt);
 
-	if (_condition)
+	if (_condition && DiceSpriteAnimation.GetIsPlayingState())
 	{
 		if (GetTimerDice() > 1.5f)
 		{
 			IncrementeTimerDice(-GetTimerDice());
+			cout << "Désincrémentation du timer" << endl;
 		}
 
 	}
-	else if (GetTimerDice() > 3.5f)
+	else if (GetTimerDice() > 3.5f && GetTimerDice() < 3.6f && !DiceSpriteAnimation.GetIsPlayingState())
 	{
+		DiceSpriteAnimation.IsPlayingActivate(true);
 		DiceSpriteAnimation.SetCurrentState(0);
 		DiceSpriteAnimation.SetTotalFrame(8);
-		DiceSpriteAnimation.IsLoopingActivate(true);
+		cout << "remise du is looping" << endl;
+
+		
 	}
 
 
 	if (GetTimerDice() < 0.1f)
 	{
 		SetPlayAnimationDice(true);
+		cout << "RELANCE L'ANIMATION" << endl;
+
 	}
 
-		
+
 
 	if (GetPlayAnimationState())
 	{
@@ -148,10 +154,11 @@ void Dice::DisplayDiceValue(float _dt, bool _condition)
 			GenerateRandomValue(1, 6, forbidden);
 
 			SetPlayAnimationDice(false);
-			
-			
+
+
 			DiceSpriteAnimation.SetCurrentState(GetValue() + 1);
-			DiceSpriteAnimation.IsLoopingActivate(false);
+			DiceSpriteAnimation.IsPlayingActivate(false);
+			cout << "Mettre le isLooping en false" << endl;
 		}
 
 	}
