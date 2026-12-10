@@ -59,7 +59,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 		if (GetMoveTimer() > 0.5f)
 		{
 			SetIsMoving(true);
-			SetCurrentState(WALK);
+			SetCurrentState(WALK_PLAYER);
 		}
 
 		SetMoveTimer(0.0f);
@@ -198,7 +198,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			float tempDistX = _m_board[30].position.x - _m_board[currentCase].position.x;
 			float tempDistY = _m_board[30].position.y - _m_board[currentCase].position.y;
 
-			//if (!isForge)
+			if (!isInBlackSmith)
 			{
 
 				if (posPlayer.x < _m_board[30].position.x)
@@ -214,7 +214,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 					sprite.setPosition(_m_board[30].position);
 					SetCaseIndex(30);
 					SetIsMoving(false);
-					isForge = true;
+					isInBlackSmith = true;
 				}
 			}
 
@@ -251,7 +251,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 	}
 	else
 	{
-		SetCurrentState(IDLE);
+		SetCurrentState(IDLE_PLAYER);
 	}
 	_view.setCenter(playerSpriteAnimation.GetSprite().getPosition());
 
@@ -264,11 +264,11 @@ void Player::Update(float _dt, Dice& _dice, sf::View& _playerView, map<int, Cell
 {
 	switch (scene)
 	{
-	case Game::InBoard:
+	case Game::IN_BOARD:
 
 		MovePlayer(_dt, _dice.GetValue()/*_dice.GetDiceValue(_dice.GetAnimation().GetCurrentFrame())*/, _playerView, GetCaseIndex(), _m_board, !_dice.GetPlayAnimationState());
 		break;
-	case Game::InBattle:
+	case Game::IN_BATTLE:
 
 		break;
 	default:

@@ -8,7 +8,7 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 	blockPoint = 0;
 	dropCoins = 0;
 	maxHp = hp;
-
+	rollValue = 0;
 	switch (_type)
 	{
 	case GOBLIN:
@@ -17,6 +17,15 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 		blockPoint = 10;
 		maxHp = hp;
 		dropCoins = 100;
+		
+		actionList.push_back(NONE);
+		actionList.push_back(ATTACK);
+		actionList.push_back(ATTACK);
+		actionList.push_back(ATTACK);
+		actionList.push_back(BLOCK);
+		actionList.push_back(BLOCK);
+
+
 		break;
 	case GOBLIN_SHAMAN:
 		hp = 150;
@@ -24,6 +33,14 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 		blockPoint = 20;
 		maxHp = hp;
 		dropCoins = 220;
+
+		actionList.push_back(BLOCK);
+		actionList.push_back(BLOCK);
+		actionList.push_back(ATTACK);
+		actionList.push_back(ATTACK);
+		actionList.push_back(ATTACK);
+		actionList.push_back(ATTACK);
+
 		break;
 	case ENRAGED_RAT:
 		hp = 175;
@@ -31,6 +48,13 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 		blockPoint = 40;
 		maxHp = hp;
 		dropCoins = 270;
+		actionList.push_back(NONE);
+		actionList.push_back(BLOCK);
+		actionList.push_back(BLOCK);
+		actionList.push_back(BLOCK);
+		actionList.push_back(ATTACK);
+		actionList.push_back(ATTACK_DOUBLE);
+
 		break;
 	case SLIME_BEAR:
 		hp = 300;
@@ -38,6 +62,13 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 		blockPoint = 40;
 		maxHp = hp;
 		dropCoins = 400;
+		actionList.push_back(NONE);
+		actionList.push_back(ATTACK);
+		actionList.push_back(ATTACK);
+		actionList.push_back(BLOCK);
+		actionList.push_back(BLOCK);
+		actionList.push_back(BLOCK);
+
 		break;
 	case MINI_BOSS_GOBLIN:
 		hp = 200;
@@ -45,6 +76,13 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 		blockPoint = 25;
 		maxHp = hp;
 		dropCoins = 270;
+		actionList.push_back(NONE);
+		actionList.push_back(ATTACK);
+		actionList.push_back(ATTACK);
+		actionList.push_back(ATTACK);
+		actionList.push_back(BLOCK);
+		actionList.push_back(BLOCK);
+
 		break;
 	case MINI_BOSS_CURSED_SLIME:
 		hp = 400;
@@ -52,6 +90,14 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 		blockPoint = 50;
 		maxHp = hp;
 		dropCoins = 600;
+		actionList.push_back(CURSE);
+		actionList.push_back(ATTACK);
+		actionList.push_back(ATTACK);
+		actionList.push_back(BLOCK);
+		actionList.push_back(BLOCK);
+		actionList.push_back(BLOCK);
+
+
 		break;
 	case BOSS_RAT_KING:
 		hp = 500;
@@ -59,6 +105,13 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 		blockPoint = 40;
 		maxHp = hp;
 		dropCoins = 550;
+		actionList.push_back(NONE);
+		actionList.push_back(BLOCK);
+		actionList.push_back(BLOCK);
+		actionList.push_back(BLOCK_ATTACK);
+		actionList.push_back(ATTACK_DOUBLE);
+		actionList.push_back(ATTACK);
+
 		break;
 	default:
 		break;
@@ -71,9 +124,19 @@ EnemyClass::~EnemyClass()
 
 }
 
-void EnemyClass::Update(float _dt)
+void EnemyClass::Update(float _dt, int combatPhase)
 {
 	spriteAnimation.UpdateAnimation(_dt);
+
+	if (combatPhase == 0)
+	{
+		std::cout << "Phase 0" << std::endl;
+	}
+	else if (combatPhase == 1)
+	{
+		std::cout << "Phase 1" << std::endl;
+
+	}
 
 
 }

@@ -6,7 +6,7 @@
 
 //#include "Equipment.hpp"
 
-#include "Forge.hpp"
+#include "BlackSmith.hpp"
 
 void Load();
 void PollEvent(MainData& mainData);
@@ -95,7 +95,7 @@ void Update(MainData& _mainData)
 void Draw(MainData& _mainData)
 {
 
-	_mainData.window.clear();
+	_mainData.window.clear(sf::Color(0,0,0));
 
 
 

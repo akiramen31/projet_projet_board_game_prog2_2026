@@ -31,9 +31,9 @@ typedef struct Potion
 //Made by Loris
 typedef enum PlayerState
 {
-	IDLE,
-	WALK,
-	ATTACK
+	IDLE_PLAYER,
+	WALK_PLAYER,
+	ATTACK_PLAYER
 
 }PlayerState;
 ///////////////////
@@ -150,7 +150,7 @@ private:
 	//Made by Loris
 
 
-	PlayerState state = IDLE;
+	PlayerState state= IDLE_PLAYER;
 
 
 	bool isFighting = false;
@@ -170,8 +170,8 @@ private:
 
 	//can use these bool to put player in forge or market
 
-	bool isMarket = false;
-	bool isForge = false;
+	bool isInMarket = false;
+	bool isInBlackSmith = false;
 
 	int stepCount = 0;
 

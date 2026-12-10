@@ -16,15 +16,30 @@ typedef enum EnemyType
 
 }EnemyType;
 
+typedef enum EnemyState
+{
+	IDLE_ENEMY,
+	ATTACK_ENEMY
+}EnemyState;
 
 
+typedef enum EnemyAction
+{
+	ATTACK,
+	ATTACK_DOUBLE,
+	BLOCK,
+	BLOCK_ATTACK,
+	CURSE,
+	NONE
+
+}EnemyAction;;
 
 
 class EnemyClass
 {
 public:
 
-	
+
 
 	//Constructeur de création de l'ennemi
 	EnemyClass(AnimationManager _animation, EnemyType _type);
@@ -47,9 +62,13 @@ public:
 	void ActivateFight(bool _activate) { enemyInFight = _activate; };
 
 	void ActiveDeadEnemy(bool _dead) { enemyDead = _dead; };
-	int DropCoins(){ return (int)(maxHp * 0.80f); };
-	void Update(float _dt);
+	int DropCoins() { return (int)(maxHp * 0.80f); };
+	void Update(float _dt, int combatPhase);
 	void Draw(sf::RenderWindow& _window);
+	std::vector<EnemyAction> actionList;
+
+	void SetIsBlocking(bool _isBlocking) { isBlocking = _isBlocking; };
+	bool GetIsBlocking() { return isBlocking; };
 
 protected:
 
@@ -61,8 +80,11 @@ protected:
 	int damage;
 
 	int dropCoins;
+	int rollValue;
+
 
 	bool enemyDead = false;
+	bool isBlocking = false;
 	bool enemyInFight = false;
 
 
