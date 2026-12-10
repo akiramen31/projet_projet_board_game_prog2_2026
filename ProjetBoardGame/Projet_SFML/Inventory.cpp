@@ -439,6 +439,30 @@ void InventoryManager::ChangeStateShownInventory()
 	}
 }
 
+std::vector<Equipment*> InventoryManager::EquipmentAtCol(int _col)
+{
+	std::vector<Equipment*> vectorEquipement;
+
+	for (int row = 0; row < MAX_ROW; row++)
+	{
+		for (int col = 0; col < MAX_COL; col++)
+		{
+			InventoryCase& cell = caseArray[row][col];
+			if (!cell.hasEquipment)
+			{
+				continue;
+			}
+
+			if ((col + 1) == _col)
+			{
+				vectorEquipement.push_back(cell.equipment);
+			}
+		}
+	}
+
+	return vectorEquipement;
+}
+
 Equipment* InventoryManager::GetEquipedEquipementAtIndex(int _index)
 {
 	for (int row = 0; row < MAX_ROW; row++)

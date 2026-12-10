@@ -66,6 +66,7 @@ public:
 
 	void ChangeStateShownInventory();
 
+	std::vector <Equipment*> EquipmentAtCol(int _row);
 	Equipment* GetEquipedEquipementAtIndex(int _index);
 	int GetRandomEquipedEquipementIndex();
 #pragma endregion
