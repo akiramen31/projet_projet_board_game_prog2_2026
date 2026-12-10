@@ -88,7 +88,7 @@ void Game::Load()
 
 
 	board.NewBoardRound();
-	gameView.inGameState = IN_BOARD;
+	gameView.inGameState = IN_BATTLE;
 }
 
 void Game::PollEvent(sf::RenderWindow& _window)
