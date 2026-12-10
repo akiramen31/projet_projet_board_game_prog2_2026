@@ -210,10 +210,10 @@ void LaunchCellEvent()
 	case ENEMY:
 		break;
 	case BUFF:
-		eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager);
+		//eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager);
 		break;
 	case DEBUFF:
-		eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, false);
+		//eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, false);
 		break;
 	case GOLD:
 		eventCellManager.DrawCoinCell(player);
