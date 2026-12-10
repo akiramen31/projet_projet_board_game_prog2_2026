@@ -153,12 +153,17 @@ void Dice::DisplayDiceValue(float _dt, bool _condition)
 
 			GenerateRandomValue(1, 6, forbidden);
 
-			SetPlayAnimationDice(false);
 
 
 			DiceSpriteAnimation.SetCurrentState(GetValue() + 1);
-			DiceSpriteAnimation.IsPlayingActivate(false);
-			cout << "Mettre le isLooping en false" << endl;
+			
+			if (DiceSpriteAnimation.GetCurrentFrame() == 2)
+			{
+				cout << DiceSpriteAnimation.GetCurrentFrame() << endl;
+				DiceSpriteAnimation.IsPlayingActivate(false);
+				SetPlayAnimationDice(false);
+				cout << "Mettre le isLooping en false" << endl;
+			}
 		}
 
 	}
