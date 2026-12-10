@@ -200,3 +200,31 @@ sf::View GameView::CreateView(sf::FloatRect viewSize, sf::Vector2f centerPositio
 
 	return tempView;
 }
+
+void LaunchCellEvent()
+{
+	switch (board.m_board.at(player.GetCaseIndex()).type)
+	{
+	case MARKET:
+		break;
+	case SMITH:
+		break;
+	case ENEMY:
+		break;
+	case BUFF:
+		eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager);
+		break;
+	case DEBUFF:
+		eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, false);
+		break;
+	case GOLD:
+		eventCellManager.DrawCoinCell(player);
+		break;
+	case MINI_BOSS:
+		break;
+	case FOUNTAIN:
+		break;
+	default:
+		break;
+	}
+}

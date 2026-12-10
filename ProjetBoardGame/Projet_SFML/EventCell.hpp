@@ -16,51 +16,50 @@
 #include "Equipment.hpp"
 #include "Inventory.hpp"
 #include "Dice.hpp"
+#include "LootableEquipment.hpp"
 
 enum BuffEvent
 {
-	BonusCoin, //done
-	BonusCoinDice, //done
-	BonusBlessing, //done
-	BonusEquipement,
-	BonusRefillPotions, //done
-	BonusAddPotion //done
+	BONUS_COIN, //done
+	BONUS_COIN_COIN, //done
+	BONUS_BLESSING, //done
+	BONUS_EQUIPEMENT, //done
+	BONUS_REFILL_POTIONS, //done
+	BONUS_ADD_POTION //done
 };
 
 enum DebuffEvent
 {
-	BonusLostDiceValue,
-	BonusLostCoin, //done
-	BonusBatle,
-	BonusCurse, //done
-	BonusEmptyPotions, //done
-	BonusEquipementLock,
-	BonusCellLock
+	BONUS_LOST_VALUE,
+	BONUS_LOST_COIN, //done
+	BONUS_BATTLE,
+	BONUS_CURSE, //done
+	BONUS_EMPTY_POTIONS, //done
 };
 
 enum BlessingEvent
 {
-	BlessingCoin, //done
-	BlessingAddDice,
-	BlessingUpgradeItem,
-	BlessingAddActivationItem,
-	BlessingAddLine
+	BLESSING_COIN, //done
+	BLESSING_ADD_DICE,
+	BLESSING_UPGRADE_ITEM, //done
+	BLESSING_ADD_ACTIVATION_ITEM,
+	BLESSING_ADD_LINE
 };
 
 enum CurseEvent
 {
-	CurseLostPotion, //done
-	CurseTwoCellDeactivate,
-	CurseItemDeactivate,
-	CurseDiceDeactivate
+	CURSE_LOST_POTION, //done
+	CURSE_TWO_CELL_DEACTIVATED,
+	CURSE_EQUIPEMENT_DEACTIVATED,
+	CURSE_DICE_DEACTIVATED
 };
 
 enum CornerEvent
 {
-	TheFountains,
-	TheMarket,
-	TheForge,
-	TheStart
+	FOUNTAIN_CELL,
+	MARKET_CELL,
+	FORGE_CELL,
+	START_CELL
 };
 
 struct Event
@@ -73,17 +72,17 @@ class EventCellManager
 public:
 	EventCellManager();
 	void DrawCoinCell(Player& _player);
-	void DrawEventCell(Player& _player, Dice& _dice, bool isBuff);
-	void DrawBlessing(Player& _player, Dice& _dice);
+	void DrawEventCell(Player& _player, Dice& _dice, InventoryManager& _inventory, LootableEquipmentManager& _lootableEquipement, bool isBuff = true);
+	void DrawBlessing(Player& _player, Dice& _dice, InventoryManager& _inventory);
 private:
 	std::map<int, Event> m_buffEvent;
 	std::map<int, Event> m_debuffEvent;
 	std::map<int, Event> m_blessingEvent;
 	std::map<int, Event> m_curseEvent;
 	//draw cards event
-	void DrawBuffEvent(Player& _player, Dice& _dice);
-	void DrawDebuffEvent(Player& _player, Dice& _dice);
-	void DrawCurse(Player& _player, Dice& _dice);
+	void DrawBuffEvent(Player& _player, Dice& _dice, InventoryManager& _inventory, LootableEquipmentManager& _lootableEquipement);
+	void DrawDebuffEvent(Player& _player, Dice& _dice, InventoryManager& _inventory);
+	void DrawCurse(Player& _player, Dice& _dice, InventoryManager& _inventory);
 	//effect from card
 	void EventCoin(Player& _player, int amount = 0, bool isBuff = true);
 	void EventPotion(Player& _player, bool isBuff = true, bool addPot = false);
