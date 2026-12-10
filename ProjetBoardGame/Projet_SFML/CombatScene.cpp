@@ -1,37 +1,21 @@
 #include "CombatScene.hpp"
+#include <random>
 
 CombatScene::CombatScene() : backgroundTexture("Assets/CombatScene/SkyBackground.png"), backgroundSprite(backgroundTexture), backgroundSprite2(backgroundTexture), shadowTexture("Assets/CombatScene/SingleShadow.png"), shadowSprite(shadowTexture), wallTexture("Assets/CombatScene/ChinaWall.png"), wallSprite(wallTexture)
 {
-	if (!backgroundTexture.loadFromFile("Assets/CombatScene/SkyBackground.png"))
-	{
-		std::cout << "Error loading background texture" << std::endl;
-
-	}
-	if (!shadowTexture.loadFromFile("Assets/CombatScene/SingleShadow.png"))
-	{
-		std::cout << "Error loading shadow texture" << std::endl;
-	}
 	backgroundSprite.setTexture(backgroundTexture, true);
+	backgroundSprite2.setTexture(backgroundTexture, true);
 	shadowSprite.setTexture(shadowTexture, true);
 	wallSprite.setTexture(wallTexture, true);
 
-	unsigned height = backgroundTexture.getSize().y;
-	unsigned width = backgroundTexture.getSize().x;
-
-	backgroundSprite.setTexture(backgroundTexture, true);
-	backgroundSprite2.setTexture(backgroundTexture, true);
-
-	height = shadowTexture.getSize().y;
-	width = shadowTexture.getSize().x;
-
-	shadowSprite.setOrigin(sf::Vector2f(width / 2.f, height / 2.f));
+	shadowSprite.setOrigin(sf::Vector2f(shadowTexture.getSize().x / 2.f, shadowTexture.getSize().y / 2.f));
 	wallSprite.setOrigin(sf::Vector2f(wallTexture.getSize().x / 2.f, wallTexture.getSize().y / 2.f));
+	currentSequence = PLAYER_ROLL;
 }
 
 CombatScene::~CombatScene()
 {
 }
-
 
 sf::Vector2f CombatScene::ImageToWorld(sf::Vector2f _pixel)
 {
@@ -69,6 +53,45 @@ void CombatScene::setPosition(sf::Vector2f _position)
 	SetShadowsPosition();
 }
 
+void CombatScene::RollEnemyDices()
+{
+	static std::mt19937 rng(std::random_device{}());
+	std::uniform_int_distribution<int> dist(1, 6);
+
+	enemyDiceValues.clear();
+	for (unsigned i = 0; i < enemies.size(); i++)
+	{
+		enemyDiceValues.push_back(dist(rng));
+	}
+}
+
+void CombatScene::DrawEnemyDice(sf::RenderWindow& _window, Dice& _dice, unsigned _index, int _value, sf::Vector2f _position)
+{
+
+	sf::Sprite face = _dice.GetAnimation().GetSprite();
+
+	int width = _dice.GetAnimation().GetFrameWidth();
+	int height = _dice.GetAnimation().GetFrameHeight();
+
+	int state = 0;
+	int frame = 0;
+
+	if (timer < enemyRollDuration)
+	{
+		state = 1;
+		frame = ((int)(timer * diceFrameRate) + (int)_index) % 3;
+	}
+	else
+	{
+		state = _value + 1;
+		frame = std::min((int)((timer - enemyRollDuration) * diceFrameRate), 2);
+	}
+
+	face.setTextureRect(sf::IntRect({ frame * width, state * height }, { width, height }));
+	face.setPosition(_position);
+	_window.draw(face);
+}
+
 void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, Dice& _dice)
 {
 	float skyWidth = (float)backgroundTexture.getSize().x;
@@ -78,37 +101,78 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 
 	for (unsigned i = 0; i < enemies.size(); i++)
 	{
-		int width = enemies[i].GetAnimation().GetFrameWidth();
-
-
 		enemies[i].GetAnimation().GetSprite().setOrigin(sf::Vector2f(enemies[i].GetAnimation().GetFrameWidth() / 2.f, enemies[i].GetAnimation().GetFrameHeight()));
 		enemies[i].GetAnimation().GetSprite().setScale(sf::Vector2f(-1.f, 1.f));
-		enemies[i].Update(_dt);
+		enemies[i].Update(_dt, currentSequence);
 	}
-
 
 	_player.GetAnimation().GetSprite().setScale(sf::Vector2f(1.f, 1.f));
 	_player.GetAnimation().GetSprite().setPosition(playerSpawn);
-
 	switch (currentSequence)
 	{
 	case PLAYER_ROLL:
-		//_dice.GetAnimation().GetSprite().setPosition({ _player.GetAnimation().GetSprite().getPosition().x, _player.GetAnimation().GetSprite().getPosition().y - 70.f });
+
+		_dice.GetAnimation().GetSprite().setPosition({ playerSpawn.x, playerSpawn.y - 70.f });
+		_dice.DisplayDiceValue(_dt, (KEY(KEY_CHOICE::Space)));
+
+		if (_dice.GetPlayAnimationState())
+		{
+			playerDiceRolled = true;
+			timer = 0.f;
+		}
+		else if (playerDiceRolled)
+		{
+			timer += _dt;
+
+			if (timer > resultDisplayDuration)
+			{
+				timer = 0.f;
+				playerDiceRolled = false;
+				RollEnemyDices();
+				currentSequence = ENEMY_ROLL;
+			}
+		}
 		break;
+
 	case ENEMY_ROLL:
+		timer += _dt;
+
+		if (timer > 3.5f)
+		{
+			timer = 0.f;
+			currentSequence = ENEMY_BLOCK;
+		}
 		break;
+
 	case ENEMY_BLOCK:
+		timer += _dt;
+
+		for (unsigned i = 0; i < enemies.size(); i++)
+		{
+			int action = enemies[i].actionList[enemyDiceValues[i] - 1];
+			enemies[i].SetIsBlocking(false);
+			if (action == BLOCK)
+			{
+				enemies[i].SetIsBlocking(true);
+			}
+		}
+
+		if (timer > 3.5f)
+		{
+			timer = 0.f;
+			currentSequence = PLAYER_ACTION;
+		}
+
 		break;
 	case PLAYER_ACTION:
+		std::cout << "Player action phase" << std::endl;
+
 		break;
 	case ENEMY_ACTION:
 		break;
 	default:
 		break;
 	}
-
-
-
 
 }
 
@@ -117,12 +181,12 @@ void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice)
 	_window.draw(backgroundSprite);
 	_window.draw(backgroundSprite2);
 	_window.draw(wallSprite);
+
 	for (unsigned i = 0; i < enemies.size(); i++)
 	{
 		shadowSprite.setPosition(enemySpawns[i]);
 		enemies[i].GetAnimation().GetSprite().setPosition(enemySpawns[i]);
 		_window.draw(shadowSprite);
-
 		_window.draw(enemies[i].GetAnimation().GetSprite());
 	}
 
@@ -134,8 +198,14 @@ void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice)
 	case PLAYER_ROLL:
 		_window.draw(_dice.GetAnimation().GetSprite());
 		break;
+
 	case ENEMY_ROLL:
+		for (unsigned i = 0; i < enemies.size() && i < enemyDiceValues.size(); i++)
+		{
+			DrawEnemyDice(_window, _dice, i, enemyDiceValues[i], { enemySpawns[i].x, enemySpawns[i].y - 70.f });
+		}
 		break;
+
 	case ENEMY_BLOCK:
 		break;
 	case PLAYER_ACTION:

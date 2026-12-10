@@ -12,34 +12,32 @@
 
 EventCellManager::EventCellManager()
 {
-	m_buffEvent.insert({ BonusCoin,{ 3 } });
-	m_buffEvent.insert({ BonusCoinDice,{ 3 } });
-	m_buffEvent.insert({ BonusBlessing,{ 1 } });
-	m_buffEvent.insert({ BonusEquipement,{ 1 } });
-	m_buffEvent.insert({ BonusRefillPotions,{ 1 } });
-	m_buffEvent.insert({ BonusAddPotion,{ 1 } });
+	m_buffEvent.insert({ BONUS_COIN,{ 3 } });
+	m_buffEvent.insert({ BONUS_COIN_COIN,{ 3 } });
+	m_buffEvent.insert({ BONUS_BLESSING,{ 1 } });
+	m_buffEvent.insert({ BONUS_EQUIPEMENT,{ 1 } });
+	m_buffEvent.insert({ BONUS_REFILL_POTIONS,{ 1 } });
+	m_buffEvent.insert({ BONUS_ADD_POTION,{ 1 } });
 
-	m_debuffEvent.insert({ BonusLostDiceValue,{ 1 } });
-	m_debuffEvent.insert({ BonusLostCoin,{ 3 } });
-	m_debuffEvent.insert({ BonusBatle,{ 2 } });
-	m_debuffEvent.insert({ BonusCurse,{ 1 } });
-	m_debuffEvent.insert({ BonusEmptyPotions,{ 1 } });
-	m_debuffEvent.insert({ BonusEquipementLock,{ 1 } });
-	m_debuffEvent.insert({ BonusCellLock,{ 1 } });
+	m_debuffEvent.insert({ BONUS_LOST_VALUE,{ 1 } });
+	m_debuffEvent.insert({ BONUS_LOST_COIN,{ 3 } });
+	m_debuffEvent.insert({ BONUS_BATTLE,{ 2 } });
+	m_debuffEvent.insert({ BONUS_CURSE,{ 1 } });
+	m_debuffEvent.insert({ BONUS_EMPTY_POTIONS,{ 1 } });
 
-	m_blessingEvent.insert({ BlessingCoin,{ 2 } });
-	m_blessingEvent.insert({ BlessingAddDice,{ 1 } });
-	m_blessingEvent.insert({ BlessingUpgradeItem,{ 1 } });
-	m_blessingEvent.insert({ BlessingAddActivationItem,{ 1 } });
-	m_blessingEvent.insert({ BlessingAddLine,{ 1 } });
+	m_blessingEvent.insert({ BLESSING_COIN,{ 2 } });
+	m_blessingEvent.insert({ BLESSING_ADD_DICE,{ 1 } });
+	m_blessingEvent.insert({ BLESSING_UPGRADE_ITEM,{ 1 } });
+	m_blessingEvent.insert({ BLESSING_ADD_ACTIVATION_ITEM,{ 1 } });
+	m_blessingEvent.insert({ BLESSING_ADD_LINE,{ 1 } });
 
-	m_curseEvent.insert({ CurseLostPotion,{ 1 } });
-	m_curseEvent.insert({ CurseTwoCellDeactivate,{ 1 } });
-	m_curseEvent.insert({ CurseItemDeactivate,{ 1 } });
-	m_curseEvent.insert({ CurseDiceDeactivate,{ 1 } });
+	m_curseEvent.insert({ CURSE_LOST_POTION,{ 1 } });
+	m_curseEvent.insert({ CURSE_TWO_CELL_DEACTIVATED,{ 1 } });
+	m_curseEvent.insert({ CURSE_EQUIPEMENT_DEACTIVATED,{ 1 } });
+	m_curseEvent.insert({ CURSE_DICE_DEACTIVATED,{ 1 } });
 }
 
-void EventCellManager::DrawBuffEvent(Player& _player, Dice& _dice)
+void EventCellManager::DrawBuffEvent(Player& _player, Dice& _dice, InventoryManager& _inventory, LootableEquipmentManager& _lootableEquipement)
 {
 	int totalWeight = 0;
 
@@ -62,22 +60,26 @@ void EventCellManager::DrawBuffEvent(Player& _player, Dice& _dice)
 
 	switch (index)
 	{
-	case BonusCoin:
+	case BONUS_COIN:
 		EventCoin(_player, 300, true);
 		break;
-	case BonusCoinDice:
+	case BONUS_COIN_COIN:
 		EventCoin(_player, 0, true);
 		break;
-	case BonusBlessing:
-		DrawBlessing(_player, _dice);
+	case BONUS_BLESSING:
+		DrawBlessing(_player, _dice, _inventory);
 		break;
-	case BonusEquipement:
-		//_player.equipmentInventory.push_back(Equipment::GenerateRandomEquipment()); // IR TO WORK ADD THE NEW GENERATE EQUIPMENT
-		break;
-	case BonusRefillPotions:
+	case BONUS_EQUIPEMENT:
+	{
+		Equipment* RandomEquipment = new Equipment(_lootableEquipement.LootableEquipmentManager::LootRandomEquipment());
+		Equipment* RandomEquipment2 = new Equipment(_lootableEquipement.LootableEquipmentManager::LootRandomEquipment());
+		_inventory.SendToInventory(RandomEquipment);
+	}
+	break;
+	case BONUS_REFILL_POTIONS:
 		EventPotion(_player);
 		break;
-	case BonusAddPotion:
+	case BONUS_ADD_POTION:
 		EventPotion(_player, true, true);
 		break;
 	default:
@@ -85,7 +87,7 @@ void EventCellManager::DrawBuffEvent(Player& _player, Dice& _dice)
 	}
 }
 
-void EventCellManager::DrawDebuffEvent(Player& _player, Dice& _dice)
+void EventCellManager::DrawDebuffEvent(Player& _player, Dice& _dice, InventoryManager& _inventory)
 {
 	int totalWeight = 0;
 
@@ -108,33 +110,27 @@ void EventCellManager::DrawDebuffEvent(Player& _player, Dice& _dice)
 
 	switch (index)
 	{
-	case BonusLostDiceValue:
+	case BONUS_LOST_VALUE:
 
 		break;
-	case BonusLostCoin:
+	case BONUS_LOST_COIN:
 		EventCoin(_player, 0, false);
 		break;
-	case BonusBatle:
+	case BONUS_BATTLE:
 
 		break;
-	case BonusCurse:
-		DrawCurse(_player, _dice);
+	case BONUS_CURSE:
+		DrawCurse(_player, _dice, _inventory);
 		break;
-	case BonusEmptyPotions:
+	case BONUS_EMPTY_POTIONS:
 		EventPotion(_player, false);
-		break;
-	case BonusEquipementLock:
-
-		break;
-	case BonusCellLock:
-
 		break;
 	default:
 		break;
 	}
 }
 
-void EventCellManager::DrawBlessing(Player& _player, Dice& _dice)
+void EventCellManager::DrawBlessing(Player& _player, Dice& _dice, InventoryManager& _inventory)
 {
 	int totalWeight = 0;
 
@@ -155,19 +151,25 @@ void EventCellManager::DrawBlessing(Player& _player, Dice& _dice)
 
 	switch (index)
 	{
-	case BlessingCoin:
+	case BLESSING_COIN:
 		EventCoin(_player, 2500);
 		break;
-	case BlessingAddDice:
+	case BLESSING_ADD_DICE:
 		EventDice(_player, _dice, true);
 		break;
-	case BlessingUpgradeItem:
+	case BLESSING_UPGRADE_ITEM:
+	{
+		int index = _inventory.GetRandomEquipedEquipementIndex();
+
+		Equipment* tempEquipment = _inventory.GetEquipedEquipementAtIndex(index);
+		tempEquipment->GetRarityValues(LEGENDARY_RARITY);
+		_inventory.SetEquipmentToCase(tempEquipment, index);
+	}
+	break;
+	case BLESSING_ADD_ACTIVATION_ITEM:
 
 		break;
-	case BlessingAddActivationItem:
-
-		break;
-	case BlessingAddLine:
+	case BLESSING_ADD_LINE:
 
 		break;
 	default:
@@ -175,7 +177,7 @@ void EventCellManager::DrawBlessing(Player& _player, Dice& _dice)
 	}
 }
 
-void EventCellManager::DrawCurse(Player& _player, Dice& _dice)
+void EventCellManager::DrawCurse(Player& _player, Dice& _dice, InventoryManager& _inventory)
 {
 	int totalWeight = 0;
 
@@ -196,16 +198,16 @@ void EventCellManager::DrawCurse(Player& _player, Dice& _dice)
 
 	switch (index)
 	{
-	case CurseLostPotion:
+	case CURSE_LOST_POTION:
 		EventPotion(_player, false, true);
 		break;
-	case CurseTwoCellDeactivate:
+	case CURSE_TWO_CELL_DEACTIVATED:
 
 		break;
-	case CurseItemDeactivate:
+	case CURSE_EQUIPEMENT_DEACTIVATED:
 
 		break;
-	case CurseDiceDeactivate:
+	case CURSE_DICE_DEACTIVATED:
 		EventDice(_player, _dice, false);
 		break;
 	default:
@@ -223,15 +225,15 @@ void EventCellManager::DrawCoinCell(Player& _player)
 	_player.SetCoin(coin);
 }
 
-void EventCellManager::DrawEventCell(Player& _player, Dice& _dice, bool isBuff)
+void EventCellManager::DrawEventCell(Player& _player, Dice& _dice, InventoryManager& _inventory, LootableEquipmentManager& _lootableEquipement, bool isBuff)
 {
 	if (isBuff)
 	{
-		DrawBuffEvent(_player, _dice);
+		DrawBuffEvent(_player, _dice, _inventory, _lootableEquipement);
 	}
 	else
 	{
-		DrawDebuffEvent(_player, _dice);
+		DrawDebuffEvent(_player, _dice, _inventory);
 	}
 }
 
@@ -322,19 +324,19 @@ void EventCellManager::CheckCornerCase(CornerEvent _event, Player& _player)
 {
 	switch (_event)
 	{
-	case TheFountains:
+	case FOUNTAIN_CELL:
 		FountainCase(_player);
 		break;
 
-	case TheForge:
+	case FORGE_CELL:
 		ForgeCase(_player);
 		break;
 
-	case TheMarket:
+	case MARKET_CELL:
 		MarketCase(_player);
 		break;
 
-	case TheStart:
+	case START_CELL:
 		StartCase(_player);
 		break;
 
@@ -375,7 +377,7 @@ void EventCellManager::MarketCase(Player& _player)
 {
 	if (!travelMarket)
 	{
-		
+
 		travelMarket = true;
 	}
 }

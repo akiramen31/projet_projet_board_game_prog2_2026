@@ -12,13 +12,13 @@ Board board;
 GameView gameView;
 EventCellManager eventCellManager;
 
-AnimationManager animPlayer = AnimationManager("Assets/Player/Player.png", board.m_board[0].position, 4, 3, 25, 59, IDLE, 0.15f, true, true);
+AnimationManager animPlayer = AnimationManager("Assets/Player/Player.png", board.m_board[0].position, 4, 3, 25, 59, IDLE_PLAYER, 0.15f, true, true);
 Player player(100, 20, animPlayer, "Assets/Background/background_3.png");
 InventoryManager inventoryManager("Assets/EquippedInventory/BaseUI_2.png");
 
-AnimationManager animGoblin = AnimationManager("Assets/Enemy/animation_marche_goblin.png", sf::Vector2f(0, 0), 4, 1, 26, 40, IDLE, 0.15f, true, true);
-AnimationManager animGoblinShaman = AnimationManager("Assets/Enemy/animation_marche_goblinplume.png", sf::Vector2f(0, 0), 4, 1, 26, 48, IDLE, 0.15f, true, true);
-AnimationManager animBossKing = AnimationManager("Assets/Enemy/Boss_King.png", sf::Vector2f(0, 0), 11, 1, 181, 125, IDLE, 0.15f, true, true);
+AnimationManager animGoblin = AnimationManager("Assets/Enemy/Sprite_Sheet_Goblin.png", sf::Vector2f(0, 0), 4, 2, 40, 40, IDLE_ENEMY, 0.15f, true, true);
+AnimationManager animGoblinShaman = AnimationManager("Assets/Enemy/SpriteSheet_GoblinShaman.png", sf::Vector2f(0, 0), 4, 1, 40, 48, IDLE_ENEMY, 0.15f, true, true);
+AnimationManager animBossKing = AnimationManager("Assets/Enemy/animation_miniboss_rat_attaque.png", sf::Vector2f(0, 0), 11, 1, 181, 125, IDLE_ENEMY, 0.15f, true, true);
 
 
 CombatScene combatScene;
@@ -45,8 +45,6 @@ void Game::Load()
 	inventoryManager.ShowCases();
 
 
-	/*inventoryManager.UnequipEquipment(0);
-	inventoryManager.UnequipEquipment(3);*/
 	EnemyClass* enemy = new EnemyClass(animGoblin, GOBLIN);
 	EnemyClass* enemy2 = new EnemyClass(animGoblinShaman, GOBLIN_SHAMAN);
 	EnemyClass* enemy3 = new EnemyClass(animGoblinShaman, GOBLIN_SHAMAN);
@@ -171,6 +169,8 @@ void Game::Draw(sf::RenderWindow& _window)
 		_window.setView(gameView.viewBattle);
 		combatScene.Draw(_window, player, dice);
 		player.Draw(_window);
+		_window.setView(gameView.viewInventory);
+		inventoryManager.Draw(_window);
 		break;
 	default:
 		break;
@@ -189,4 +189,32 @@ sf::View GameView::CreateView(sf::FloatRect viewSize, sf::Vector2f centerPositio
 	tempView.setViewport(viewPort);
 
 	return tempView;
+}
+
+void LaunchCellEvent()
+{
+	switch (board.m_board.at(player.GetCaseIndex()).type)
+	{
+	case MARKET:
+		break;
+	case SMITH:
+		break;
+	case ENEMY:
+		break;
+	case BUFF:
+		//eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager);
+		break;
+	case DEBUFF:
+		//eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, false);
+		break;
+	case GOLD:
+		eventCellManager.DrawCoinCell(player);
+		break;
+	case MINI_BOSS:
+		break;
+	case FOUNTAIN:
+		break;
+	default:
+		break;
+	}
 }

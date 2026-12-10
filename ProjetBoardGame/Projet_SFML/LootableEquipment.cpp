@@ -58,7 +58,8 @@ void LootableEquipmentManager::LoadLootableEquipmentManager(EquipmentDataManager
 	}
 }
 LootableEquipmentManager::~LootableEquipmentManager()
-{}
+{
+}
 
 bool operator == (DroppableEquipment d1, DroppableEquipment d2)
 {

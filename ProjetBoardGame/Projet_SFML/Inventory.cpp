@@ -94,15 +94,15 @@ void InventoryManager::InitCasePosition()
 	}
 }
 
-sf::Sprite InventoryManager::GetInventorySprite()
-{
-	return spriteEquiped;
-}
-
-sf::Texture InventoryManager::GetInventoryTexture()
-{
-	return textureEquiped;
-}
+//sf::Sprite InventoryManager::GetInventorySprite()
+//{
+//	return spriteEquiped;
+//}
+//
+//sf::Texture InventoryManager::GetInventoryTexture()
+//{
+//	return textureEquiped;
+//}
 
 void InventoryManager::Draw(sf::RenderWindow& _window)
 {
@@ -184,7 +184,7 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt)
 {
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::I))
 	{
-		if(!isKeyPressed)
+		if (!isKeyPressed)
 		{
 			ChangeStateShownInventory();
 			isKeyPressed = true;
@@ -321,7 +321,7 @@ std::string InventoryManager::EquipementDataToString(Equipment* _equipement, boo
 	if (isSizeNeeded)
 	{
 		tempString += "Size " + std::to_string(_equipement->GetCaseSize()) + "\n";
-	}	
+	}
 	if (_equipement->GetMainDamage() > 0 || _equipement->GetSecondDamage() > 0)
 	{
 		if (_equipement->GetMainDamage() > 999)
@@ -334,7 +334,7 @@ std::string InventoryManager::EquipementDataToString(Equipment* _equipement, boo
 		}
 		if (_equipement->GetSecondDamage() > 0)
 		{
-			tempString += "Damage " + std::to_string(_equipement->GetSecondDamage()) + "\n";
+			tempString += "SecDam " + std::to_string(_equipement->GetSecondDamage()) + "\n";
 		}
 
 	}
@@ -409,6 +409,11 @@ bool InventoryManager::IsEquipementInHand()
 	return isEquipementTaken;
 }
 
+void InventoryManager::SetIsEquipementInHand(bool _state)
+{
+	isEquipementTaken = _state;
+}
+
 Equipment* InventoryManager::GetEquipementInHand()
 {
 	return equipementTaken;
@@ -432,6 +437,99 @@ void InventoryManager::ChangeStateShownInventory()
 		spriteScroll.setPosition(sf::Vector2f(spriteScroll.getPosition().x, float(scrollHeigthMin)));
 		std::cout << "true" << std::endl;
 	}
+}
+
+std::vector<Equipment*> InventoryManager::EquipmentAtCol(int _col)
+{
+	std::vector<Equipment*> vectorEquipement;
+
+	for (int row = 0; row < MAX_ROW; row++)
+	{
+		for (int col = 0; col < MAX_COL; col++)
+		{
+			InventoryCase& cell = caseArray[row][col];
+			if (!cell.hasEquipment)
+			{
+				continue;
+			}
+
+			if ((col + 1) == _col)
+			{
+				vectorEquipement.push_back(cell.equipment);
+			}
+		}
+	}
+
+	return vectorEquipement;
+}
+
+Equipment* InventoryManager::GetEquipedEquipementAtIndex(int _index)
+{
+	for (int row = 0; row < MAX_ROW; row++)
+	{
+		for (int col = 0; col < MAX_COL; col++)
+		{
+			InventoryCase& cell = caseArray[row][col];
+			if (!cell.hasEquipment)
+			{
+				continue;
+			}
+
+			if (cell.index == _index)
+			{
+
+				Equipment* tempEquipment = cell.equipment;
+				UnequipEquipment(cell.index);
+				return tempEquipment;
+			}
+		}
+	}
+
+	return nullptr;
+}
+
+int InventoryManager::GetRandomEquipedEquipementIndex()
+{
+	int quantityEquipedEquipment = 0;
+
+	for (int row = 0; row < MAX_ROW; row++)
+	{
+		for (int col = 0; col < MAX_COL; col++)
+		{
+			InventoryCase& cell = caseArray[row][col];
+			if (!cell.hasEquipment)
+			{
+				continue;
+			}
+			quantityEquipedEquipment++;
+		}
+	}
+
+	std::cout << "number of equipement equiped " << quantityEquipedEquipment << std::endl;
+
+	int randomVal = rand() % quantityEquipedEquipment;
+	int val = 0;
+
+	for (int row = 0; row < MAX_ROW; row++)
+	{
+		for (int col = 0; col < MAX_COL; col++)
+		{
+			InventoryCase& cell = caseArray[row][col];
+			if (!cell.hasEquipment)
+			{
+				continue;
+			}
+
+			if (randomVal == val)
+			{
+				return cell.index;
+			}
+
+			val++;
+		}
+	}
+
+	return -1;
 }
 
 void InventoryManager::SetSecondRowUnlocked(bool _value)

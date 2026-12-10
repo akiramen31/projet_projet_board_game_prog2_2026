@@ -16,28 +16,28 @@ Board::Board()
 
 void Board::InitBoard()
 {
-	m_board.emplace(0, Cell{ sf::Vector2f(0.f, 0.f), Market });
-	m_board.emplace(5, Cell{ sf::Vector2f(0.f, 0.f), Buff });
-	m_board.emplace(7, Cell{ sf::Vector2f(0.f, 0.f), Buff });
-	m_board.emplace(9, Cell{ sf::Vector2f(0.f, 0.f), Debuff });
-	m_board.emplace(10, Cell{ sf::Vector2f(0.f, 0.f), Fountain });
-	m_board.emplace(15, Cell{ sf::Vector2f(0.f, 0.f), Buff });
-	m_board.emplace(20, Cell{ sf::Vector2f(0.f, 0.f), Smith });
-	m_board.emplace(25, Cell{ sf::Vector2f(0.f, 0.f), Buff });
-	m_board.emplace(30, Cell{ sf::Vector2f(0.f, 0.f), MiniBoss });
-	m_board.emplace(35, Cell{ sf::Vector2f(0.f, 0.f), Buff });
-	m_board.emplace(38, Cell{ sf::Vector2f(0.f, 0.f), Debuff });
+	m_board.emplace(0, Cell{ sf::Vector2f(0.f, 0.f), MARKET });
+	m_board.emplace(5, Cell{ sf::Vector2f(0.f, 0.f), BUFF });
+	m_board.emplace(7, Cell{ sf::Vector2f(0.f, 0.f), BUFF });
+	m_board.emplace(9, Cell{ sf::Vector2f(0.f, 0.f), DEBUFF });
+	m_board.emplace(10, Cell{ sf::Vector2f(0.f, 0.f), FOUNTAIN });
+	m_board.emplace(15, Cell{ sf::Vector2f(0.f, 0.f), BUFF });
+	m_board.emplace(20, Cell{ sf::Vector2f(0.f, 0.f), SMITH });
+	m_board.emplace(25, Cell{ sf::Vector2f(0.f, 0.f), BUFF });
+	m_board.emplace(30, Cell{ sf::Vector2f(0.f, 0.f), MINI_BOSS });
+	m_board.emplace(35, Cell{ sf::Vector2f(0.f, 0.f), BUFF });
+	m_board.emplace(38, Cell{ sf::Vector2f(0.f, 0.f), DEBUFF });
 }
 
 void Board::InitRandCell()
 {
 	std::vector<Cell> cells;
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Gold });
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Debuff });
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Debuff });
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Debuff });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),GOLD });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),ENEMY });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),ENEMY });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),DEBUFF });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),DEBUFF });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),DEBUFF });
 
 	int val;
 
@@ -51,14 +51,14 @@ void Board::InitRandCell()
 		CellInsert(i, cells, val);
 	}
 
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Gold });
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Debuff });
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Debuff });
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Debuff });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),GOLD });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),ENEMY });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),ENEMY });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),ENEMY });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),ENEMY });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),DEBUFF });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),DEBUFF });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),DEBUFF });
 
 	for (size_t i = 11; i < 20; i++)
 	{
@@ -70,14 +70,14 @@ void Board::InitRandCell()
 		CellInsert(i, cells, val);
 	}
 
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Gold });
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Gold });
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Debuff });
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Debuff });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),GOLD });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),GOLD });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),ENEMY });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),ENEMY });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),ENEMY });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),ENEMY });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),DEBUFF });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),DEBUFF });
 
 	for (size_t i = 21; i < 30; i++)
 	{
@@ -89,13 +89,13 @@ void Board::InitRandCell()
 		CellInsert(i, cells, val);
 	}
 
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Gold });
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Gold });
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Enemy });
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Debuff });
-	cells.push_back({ sf::Vector2f(0.f, 0.f),Debuff });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),GOLD });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),GOLD });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),ENEMY });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),ENEMY });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),ENEMY });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),DEBUFF });
+	cells.push_back({ sf::Vector2f(0.f, 0.f),DEBUFF });
 
 	for (size_t i = 31; i < 40; i++)
 	{
@@ -183,28 +183,28 @@ void Board::draw(sf::RenderWindow& window)
 	{
 		switch (m_board[i].type)
 		{
-		case Market:
+		case MARKET:
 			spriteTile.setTexture(corner);
 			break;
-		case Smith:
+		case SMITH:
 			spriteTile.setTexture(corner);
 			break;
-		case Enemy:
+		case ENEMY:
 			spriteTile.setTexture(enemy);
 			break;
-		case Buff:
+		case BUFF:
 			spriteTile.setTexture(buff);
 			break;
-		case Debuff:
+		case DEBUFF:
 			spriteTile.setTexture(debuff);
 			break;
-		case Gold:
+		case GOLD:
 			spriteTile.setTexture(gold);
 			break;
-		case MiniBoss:
+		case MINI_BOSS:
 			spriteTile.setTexture(corner);
 			break;
-		case Fountain:
+		case FOUNTAIN:
 			spriteTile.setTexture(corner);
 			break;
 		default:
