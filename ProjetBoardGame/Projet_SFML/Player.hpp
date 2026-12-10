@@ -143,6 +143,7 @@ private:
 	//Made by Akira
 	int diceAmount = 1;
 	int turnLeftCursed = 0;
+	int lockedValue = -1;
 	///////////////////
 
 
