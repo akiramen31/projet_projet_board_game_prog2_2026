@@ -321,16 +321,22 @@ std::string InventoryManager::EquipementDataToString(Equipment* _equipement, boo
 	if (isSizeNeeded)
 	{
 		tempString += "Size " + std::to_string(_equipement->GetCaseSize()) + "\n";
-	}	if (_equipement->GetDamage() > 0)
+	}	
+	if (_equipement->GetMainDamage() > 0 || _equipement->GetSecondDamage() > 0)
 	{
-		if (_equipement->GetDamage() > 999)
+		if (_equipement->GetMainDamage() > 999)
 		{
 			tempString += "Damage 1k\n";
 		}
 		else
 		{
-			tempString += "Damage " + std::to_string(_equipement->GetDamage()) + "\n";
+			tempString += "Damage " + std::to_string(_equipement->GetMainDamage()) + "\n";
 		}
+		if (_equipement->GetSecondDamage() > 0)
+		{
+			tempString += "Damage " + std::to_string(_equipement->GetSecondDamage()) + "\n";
+		}
+
 	}
 	if (_equipement->GetBlockPoint() > 0)
 	{

@@ -50,8 +50,8 @@ void Game::Load()
 
 	inventoryManager.ShowCases();
 
-	inventoryManager.SendToInventory(RandomEquipment);
-	inventoryManager.SendToInventory(RandomEquipment2);
+	//inventoryManager.SendToInventory(RandomEquipment);
+	//inventoryManager.SendToInventory(RandomEquipment2);
 
 	/*inventoryManager.UnequipEquipment(0);
 	inventoryManager.UnequipEquipment(3);*/
@@ -65,7 +65,7 @@ void Game::Load()
 	combatScene.SendEnemyToCombat(*enemy3);
 	combatScene.SendEnemyToCombat(*enemy4);
 
-	inventoryManager.SetPosition(sf::Vector2f(SCREEN_WIDTH * 1, SCREEN_HEIGHT * 0));
+	inventoryManager.SetPosition(sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 0));
 	combatScene.setPosition(sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 1.5));
 
 
