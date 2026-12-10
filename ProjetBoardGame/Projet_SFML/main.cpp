@@ -60,6 +60,17 @@ void PollEvent(MainData& mainData)
 			mainData.window.close();
 		}
 	}
+
+	switch (GetGameState())
+	{
+	case MENU:
+		break;
+	case GAME:
+		Game::PollEvent(mainData.window);
+		break;
+	case GAME_OVER:
+		break;
+	}
 }
 
 

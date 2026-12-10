@@ -14,7 +14,7 @@
 #include "Common.h"
 #include "Player.hpp"
 #include "Equipment.hpp"
-#include "EquippedInventory.hpp"
+#include "Inventory.hpp"
 #include "Dice.hpp"
 
 enum BuffEvent
@@ -29,7 +29,7 @@ enum BuffEvent
 
 enum DebuffEvent
 {
-	BonusLostValue,
+	BonusLostDiceValue,
 	BonusLostCoin, //done
 	BonusBatle,
 	BonusCurse, //done

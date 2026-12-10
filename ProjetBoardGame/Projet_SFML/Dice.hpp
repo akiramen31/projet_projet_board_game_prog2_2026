@@ -13,6 +13,8 @@
 //Entirely made by Kilian other then "int DeactivatedValueTurnLeft;"
 #include "Common.h"
 
+
+
 enum DiceValue
 {
 	THREE,
@@ -35,12 +37,14 @@ public:
 	void SubtractDiceValue(int _value);
 	void GenerateRandomValue(int _minimum, int _maximum, int _forbiddenValue);
 
+	void DisplayDiceValue(float _dt, bool _condition);
+
 	void SetDeactivatedValue(int _value) { DeactivatedValue = _value; DeactivatedValueTurnLeft = 2; };
 
 	int GetValue() { return value; };
 	int GetLastValue() { return lastValue; };
 
-	void Update(float _dt);
+	void Update(float _dt, sf::Vector2f _pos, bool _playAnimationCondition);
 	void Draw(sf::RenderWindow& _window);
 	AnimationManager& GetAnimation() { return DiceSpriteAnimation; };
 
@@ -58,7 +62,7 @@ private:
 	int DeactivatedValue;
 	int DeactivatedValueTurnLeft;
 	AnimationManager DiceSpriteAnimation;
-	float timerDice = 0.0f;
+	float timerDice = 2.0f;
 	bool playAnimation = false;
 
 
