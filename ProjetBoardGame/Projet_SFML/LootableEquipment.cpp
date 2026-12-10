@@ -56,7 +56,8 @@ LootableEquipmentManager::LootableEquipmentManager(EquipmentDataManager* _equipm
 }
 
 LootableEquipmentManager::~LootableEquipmentManager()
-{}
+{
+}
 
 bool operator == (DroppableEquipment d1, DroppableEquipment d2)
 {
@@ -188,9 +189,13 @@ DroppableEquipment LootableEquipmentManager::LootRandomEquipment()
 }
 void LootableEquipmentManager::DeleteEquipmentFromLootTable(DroppableEquipment _deleteEquipment)
 {
-	for (unsigned int i = 0 ; i < lootableEquipment.size(); i++)
+	for (unsigned int i = 0; i < lootableEquipment.size(); i++)
 	{
-		if (lootableEquipment[i] == _deleteEquipment)
+		if (i > lootableEquipment.size())
+		{
+			i = lootableEquipment.size() - 1;
+		}
+		else if (lootableEquipment[i] == _deleteEquipment)
 		{
 			vector<DroppableEquipment>::iterator iteratorDroppableEquipment = (lootableEquipment.begin() + i);
 			lootableEquipment.erase(iteratorDroppableEquipment);

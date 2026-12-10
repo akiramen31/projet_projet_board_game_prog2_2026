@@ -124,9 +124,19 @@ EnemyClass::~EnemyClass()
 
 }
 
-void EnemyClass::Update(float _dt)
+void EnemyClass::Update(float _dt, int combatPhase)
 {
 	spriteAnimation.UpdateAnimation(_dt);
+
+	if (combatPhase == 0)
+	{
+		std::cout << "Phase 0" << std::endl;
+	}
+	else if (combatPhase == 1)
+	{
+		std::cout << "Phase 1" << std::endl;
+
+	}
 
 
 }
