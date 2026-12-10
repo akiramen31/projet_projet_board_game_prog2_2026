@@ -16,14 +16,14 @@
 
 enum CellType
 {
-	Market,
-	Smith,
-	Enemy,
-	Buff,
-	Debuff,
-	Gold,
-	MiniBoss,
-	Fountain
+	MARKET,
+	SMITH,
+	ENEMY,
+	BUFF,
+	DEBUFF,
+	GOLD,
+	MINI_BOSS,
+	FOUNTAIN
 };
 
 struct Cell
@@ -48,7 +48,6 @@ public:
 	sf::Vector2f GetBoardCenterPosition();
 	void draw(sf::RenderWindow& window);
 	std::map<int, Cell> m_board;
-
 private:
 	int RandomFromVectorCell(const std::vector<Cell>& cells);
 	void CellInsert(int index, std::vector<Cell>& cell, int val);
