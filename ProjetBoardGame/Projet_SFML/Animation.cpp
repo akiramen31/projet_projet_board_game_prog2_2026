@@ -1,4 +1,12 @@
-//Made by Loris
+// Biggest part made by : Loris
+//
+// Modification by : xxxx
+//	- modification : 
+//
+// Modification by : xxxx
+//	- modification :
+// 
+//
 
 #include "Animation.h"
 

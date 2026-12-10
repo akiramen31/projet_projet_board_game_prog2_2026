@@ -1,3 +1,13 @@
+// Biggest part made by : Loris
+//
+// Modification by : xxxx
+//	- modification : 
+//
+// Modification by : xxxx
+//	- modification :
+// 
+//
+#pragma once
 #ifndef ANIMATION_H
 #define ANIMATION_H
 
@@ -31,7 +41,8 @@ public:
 	void SetAnimationSpeed(float _animationSpeed) { animationSpeed = _animationSpeed; };
 	void SetCurrentFrame(int _currentFrame) { currentFrame = _currentFrame; };
 	void SetCurrentState(int _state) { currentState = _state; };
-
+	void SetTotalFrame(int _totalFrame) { totalFrameByRow = _totalFrame; };
+	void SetTotalLine(int _totalLine) { totalLine = _totalLine; };
 
 	//La fonction update à appeler dans la boucle while afin d'animer le sprite
 	void UpdateAnimation(float _dt);
@@ -46,6 +57,8 @@ public:
 	bool GetIsLoopingState() { return isLooping; };
 	int GetNumberState() { return currentState; };
 	int GetCurrentState() { return currentState; };
+	int GetFrameWidth() { return frameWidth; };
+	int GetFrameHeight() { return frameHeight; };
 
 
 private:

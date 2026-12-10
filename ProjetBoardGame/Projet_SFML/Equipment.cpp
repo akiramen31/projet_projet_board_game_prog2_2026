@@ -1,216 +1,102 @@
+// Biggest part made by : Alice
+//
+// Modification by : xxxx
+//	- modification : 
+//
+// Modification by : xxxx
+//	- modification :
+// 
+//
+
 #include "Equipment.hpp"
-#include <cstdlib>
+#include "LootableEquipment.hpp"
 
-// Entirely made by Kilian
+EquipmentDataManager* Equipment::equipmentDataManager = nullptr;
+LootableEquipmentManager* Equipment::lootableEquipmentManager = nullptr;
 
-//Function to create an equipment with the specified attributes, initializing its properties such as type, rarity, case size, damage, bonus health, block points, counter damage, and special abilities (sweeping edge and multi-shot).
-Equipment::Equipment(EquipmentType _type, EquipmentRarity _rarity, int _caseSize, int _damage, int _hpGain, int _blockPoint, int _counterDamage, bool _sweepingEdge, bool _multiShot)
+
+// Modified by Alice + surcharge too so we can call it with a DroppableEquipment type or hand made 
+// !!!Atention if you make it by hand you need to delete the coresponding equipment in lootableEquipment vector
+Equipment::Equipment(EquipmentName _name, int _caseSize, EquipmentRarity _rarity)
 {
-	type = _type;
+	name = _name;
 	rarity = _rarity;
 	caseSize = _caseSize;
-	damage = _damage;
-	bonusHP = _hpGain;
-	blockPoint = _blockPoint;
-	counterDamage = _counterDamage;
-	sweepingEdge = _sweepingEdge;
-	multiShot = _multiShot;
-}
 
-Equipment::~Equipment()
-{
-}
+	// CHANGE THIS WITH GET INFO IN A CASE WITH THE _NAME AND SIZE + RARITY
 
-//Dummy function in wait for Alice's function to generate random equipment, this function creates a random equipment item with attributes based on its type and rarity, allowing for diverse gameplay experiences.
-Equipment Equipment::GenerateRandomEquipment()
-{
-	EquipmentType type = static_cast<EquipmentType>(rand() % EQUIPMENT_COUNT);
-	EquipmentRarity rarity = static_cast<EquipmentRarity>(rand() % RARITY_COUNT);
-	int damage = 0;
-	int caseSize = 1;
-	int hpGain = 0;
-	int blockPoint = 0;
-	int counterDamage = 0;
-	bool sweepingEdge = false;
-	bool multiShot = false;
-
-	switch (type)
+	switch (_name)
 	{
 	case SWORD:
-		caseSize = (rand() % 3) + 1;
-		switch (caseSize)
-		{
-		case 1:
-			damage = 20;
-			break;
-		case 2:
-			damage = 40;
-			break;
-		case 3:
-			damage = 80;
-			break;
-		}
-		break;
-
-	case SCIMITIAR:
-		caseSize = (rand() % 3) + 1;
-		switch (caseSize)
-		{
-		case 1:
-			damage = 10;
-			blockPoint = 10;
-			break;
-		case 2:
-			damage = 25;
-			blockPoint = 15;
-			break;
-		case 3:
-			damage = 50;
-			blockPoint = 30;
-			break;
-		}
-		break;
-
+	case SCIMITAR:
 	case DAGGER:
-		caseSize = (rand() % 2) + 1;
-		switch (caseSize)
-		{
-		case 1:
-			damage = 40;
-			break;
-		case 2:
-			damage = 80;
-			break;
-		}
-		break;
-
 	case SPEAR:
-		caseSize = (rand() % 2) + 3;
-		switch (caseSize)
-		{
-		case 3:
-			damage = 30;
-			break;
-		case 4:
-			damage = 40;
-			break;
-		}
-		break;
-
 	case AXE:
-		sweepingEdge = true;
-		caseSize = (rand() % 3) + 1;
-		switch (caseSize)
-		{
-		case 1:
-			damage = 10;
-			break;
-		case 2:
-			damage = 30;
-			break;
-		case 3:
-			damage = 55;
-			break;
-
-		}
-		break;
-
 	case MULTISPELL:
-		multiShot = true;
-		caseSize = (rand() % 3) + 1;
-		switch (caseSize)
-		{
-		case 1:
-			damage = 45;
-			break;
-		case 2:
-			damage = 90;
-			break;
-		case 3:
-			damage = 120;
-			break;
-
-		}
-		break;
-
 	case MONOSPELL:
-		caseSize = 1;
-		damage = 120;
+		mainDamage = equipmentDataManager->GetEquipmentInfo(_name,_caseSize,_rarity,WEAPON_FIRST_TARGET_DAMAGE);
+		secondDamage = equipmentDataManager->GetEquipmentInfo(_name, _caseSize, _rarity,WEAPON_SPLIT_DAMAGE);
+		blockPoint = equipmentDataManager->GetEquipmentInfo(_name, _caseSize, _rarity,WEAPON_REDUCTION_DAMAGE);
+		bonusHP = 0;
+		counterDamage = 0;
 		break;
-
 	case HELMET:
-		caseSize = (rand() % 3) + 1;
-		switch (caseSize)
-		{
-		case 1:
-			blockPoint = 10;
-			hpGain = 15;
-			break;
-		case 2:
-			blockPoint = 10;
-			hpGain = 30;
-			break;
-		case 3:
-			blockPoint = 20;
-			hpGain = 50;
-			break;
-		}
-		break;
-
 	case CHESTPLATE:
-		caseSize = (rand() % 3) + 1;
-		switch (caseSize)
-		{
-		case 1:
-			blockPoint = 20;
-			hpGain = 25;
-			break;
-		case 2:
-			blockPoint = 20;
-			hpGain = 45;
-			break;
-		case 3:
-			blockPoint = 30;
-			hpGain = 80;
-			break;
-		}
-		break;
-
 	case SHIELD:
-		caseSize = (rand() % 3) + 1;
-		switch (caseSize)
-		{
-		case 1:
-			blockPoint = 15;
-			break;
-		case 2:
-			blockPoint = 35;
-			break;
-		case 3:
-			blockPoint = 75;
-			break;
-		}
-		break;
-
 	case SPIKE_SHIELD:
-		caseSize = (rand() % 2) + 2;
-
-		switch (caseSize)
-		{
-		case 2:
-			blockPoint = 25;
-			counterDamage = 10;
-			break;
-		case 3:
-			blockPoint = 50;
-			counterDamage = 30;
-			break;
-		}
+		blockPoint = equipmentDataManager->GetEquipmentInfo(_name, _caseSize, _rarity,ARMOR_REDUCTION_DAMAGE);
+		counterDamage = equipmentDataManager->GetEquipmentInfo(_name, _caseSize, _rarity, ARMOR_COUNTER_DAMAGE);
+		bonusHP = equipmentDataManager->GetEquipmentInfo(_name, _caseSize, _rarity, ARMOR_HP_GAIN);
+		mainDamage = 0;
+		secondDamage = 0;
 		break;
-
 	default:
 		break;
 	}
-
-	return Equipment(type, rarity, caseSize, damage, hpGain, blockPoint, counterDamage, sweepingEdge, multiShot);
 }
+
+Equipment::Equipment(DroppableEquipment _droppableEquipment)
+{
+	name = _droppableEquipment.equipmentName;
+	rarity = _droppableEquipment.equipmentRarity;
+	caseSize = _droppableEquipment.size;
+
+	// CHANGE THIS WITH GET INFO IN A CASE WITH THE _NAME AND SIZE + RARITY
+
+	switch (_droppableEquipment.equipmentName)
+	{
+	case SWORD:
+	case SCIMITAR:
+	case DAGGER:
+	case SPEAR:
+	case AXE:
+	case MULTISPELL:
+	case MONOSPELL:
+		mainDamage = equipmentDataManager->GetEquipmentInfo(_droppableEquipment, WEAPON_FIRST_TARGET_DAMAGE);
+		secondDamage = equipmentDataManager->GetEquipmentInfo(_droppableEquipment, WEAPON_SPLIT_DAMAGE);
+		blockPoint = equipmentDataManager->GetEquipmentInfo(_droppableEquipment, WEAPON_REDUCTION_DAMAGE);
+		bonusHP = 0;
+		counterDamage = 0;
+		break;
+	case HELMET:
+	case CHESTPLATE:
+	case SHIELD:
+	case SPIKE_SHIELD:
+		blockPoint = equipmentDataManager->GetEquipmentInfo(_droppableEquipment, ARMOR_REDUCTION_DAMAGE);
+		counterDamage = equipmentDataManager->GetEquipmentInfo(_droppableEquipment, ARMOR_COUNTER_DAMAGE);
+		bonusHP = equipmentDataManager->GetEquipmentInfo(_droppableEquipment, ARMOR_HP_GAIN);
+		mainDamage = 0;
+		secondDamage = 0;
+		break;
+	default:
+		break;
+	}
+}
+
+void Equipment::LoadEquipmentLink(EquipmentDataManager* _equipmentDataManager, LootableEquipmentManager* _lootableEquipmentManager)
+{
+	Equipment::equipmentDataManager = _equipmentDataManager;
+	Equipment::lootableEquipmentManager = _lootableEquipmentManager;
+}
+
+Equipment::~Equipment() {}

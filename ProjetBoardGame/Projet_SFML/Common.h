@@ -1,3 +1,13 @@
+// Biggest part made by : Alice
+//
+// Modification by : Loris
+//	- modification : MainData
+//
+// Modification by : xxxx
+//	- modification :
+// 
+//
+#pragma once
 #ifndef COMMON_H
 #define COMMON_H
 
@@ -10,6 +20,7 @@
 #include <list>
 #include <time.h>
 #include <process.h>
+#include <cstdlib>
 #include "AssetManager.h"
 #include "Animation.h"
 #include "GameState.h"
@@ -21,33 +32,60 @@
 
 enum EquipmentRarity
 {
-    COMMON,
-    UNCOMMON,
-    RARE,
-    EPIC,
-    LEGENDARY,
+    COMMON = 2,
+    UNCOMMON = 10,
+    RARE = 13,
+    EPIC = 16,
+    LEGENDARY = 19,
     RARITY_COUNT
 };
 
-enum EquipmentType
+enum EquipmentName
 {
-    SWORD,
-    SCIMITIAR,
-    DAGGER,
-    SPEAR,
-    AXE,
-    MULTISPELL,
-    MONOSPELL,
-    HELMET,
-    CHESTPLATE,
-    SHIELD,
-    SPIKE_SHIELD,
-    EQUIPMENT_COUNT
+    SWORD = 0,
+    SCIMITAR = 3,
+    DAGGER = 6,
+    SPEAR = 8,
+    AXE = 10,
+    MULTISPELL = 13,
+    MONOSPELL = 16,
+    HELMET = 17,
+    CHESTPLATE = 20,
+    SHIELD = 23,
+    SPIKE_SHIELD = 26
+};
+
+enum EquipmentInfo
+{
+	NUMBER_OF_SPAWN = 0,
+
+	WEAPON_FIRST_TARGET_DAMAGE = 0,
+	ARMOR_REDUCTION_DAMAGE = 0,
+
+	WEAPON_SPLIT_DAMAGE = 1,
+	ARMOR_COUNTER_DAMAGE = 1,
+
+	WEAPON_REDUCTION_DAMAGE = 2,
+	ARMOR_HP_GAIN = 2,
+
+	COST = 4,
+
+	UNCOMMON_PERCENT = 5,
+	RARE_PERCENT = 6,
+	EPIC_PERCENT = 7,
+	LEGENDARY_PERCENT = 8,
 };
 
 struct MainData
 {
     sf::RenderWindow window = { sf::VideoMode({ SCREEN_WIDTH, SCREEN_HEIGHT }), "Board Game" };
     sf::Clock clock;
+};
+
+struct DroppableEquipment
+{
+	EquipmentName equipmentName;
+	int size;
+	EquipmentRarity equipmentRarity;
 };
 #endif 

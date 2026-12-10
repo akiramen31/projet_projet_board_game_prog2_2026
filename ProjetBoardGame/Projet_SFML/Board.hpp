@@ -1,4 +1,16 @@
+// Biggest part made by : Akira
+//
+// Modification by : xxxx
+//	- modification : 
+//
+// Modification by : xxxx
+//	- modification :
+// 
+//
+
 #pragma once
+#ifndef BOARD_HPP
+#define BOARD_HPP
 #include "Common.h"
 #include <cstdio>
 
@@ -83,3 +95,5 @@ private:
 //Board::~Board()
 //{
 //}
+
+#endif

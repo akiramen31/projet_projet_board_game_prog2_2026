@@ -1,3 +1,4 @@
+#pragma once
 #ifndef FORGE_H
 #define FORGE_H
 
