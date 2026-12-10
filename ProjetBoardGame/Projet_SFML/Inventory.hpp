@@ -34,62 +34,54 @@ class InventoryManager
 {
 public:
 #pragma region Kilian
-
 	InventoryManager(string _texturePath);
 	~InventoryManager();
-	InventoryCase caseArray[MAX_ROW][MAX_COL];
-
 
 	// Setters for the second and third rows of the inventory
 	void SetSecondRowUnlocked(bool _value);
 	void SetThirdRowUnlocked(bool _value);
-
 
 	void SetPosition(sf::Vector2f _position);
 
 	// Kinda the function to equip an equipment to a case in the inventory, it will check if the case is available and if the equipment can fit in the case
 	bool SetEquipmentToCase(Equipment* _equipment, int _Index);
 
-	void UnequipEquipment(int _Index);
-
 	// visualize the cases in the console for debugging purposes
 	void ShowCases();
 
-	// Initialize the position of the cases based on the inventory sprite's position and scale
-	void InitCasePosition();
-
-	// Getters for the inventory sprite and texture
-	sf::Sprite GetInventorySprite();
-	sf::Texture GetInventoryTexture();
+	//// Getters for the inventory sprite and texture
+	//sf::Sprite GetInventorySprite();
+	//sf::Texture GetInventoryTexture();
 
 	void Draw(sf::RenderWindow& _window);
 #pragma endregion
 
 #pragma region Akira
 	void Update(sf::RenderWindow& _window, float _dt);
-	int GetCellIndexAtPosition(sf::Vector2f _position);
-
-	std::string EquipementDataToString(Equipment* _equipement, bool isSizeNeeded = true);
-
-	bool SetEquipmentToInventory(Equipment* _equipment, int _Index);
-	int GetInventoryIndexAtPosition(sf::Vector2f _position);
-	int GetFirstInventoryFree();
 	void SendToInventory(Equipment* _equipment);
-
 	bool IsEquipementInHand();
+	void SetIsEquipementInHand(bool _state);
 	Equipment* GetEquipementInHand();
 	void SetEquipementInHand(Equipment* _equipment);
 
 	void ChangeStateShownInventory();
+
+	Equipment* GetEquipedEquipementAtIndex(int _index);
+	int GetRandomEquipedEquipementIndex();
 #pragma endregion
 
 private:
 #pragma region Kilian
+	// Initialize the position of the cases based on the inventory sprite's position and scale
+	void InitCasePosition();
+
+	void UnequipEquipment(int _Index);
+
+	InventoryCase caseArray[MAX_ROW][MAX_COL];
 
 	// Flags to determine if the second and third rows of the inventory are unlocked
 	bool isSecondRowUnlocked = true;
 	bool isThirdRowUnlocked = false;
-
 
 	// Sprite and texture of the inventory background
 	sf::Texture textureEquiped;
@@ -100,6 +92,14 @@ private:
 	sf::Sprite spriteCell;
 #pragma endregion
 #pragma region Akira
+
+	int GetCellIndexAtPosition(sf::Vector2f _position);
+
+	std::string EquipementDataToString(Equipment* _equipement, bool isSizeNeeded = true);
+
+	bool SetEquipmentToInventory(Equipment* _equipment, int _Index);
+	int GetInventoryIndexAtPosition(sf::Vector2f _position);
+	int GetFirstInventoryFree();
 
 	Equipment* equipementTaken;
 	bool isEquipementTaken = false;

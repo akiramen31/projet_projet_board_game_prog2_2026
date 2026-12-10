@@ -34,8 +34,8 @@ void Game::Load()
 	Equipment::LoadEquipmentLink(&equipmentDataManager, &lootableEquipmentManager);
 
 	//====TEST AREA====
-	//Equipment* RandomEquipment = new Equipment(lootableEquipmentManager.LootableEquipmentManager::LootRandomEquipment());
-	//Equipment* RandomEquipment2 = new Equipment(lootableEquipmentManager.LootableEquipmentManager::LootRandomEquipment());
+	Equipment* RandomEquipment = new Equipment(lootableEquipmentManager.LootableEquipmentManager::LootRandomEquipment());
+	Equipment* RandomEquipment2 = new Equipment(lootableEquipmentManager.LootableEquipmentManager::LootRandomEquipment());
 
 	//player.SendToInventory(RandomEquipment);
 	//player.SendToInventory(RandomEquipment2);
@@ -49,8 +49,8 @@ void Game::Load()
 
 	inventoryManager.ShowCases();
 
-	//inventoryManager.SendToInventory(RandomEquipment);
-	//inventoryManager.SendToInventory(RandomEquipment2);
+	inventoryManager.SendToInventory(RandomEquipment);
+	inventoryManager.SendToInventory(RandomEquipment2);
 
 	/*inventoryManager.UnequipEquipment(0);
 	inventoryManager.UnequipEquipment(3);*/
@@ -197,4 +197,32 @@ sf::View GameView::CreateView(sf::FloatRect viewSize, sf::Vector2f centerPositio
 	tempView.setViewport(viewPort);
 
 	return tempView;
+}
+
+void LaunchCellEvent()
+{
+	switch (board.m_board.at(player.GetCaseIndex()).type)
+	{
+	case MARKET:
+		break;
+	case SMITH:
+		break;
+	case ENEMY:
+		break;
+	case BUFF:
+		eventCellManager.DrawEventCell(player, dice, inventoryManager);
+		break;
+	case DEBUFF:
+		eventCellManager.DrawEventCell(player, dice, inventoryManager, false);
+		break;
+	case GOLD:
+		eventCellManager.DrawCoinCell(player);
+		break;
+	case MINI_BOSS:
+		break;
+	case FOUNTAIN:
+		break;
+	default:
+		break;
+	}
 }
