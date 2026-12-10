@@ -29,9 +29,9 @@ typedef struct Potion
 //Made by Loris
 typedef enum PlayerState
 {
-	IDLE,
-	WALK,
-	ATTACK
+	IDLE_PLAYER,
+	WALK_PLAYER,
+	ATTACK_PLAYER
 
 }PlayerState;
 ///////////////////
@@ -147,7 +147,7 @@ private:
 	//Made by Loris
 
 
-	PlayerState state = IDLE;
+	PlayerState state= IDLE_PLAYER;
 
 
 	bool isFighting = false;

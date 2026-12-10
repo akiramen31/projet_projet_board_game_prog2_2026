@@ -59,7 +59,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 		if (GetMoveTimer() > 0.5f)
 		{
 			SetIsMoving(true);
-			SetCurrentState(WALK);
+			SetCurrentState(WALK_PLAYER);
 		}
 
 		SetMoveTimer(0.0f);
@@ -251,7 +251,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 	}
 	else
 	{
-		SetCurrentState(IDLE);
+		SetCurrentState(IDLE_PLAYER);
 	}
 	_view.setCenter(playerSpriteAnimation.GetSprite().getPosition());
 

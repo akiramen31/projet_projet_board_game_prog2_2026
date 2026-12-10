@@ -16,8 +16,23 @@ typedef enum EnemyType
 
 }EnemyType;
 
+typedef enum EnemyState
+{
+	IDLE_ENEMY,
+	ATTACK_ENEMY
+}EnemyState;
 
 
+typedef enum EnemyAction
+{
+	ATTACK,
+	ATTACK_DOUBLE,
+	BLOCK,
+	BLOCK_ATTACK,
+	CURSE,
+	NONE
+
+}EnemyAction;;
 
 
 class EnemyClass
@@ -61,6 +76,7 @@ protected:
 
 	int dropCoins;
 
+	std::vector<EnemyAction> actionList;
 	bool enemyDead = false;
 	bool enemyInFight = false;
 
