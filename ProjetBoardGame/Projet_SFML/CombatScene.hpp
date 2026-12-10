@@ -4,6 +4,7 @@
 #include "Enemy.hpp"
 #include "Player.hpp"
 #include "Dice.hpp"
+#include "Inventory.hpp"
 
 enum CombatSequence
 {
@@ -26,13 +27,16 @@ public:
 	std::vector<EnemyClass> enemies;
 	std::vector<int> enemyDiceValues;
 
+	std::vector<Equipment*> equipmentsInCombat;
+
+
 	void SetShadowsPosition();
 	void SendEnemyToCombat(EnemyClass _enemy);
 	void setPosition(sf::Vector2f _position);
 	sf::Vector2f ImageToWorld(sf::Vector2f _pixel);
 
 	void Load();
-	void Update(sf::RenderWindow& _window, float _dt, Player& _player, Dice& _dice);
+	void Update(sf::RenderWindow& _window, float _dt, Player& _player, Dice& _dice, InventoryManager& _inventoryManager);
 	void Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice);
 
 	float timer = 0.f;

@@ -67,7 +67,6 @@ void CombatScene::RollEnemyDices()
 
 void CombatScene::DrawEnemyDice(sf::RenderWindow& _window, Dice& _dice, unsigned _index, int _value, sf::Vector2f _position)
 {
-
 	sf::Sprite face = _dice.GetAnimation().GetSprite();
 
 	int width = _dice.GetAnimation().GetFrameWidth();
@@ -92,26 +91,39 @@ void CombatScene::DrawEnemyDice(sf::RenderWindow& _window, Dice& _dice, unsigned
 	_window.draw(face);
 }
 
-void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, Dice& _dice)
+void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, Dice& _dice, InventoryManager& _inventoryManager)
 {
 	float skyWidth = (float)backgroundTexture.getSize().x;
 	skyOffset = fmodf(skyOffset + skySpeed * _dt, skyWidth);
 	backgroundSprite.setPosition({ skyOrigin.x - skyOffset, skyOrigin.y });
 	backgroundSprite2.setPosition({ skyOrigin.x - skyOffset + skyWidth, skyOrigin.y });
 
-	for (unsigned i = 0; i < enemies.size(); i++)
+	for (unsigned i = 0; i < enemies.size(); )
 	{
 		enemies[i].GetAnimation().GetSprite().setOrigin(sf::Vector2f(enemies[i].GetAnimation().GetFrameWidth() / 2.f, enemies[i].GetAnimation().GetFrameHeight()));
 		enemies[i].GetAnimation().GetSprite().setScale(sf::Vector2f(-1.f, 1.f));
 		enemies[i].Update(_dt, currentSequence);
+
+		if (enemies[i].GetEnemyDead())
+		{
+			enemies.erase(enemies.begin() + i);
+			if (i < enemyDiceValues.size())
+			{
+				enemyDiceValues.erase(enemyDiceValues.begin() + i);
+			}
+		}
+		else
+		{
+			i++;
+		}
 	}
 
 	_player.GetAnimation().GetSprite().setScale(sf::Vector2f(1.f, 1.f));
 	_player.GetAnimation().GetSprite().setPosition(playerSpawn);
+
 	switch (currentSequence)
 	{
 	case PLAYER_ROLL:
-
 		_dice.GetAnimation().GetSprite().setPosition({ playerSpawn.x, playerSpawn.y - 70.f });
 		_dice.DisplayDiceValue(_dt, (KEY(KEY_CHOICE::Space)));
 
@@ -147,33 +159,72 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 	case ENEMY_BLOCK:
 		timer += _dt;
 
-		for (unsigned i = 0; i < enemies.size(); i++)
+		for (unsigned i = 0; i < enemies.size() && i < enemyDiceValues.size(); i++)
 		{
 			int action = enemies[i].actionList[enemyDiceValues[i] - 1];
-			enemies[i].SetIsBlocking(false);
-			if (action == BLOCK)
-			{
-				enemies[i].SetIsBlocking(true);
-			}
+			enemies[i].SetIsBlocking(action == BLOCK);
 		}
 
-		if (timer > 3.5f)
+		if (timer > 1.f)
 		{
 			timer = 0.f;
 			currentSequence = PLAYER_ACTION;
 		}
-
 		break;
+
 	case PLAYER_ACTION:
-		std::cout << "Player action phase" << std::endl;
+	{
+		int tempDamage = 0;
+		int blockPointTemp = 0;
+		int counterDamageTemp = 0;
 
+		equipmentsInCombat = _inventoryManager.EquipmentAtCol(_dice.GetValue());
+
+		for (unsigned i = 0; i < equipmentsInCombat.size(); i++)
+		{
+			EquipmentName nameTemp = equipmentsInCombat[i]->GetName();
+
+			switch (nameTemp)
+			{
+			case SWORD:
+			case SCIMITAR:
+			case DAGGER:
+			case SPEAR:
+			case AXE:
+			case MULTISPELL:
+			case MONOSPELL:
+				tempDamage += equipmentsInCombat[i]->GetMainDamage();
+				tempDamage += equipmentsInCombat[i]->GetSecondDamage();
+				blockPointTemp += equipmentsInCombat[i]->GetBlockPoint();
+				break;
+			case HELMET:
+			case CHESTPLATE:
+			case SHIELD:
+			case SPIKE_SHIELD:
+				blockPointTemp += equipmentsInCombat[i]->GetBlockPoint();
+				counterDamageTemp += equipmentsInCombat[i]->GetCounterDamage();
+				break;
+			default:
+				break;
+			}
+		}
+		_player.SetBlockPoint(blockPointTemp);
+
+		if (!enemies.empty())
+		{
+			enemies[0].TakeOffHp(tempDamage);
+		}
+
+		timer = 0.f;
+		currentSequence = ENEMY_ACTION;
 		break;
+	}
+
 	case ENEMY_ACTION:
 		break;
 	default:
 		break;
 	}
-
 }
 
 void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice)
@@ -184,9 +235,13 @@ void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice)
 
 	for (unsigned i = 0; i < enemies.size(); i++)
 	{
+
 		shadowSprite.setPosition(enemySpawns[i]);
-		enemies[i].GetAnimation().GetSprite().setPosition(enemySpawns[i]);
 		_window.draw(shadowSprite);
+	}
+	for (unsigned i = 0; i < enemies.size(); i++)
+	{
+		enemies[i].GetAnimation().GetSprite().setPosition(enemySpawns[i]);
 		_window.draw(enemies[i].GetAnimation().GetSprite());
 	}
 

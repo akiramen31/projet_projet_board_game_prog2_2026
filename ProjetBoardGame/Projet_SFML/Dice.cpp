@@ -110,7 +110,6 @@ void Dice::DisplayDiceValue(float _dt, bool _condition)
 		if (GetTimerDice() > 1.5f)
 		{
 			IncrementeTimerDice(-GetTimerDice());
-			cout << "Désincrémentation du timer" << endl;
 		}
 
 	}
@@ -119,7 +118,6 @@ void Dice::DisplayDiceValue(float _dt, bool _condition)
 		DiceSpriteAnimation.IsPlayingActivate(true);
 		DiceSpriteAnimation.SetCurrentState(0);
 		DiceSpriteAnimation.SetTotalFrame(8);
-		cout << "remise du is looping" << endl;
 
 		
 	}
@@ -128,7 +126,6 @@ void Dice::DisplayDiceValue(float _dt, bool _condition)
 	if (GetTimerDice() < 0.1f)
 	{
 		SetPlayAnimationDice(true);
-		cout << "RELANCE L'ANIMATION" << endl;
 
 	}
 
@@ -162,7 +159,6 @@ void Dice::DisplayDiceValue(float _dt, bool _condition)
 				cout << DiceSpriteAnimation.GetCurrentFrame() << endl;
 				DiceSpriteAnimation.IsPlayingActivate(false);
 				SetPlayAnimationDice(false);
-				cout << "Mettre le isLooping en false" << endl;
 			}
 		}
 
