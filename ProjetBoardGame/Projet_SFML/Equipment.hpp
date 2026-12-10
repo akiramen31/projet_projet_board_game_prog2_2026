@@ -23,11 +23,15 @@ public:
 	static void LoadEquipmentLink(EquipmentDataManager* _equipmentDataManager, LootableEquipmentManager* _lootableEquipmentManager);
 
 
+	void GetNextRarity();
+	void GetRarityValues();
+	void GetNewPriceFromRarity();
+	void GetRarityValues(EquipmentRarity _rarity);
+	// Basic getters for the equipment's attributes, allowing for retrieval of its properties such as rarity, type, bonus health, damage, block points, case size, and counter damage.
+	
 	EquipmentName GetName() { return name; };
 	int GetCaseSize() { return caseSize; };
 	EquipmentRarity GetRarity() { return rarity; };
-	// Basic getters for the equipment's attributes, allowing for retrieval of its properties such as rarity, type, bonus health, damage, block points, case size, and counter damage.
-	
 	int GetBonusHP() { return bonusHP; };
 	int GetMainDamage() { return mainDamage; };
 	int GetSecondDamage() { return secondDamage; };
@@ -54,6 +58,7 @@ private:
 	int blockPoint = 0;
 	int bonusHP = 0;
 	int counterDamage = 0;
+	int worthValue = 0;
 };
 
 #endif

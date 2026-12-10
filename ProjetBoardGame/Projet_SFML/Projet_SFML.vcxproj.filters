@@ -114,6 +114,9 @@
     <ClCompile Include="LootableEquipment.cpp">
       <Filter>Fichiers sources\Entities\Equipment\LootableEquipment</Filter>
     </ClCompile>
+    <ClCompile Include="Enemy.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Common.h">
@@ -164,10 +167,14 @@
     <ClInclude Include="EquipmentDataManager.hpp">
       <Filter>Fichiers sources\Entities\Equipment\InventoryDataManager</Filter>
     </ClInclude>
-    <ClInclude Include="LootableEquipment.hpp">
-    </ClInclude>
     <ClInclude Include="Fountain.hpp">
       <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="Enemy.hpp">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="LootableEquipment.hpp">
+      <Filter>Fichiers sources\Entities\Equipment\LootableEquipment</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

@@ -21,7 +21,6 @@ void Game::Load()
 	static LootableEquipmentManager lootableEquipmentManager = LootableEquipmentManager(&equipmentDataManager);
 	Equipment::LoadEquipmentLink(&equipmentDataManager, &lootableEquipmentManager);
 
-
 	//====TEST AREA====
 	//Equipment* RandomEquipment = new Equipment(lootableEquipmentManager.LootableEquipmentManager::LootRandomEquipment());
 	//Equipment* RandomEquipment2 = new Equipment(lootableEquipmentManager.LootableEquipmentManager::LootRandomEquipment());

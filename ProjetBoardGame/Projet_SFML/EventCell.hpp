@@ -29,7 +29,7 @@ enum BuffEvent
 
 enum DebuffEvent
 {
-	BonusLostValue,
+	BonusLostDiceValue,
 	BonusLostCoin, //done
 	BonusBatle,
 	BonusCurse, //done

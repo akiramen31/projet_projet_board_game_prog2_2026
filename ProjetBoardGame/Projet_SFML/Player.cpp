@@ -108,7 +108,7 @@ void Player::TakeDamage(int _Damage)
 // Function to use a potion from the player's inventory, restoring health based on the potion's health ration
 void Player::UsePotion()
 {
-	for (int i = 0; i < potionInventory.size(); i++)
+	for (unsigned int i = 0; i < potionInventory.size(); i++)
 	{
 		if (!potionInventory[i].isEmpty)
 		{

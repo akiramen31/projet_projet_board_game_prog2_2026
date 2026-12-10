@@ -19,7 +19,7 @@ EventCellManager::EventCellManager()
 	m_buffEvent.insert({ BonusRefillPotions,{ 1 } });
 	m_buffEvent.insert({ BonusAddPotion,{ 1 } });
 
-	m_debuffEvent.insert({ BonusLostValue,{ 1 } });
+	m_debuffEvent.insert({ BonusLostDiceValue,{ 1 } });
 	m_debuffEvent.insert({ BonusLostCoin,{ 3 } });
 	m_debuffEvent.insert({ BonusBatle,{ 2 } });
 	m_debuffEvent.insert({ BonusCurse,{ 1 } });
@@ -108,7 +108,7 @@ void EventCellManager::DrawDebuffEvent(Player& _player, Dice& _dice)
 
 	switch (index)
 	{
-	case BonusLostValue:
+	case BonusLostDiceValue:
 
 		break;
 	case BonusLostCoin:
@@ -277,7 +277,7 @@ void EventCellManager::EventPotion(Player& _player, bool isBuff, bool changePot)
 	{
 		if (isBuff)
 		{
-			for (int i = 0; i < _player.potionInventory.size(); i++)
+			for (unsigned int i = 0; i < _player.potionInventory.size(); i++)
 			{
 				if (_player.potionInventory[i].isEmpty)
 				{
@@ -288,7 +288,7 @@ void EventCellManager::EventPotion(Player& _player, bool isBuff, bool changePot)
 		}
 		else
 		{
-			for (int i = 0; i < _player.potionInventory.size(); i++)
+			for (unsigned int i = 0; i < _player.potionInventory.size(); i++)
 			{
 				if (!_player.potionInventory[i].isEmpty)
 				{
@@ -351,7 +351,7 @@ void EventCellManager::FountainCase(Player& _player)
 {
 	if (!travelFountain)
 	{
-		for (int i = 0; i < _player.potionInventory.size(); i++)
+		for (unsigned int i = 0; i < _player.potionInventory.size(); i++)
 		{
 			if (_player.potionInventory[i].isEmpty)
 			{

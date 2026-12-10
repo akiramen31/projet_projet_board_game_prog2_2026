@@ -48,7 +48,7 @@ LootableEquipmentManager::LootableEquipmentManager(EquipmentDataManager* _equipm
 			{
 				tempEquipment.equipmentName = _equipmentDataManager->tableauEnumName[i];
 				tempEquipment.size = tempSize;
-				tempEquipment.equipmentRarity = COMMON;
+				tempEquipment.equipmentRarity = COMMON_RARITY;
 				lootableEquipment.push_back(tempEquipment);
 			}
 		}
@@ -58,6 +58,15 @@ LootableEquipmentManager::LootableEquipmentManager(EquipmentDataManager* _equipm
 LootableEquipmentManager::~LootableEquipmentManager()
 {}
 
+bool operator == (DroppableEquipment d1, DroppableEquipment d2)
+{
+	if (d1.equipmentName == d2.equipmentName && d1.size == d2.size)
+	{
+		return true;
+	}
+	return false;
+}
+
 DroppableEquipment LootableEquipmentManager::LootRandomEquipment()
 {
 	DroppableEquipment tempDroppedEquipment;
@@ -65,100 +74,100 @@ DroppableEquipment LootableEquipmentManager::LootRandomEquipment()
 	{
 		tempDroppedEquipment.equipmentName = SWORD;
 		tempDroppedEquipment.size = 1;
-		tempDroppedEquipment.equipmentRarity = LEGENDARY;
+		tempDroppedEquipment.equipmentRarity = LEGENDARY_RARITY;
 	}
 	//return a bugged item to tell team there's no more item
 	bool flagItemAvailable = false; // to delete
-	EquipmentRarity tempRarity = LEGENDARY;
+	EquipmentRarity tempRarity = LEGENDARY_RARITY;
 	int randomValue = ((rand() % 21) + 1);
 	// FROM IR ALICE TO
 	/*if (*demiTurnNbr == 1)
 	{
-		tempRarity = COMMON;
+		tempRarity = COMMON_RARITY;
 	}
 	if (*demiTurnNbr == 2)
 	{
 		if (tempRarity < 17)
 		{
-			tempRarity = UNCOMMON;
+			tempRarity = UNCOMMON_RARITY;
 		}
 		else
 		{
-			tempRarity = COMMON;
+			tempRarity = COMMON_RARITY;
 		}
 	}
 	if (*demiTurnNbr == 3)
 	{
 		if (tempRarity < 5)
 		{
-			tempRarity = COMMON;
+			tempRarity = COMMON_RARITY;
 		}
 		else if (tempRarity < 19)
 		{
-			tempRarity = UNCOMMON;
+			tempRarity = UNCOMMON_RARITY;
 		}
 		else
 		{
-			tempRarity = RARE;
+			tempRarity = RARE_RARITY;
 		}
 	}
 	if (*demiTurnNbr == 4)
 	{
 		if (tempRarity < 18)
 		{
-			tempRarity = UNCOMMON;
+			tempRarity = UNCOMMON_RARITY;
 		}
 		else
 		{
-			tempRarity = RARE;
+			tempRarity = RARE_RARITY;
 		}
 	}
 	if (*demiTurnNbr == 5)
 	{
 		if (tempRarity < 16)
 		{
-			tempRarity = UNCOMMON;
+			tempRarity = UNCOMMON_RARITY;
 		}
 		else
 		{
-			tempRarity = RARE;
+			tempRarity = RARE_RARITY;
 		}
 	}
 	if (*demiTurnNbr == 6)
 	{
 		if (tempRarity < 9)
 		{
-			tempRarity = UNCOMMON;
+			tempRarity = UNCOMMON_RARITY;
 		}
 		else if (tempRarity < 19)
 		{
-			tempRarity = RARE;
+			tempRarity = RARE_RARITY;
 		}
 		else
 		{
-			tempRarity = EPIC;
+			tempRarity = EPIC_RARITY;
 		}
 	}
 	if (*demiTurnNbr == 7)
 	{
 		if (tempRarity < 5)
 		{
-			tempRarity = EPIC;
+			tempRarity = EPIC_RARITY;
 		}
 		else
 		{
-			tempRarity = RARE;
+			tempRarity = RARE_RARITY;
 		}
 	}
 	if (*demiTurnNbr == 8)
 	{
 		if (tempRarity < 9)
 		{
-			tempRarity = EPIC;
+			tempRarity = EPIC_RARITY;
 		}
 		else
 		{
-			tempRarity = RARE;
+			tempRarity = RARE_RARITY;
 		}
 	}*/
 	// TO IR ALICE
@@ -176,6 +185,26 @@ DroppableEquipment LootableEquipmentManager::LootRandomEquipment()
 	tempDroppedEquipment.equipmentRarity = tempRarity;
 	return tempDroppedEquipment;
 
+}
+void LootableEquipmentManager::DeleteEquipmentFromLootTable(DroppableEquipment _deleteEquipment)
+{
+	for (unsigned int i = 0 ; i < lootableEquipment.size(); i++)
+	{
+		if (lootableEquipment[i] == _deleteEquipment)
+		{
+			vector<DroppableEquipment>::iterator iteratorDroppableEquipment = (lootableEquipment.begin() + i);
+			lootableEquipment.erase(iteratorDroppableEquipment);
+		}
+	}
+}
+
+
+void LootableEquipmentManager::DeleteEquipmentFromLootTable(vector<DroppableEquipment> _startingEquipment)
+{
+	for (unsigned int i = 0; i < _startingEquipment.size(); i++)
+	{
+		DeleteEquipmentFromLootTable(_startingEquipment[i]);
+	}
 }
 
 void LootableEquipmentManager::ReplaceEquipmentInLootTable(DroppableEquipment _equipementToReplace)

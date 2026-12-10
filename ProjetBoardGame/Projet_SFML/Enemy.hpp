@@ -44,7 +44,7 @@ public:
 
 	void ActiveDeadEnemy(bool _dead) { enemyDead = _dead; };
 
-	int DropCoins(){ return maxHp * 0.80f; };
+	int DropCoins(){ return (int)(maxHp * 0.80f); };
 
 	void Update(float _dt);
 	void Draw(sf::RenderWindow& _window);

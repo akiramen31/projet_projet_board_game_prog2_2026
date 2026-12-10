@@ -31,11 +31,11 @@
 
 enum EquipmentRarity
 {
-    COMMON = 2,
-    UNCOMMON = 10,
-    RARE = 13,
-    EPIC = 16,
-    LEGENDARY = 19,
+    COMMON_RARITY = 2,
+    UNCOMMON_RARITY = 10,
+    RARE_RARITY = 13,
+    EPIC_RARITY = 16,
+    LEGENDARY_RARITY = 19,
     RARITY_COUNT
 };
 
@@ -73,6 +73,14 @@ enum EquipmentInfo
 	RARE_PERCENT = 6,
 	EPIC_PERCENT = 7,
 	LEGENDARY_PERCENT = 8,
+};
+
+enum RarirtyPrice
+{
+    UNCOMMON_VALUE = 260,
+    RARE_VALUE = 450,
+    EPIC_VALUE = 800,
+    LEGENDARY_VALUE = 1400,
 };
 
 struct MainData
