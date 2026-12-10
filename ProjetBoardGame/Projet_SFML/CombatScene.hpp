@@ -5,7 +5,6 @@
 #include "Player.hpp"
 #include "Dice.hpp"
 
-
 enum CombatSequence
 {
 	PLAYER_ROLL,
@@ -14,7 +13,6 @@ enum CombatSequence
 	PLAYER_ACTION,
 	ENEMY_ACTION
 };
-
 
 class CombatScene
 {
@@ -26,6 +24,7 @@ public:
 
 	std::vector<sf::Vector2f> enemySpawns;
 	std::vector<EnemyClass> enemies;
+	std::vector<int> enemyDiceValues;
 
 	void SetShadowsPosition();
 	void SendEnemyToCombat(EnemyClass _enemy);
@@ -36,9 +35,19 @@ public:
 	void Update(sf::RenderWindow& _window, float _dt, Player& _player, Dice& _dice);
 	void Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice);
 
+	float timer = 0.f;
 	CombatSequence currentSequence = PLAYER_ROLL;
 
+	float enemyRollDuration = 1.5f;
+	float diceFrameRate = 10.f;
+
+	bool playerDiceRolled = false;
+	float resultDisplayDuration = 1.f;
 private:
+	void DrawEnemyDice(sf::RenderWindow& _window, Dice& _dice, unsigned _index, int _value, sf::Vector2f _position);
+	void RollEnemyDices();
+	void DrawDiceFace(sf::RenderWindow& _window, Dice& _dice, int _value, sf::Vector2f _position);
+
 	sf::Sprite backgroundSprite;
 	sf::Texture backgroundTexture;
 
@@ -52,7 +61,4 @@ private:
 
 	sf::Sprite shadowSprite;
 	sf::Texture shadowTexture;
-
-
 };
-
