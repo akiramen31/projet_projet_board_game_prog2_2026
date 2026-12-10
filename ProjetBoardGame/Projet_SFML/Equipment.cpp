@@ -99,4 +99,104 @@ void Equipment::LoadEquipmentLink(EquipmentDataManager* _equipmentDataManager, L
 	Equipment::lootableEquipmentManager = _lootableEquipmentManager;
 }
 
+void Equipment::GetNextRarity()
+{
+	if (this->rarity == COMMON_RARITY)
+	{
+		this->rarity = UNCOMMON_RARITY;
+	}
+	if (this->rarity == UNCOMMON_RARITY)
+	{
+		this->rarity = RARE_RARITY;
+	}
+	if (this->rarity == RARE_RARITY)
+	{
+		this->rarity = EPIC_RARITY;
+	}
+	if (this->rarity == EPIC_RARITY)
+	{
+		this->rarity = LEGENDARY_RARITY;
+	}
+}
+
+void Equipment::GetNewPriceFromRarity()
+{
+	this->worthValue = 0;
+	switch (this->rarity)
+	{
+	case LEGENDARY_RARITY:
+		this->worthValue += LEGENDARY_VALUE;
+	case EPIC_RARITY:
+		this->worthValue += EPIC_VALUE;
+	case RARE_RARITY:
+		this->worthValue += RARE_VALUE;
+	case UNCOMMON_RARITY:
+		this->worthValue += UNCOMMON_VALUE;
+	case COMMON_RARITY:
+		this->worthValue += this->equipmentDataManager->GetEquipmentInfo(this->name, this->caseSize, this->rarity, COST);
+		break;
+	default:
+		break;
+	}
+}
+
+void Equipment::GetRarityValues()
+{
+	this->Equipment::GetNextRarity();
+	switch (this->name)
+	{
+	case SWORD:
+	case SCIMITAR:
+	case DAGGER:
+	case SPEAR:
+	case AXE:
+	case MULTISPELL:
+	case MONOSPELL:
+		this->mainDamage = equipmentDataManager->GetEquipmentInfo(this->name, this->caseSize, this->rarity, WEAPON_FIRST_TARGET_DAMAGE);
+		this->secondDamage = equipmentDataManager->GetEquipmentInfo(this->name, this->caseSize, this->rarity, WEAPON_SPLIT_DAMAGE);
+		this->blockPoint = equipmentDataManager->GetEquipmentInfo(this->name, this->caseSize, this->rarity, WEAPON_REDUCTION_DAMAGE);
+		break;
+	case HELMET:
+	case CHESTPLATE:
+	case SHIELD:
+	case SPIKE_SHIELD:
+		this->blockPoint = equipmentDataManager->GetEquipmentInfo(this->name, this->caseSize, this->rarity, ARMOR_REDUCTION_DAMAGE);
+		this->counterDamage = equipmentDataManager->GetEquipmentInfo(this->name, this->caseSize, this->rarity, ARMOR_COUNTER_DAMAGE);
+		this->bonusHP = equipmentDataManager->GetEquipmentInfo(this->name, this->caseSize, this->rarity, ARMOR_HP_GAIN);
+		break;
+	default:
+		break;
+	}
+}
+
+void Equipment::GetRarityValues(EquipmentRarity _rarity)
+{
+	this->rarity = _rarity;
+	switch (this->name)
+	{
+	case SWORD:
+	case SCIMITAR:
+	case DAGGER:
+	case SPEAR:
+	case AXE:
+	case MULTISPELL:
+	case MONOSPELL:
+		this->mainDamage = equipmentDataManager->GetEquipmentInfo(this->name, this->caseSize, this->rarity, WEAPON_FIRST_TARGET_DAMAGE);
+		this->secondDamage = equipmentDataManager->GetEquipmentInfo(this->name, this->caseSize, this->rarity, WEAPON_SPLIT_DAMAGE);
+		this->blockPoint = equipmentDataManager->GetEquipmentInfo(this->name, this->caseSize, this->rarity, WEAPON_REDUCTION_DAMAGE);
+		break;
+	case HELMET:
+	case CHESTPLATE:
+	case SHIELD:
+	case SPIKE_SHIELD:
+		this->blockPoint = equipmentDataManager->GetEquipmentInfo(this->name, this->caseSize, this->rarity, ARMOR_REDUCTION_DAMAGE);
+		this->counterDamage = equipmentDataManager->GetEquipmentInfo(this->name, this->caseSize, this->rarity, ARMOR_COUNTER_DAMAGE);
+		this->bonusHP = equipmentDataManager->GetEquipmentInfo(this->name, this->caseSize, this->rarity, ARMOR_HP_GAIN);
+		break;
+	default:
+		break;
+	}
+}
+
+
 Equipment::~Equipment() {}
