@@ -174,6 +174,8 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 
 	case PLAYER_ACTION:
 	{
+		timer += _dt;
+
 		int tempDamage = 0;
 		int blockPointTemp = 0;
 		int counterDamageTemp = 0;
@@ -210,17 +212,34 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		}
 		_player.SetBlockPoint(blockPointTemp);
 
-		if (!enemies.empty())
-		{
-			enemies[0].TakeOffHp(tempDamage);
-		}
 
-		timer = 0.f;
-		currentSequence = ENEMY_ACTION;
+		if (timer > 3.5f)
+		{
+			if (!enemies.empty())
+			{
+				enemies[0].TakeOffHp(tempDamage);
+			}
+			timer = 0.f;
+			currentSequence = ENEMY_ACTION;
+
+		}
 		break;
 	}
 
 	case ENEMY_ACTION:
+		for (unsigned i = 0; i < enemies.size() && i < enemyDiceValues.size(); i++)
+		{
+			int action = enemies[i].actionList[enemyDiceValues[i] - 1];
+			if (action == ATTACK)
+			{
+				_player.TakeDamage(enemies[i].GetDamage());
+			}
+		}
+
+		if (_player.isAlive)
+		{
+			currentSequence = PLAYER_ROLL;
+		}
 		break;
 	default:
 		break;
