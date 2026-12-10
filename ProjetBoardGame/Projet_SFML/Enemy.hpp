@@ -75,8 +75,10 @@ protected:
 	int damage;
 
 	int dropCoins;
+	int rollValue;
 
 	std::vector<EnemyAction> actionList;
+	
 	bool enemyDead = false;
 	bool enemyInFight = false;
 

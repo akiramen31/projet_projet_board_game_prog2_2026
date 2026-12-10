@@ -35,8 +35,8 @@ void Game::Load()
 
 
 	//====TEST AREA====
-	//Equipment* RandomEquipment = new Equipment(lootableEquipmentManager.LootableEquipmentManager::LootRandomEquipment());
-	//Equipment* RandomEquipment2 = new Equipment(lootableEquipmentManager.LootableEquipmentManager::LootRandomEquipment());
+	Equipment* RandomEquipment = new Equipment(lootableEquipmentManager.LootableEquipmentManager::LootRandomEquipment());
+	Equipment* RandomEquipment2 = new Equipment(lootableEquipmentManager.LootableEquipmentManager::LootRandomEquipment());
 
 	//player.SendToInventory(RandomEquipment);
 	//player.SendToInventory(RandomEquipment2);
@@ -50,11 +50,9 @@ void Game::Load()
 
 	inventoryManager.ShowCases();
 
-	//inventoryManager.SendToInventory(RandomEquipment);
-	//inventoryManager.SendToInventory(RandomEquipment2);
+	inventoryManager.SendToInventory(RandomEquipment);
+	inventoryManager.SendToInventory(RandomEquipment2);
 
-	/*inventoryManager.UnequipEquipment(0);
-	inventoryManager.UnequipEquipment(3);*/
 	EnemyClass* enemy = new EnemyClass(animGoblin, GOBLIN);
 	EnemyClass* enemy2 = new EnemyClass(animGoblinShaman, GOBLIN_SHAMAN);
 	EnemyClass* enemy3 = new EnemyClass(animGoblinShaman, GOBLIN_SHAMAN);
@@ -94,7 +92,7 @@ void Game::Load()
 
 
 	board.NewBoardRound();
-	gameView.inGameState = InBoard;
+	gameView.inGameState = InBattle;
 
 }
 
@@ -176,6 +174,8 @@ void Game::Draw(sf::RenderWindow& _window)
 
 		combatScene.Draw(_window, player, dice);
 		player.Draw(_window);
+		_window.setView(gameView.viewInventory);
+		inventoryManager.Draw(_window);
 		break;
 	case InMap:
 		_window.setView(gameView.viewMap);

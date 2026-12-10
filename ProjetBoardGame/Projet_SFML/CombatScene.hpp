@@ -36,6 +36,7 @@ public:
 	void Update(sf::RenderWindow& _window, float _dt, Player& _player, Dice& _dice);
 	void Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice);
 
+	float timer = 0.f;
 	CombatSequence currentSequence = PLAYER_ROLL;
 
 private:

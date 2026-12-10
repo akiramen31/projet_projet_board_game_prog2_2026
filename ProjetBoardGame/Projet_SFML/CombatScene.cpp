@@ -26,6 +26,7 @@ CombatScene::CombatScene() : backgroundTexture("Assets/CombatScene/SkyBackground
 
 	shadowSprite.setOrigin(sf::Vector2f(width / 2.f, height / 2.f));
 	wallSprite.setOrigin(sf::Vector2f(wallTexture.getSize().x / 2.f, wallTexture.getSize().y / 2.f));
+	currentSequence = PLAYER_ROLL;
 }
 
 CombatScene::~CombatScene()
@@ -76,6 +77,7 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 	backgroundSprite.setPosition({ skyOrigin.x - skyOffset, skyOrigin.y });
 	backgroundSprite2.setPosition({ skyOrigin.x - skyOffset + skyWidth, skyOrigin.y });
 
+
 	for (unsigned i = 0; i < enemies.size(); i++)
 	{
 		int width = enemies[i].GetAnimation().GetFrameWidth();
@@ -93,9 +95,24 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 	switch (currentSequence)
 	{
 	case PLAYER_ROLL:
-		//_dice.GetAnimation().GetSprite().setPosition({ _player.GetAnimation().GetSprite().getPosition().x, _player.GetAnimation().GetSprite().getPosition().y - 70.f });
+		_dice.GetAnimation().GetSprite().setPosition({ _player.GetAnimation().GetSprite().getPosition().x, _player.GetAnimation().GetSprite().getPosition().y - 70.f });
+
+		_dice.DisplayDiceValue(_dt, (KEY(KEY_CHOICE::Space)));
+		timer += _dt;
+
+		if (_dice.GetValue() > 0 && timer > 3.5f)
+		{
+			timer = 0.f;
+			currentSequence = ENEMY_ROLL;
+		}
+
 		break;
 	case ENEMY_ROLL:
+		for (unsigned i = 0; i < enemies.size(); i++)
+		{
+			_dice.GetAnimation().GetSprite().setPosition({ enemies[i].GetAnimation().GetSprite().getPosition().x, enemies[i].GetAnimation().GetSprite().getPosition().y - 70.f });
+
+		}
 		break;
 	case ENEMY_BLOCK:
 		break;
@@ -135,6 +152,13 @@ void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice)
 		_window.draw(_dice.GetAnimation().GetSprite());
 		break;
 	case ENEMY_ROLL:
+		for (unsigned i = 0; i < enemies.size(); i++)
+		{
+			_dice.GetAnimation().GetSprite().setPosition({ enemies[i].GetAnimation().GetSprite().getPosition().x, enemies[i].GetAnimation().GetSprite().getPosition().y - 70.f });
+			_dice.DisplayDiceValue(0.016f, 1);
+			_window.draw(_dice.GetAnimation().GetSprite());
+
+		}
 		break;
 	case ENEMY_BLOCK:
 		break;

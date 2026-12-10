@@ -8,7 +8,7 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 	blockPoint = 0;
 	dropCoins = 0;
 	maxHp = hp;
-
+	rollValue = 0;
 	switch (_type)
 	{
 	case GOBLIN:
