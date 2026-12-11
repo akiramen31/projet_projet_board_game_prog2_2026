@@ -1,3 +1,13 @@
+// Entirely made by : Alice
+//
+// Modification by : xxxx
+//	- modification : 
+//
+// Modification by : xxxx
+//	- modification :
+// 
+//
+
 #pragma once
 #ifndef TUTORIALMANAGER_HPP
 #define TUTORIALMANAGER_HPP
