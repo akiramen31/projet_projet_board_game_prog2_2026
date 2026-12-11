@@ -149,7 +149,10 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 			i++;
 		}
 	}
-
+	if (!enemies.empty() && (unsigned)_cursor.GetWhoIsLock() >= enemies.size())
+	{
+		_cursor.SetWhoIsLock(enemies.size() - 1);
+	}
 	_player.GetAnimation().GetSprite().setScale(sf::Vector2f(1.f, 1.f));
 	_player.GetAnimation().GetSprite().setPosition(playerSpawn);
 
@@ -235,7 +238,7 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 			}
 
 		}
-		if (timer > 2.5f)
+		if (timer > 1.f)
 		{
 
 			timer = 0.f;
@@ -299,7 +302,7 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 
 			if (!enemies.empty())
 			{
-				enemies[0].TakeOffHp(tempDamage);
+				enemies[_cursor.GetWhoIsLock()].TakeOffHp(tempDamage);
 			}
 
 		}
