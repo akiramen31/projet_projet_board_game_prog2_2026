@@ -11,10 +11,10 @@
 
 #include "BlackSmith.hpp"
 
-BlackSmith::BlackSmith() : textureBlackSmithBackGround("Assets/BlackSmith/IDEA_OF_BLACKSMITH.png"), blackSmithBackgroundSprite(textureBlackSmithBackGround), 
-						   textureEquipmentSlot("Assets/BlackSmith/EQUIPMENT_SLOT_BLACKSMITH.png"), equipmentSlotBeforeUpgradeSprite(textureEquipmentSlot), equipmentSlotAfterUpgradeSprite(textureEquipmentSlot),
-						   textureCostContainer("Assets/BlackSmith/COST_BLACKSMITH.png"), costContainerSprite(textureCostContainer),
-						   textureUpgradeButton("Assets/BlackSmith/UPGRADE_BUTTON_BLACKSMITH.png"), upgradeButtonSprite(textureUpgradeButton)
+BlackSmith::BlackSmith() : textureBlackSmithBackGround("Assets/BlackSmith/IDEA_OF_BLACKSMITH.png"), blackSmithBackgroundSprite(textureBlackSmithBackGround),
+textureEquipmentSlot("Assets/BlackSmith/EQUIPMENT_SLOT_BLACKSMITH.png"), equipmentSlotBeforeUpgradeSprite(textureEquipmentSlot), equipmentSlotAfterUpgradeSprite(textureEquipmentSlot),
+textureCostContainer("Assets/BlackSmith/COST_BLACKSMITH.png"), costContainerSprite(textureCostContainer),
+textureUpgradeButton("Assets/BlackSmith/UPGRADE_BUTTON_BLACKSMITH.png"), upgradeButtonSprite(textureUpgradeButton)
 {
 	if (!textureBlackSmithBackGround.loadFromFile("Assets/IDEA_OF_BLACKSMITH.png"))
 	{
@@ -66,17 +66,43 @@ BlackSmith::BlackSmith() : textureBlackSmithBackGround("Assets/BlackSmith/IDEA_O
 	}
 }
 
+void BlackSmith::UpdateBlackSmith(float _dt, InventoryManager _inventory, bool _isEquipmentTaken)
+{
+	sf::Vector2i mosPos = sf::Mouse::getPosition();
+
+	//	cout << mosPos.x << " " << mosPos.y << endl;
+
+	sf::IntRect baseStats = { { 138, 60 },{ 346, 466 } };
+
+	if (baseStats.contains(mosPos) && _isEquipmentTaken)
+	{
+
+
+		if (_inventory.GetIsEquipmentTaken())
+		{
+			_inventory.GetEquipementInHand();
+			_inventory.SetIsEquipementInHand(false);
+		}
+	}
+
+}
+
+
+
 BlackSmith::~BlackSmith()
 {
 
 }
 
-void BlackSmith::DrawBlackSmith(sf::RenderWindow& _window)
+void BlackSmith::DrawBlackSmith(sf::RenderWindow& _window, InventoryManager _inventory)
 {
 	_window.draw(blackSmithBackgroundSprite);
 	_window.draw(upgradeButtonSprite);
 	_window.draw(equipmentSlotBeforeUpgradeSprite);
 	_window.draw(equipmentSlotAfterUpgradeSprite);
 	_window.draw(costContainerSprite);
+
+	_inventory.Draw(_window);
+
 
 }

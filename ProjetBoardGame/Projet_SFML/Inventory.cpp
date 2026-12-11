@@ -1,6 +1,6 @@
 #include "Inventory.hpp"
 
-InventoryManager::InventoryManager(string _texturePath) : textureEquiped(_texturePath), spriteEquiped(textureEquiped), spriteContainer(textureContainer0), spriteInventory(textureInventory), spriteScroll(textureScroll), equipementTaken(nullptr)
+InventoryManager::InventoryManager(string _texturePath) : textureEquiped(_texturePath), spriteEquiped(textureEquiped), spriteContainer(textureContainer0), spriteInventory(textureInventory), spriteScroll(textureScroll), spriteEquipement(textureWeapon), equipmentTaken(nullptr)
 {
 	spriteEquiped.setOrigin(sf::Vector2f(0, float(textureEquiped.getSize().y)));
 
@@ -31,6 +31,13 @@ InventoryManager::InventoryManager(string _texturePath) : textureEquiped(_textur
 	}
 	spriteContainer.setTexture(textureContainer2, true);
 
+	if (!textureWeapon.loadFromFile("Assets/Weapon.png"))
+	{
+		std::cout << "Impossible de charger Weapon.png" << std::endl;
+		return;
+	}
+	spriteEquipement.setTexture(textureWeapon, true);
+	//spriteEquipement.setOrigin(sf::Vector2f( -4.f, -4.f));
 
 	if (!textureInventory.loadFromFile("Assets/EquippedInventory/Baseinventory.png"))
 	{
@@ -131,12 +138,17 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 			spriteContainer.setPosition(cell.position);
 			SetTextureFromRarity(cell.equipment->GetRarity());
 			_window.draw(spriteContainer);
+
+			SetTextureForEquipement(cell.equipment->GetName());
+			spriteEquipement.setPosition(sf::Vector2f(cell.position.x + CELL_WIDTH / 2, cell.position.y + CELL_HEIGHT / 2));
+			spriteEquipement.setOrigin((sf::Vector2f(floor(spriteEquipement.getGlobalBounds().size.x / 2), floor(spriteEquipement.getGlobalBounds().size.y / 2))));
+			_window.draw(spriteEquipement);
 		}
 	}
 
 	sf::Text text(font);
-	text.setCharacterSize(25);
-	text.setScale(sf::Vector2f(0.25, 0.25));
+	text.setCharacterSize(50);
+	text.setScale(sf::Vector2f(0.125, 0.125));
 
 	if (isInventoryShown)
 	{
@@ -161,8 +173,20 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 
 					text.setPosition(sf::Vector2f(float(rect.position.x + rect.size.x / 2), float(rect.position.y)));
 					text.setString(EquipementDataToString(m_Inventory[index]));
-
+					if (m_Inventory[index]->GetName() == SPIKE_SHIELD)
+					{
+						text.setCharacterSize(40);
+					}
+					else
+					{
+						text.setCharacterSize(50);
+					}
 					_window.draw(text);
+
+					SetTextureForEquipement(m_Inventory[index]->GetName());
+					spriteEquipement.setPosition(sf::Vector2f(rect.position.x + CELL_WIDTH / 2, rect.position.y + CELL_HEIGHT / 2));
+					spriteEquipement.setOrigin(sf::Vector2f(floor(spriteEquipement.getGlobalBounds().size.x / 2), floor(spriteEquipement.getGlobalBounds().size.y / 2)));
+					_window.draw(spriteEquipement);
 				}
 			}
 		}
@@ -175,7 +199,7 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 	if (spriteEquiped.getGlobalBounds().contains(worldPos) && !isEquipementTaken)
 	{
 		text.setOutlineColor(sf::Color::Black);
-		text.setOutlineThickness(2.f);
+		text.setOutlineThickness(5.f);
 		text.setPosition(sf::Vector2f(float(worldPos.x), float(worldPos.y)));
 
 		for (int row = 0; row < MAX_ROW; row++)
@@ -192,20 +216,24 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 				if (rect.contains(sf::Vector2i(int(worldPos.x), int(worldPos.y))))
 				{
 					text.setString(EquipementDataToString(cell.equipment, false));
+					text.setOrigin(sf::Vector2f(float(text.getLocalBounds().size.x / 2), float(text.getLocalBounds().size.y)));
+					_window.draw(text);
 				}
 			}
 		}
-
-		text.setOrigin(sf::Vector2f(float(text.getGlobalBounds().size.x / 2), float(text.getGlobalBounds().size.y)));
-		_window.draw(text);
 	}
 
 	if (isEquipementTaken)
 	{
-		spriteContainer.setTextureRect(sf::IntRect({ 0, int(CELL_HEIGHT_WITH_OFFSET * (equipementTaken->GetCaseSize() - 1)) }, { (int)CELL_WIDTH * equipementTaken->GetCaseSize(), (int)CELL_HEIGHT_WITH_OFFSET }));
+		spriteContainer.setTextureRect(sf::IntRect({ 0, int(CELL_HEIGHT_WITH_OFFSET * (equipmentTaken->GetCaseSize() - 1)) }, { (int)CELL_WIDTH * equipmentTaken->GetCaseSize(), (int)CELL_HEIGHT_WITH_OFFSET }));
 		spriteContainer.setPosition(worldPos);
-		SetTextureFromRarity(equipementTaken->GetRarity());
+		SetTextureFromRarity(equipmentTaken->GetRarity());
 		_window.draw(spriteContainer);
+
+		SetTextureForEquipement(equipmentTaken->GetName());
+		spriteEquipement.setPosition(sf::Vector2f(worldPos.x + CELL_WIDTH / 2, worldPos.y + CELL_HEIGHT / 2));
+		spriteEquipement.setOrigin(sf::Vector2f(floor(spriteEquipement.getGlobalBounds().size.x / 2), floor(spriteEquipement.getGlobalBounds().size.y / 2)));
+		_window.draw(spriteEquipement);
 	}
 }
 
@@ -233,14 +261,14 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt)
 		{
 			if (spriteEquiped.getGlobalBounds().contains(worldPos))
 			{
-				if (SetEquipmentToCase(equipementTaken, GetCellIndexAtPosition(worldPos)))
+				if (SetEquipmentToCase(equipmentTaken, GetCellIndexAtPosition(worldPos)))
 				{
 					isEquipementTaken = false;
 				}
 			}
 			else if (spriteInventory.getGlobalBounds().contains(worldPos) && isInventoryShown)
 			{
-				if (SetEquipmentToInventory(equipementTaken, GetInventoryIndexAtPosition(worldPos)))
+				if (SetEquipmentToInventory(equipmentTaken, GetInventoryIndexAtPosition(worldPos)))
 				{
 					std::cout << "put at index invetory " << GetInventoryIndexAtPosition(worldPos) << std::endl;
 					isEquipementTaken = false;
@@ -267,7 +295,7 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt)
 						sf::IntRect rect = sf::IntRect({ int(cell.position.x),int(cell.position.y) }, { (int)CELL_WIDTH * cell.size, (int)CELL_HEIGHT_WITH_OFFSET });
 						if (rect.contains(sf::Vector2i(int(worldPos.x), int(worldPos.y))))
 						{
-							equipementTaken = cell.equipment;
+							equipmentTaken = cell.equipment;
 							UnequipEquipment(cell.index);
 							isEquipementTaken = true;
 						}
@@ -289,7 +317,7 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt)
 							if ((m_Inventory.find(index) != m_Inventory.end()))
 							{
 								std::cout << "taken at index invetory " << index << std::endl;
-								equipementTaken = m_Inventory.at(index);
+								equipmentTaken = m_Inventory.at(index);
 								m_Inventory.erase(index);
 								isEquipementTaken = true;
 							}
@@ -347,6 +375,45 @@ std::string InventoryManager::EquipementDataToString(Equipment* _equipement, boo
 {
 	std::string tempString;
 
+	switch (_equipement->GetName())
+	{
+	case SWORD:
+		tempString += "Sword\n";
+		break;
+	case SCIMITAR:
+		tempString += "Scimitar\n";
+		break;
+	case DAGGER:
+		tempString += "Dagger\n";
+		break;
+	case SPEAR:
+		tempString += "Spear\n";
+		break;
+	case AXE:
+		tempString += "Axe\n";
+		break;
+	case MULTISPELL:
+		tempString += "Multispell\n";
+		break;
+	case MONOSPELL:
+		tempString += "Monospel\n";
+		break;
+	case HELMET:
+		tempString += "Helmet\n";
+		break;
+	case CHESTPLATE:
+		tempString += "Chestplate\n";
+		break;
+	case SHIELD:
+		tempString += "Shield\n";
+		break;
+	case SPIKE_SHIELD:
+		tempString += "Spike Shield\n";
+		break;
+	default:
+		break;
+	}
+
 	if (isSizeNeeded)
 	{
 		tempString += "Size " + std::to_string(_equipement->GetCaseSize()) + "\n";
@@ -363,7 +430,7 @@ std::string InventoryManager::EquipementDataToString(Equipment* _equipement, boo
 		}
 		if (_equipement->GetSecondDamage() > 0)
 		{
-			tempString += "SecDam " + std::to_string(_equipement->GetSecondDamage()) + "\n";
+			tempString += "SubDam " + std::to_string(_equipement->GetSecondDamage()) + "\n";
 		}
 
 	}
@@ -452,6 +519,54 @@ void InventoryManager::SetTextureFromRarity(EquipmentRarity _rarity)
 	}
 }
 
+void InventoryManager::SetTextureForEquipement(EquipmentName _name)
+{
+	switch (_name)
+	{
+	case SWORD:
+		spriteEquipement.setTexture(textureWeapon);
+		spriteEquipement.setTextureRect(sf::IntRect({ 3 , 7 }, { 22 , 23 }));
+		break;
+	case SCIMITAR:
+		spriteEquipement.setTexture(textureWeapon);
+		spriteEquipement.setTextureRect(sf::IntRect({ 57 , 7 }, { 20 , 23 }));
+		break;
+	case DAGGER:
+		spriteEquipement.setTexture(textureWeapon);
+		spriteEquipement.setTextureRect(sf::IntRect({ 83 , 7 }, { 16 , 23 }));
+		break;
+	case SPEAR:
+		spriteEquipement.setTexture(textureWeapon);
+		spriteEquipement.setTextureRect(sf::IntRect({ 73 , 46 }, { 22 , 21 }));
+		break;
+	case AXE:
+		spriteEquipement.setTexture(textureWeapon);
+		spriteEquipement.setTextureRect(sf::IntRect({ 14 , 49 }, { 23 , 23 }));
+		break;
+	case MULTISPELL:
+		spriteEquipement.setTexture(textureWeapon);
+		spriteEquipement.setTextureRect(sf::IntRect({ 28 , 7 }, { 25 , 27 }));
+	case MONOSPELL:
+		spriteEquipement.setTexture(textureWeapon);
+		spriteEquipement.setTextureRect(sf::IntRect({ 28 , 7 }, { 25 , 27 }));
+		break;
+	case HELMET:
+		spriteEquipement.setTextureRect(sf::IntRect({ 0 , 0 }, { 0 , 0 }));
+		break;
+	case CHESTPLATE:
+		spriteEquipement.setTextureRect(sf::IntRect({ 0 , 0 }, { 0 , 0 }));
+		break;
+	case SHIELD:
+		spriteEquipement.setTextureRect(sf::IntRect({ 0 , 0 }, { 0 , 0 }));
+		break;
+	case SPIKE_SHIELD:
+		spriteEquipement.setTextureRect(sf::IntRect({ 0 , 0 }, { 0 , 0 }));
+		break;
+	default:
+		break;
+	}
+}
+
 void InventoryManager::SendToInventory(Equipment* _equipment)
 {
 	SetEquipmentToInventory(_equipment, GetFirstInventoryFree());
@@ -469,12 +584,12 @@ void InventoryManager::SetIsEquipementInHand(bool _state)
 
 Equipment* InventoryManager::GetEquipementInHand()
 {
-	return equipementTaken;
+	return equipmentTaken;
 }
 
 void InventoryManager::SetEquipementInHand(Equipment* _equipment)
 {
-	equipementTaken = _equipment;
+	equipmentTaken = _equipment;
 }
 
 void InventoryManager::ChangeStateShownInventory()
