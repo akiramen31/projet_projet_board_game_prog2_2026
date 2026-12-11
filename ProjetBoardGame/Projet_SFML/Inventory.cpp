@@ -544,6 +544,8 @@ void InventoryManager::SetTextureForEquipement(EquipmentName _name)
 		spriteEquipement.setTextureRect(sf::IntRect({ 14 , 49 }, { 23 , 23 }));
 		break;
 	case MULTISPELL:
+		spriteEquipement.setTexture(textureWeapon);
+		spriteEquipement.setTextureRect(sf::IntRect({ 28 , 7 }, { 25 , 27 }));
 	case MONOSPELL:
 		spriteEquipement.setTexture(textureWeapon);
 		spriteEquipement.setTextureRect(sf::IntRect({ 28 , 7 }, { 25 , 27 }));
