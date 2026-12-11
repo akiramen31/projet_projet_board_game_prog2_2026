@@ -97,7 +97,7 @@ void Game::Load()
 
 	board.NewBoardRound();
 
-	gameView.inGameState = IN_BATTLE;
+	gameView.inGameState = IN_MARKET;
 
 }
 
@@ -133,7 +133,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 
 		//player.MovePlayer(_dt, 4, gameView.viewPlayer, player.GetCaseIndex(), board.m_board);
 		break;
-	case InMarket:
+	case IN_MARKET:
 
 		
 
@@ -172,10 +172,9 @@ void Game::Draw(sf::RenderWindow& _window)
 		inventoryManager.Draw(_window);
 		break;
 
-	case InMarket:
+	case IN_MARKET:
 		market.Draw(_window);
 		_window.setView(gameView.viewMarket);
-
 		break;
 	case IN_SMITH:
 		_window.setView(gameView.viewSmith);

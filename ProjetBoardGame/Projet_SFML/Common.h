@@ -26,7 +26,6 @@
 #include "GameState.h"
 #include "Board.hpp"
 #include "Market.h"
-#include "Forge.hpp"
 
 #define SCREEN_WIDTH 1920
 #define SCREEN_HEIGHT 1080
