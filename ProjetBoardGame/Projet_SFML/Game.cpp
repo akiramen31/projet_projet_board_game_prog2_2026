@@ -5,7 +5,10 @@
 #include "Inventory.hpp"
 #include "Enemy.hpp"
 #include "CombatScene.hpp"
-#include "BlackSmith.hpp"
+//#include "BlackSmith.hpp"
+#include "Market.h"
+
+
 using namespace Game;
 
 Board board;
@@ -26,13 +29,17 @@ AnimationManager animBunnySlime = AnimationManager("Assets/Enemy/Bunny_Slime_Ani
 
 
 CombatScene combatScene;
-BlackSmith blackSmith;
+//BlackSmith blackSmith;
 
 AnimationManager animDice = AnimationManager("Assets/DDE.png", board.m_board[0].position, 8, 8, 32, 32, 0, 0.05f, true, true);
 Dice dice(animDice);
 
+
 static EquipmentDataManager equipmentDataManager;
 static LootableEquipmentManager lootableEquipmentManager = LootableEquipmentManager(&equipmentDataManager);
+
+MarketPlace market;
+
 
 void Game::Load()
 {
@@ -85,10 +92,14 @@ void Game::Load()
 	dice.GetAnimation().UpdateAnimation(0.000001f);
 	dice.GetAnimation().GetSprite().setOrigin({ dice.GetAnimation().GetSprite().getGlobalBounds().size.x / 2, dice.GetAnimation().GetSprite().getGlobalBounds().size.y / 2 });
 
+	
+	
 
 
 	board.NewBoardRound();
-	gameView.inGameState = IN_BATTLE;
+
+	gameView.inGameState = IN_MARKET;
+
 }
 
 void Game::PollEvent(sf::RenderWindow& _window)
@@ -124,6 +135,9 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 		//player.MovePlayer(_dt, 4, gameView.viewPlayer, player.GetCaseIndex(), board.m_board);
 		break;
 	case IN_MARKET:
+
+		
+
 		break;
 	case IN_SMITH:
 
@@ -158,14 +172,14 @@ void Game::Draw(sf::RenderWindow& _window)
 		_window.setView(gameView.viewInventory);
 		inventoryManager.Draw(_window);
 		break;
+
 	case IN_MARKET:
+		market.Draw(_window);
 		_window.setView(gameView.viewMarket);
-		_window.setView(gameView.viewInventory);
-		inventoryManager.Draw(_window);
 		break;
 	case IN_SMITH:
 		_window.setView(gameView.viewSmith);
-		blackSmith.DrawBlackSmith(_window);
+		//blackSmith.DrawBlackSmith(_window);
 		_window.setView(gameView.viewInventory);
 		inventoryManager.Draw(_window);
 		break;
