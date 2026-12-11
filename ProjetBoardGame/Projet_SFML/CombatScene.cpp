@@ -112,17 +112,14 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 	skyOffset = fmodf(skyOffset + skySpeed * _dt, skyWidth);
 	backgroundSprite.setPosition({ skyOrigin.x - skyOffset, skyOrigin.y });
 	backgroundSprite2.setPosition({ skyOrigin.x - skyOffset + skyWidth, skyOrigin.y });
-<<<<<<< Updated upstream
 	if (_player.GetAnimation().GetCurrentFrame() == _player.GetAnimation().GetTotalFrame() - 1 && _player.GetAnimation().GetCurrentState() == ATTACK_PLAYER)
 	{
 		_player.SetCurrentState(IDLE_PLAYER);
 		_player.GetAnimation().SetTotalFrame(4);
 		_player.GetAnimation().SetCurrentFrame(0);
 	}
-=======
 	_cursor.SetActiveOrNot(true);
 
->>>>>>> Stashed changes
 	for (unsigned i = 0; i < enemies.size(); )
 	{
 		enemies[i].GetAnimation().GetSprite().setOrigin(sf::Vector2f(enemies[i].GetAnimation().GetFrameWidth() / 2.f, enemies[i].GetAnimation().GetFrameHeight()));
