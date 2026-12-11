@@ -66,7 +66,7 @@ void Game::Load()
 	combatScene.SendEnemyToCombat(*enemy3);
 	combatScene.SendEnemyToCombat(*enemy4);
 
-	inventoryManager.SetPosition(sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 0));
+	inventoryManager.SetPosition(sf::Vector2f(SCREEN_WIDTH * 1.5f, SCREEN_HEIGHT * 0.5f));
 	combatScene.setPosition(sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 1.5));
 
 
@@ -77,14 +77,13 @@ void Game::Load()
 
 	inventoryManager.SetPosition(sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 0.5));
 	gameView.viewPlayer = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
-	//gameView.viewPlayer = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[10].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewUI = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewBoard = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 }), board.GetBoardCenterPosition(), sf::FloatRect({ 0.75f, 0 }, { 0.25f, 0.25f }));
 	gameView.viewMarket = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
-	gameView.viewBattle = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 1.5), sf::FloatRect({ 0, 0 }, { 1, 1 }));
-	gameView.viewInventory = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 0.5), sf::FloatRect({ 0,0 }, { 1, 1 }));
+	gameView.viewBattle = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), sf::Vector2f(SCREEN_WIDTH * 1.5f, SCREEN_HEIGHT * 1.5f), sf::FloatRect({ 0, 0 }, { 1, 1 }));
+	gameView.viewInventory = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), sf::Vector2f(SCREEN_WIDTH * 1.5f, SCREEN_HEIGHT * 0.5f), sf::FloatRect({ 0,0 }, { 1, 1 }));
 	gameView.viewMap = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
-	gameView.viewSmith = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4}), sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 1.5), sf::FloatRect({ 0, 0 }, { 1, 1 }));
+	gameView.viewSmith = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4}), sf::Vector2f(SCREEN_WIDTH * 0.5f, SCREEN_HEIGHT * 1.5f), sf::FloatRect({ 0, 0 }, { 1, 1 }));
 
 	player.GetAnimation().GetSprite().setPosition(board.m_board[0].position);
 	player.GetAnimation().GetSprite().setScale({ -1, 1 });
@@ -95,8 +94,8 @@ void Game::Load()
 
 	board.NewBoardRound();
 
-	gameView.inGameState = IN_BATTLE;
 
+	gameView.inGameState = IN_BOARD;
 
 }
 
@@ -108,12 +107,11 @@ void Game::PollEvent(sf::RenderWindow& _window)
 
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
-
+	_window.setView(gameView.viewInventory);
 	inventoryManager.Update(_window, _dt);
 
-	sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
-	sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
-
+	//sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
+	//sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
 
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Escape))
 	{
@@ -127,8 +125,8 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 	switch (gameView.inGameState)
 	{
 	case IN_BOARD:
-
 		//dice.Update(_dt, { player.GetAnimation().GetSprite().getPosition().x, player.GetAnimation().GetSprite().getPosition().y - 70.f }, player.GetIsMoving());
+		_window.setView(gameView.viewPlayer);
 		dice.GetAnimation().GetSprite().setPosition({ player.GetAnimation().GetSprite().getPosition().x, player.GetAnimation().GetSprite().getPosition().y - 70.f });
 		dice.DisplayDiceValue(_dt, (KEY(KEY_CHOICE::Space)));
 
@@ -143,13 +141,15 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 
 		break;
 	case IN_SMITH:
-
-		blackSmith.UpdateBlackSmith(_dt, inventoryManager, inventoryManager.GetIsEquipmentTaken());
+		//std::cout << "UpdateBlackSmith" << std::endl;
+		_window.setView(gameView.viewSmith);
+		blackSmith.UpdateBlackSmith(_window, _dt, &inventoryManager, player);
 
 		break;
 	case IN_BATTLE:
 		//cursor.GetAnimation().GetSprite().setPosition({ , player.GetAnimation().GetSprite().getPosition().y - 70.f });
 		combatScene.Update(_window, _dt, player, dice, cursor, inventoryManager);
+		_window.setView(gameView.viewBattle);
 		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
 		cursor.Update(_dt);
 
@@ -187,7 +187,7 @@ void Game::Draw(sf::RenderWindow& _window)
 		break;
 	case IN_SMITH:
 		_window.setView(gameView.viewSmith);
-		blackSmith.DrawBlackSmith(_window, inventoryManager);
+		blackSmith.DrawBlackSmith(_window);
 		_window.setView(gameView.viewInventory);
 		inventoryManager.Draw(_window);
 		break;

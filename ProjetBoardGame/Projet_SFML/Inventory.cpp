@@ -185,7 +185,7 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 
 					SetTextureForEquipement(m_Inventory[index]->GetName());
 					spriteEquipement.setPosition(sf::Vector2f(rect.position.x + CELL_WIDTH / 2, rect.position.y + CELL_HEIGHT / 2));
-					spriteEquipement.setOrigin(sf::Vector2f(floor(spriteEquipement.getGlobalBounds().size.x / 2), floor(spriteEquipement.getGlobalBounds().size.y / 2)));
+					spriteEquipement.setOrigin(sf::Vector2f(floor(spriteEquipement.getGlobalBounds().size.x / 2), (floor(spriteEquipement.getGlobalBounds().size.y / 2))));
 					_window.draw(spriteEquipement);
 				}
 			}
