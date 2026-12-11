@@ -116,6 +116,8 @@ private:
 
 	void SetTextureFromRarity(EquipmentRarity _rarity);
 
+	void SetTextureForEquipement(EquipmentName _name);
+
 	Equipment* equipementTaken;
 	bool isEquipementTaken = false;
 
@@ -127,6 +129,9 @@ private:
 
 	sf::Texture textureScroll;
 	sf::Sprite spriteScroll;
+
+	sf::Texture textureWeapon;
+	sf::Sprite spriteEquipement;
 
 	sf::Texture textureContainer1;
 	sf::Texture textureContainer2;

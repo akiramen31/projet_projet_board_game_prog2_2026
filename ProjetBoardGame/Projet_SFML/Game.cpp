@@ -98,7 +98,7 @@ void Game::Load()
 
 	board.NewBoardRound();
 
-	gameView.inGameState = IN_MARKET;
+	gameView.inGameState = IN_BOARD;
 
 }
 
