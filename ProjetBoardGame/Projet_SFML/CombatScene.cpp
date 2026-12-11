@@ -1,31 +1,43 @@
 #include "CombatScene.hpp"
 #include <random>
 
-CombatScene::CombatScene() : backgroundTexture("Assets/CombatScene/SkyBackground.png")
-, backgroundSprite(backgroundTexture)
-, backgroundSprite2(backgroundTexture)
-, shadowTexture("Assets/CombatScene/SingleShadow.png")
-, shadowSprite(shadowTexture)
-, wallTexture("Assets/CombatScene/ChinaWall.png")
-, wallSprite(wallTexture)
-, blockTexture("Assets/CombatScene/Shield_Icon.png")
-, blockSprite(blockTexture)
+static void CenterOrigin(sf::Sprite& sprite)
+{
+	sf::Vector2f size(sprite.getTexture().getSize());
+	sprite.setOrigin(size / 2.f);
+}
+
+CombatScene::CombatScene()
+	: backgroundTexture("Assets/CombatScene/SkyBackground.png")
+	, backgroundSprite(backgroundTexture)
+	, backgroundSprite2(backgroundTexture)
+	, wallTexture("Assets/CombatScene/ChinaWall.png")
+	, wallSprite(wallTexture)
+	, shadowTexture("Assets/CombatScene/SingleShadow.png")
+	, shadowSprite(shadowTexture)
+	, ActionBlockTexture("Assets/UI/Action_Icon_Block.png")
+	, ActionBlockSprite(ActionBlockTexture)
+	, ActionAttackTexture("Assets/UI/Action_Icon_Attack.png")
+	, ActionAttackSprite(ActionAttackTexture)
+	, ActionDoubleAttackTexture("Assets/UI/Action_Icon_Attack2.png")
+	, ActionDoubleAttackSprite(ActionDoubleAttackTexture)
+	, ActionBlockAttackTexture("Assets/UI/Action_Icon_AttackBlock.png")
+	, ActionBlockAttackSprite(ActionBlockAttackTexture)
+	, ActionCurseTexture("Assets/UI/Action_Icon_Curse.png")
+	, ActionCurseSprite(ActionCurseTexture)
+
+
 
 {
-
-	backgroundSprite.setTexture(backgroundTexture, true);
-	backgroundSprite2.setTexture(backgroundTexture, true);
-	shadowSprite.setTexture(shadowTexture, true);
-
-	wallSprite.setTexture(wallTexture, true);
-	blockSprite.setTexture(blockTexture, true);
-
-	shadowSprite.setOrigin(sf::Vector2f(shadowTexture.getSize().x / 2.f, shadowTexture.getSize().y / 2.f));
-	wallSprite.setOrigin(sf::Vector2f(wallTexture.getSize().x / 2.f, wallTexture.getSize().y / 2.f));
-	blockSprite.setOrigin(sf::Vector2f(blockTexture.getSize().x / 2.f, blockTexture.getSize().y / 2.f));
+	CenterOrigin(shadowSprite);
+	CenterOrigin(wallSprite);
+	CenterOrigin(ActionBlockSprite);
+	CenterOrigin(ActionAttackSprite);
+	CenterOrigin(ActionDoubleAttackSprite);
+	CenterOrigin(ActionBlockAttackSprite);
+	CenterOrigin(ActionCurseSprite);
 
 	currentSequence = PLAYER_ROLL;
-
 }
 
 CombatScene::~CombatScene()
@@ -175,23 +187,49 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		if (timer > 3.5f)
 		{
 			timer = 0.f;
-			currentSequence = ENEMY_BLOCK;
+			currentSequence = ENEMY_PREPARATION;
 		}
 		break;
 
-	case ENEMY_BLOCK:
+	case ENEMY_PREPARATION:
 		timer += _dt;
+
+
 
 		for (unsigned i = 0; i < enemies.size() && i < enemyDiceValues.size(); i++)
 		{
+			enemies[i].SetIsDoubleAttacking(false);
+			enemies[i].SetIsBlockingAndAttacking(false);
+			enemies[i].SetIsAttacking(false);
+			enemies[i].SetIsBlocking(false);
 			int action = enemies[i].actionList[enemyDiceValues[i] - 1];
-			enemies[i].SetIsBlocking(action == BLOCK);
+			if (action == BLOCK)
+			{
+				enemies[i].SetIsBlocking(action == BLOCK);
+			}
+			else if (action == ATTACK)
+			{
+				enemies[i].SetIsAttacking(action == ATTACK);
+			}
+			else if (action == ATTACK_DOUBLE)
+			{
+				enemies[i].SetIsDoubleAttacking(action == ATTACK_DOUBLE);
+			}
+			else if (action == BLOCK_ATTACK)
+			{
+				enemies[i].SetIsBlockingAndAttacking(action == BLOCK_ATTACK);
+
+			}
+
+		}
+		if (timer > 2.5f)
+		{
+
+			timer = 0.f;
+			currentSequence = PLAYER_ACTION;
 
 		}
 
-
-		timer = 0.f;
-		currentSequence = PLAYER_ACTION;
 		break;
 
 	case PLAYER_ACTION:
@@ -243,14 +281,13 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 
 			}
 
+			timer = 0.f;
+			currentSequence = ENEMY_ACTION;
+
 			if (!enemies.empty())
 			{
 				enemies[0].TakeOffHp(tempDamage);
-
-				std::cout << tempDamage << std::endl;
 			}
-			timer = 0.f;
-			currentSequence = ENEMY_ACTION;
 
 		}
 		break;
@@ -265,17 +302,25 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 			{
 				_player.TakeDamage(enemies[i].GetDamage());
 			}
+			else if (action == ATTACK_DOUBLE)
+			{
+				_player.TakeDamage(enemies[i].GetDamage());
+				_player.TakeDamage(enemies[i].GetDamage());
+			}
+
+
 		}
 
 		if (_player.isAlive)
 		{
 			currentSequence = PLAYER_ROLL;
 		}
+
 		break;
 	default:
 		break;
 	}
-	
+
 }
 
 void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice)
@@ -320,16 +365,35 @@ void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice)
 		}
 		break;
 
-	case ENEMY_BLOCK:
+	case ENEMY_PREPARATION:
 	case PLAYER_ACTION:
-
 		for (unsigned i = 0; i < enemies.size(); i++)
 		{
+			sf::FloatRect bounds = enemies[i].GetAnimation().GetSprite().getGlobalBounds();
 			if (enemies[i].GetIsBlocking())
 			{
-				sf::FloatRect bounds = enemies[i].GetAnimation().GetSprite().getGlobalBounds();
-				blockSprite.setPosition(sf::Vector2f(enemySpawns[i].x, enemySpawns[i].y - bounds.size.y / 2));
-				_window.draw(blockSprite);
+				ActionBlockSprite.setPosition(sf::Vector2f(enemySpawns[i].x, enemySpawns[i].y - bounds.size.y / 2));
+				_window.draw(ActionBlockSprite);
+			}
+			if (enemies[i].GetIsAttacking())
+			{
+				ActionAttackSprite.setPosition(sf::Vector2f(enemySpawns[i].x, enemySpawns[i].y - bounds.size.y / 2));
+				_window.draw(ActionAttackSprite);
+			}
+			if (enemies[i].GetIsBlockingAndAttacking())
+			{
+				ActionBlockAttackSprite.setPosition(sf::Vector2f(enemySpawns[i].x, enemySpawns[i].y - bounds.size.y / 2));
+				_window.draw(ActionBlockAttackSprite);
+			}
+			if (enemies[i].GetIsDoubleAttacking())
+			{
+				ActionDoubleAttackSprite.setPosition(sf::Vector2f(enemySpawns[i].x, enemySpawns[i].y - bounds.size.y / 2));
+				_window.draw(ActionDoubleAttackSprite);
+			}
+			if (enemies[i].GetIsCursing())
+			{
+				ActionCurseSprite.setPosition(sf::Vector2f(enemySpawns[i].x, enemySpawns[i].y - bounds.size.y / 2));
+				_window.draw(ActionCurseSprite);
 			}
 		}
 

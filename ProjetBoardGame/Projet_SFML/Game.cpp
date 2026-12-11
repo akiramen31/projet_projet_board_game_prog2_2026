@@ -52,8 +52,6 @@ void Game::Load()
 	inventoryManager.SendToInventory(RandomEquipment);
 	inventoryManager.SendToInventory(RandomEquipment2);
 
-	inventoryManager.ShowCases();
-
 
 	EnemyClass* enemy = new EnemyClass(animRat, ENRAGED_RAT);
 	EnemyClass* enemy2 = new EnemyClass(animBunnySlime, SLIME_BEAR);
