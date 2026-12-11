@@ -13,3 +13,7 @@ void Cursor::Draw(sf::RenderWindow& _window)
 	_window.draw(cursorSpriteAnimation.GetSprite());
 }
 
+void Cursor::Update(float _dt)
+{
+	cursorSpriteAnimation.UpdateAnimation(_dt);
+}
