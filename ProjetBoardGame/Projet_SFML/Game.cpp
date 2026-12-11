@@ -31,8 +31,8 @@ BlackSmith blackSmith;
 AnimationManager animDice = AnimationManager("Assets/DDE.png", board.m_board[0].position, 8, 8, 32, 32, 0, 0.05f, true, true);
 Dice dice(animDice);
 
-AnimationManager animCurosr = AnimationManager("Assets/Battle_Cursor-Anim.png", sf::Vector2f(0, 0), 6, 0, 18, 18, 0, 0.1f, true, true);
-Cursor cursor(animCurosr);
+AnimationManager animCursor = AnimationManager("Assets/Battle_Cursor-Anim.png", sf::Vector2f(0, 0), 6, 0, 18, 18, 0, 0.1f, true, true);
+Cursor cursor(animCursor);
 
 
 static EquipmentDataManager equipmentDataManager;
@@ -40,6 +40,11 @@ static LootableEquipmentManager lootableEquipmentManager = LootableEquipmentMana
 
 MarketPlace market;
 
+static void StartBattle(const std::vector<EnemyClass>& _enemies)
+{
+	combatScene.StartCombat(_enemies, cursor);
+	gameView.inGameState = IN_BATTLE;
+}
 
 void Game::Load()
 {
@@ -54,15 +59,12 @@ void Game::Load()
 	inventoryManager.SendToInventory(RandomEquipment2);
 
 
-	EnemyClass* enemy = new EnemyClass(animRat, ENRAGED_RAT);
-	EnemyClass* enemy2 = new EnemyClass(animBunnySlime, SLIME_BEAR);
-	EnemyClass* enemy3 = new EnemyClass(animGoblinShaman, GOBLIN_SHAMAN);
-	EnemyClass* enemy4 = new EnemyClass(animGoblin, GOBLIN);
-
-	combatScene.SendEnemyToCombat(*enemy);
-	combatScene.SendEnemyToCombat(*enemy2);
-	combatScene.SendEnemyToCombat(*enemy3);
-	combatScene.SendEnemyToCombat(*enemy4);
+	StartBattle({
+		EnemyClass(animRat, ENRAGED_RAT),
+		EnemyClass(animBunnySlime, SLIME_BEAR),
+		EnemyClass(animGoblinShaman, GOBLIN_SHAMAN),
+		EnemyClass(animGoblin, GOBLIN)
+		});
 
 	inventoryManager.SetPosition(sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 0));
 	combatScene.setPosition(sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 1.5));
@@ -82,7 +84,7 @@ void Game::Load()
 	gameView.viewBattle = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 1.5), sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewInventory = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 0.5), sf::FloatRect({ 0,0 }, { 1, 1 }));
 	gameView.viewMap = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
-	gameView.viewSmith = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4}), sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 1.5), sf::FloatRect({ 0, 0 }, { 1, 1 }));
+	gameView.viewSmith = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 1.5), sf::FloatRect({ 0, 0 }, { 1, 1 }));
 
 	player.GetAnimation().GetSprite().setPosition(board.m_board[0].position);
 	player.GetAnimation().GetSprite().setScale({ -1, 1 });
@@ -93,7 +95,7 @@ void Game::Load()
 
 	board.NewBoardRound();
 
-	gameView.inGameState = IN_BATTLE;
+	gameView.inGameState = IN_BOARD;
 
 
 }
@@ -137,7 +139,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 		break;
 	case IN_MARKET:
 
-		
+
 
 		break;
 	case IN_SMITH:
@@ -146,11 +148,17 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 
 		break;
 	case IN_BATTLE:
-		//cursor.GetAnimation().GetSprite().setPosition({ , player.GetAnimation().GetSprite().getPosition().y - 70.f });
 		combatScene.Update(_window, _dt, player, dice, cursor, inventoryManager);
 		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
 		cursor.Update(_dt);
 
+		if (combatScene.IsVictory())
+		{
+			combatScene.EndCombat(player);
+			player.GetAnimation().GetSprite().setPosition(board.m_board[player.GetCaseIndex()].position);
+			gameView.inGameState = IN_BOARD;
+			// J'ai pas encore fait le truc de récompenses :c
+		}
 		break;
 		//case IN_MAP:
 		//	break;
@@ -224,6 +232,7 @@ void LaunchCellEvent()
 	case SMITH:
 		break;
 	case ENEMY:
+		StartBattle({ EnemyClass(animGoblin, GOBLIN) });
 		break;
 	case BUFF:
 		eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager);

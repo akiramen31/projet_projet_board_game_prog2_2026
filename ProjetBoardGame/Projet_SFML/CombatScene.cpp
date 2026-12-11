@@ -41,7 +41,8 @@ CombatScene::CombatScene()
 }
 
 CombatScene::~CombatScene()
-{}
+{
+}
 
 sf::Vector2f CombatScene::ImageToWorld(sf::Vector2f _pixel)
 {
@@ -57,7 +58,34 @@ void CombatScene::SetShadowsPosition()
 	enemySpawns.push_back(ImageToWorld({ 365.f, 161.f }));
 	enemySpawns.push_back(ImageToWorld({ 394.f, 145.f }));
 }
+void CombatScene::StartCombat(const std::vector<EnemyClass>& _enemies, Cursor& _cursor)
+{
+	enemies.clear();
+	enemyDiceValues.clear();
 
+	for (const EnemyClass& enemy : _enemies)
+	{
+		SendEnemyToCombat(enemy);
+	}
+
+	_cursor.SetWhoIsLock(0);
+	timer = 0.f;
+	timerCursor = 0.f;
+	playerDiceRolled = false;
+	victoryReached = false;
+	currentSequence = PLAYER_ROLL;
+}
+
+void CombatScene::EndCombat(Player& _player)
+{
+	_player.SetCurrentState(IDLE_PLAYER);
+	_player.GetAnimation().SetTotalFrame(4);
+	_player.GetAnimation().SetCurrentFrame(0);
+	_player.GetAnimation().GetSprite().setScale({ -1.f, 1.f });
+
+	enemyDiceValues.clear();
+	victoryReached = false;
+}
 void CombatScene::SendEnemyToCombat(EnemyClass _enemy)
 {
 	if (enemies.size() < 4)
@@ -129,7 +157,11 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		_player.GetAnimation().SetCurrentFrame(0);
 	}
 	_cursor.SetActiveOrNot(true);
-
+	if (enemies.empty() && currentSequence != VICTORY)
+	{
+		currentSequence = VICTORY;
+		timer = 0.f;
+	}
 	for (unsigned i = 0; i < enemies.size(); )
 	{
 		enemies[i].GetAnimation().GetSprite().setOrigin(sf::Vector2f(enemies[i].GetAnimation().GetFrameWidth() / 2.f, enemies[i].GetAnimation().GetFrameHeight()));
@@ -333,6 +365,15 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		}
 
 		break;
+	case VICTORY:
+		_cursor.SetActiveOrNot(false);
+		timer += _dt;
+
+		if (timer > victoryDuration)
+		{
+			victoryReached = true;
+		}
+		break;
 	default:
 		break;
 	}
@@ -373,7 +414,8 @@ void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice, 
 		}
 		if (!enemies.empty())
 		{
-			_cursor.GetAnimation().GetSprite().setPosition({ enemies[_cursor.GetWhoIsLock()].GetAnimation().GetSprite().getPosition().x, enemies[_cursor.GetWhoIsLock()].GetAnimation().GetSprite().getPosition().y - 70.f });
+			sf::Vector2f target = enemies[_cursor.GetWhoIsLock()].GetAnimation().GetSprite().getPosition();
+			_cursor.GetAnimation().GetSprite().setPosition({ target.x, target.y - 70.f });
 		}
 	}
 
