@@ -112,7 +112,12 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 	skyOffset = fmodf(skyOffset + skySpeed * _dt, skyWidth);
 	backgroundSprite.setPosition({ skyOrigin.x - skyOffset, skyOrigin.y });
 	backgroundSprite2.setPosition({ skyOrigin.x - skyOffset + skyWidth, skyOrigin.y });
-
+	if (_player.GetAnimation().GetCurrentFrame() == _player.GetAnimation().GetTotalFrame() - 1 && _player.GetAnimation().GetCurrentState() == ATTACK_PLAYER)
+	{
+		_player.SetCurrentState(IDLE_PLAYER);
+		_player.GetAnimation().SetTotalFrame(4);
+		_player.GetAnimation().SetCurrentFrame(0);
+	}
 	for (unsigned i = 0; i < enemies.size(); )
 	{
 		enemies[i].GetAnimation().GetSprite().setOrigin(sf::Vector2f(enemies[i].GetAnimation().GetFrameWidth() / 2.f, enemies[i].GetAnimation().GetFrameHeight()));
@@ -193,7 +198,6 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		int tempDamage = 0;
 		int blockPointTemp = 0;
 		int counterDamageTemp = 0;
-
 		equipmentsInCombat = _inventoryManager.EquipmentAtCol(_dice.GetValue());
 
 		for (unsigned i = 0; i < equipmentsInCombat.size(); i++)
@@ -229,10 +233,12 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 
 		if (timer > 1.5f)
 		{
-			_player.SetCurrentState(ATTACK_PLAYER);
-			_player.GetAnimation().SetTotalFrame(8);
-			_player.GetAnimation().SetFrameWidth();
-			_player.GetAnimation().IsLoopingActivate(false);
+			if (tempDamage > 0)
+			{
+				_player.SetCurrentState(ATTACK_PLAYER);
+				_player.GetAnimation().SetTotalFrame(8);
+
+			}
 
 			if (!enemies.empty())
 			{
@@ -312,6 +318,7 @@ void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice)
 
 	case ENEMY_BLOCK:
 	case PLAYER_ACTION:
+
 		for (unsigned i = 0; i < enemies.size(); i++)
 		{
 			if (enemies[i].GetIsBlocking())
@@ -321,8 +328,10 @@ void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice)
 				_window.draw(blockSprite);
 			}
 		}
+
 		break;
 	case ENEMY_ACTION:
+
 		break;
 	default:
 		break;

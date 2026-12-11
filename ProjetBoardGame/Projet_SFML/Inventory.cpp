@@ -496,20 +496,19 @@ std::vector<Equipment*> InventoryManager::EquipmentAtCol(int _col)
 {
 	std::vector<Equipment*> vectorEquipement;
 
+	int col = _col - 1; 
+	if (col < 0 || col >= MAX_COL)
+	{
+		return vectorEquipement;
+	}
+
 	for (int row = 0; row < MAX_ROW; row++)
 	{
-		for (int col = 0; col < MAX_COL; col++)
-		{
-			InventoryCase& cell = caseArray[row][col];
-			if (!cell.hasEquipment)
-			{
-				continue;
-			}
+		InventoryCase& cell = caseArray[row][col];
 
-			if ((col + 1) == _col)
-			{
-				vectorEquipement.push_back(cell.equipment);
-			}
+		if (cell.isUsed && cell.mainCaseAddress != nullptr)
+		{
+			vectorEquipement.push_back(cell.mainCaseAddress->equipment);
 		}
 	}
 

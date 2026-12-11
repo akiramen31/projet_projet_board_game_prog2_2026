@@ -62,7 +62,7 @@ public:
 	int GetCurrentState() { return currentState; };
 	int GetFrameWidth() { return frameWidth; };
 	int GetFrameHeight() { return frameHeight; };
-
+	
 
 private:
 

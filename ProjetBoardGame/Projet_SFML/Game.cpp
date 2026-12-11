@@ -15,7 +15,7 @@ Board board;
 GameView gameView;
 EventCellManager eventCellManager;
 
-AnimationManager animPlayer = AnimationManager("Assets/Player/Player.png", board.m_board[0].position, 4, 3, 25, 59, IDLE_PLAYER, 0.15f, true, true);
+AnimationManager animPlayer = AnimationManager("Assets/Player/Sprite_Sheet_Hero.png", board.m_board[0].position, 4, 3, 47, 59, IDLE_PLAYER, 0.15f, true, true);
 Player player(100, 20, animPlayer, "Assets/Background/background_3.png");
 InventoryManager inventoryManager("Assets/EquippedInventory/BaseUI_2.png");
 
@@ -98,7 +98,7 @@ void Game::Load()
 
 	board.NewBoardRound();
 
-	gameView.inGameState = IN_MARKET;
+	gameView.inGameState = IN_BATTLE;
 
 }
 
