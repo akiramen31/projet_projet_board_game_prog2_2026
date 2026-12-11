@@ -105,15 +105,15 @@ void Equipment::GetNextRarity()
 	{
 		this->rarity = UNCOMMON_RARITY;
 	}
-	if (this->rarity == UNCOMMON_RARITY)
+	else if (this->rarity == UNCOMMON_RARITY)
 	{
 		this->rarity = RARE_RARITY;
 	}
-	if (this->rarity == RARE_RARITY)
+	else if (this->rarity == RARE_RARITY)
 	{
 		this->rarity = EPIC_RARITY;
 	}
-	if (this->rarity == EPIC_RARITY)
+	else if (this->rarity == EPIC_RARITY)
 	{
 		this->rarity = LEGENDARY_RARITY;
 	}
