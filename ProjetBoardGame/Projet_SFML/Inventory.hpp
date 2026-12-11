@@ -118,7 +118,7 @@ private:
 
 	void SetTextureForEquipement(EquipmentName _name);
 
-	Equipment* equipementTaken;
+	Equipment* equipmentTaken;
 	bool isEquipementTaken = false;
 
 	bool isInventoryShown = false;

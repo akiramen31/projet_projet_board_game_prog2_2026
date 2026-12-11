@@ -1,6 +1,6 @@
 #include "Inventory.hpp"
 
-InventoryManager::InventoryManager(string _texturePath) : textureEquiped(_texturePath), spriteEquiped(textureEquiped), spriteContainer(textureContainer0), spriteInventory(textureInventory), spriteScroll(textureScroll), spriteEquipement(textureWeapon), equipementTaken(nullptr)
+InventoryManager::InventoryManager(string _texturePath) : textureEquiped(_texturePath), spriteEquiped(textureEquiped), spriteContainer(textureContainer0), spriteInventory(textureInventory), spriteScroll(textureScroll), spriteEquipement(textureWeapon), equipmentTaken(nullptr)
 {
 	spriteEquiped.setOrigin(sf::Vector2f(0, float(textureEquiped.getSize().y)));
 
@@ -225,12 +225,12 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 
 	if (isEquipementTaken)
 	{
-		spriteContainer.setTextureRect(sf::IntRect({ 0, int(CELL_HEIGHT_WITH_OFFSET * (equipementTaken->GetCaseSize() - 1)) }, { (int)CELL_WIDTH * equipementTaken->GetCaseSize(), (int)CELL_HEIGHT_WITH_OFFSET }));
+		spriteContainer.setTextureRect(sf::IntRect({ 0, int(CELL_HEIGHT_WITH_OFFSET * (equipmentTaken->GetCaseSize() - 1)) }, { (int)CELL_WIDTH * equipmentTaken->GetCaseSize(), (int)CELL_HEIGHT_WITH_OFFSET }));
 		spriteContainer.setPosition(worldPos);
-		SetTextureFromRarity(equipementTaken->GetRarity());
+		SetTextureFromRarity(equipmentTaken->GetRarity());
 		_window.draw(spriteContainer);
 
-		SetTextureForEquipement(equipementTaken->GetName());
+		SetTextureForEquipement(equipmentTaken->GetName());
 		spriteEquipement.setPosition(sf::Vector2f(worldPos.x + CELL_WIDTH / 2, worldPos.y + CELL_HEIGHT / 2));
 		spriteEquipement.setOrigin(sf::Vector2f(floor(spriteEquipement.getGlobalBounds().size.x / 2), floor(spriteEquipement.getGlobalBounds().size.y / 2)));
 		_window.draw(spriteEquipement);
@@ -261,14 +261,14 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt)
 		{
 			if (spriteEquiped.getGlobalBounds().contains(worldPos))
 			{
-				if (SetEquipmentToCase(equipementTaken, GetCellIndexAtPosition(worldPos)))
+				if (SetEquipmentToCase(equipmentTaken, GetCellIndexAtPosition(worldPos)))
 				{
 					isEquipementTaken = false;
 				}
 			}
 			else if (spriteInventory.getGlobalBounds().contains(worldPos) && isInventoryShown)
 			{
-				if (SetEquipmentToInventory(equipementTaken, GetInventoryIndexAtPosition(worldPos)))
+				if (SetEquipmentToInventory(equipmentTaken, GetInventoryIndexAtPosition(worldPos)))
 				{
 					std::cout << "put at index invetory " << GetInventoryIndexAtPosition(worldPos) << std::endl;
 					isEquipementTaken = false;
@@ -295,7 +295,7 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt)
 						sf::IntRect rect = sf::IntRect({ int(cell.position.x),int(cell.position.y) }, { (int)CELL_WIDTH * cell.size, (int)CELL_HEIGHT_WITH_OFFSET });
 						if (rect.contains(sf::Vector2i(int(worldPos.x), int(worldPos.y))))
 						{
-							equipementTaken = cell.equipment;
+							equipmentTaken = cell.equipment;
 							UnequipEquipment(cell.index);
 							isEquipementTaken = true;
 						}
@@ -317,7 +317,7 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt)
 							if ((m_Inventory.find(index) != m_Inventory.end()))
 							{
 								std::cout << "taken at index invetory " << index << std::endl;
-								equipementTaken = m_Inventory.at(index);
+								equipmentTaken = m_Inventory.at(index);
 								m_Inventory.erase(index);
 								isEquipementTaken = true;
 							}
@@ -584,12 +584,12 @@ void InventoryManager::SetIsEquipementInHand(bool _state)
 
 Equipment* InventoryManager::GetEquipementInHand()
 {
-	return equipementTaken;
+	return equipmentTaken;
 }
 
 void InventoryManager::SetEquipementInHand(Equipment* _equipment)
 {
-	equipementTaken = _equipment;
+	equipmentTaken = _equipment;
 }
 
 void InventoryManager::ChangeStateShownInventory()
