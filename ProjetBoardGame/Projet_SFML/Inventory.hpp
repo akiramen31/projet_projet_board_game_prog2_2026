@@ -83,6 +83,13 @@ public:
 	int GetRandomEquipedEquipementIndex();
 #pragma endregion
 
+#pragma region Loris
+
+	bool GetIsEquipmentTaken() { return isEquipementTaken; };
+	void SetIsEquipmentTaken(bool _state) { isEquipementTaken = _state;  };
+
+#pragma endregion
+
 private:
 #pragma region Kilian
 	// Initialize the position of the cases based on the inventory sprite's position and scale
