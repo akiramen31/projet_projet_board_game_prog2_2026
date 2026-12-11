@@ -11,22 +11,22 @@
 #define SPRITE_HUD_HEIGHT 76
 
 
-typedef enum HUDState
-{
-	COST_SIGN,
-	BUTTON_PUSH,
-	UPGRADE_STATS,
-	INVENTORY
-
-}HUDState;
-
-typedef struct HUDBlackSmith
-{
-	sf::Vector2f position;
-	sf::Vector2f scale;
-	HUDState state;
-
-}HUDBlackSmith;
+//typedef enum HUDState
+//{
+//	COST_SIGN,
+//	BUTTON_PUSH,
+//	UPGRADE_STATS,
+//	INVENTORY
+//
+//}HUDState;
+//
+//typedef struct HUDBlackSmith
+//{
+//	sf::Vector2f position;
+//	sf::Vector2f scale;
+//	HUDState state;
+//
+//}HUDBlackSmith;
 
 
 class BlackSmith

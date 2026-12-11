@@ -5,7 +5,8 @@
 #include "Inventory.hpp"
 #include "Enemy.hpp"
 #include "CombatScene.hpp"
-#include "BlackSmith.hpp"
+//#include "BlackSmith.hpp"
+#include "Market.h"
 
 
 using namespace Game;
@@ -28,7 +29,7 @@ AnimationManager animBunnySlime = AnimationManager("Assets/Enemy/Bunny_Slime_Ani
 
 
 CombatScene combatScene;
-BlackSmith blackSmith;
+//BlackSmith blackSmith;
 
 AnimationManager animDice = AnimationManager("Assets/DDE.png", board.m_board[0].position, 8, 8, 32, 32, 0, 0.05f, true, true);
 Dice dice(animDice);
@@ -178,7 +179,7 @@ void Game::Draw(sf::RenderWindow& _window)
 		break;
 	case IN_SMITH:
 		_window.setView(gameView.viewSmith);
-		blackSmith.DrawBlackSmith(_window);
+		//blackSmith.DrawBlackSmith(_window);
 		_window.setView(gameView.viewInventory);
 		inventoryManager.Draw(_window);
 		break;
