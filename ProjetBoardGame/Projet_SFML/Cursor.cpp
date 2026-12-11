@@ -17,3 +17,4 @@ void Cursor::Update(float _dt)
 {
 	cursorSpriteAnimation.UpdateAnimation(_dt);
 }
+
