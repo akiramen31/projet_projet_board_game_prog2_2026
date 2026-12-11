@@ -156,9 +156,23 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 	switch (currentSequence)
 	{
 	case PLAYER_ROLL:
+		timerCursor += _dt;
 		_dice.GetAnimation().GetSprite().setPosition({ playerSpawn.x, playerSpawn.y - 70.f });
 		_dice.DisplayDiceValue(_dt, (KEY(KEY_CHOICE::Space)));
+		if (!enemies.empty() && timerCursor > 0.2)
+		{
+			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Q) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left))
+			{
+				_cursor.SetWhoIsLock((_cursor.GetWhoIsLock() - 1) % enemies.size());
+				timerCursor = 0.f;
+			}
+			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right))
+			{
+				_cursor.SetWhoIsLock((_cursor.GetWhoIsLock() + 1) % enemies.size());
+				timerCursor = 0.f;
+			}
 
+		}
 		if (_dice.GetPlayAnimationState())
 		{
 			playerDiceRolled = true;
