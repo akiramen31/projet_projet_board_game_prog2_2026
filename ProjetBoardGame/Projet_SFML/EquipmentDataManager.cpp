@@ -9,7 +9,6 @@
 //
 
 #include "EquipmentDataManager.hpp"
-#include "Equipment.hpp"
 
 /// <summary>
 /// Ask if the equipment can have this size maybe put it in a IF before buildig and item (look console to see the error if item isn't build)
@@ -314,101 +313,6 @@ int EquipmentDataManager::GetEquipmentInfo(DroppableEquipment _droppableEquipmen
 		if ((EquipmentInfo)_info == (EquipmentInfo)ARMOR_HP_GAIN)
 		{
 			return equipmentData[(equipmentDataID + ARMOR_HP_GAIN + _droppableEquipment.equipmentRarity)];
-		}
-		break;
-	default:
-		break;
-	}
-
-	std::cout << "Param out of expected range" << endl;
-	return 2222;
-}
-
-int EquipmentDataManager::GetEquipmentInfo(Equipment _equipment, EquipmentInfo _info)
-{
-	if (!IsSizePossible(_equipment.GetName(), _equipment.GetCaseSize()))
-	{
-		return 2222;
-	}
-	int equipmentDataID = 0;
-	int lineEquipment = 0;
-
-	if (_equipment.GetName() != SPEAR && _equipment.GetName() != SPIKE_SHIELD)
-	{
-		lineEquipment = _equipment.GetName() + _equipment.GetCaseSize() - 1;
-	}
-	else if (_equipment.GetName() == SPIKE_SHIELD)
-	{
-		lineEquipment = _equipment.GetName() + _equipment.GetCaseSize() - 2;
-	}
-	else if (_equipment.GetName() == SPEAR)
-	{
-		lineEquipment = _equipment.GetName() + _equipment.GetCaseSize() - 3;
-	}
-
-	equipmentDataID = (equipmentDataID + (returnLine * lineEquipment));
-	if (_info == NUMBER_OF_SPAWN)
-	{
-		return equipmentData[(equipmentDataID + indexDifferentSize)];
-	}
-	if (_info == COST)
-	{
-		return equipmentData[(equipmentDataID + indexCost)];
-	}
-	if (_info == UNCOMMON_PERCENT)
-	{
-		return equipmentData[(equipmentDataID + indexUncommonPercent)];
-	}
-	if (_info == RARE_PERCENT)
-	{
-		return equipmentData[(equipmentDataID + indexRarePercent)];
-	}
-	if (_info == EPIC_PERCENT)
-	{
-		return equipmentData[(equipmentDataID + indexEpicPercent)];
-	}
-	if (_info == LEGENDARY_PERCENT)
-	{
-		return equipmentData[(equipmentDataID + indexLegendaryPercent)];
-	}
-
-	switch (_equipment.GetName())
-	{
-	case SWORD:
-	case SCIMITAR:
-	case DAGGER:
-	case SPEAR:
-	case AXE:
-	case MULTISPELL:
-	case MONOSPELL:
-		if ((EquipmentInfo)_info == (EquipmentInfo)WEAPON_FIRST_TARGET_DAMAGE)
-		{
-			return equipmentData[(equipmentDataID + WEAPON_FIRST_TARGET_DAMAGE + _equipment.GetRarity())];
-		}
-		if ((EquipmentInfo)_info == (EquipmentInfo)WEAPON_SPLIT_DAMAGE)
-		{
-			return equipmentData[(equipmentDataID + WEAPON_SPLIT_DAMAGE + _equipment.GetRarity())];
-		}
-		if ((EquipmentInfo)_info == (EquipmentInfo)WEAPON_REDUCTION_DAMAGE)
-		{
-			return equipmentData[(equipmentDataID + WEAPON_REDUCTION_DAMAGE + _equipment.GetRarity())];
-		}
-		break;
-	case HELMET:
-	case CHESTPLATE:
-	case SHIELD:
-	case SPIKE_SHIELD:
-		if ((EquipmentInfo)_info == (EquipmentInfo)ARMOR_REDUCTION_DAMAGE)
-		{
-			return equipmentData[(equipmentDataID + ARMOR_REDUCTION_DAMAGE + _equipment.GetRarity())];
-		}
-		if ((EquipmentInfo)_info == (EquipmentInfo)ARMOR_COUNTER_DAMAGE)
-		{
-			return equipmentData[(equipmentDataID + ARMOR_COUNTER_DAMAGE + _equipment.GetRarity())];
-		}
-		if ((EquipmentInfo)_info == (EquipmentInfo)ARMOR_HP_GAIN)
-		{
-			return equipmentData[(equipmentDataID + ARMOR_HP_GAIN + _equipment.GetRarity())];
 		}
 		break;
 	default:
