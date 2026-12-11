@@ -77,7 +77,6 @@ private:
 
 	std::vector<MarketCase> cases;
 
-	//std::vector<Equipment> equipmentInMarket;
 
 	bool marketIsActive = true;
 
