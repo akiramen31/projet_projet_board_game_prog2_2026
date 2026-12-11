@@ -10,7 +10,7 @@ enum CombatSequence
 {
 	PLAYER_ROLL,
 	ENEMY_ROLL,
-	ENEMY_BLOCK,
+	ENEMY_PREPARATION,
 	PLAYER_ACTION,
 	ENEMY_ACTION
 };
@@ -53,20 +53,33 @@ private:
 	void RollEnemyDices();
 	void DrawDiceFace(sf::RenderWindow& _window, Dice& _dice, int _value, sf::Vector2f _position);
 
-	sf::Sprite backgroundSprite;
 	sf::Texture backgroundTexture;
-
+	sf::Sprite backgroundSprite;
 	sf::Sprite backgroundSprite2;
+
 	sf::Vector2f skyOrigin;
 	float skyOffset = 0.f;
 	float skySpeed = 5.f;
 
-	sf::Sprite wallSprite;
 	sf::Texture wallTexture;
+	sf::Sprite wallSprite;
 
-	sf::Sprite shadowSprite;
 	sf::Texture shadowTexture;
+	sf::Sprite shadowSprite;
 
-	sf::Sprite blockSprite;
-	sf::Texture blockTexture;
+	sf::Texture ActionBlockTexture;
+	sf::Sprite ActionBlockSprite;
+
+	sf::Texture ActionAttackTexture;
+	sf::Sprite ActionAttackSprite;
+
+	sf::Texture ActionDoubleAttackTexture;
+	sf::Sprite ActionDoubleAttackSprite;
+
+	sf::Texture ActionBlockAttackTexture;
+	sf::Sprite ActionBlockAttackSprite;
+
+	sf::Texture ActionCurseTexture;
+	sf::Sprite ActionCurseSprite;
+
 };

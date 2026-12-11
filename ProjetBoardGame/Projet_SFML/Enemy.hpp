@@ -78,8 +78,6 @@ public:
 				hp = 0;
 			}
 		}
-		std::cout << "Enemy HP after taking damage: " << GetHp() << std::endl;
-
 	};
 	void AddHp(int _hp) { hp += _hp; };
 
@@ -97,7 +95,16 @@ public:
 	std::vector<EnemyAction> actionList;
 
 	void SetIsBlocking(bool _isBlocking) { isBlocking = _isBlocking; };
+	void SetIsAttacking(bool _isAttacking) { isAttacking = _isAttacking; };
+	void SetIsBlockingAndAttacking(bool _isBlockingAndAttacking) { isBlockingAndAttacking = _isBlockingAndAttacking; };
+	void SetIsDoubleAttacking(bool _isDoubleAttacking) { isDoubleAttacking = _isDoubleAttacking; };
+	void SetIsCursing(bool _isCursing) { isCursing = _isCursing; };
+
 	bool GetIsBlocking() { return isBlocking; };
+	bool GetIsAttacking() { return isAttacking; };
+	bool GetIsBlockingAndAttacking() { return isBlockingAndAttacking; };
+	bool GetIsDoubleAttacking() { return isDoubleAttacking; };
+	bool GetIsCursing() { return isCursing; };
 
 	EnemyType type;
 
@@ -116,6 +123,11 @@ protected:
 
 	bool enemyDead = false;
 	bool isBlocking = false;
+	bool isAttacking = false;
+	bool isBlockingAndAttacking = false;
+	bool isDoubleAttacking = false;
+	bool isCursing = false;
+
 	bool enemyInFight = false;
 
 
