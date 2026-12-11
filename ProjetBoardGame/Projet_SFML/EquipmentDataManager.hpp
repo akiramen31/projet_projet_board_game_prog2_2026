@@ -26,6 +26,7 @@ public:
 	//void LoadEquipmentDataManager();
 	int GetEquipmentInfo(EquipmentName _name, int _size, EquipmentRarity _rarity, EquipmentInfo _info);
 	int GetEquipmentInfo(DroppableEquipment _droppableEquipment, EquipmentInfo _info);
+	int GetEquipmentInfo(Equipment _equipment, EquipmentInfo _info);
 	vector<EquipmentName> tableauEnumName;
 private:
 
