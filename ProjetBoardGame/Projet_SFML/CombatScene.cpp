@@ -106,18 +106,23 @@ void CombatScene::DrawEnemyDice(sf::RenderWindow& _window, Dice& _dice, unsigned
 	_window.draw(face);
 }
 
-void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, Dice& _dice, InventoryManager& _inventoryManager)
+void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, Dice& _dice, Cursor& _cursor, InventoryManager& _inventoryManager)
 {
 	float skyWidth = (float)backgroundTexture.getSize().x;
 	skyOffset = fmodf(skyOffset + skySpeed * _dt, skyWidth);
 	backgroundSprite.setPosition({ skyOrigin.x - skyOffset, skyOrigin.y });
 	backgroundSprite2.setPosition({ skyOrigin.x - skyOffset + skyWidth, skyOrigin.y });
+<<<<<<< Updated upstream
 	if (_player.GetAnimation().GetCurrentFrame() == _player.GetAnimation().GetTotalFrame() - 1 && _player.GetAnimation().GetCurrentState() == ATTACK_PLAYER)
 	{
 		_player.SetCurrentState(IDLE_PLAYER);
 		_player.GetAnimation().SetTotalFrame(4);
 		_player.GetAnimation().SetCurrentFrame(0);
 	}
+=======
+	_cursor.SetActiveOrNot(true);
+
+>>>>>>> Stashed changes
 	for (unsigned i = 0; i < enemies.size(); )
 	{
 		enemies[i].GetAnimation().GetSprite().setOrigin(sf::Vector2f(enemies[i].GetAnimation().GetFrameWidth() / 2.f, enemies[i].GetAnimation().GetFrameHeight()));
@@ -167,6 +172,7 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		break;
 
 	case ENEMY_ROLL:
+		_cursor.SetActiveOrNot(false);
 		timer += _dt;
 
 		if (timer > 3.5f)
@@ -272,6 +278,7 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 	default:
 		break;
 	}
+	
 }
 
 void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice)

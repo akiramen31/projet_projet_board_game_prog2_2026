@@ -13,6 +13,7 @@ typedef enum EnemyType
 	MINI_BOSS_GOBLIN,
 	MINI_BOSS_CURSED_SLIME,
 	BOSS_RAT_KING,
+	BOSS_2,
 
 }EnemyType;
 

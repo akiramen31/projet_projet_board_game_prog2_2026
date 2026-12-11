@@ -25,14 +25,13 @@ AnimationManager animRat = AnimationManager("Assets/Enemy/Sprite_Sheet_Rat.png",
 AnimationManager animBossKing = AnimationManager("Assets/Enemy/animation_miniboss_rat_attaque.png", sf::Vector2f(0, 0), 11, 1, 181, 125, IDLE_ENEMY, 0.15f, true, true);
 AnimationManager animBunnySlime = AnimationManager("Assets/Enemy/Bunny_Slime_Anim.png", sf::Vector2f(0, 0), 7, 2, 64, 64, IDLE_ENEMY, 0.15f, true, true);
 
-
-
-
 CombatScene combatScene;
 //BlackSmith blackSmith;
 
 AnimationManager animDice = AnimationManager("Assets/DDE.png", board.m_board[0].position, 8, 8, 32, 32, 0, 0.05f, true, true);
 Dice dice(animDice);
+AnimationManager animCurosr = AnimationManager("Assets/placeholder_Cursor.png", sf::Vector2f(0, 0), 8, 1, 16, 16, 0, 0.25f, true, true);
+Cursor cursor(animCurosr);
 
 
 static EquipmentDataManager equipmentDataManager;
@@ -91,6 +90,7 @@ void Game::Load()
 
 	dice.GetAnimation().UpdateAnimation(0.000001f);
 	dice.GetAnimation().GetSprite().setOrigin({ dice.GetAnimation().GetSprite().getGlobalBounds().size.x / 2, dice.GetAnimation().GetSprite().getGlobalBounds().size.y / 2 });
+	dice.GetAnimation().GetSprite().setOrigin({ dice.GetAnimation().GetSprite().getGlobalBounds().size.x / 2, dice.GetAnimation().GetSprite().getGlobalBounds().size.y / 2 });
 
 	
 	
@@ -130,6 +130,8 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 		//dice.Update(_dt, { player.GetAnimation().GetSprite().getPosition().x, player.GetAnimation().GetSprite().getPosition().y - 70.f }, player.GetIsMoving());
 		dice.GetAnimation().GetSprite().setPosition({ player.GetAnimation().GetSprite().getPosition().x, player.GetAnimation().GetSprite().getPosition().y - 70.f });
 		dice.DisplayDiceValue(_dt, (KEY(KEY_CHOICE::Space)));
+
+
 		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
 
 		//player.MovePlayer(_dt, 4, gameView.viewPlayer, player.GetCaseIndex(), board.m_board);
@@ -143,7 +145,8 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 
 		break;
 	case IN_BATTLE:
-		combatScene.Update(_window, _dt, player, dice, inventoryManager);
+		//cursor.GetAnimation().GetSprite().setPosition({ , player.GetAnimation().GetSprite().getPosition().y - 70.f });
+		combatScene.Update(_window, _dt, player, dice, cursor, inventoryManager);
 		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
 
 		break;
@@ -162,6 +165,7 @@ void Game::Draw(sf::RenderWindow& _window)
 
 	player.Draw(_window);
 	dice.Draw(_window);
+	cursor.Draw(_window);
 
 
 	switch (gameView.inGameState)
