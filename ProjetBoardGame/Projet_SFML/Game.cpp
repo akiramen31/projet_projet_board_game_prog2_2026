@@ -23,14 +23,15 @@ AnimationManager animGoblin = AnimationManager("Assets/Enemy/Sprite_Sheet_Goblin
 AnimationManager animGoblinShaman = AnimationManager("Assets/Enemy/Sprite_Sheet_GoblinShaman.png", sf::Vector2f(0, 0), 4, 1, 40, 48, IDLE_ENEMY, 0.15f, true, true);
 AnimationManager animRat = AnimationManager("Assets/Enemy/Sprite_Sheet_Rat.png", sf::Vector2f(0, 0), 4, 2, 102, 39, IDLE_ENEMY, 0.15f, true, true);
 AnimationManager animBossKing = AnimationManager("Assets/Enemy/animation_miniboss_rat_attaque.png", sf::Vector2f(0, 0), 11, 1, 181, 125, IDLE_ENEMY, 0.15f, true, true);
-AnimationManager animBunnySlime = AnimationManager("Assets/Enemy/Bunny_Slime_Anim.png", sf::Vector2f(0, 0), 7, 2, 64, 64, IDLE_ENEMY, 0.15f, true, true);
+AnimationManager animBunnySlime = AnimationManager("Assets/Enemy/Bunny_Slime_Anim.png", sf::Vector2f(0, 0), 7, 2, 90, 64, IDLE_ENEMY, 0.15f, true, true);
 
 CombatScene combatScene;
 BlackSmith blackSmith;
 
 AnimationManager animDice = AnimationManager("Assets/DDE.png", board.m_board[0].position, 8, 8, 32, 32, 0, 0.05f, true, true);
 Dice dice(animDice);
-AnimationManager animCurosr = AnimationManager("Assets/placeholder_Cursor.png", sf::Vector2f(0, 0), 8, 1, 16, 16, 0, 0.25f, true, true);
+
+AnimationManager animCurosr = AnimationManager("Assets/Battle_Cursor-Anim.png", sf::Vector2f(0, 0), 6, 0, 18, 18, 0, 0.1f, true, true);
 Cursor cursor(animCurosr);
 
 
@@ -148,6 +149,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 		//cursor.GetAnimation().GetSprite().setPosition({ , player.GetAnimation().GetSprite().getPosition().y - 70.f });
 		combatScene.Update(_window, _dt, player, dice, cursor, inventoryManager);
 		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
+		cursor.Update(_dt);
 
 		break;
 		//case IN_MAP:
@@ -189,7 +191,7 @@ void Game::Draw(sf::RenderWindow& _window)
 		break;
 	case IN_BATTLE:
 		_window.setView(gameView.viewBattle);
-		combatScene.Draw(_window, player, dice);
+		combatScene.Draw(_window, player, dice, cursor);
 		player.Draw(_window);
 		_window.setView(gameView.viewInventory);
 		inventoryManager.Draw(_window);

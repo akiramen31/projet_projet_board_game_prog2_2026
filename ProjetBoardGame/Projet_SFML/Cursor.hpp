@@ -15,11 +15,12 @@ public:
 	void SetActiveOrNot(bool _isActive) { Show = _isActive; };
 
 	void Draw(sf::RenderWindow& _window);
+	void Update(float _dt);
 
+	bool Show = false;
+	int EnemyLock = 2;
 private:
 	AnimationManager cursorSpriteAnimation;
-	int EnemyLock = 0;
-	bool Show = false;
 };
 
 #endif // !CURSOR_HPP

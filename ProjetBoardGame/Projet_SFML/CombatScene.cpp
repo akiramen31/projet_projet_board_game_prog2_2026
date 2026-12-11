@@ -41,8 +41,7 @@ CombatScene::CombatScene()
 }
 
 CombatScene::~CombatScene()
-{
-}
+{}
 
 sf::Vector2f CombatScene::ImageToWorld(sf::Vector2f _pixel)
 {
@@ -323,11 +322,15 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 
 }
 
-void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice)
+void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice, Cursor& _cursor)
 {
 	_window.draw(backgroundSprite);
 	_window.draw(backgroundSprite2);
 	_window.draw(wallSprite);
+	if (_cursor.Show)
+	{
+		_cursor.Draw(_window);
+	}
 
 	for (unsigned i = 0; i < enemies.size(); i++)
 	{
@@ -340,13 +343,21 @@ void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice)
 		sf::FloatRect bounds = enemies[i].GetAnimation().GetSprite().getGlobalBounds();
 		int frameWidth = enemies[i].GetAnimation().GetFrameWidth();
 
-		enemies[i].GetAnimation().GetSprite().setPosition(sf::Vector2f(enemySpawns[i].x - frameWidth / 8, enemySpawns[i].y));
+		enemies[i].GetAnimation().GetSprite().setPosition(sf::Vector2f(enemySpawns[i].x, enemySpawns[i].y));
 
 		if (enemies[i].type == ENRAGED_RAT)
 		{
 			enemies[i].GetAnimation().GetSprite().setPosition(sf::Vector2f(enemySpawns[i].x + frameWidth / 7, enemySpawns[i].y));
 		}
 		_window.draw(enemies[i].GetAnimation().GetSprite());
+		if (_cursor.GetWhoIsLock() > enemies.size() && !enemies.empty())
+		{
+			_cursor.SetWhoIsLock(enemies.size() - 1);
+		}
+		if (!enemies.empty())
+		{
+			_cursor.GetAnimation().GetSprite().setPosition({ enemies[_cursor.GetWhoIsLock()].GetAnimation().GetSprite().getPosition().x, enemies[_cursor.GetWhoIsLock()].GetAnimation().GetSprite().getPosition().y - 70.f });
+		}
 	}
 
 	shadowSprite.setPosition(playerSpawn);
