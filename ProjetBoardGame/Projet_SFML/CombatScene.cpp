@@ -81,13 +81,12 @@ void CombatScene::setPosition(sf::Vector2f _position)
 
 void CombatScene::RollEnemyDices()
 {
-	static std::mt19937 rng(std::random_device{}());
-	std::uniform_int_distribution<int> dist(1, 6);
 
 	enemyDiceValues.clear();
 	for (unsigned i = 0; i < enemies.size(); i++)
 	{
-		enemyDiceValues.push_back(dist(rng));
+		int random = (rand() % 6) + 1;
+		enemyDiceValues.push_back(random);
 	}
 }
 
@@ -201,6 +200,7 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 			enemies[i].SetIsBlockingAndAttacking(false);
 			enemies[i].SetIsAttacking(false);
 			enemies[i].SetIsBlocking(false);
+
 			int action = enemies[i].actionList[enemyDiceValues[i] - 1];
 			if (action == BLOCK)
 			{
