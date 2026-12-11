@@ -15,6 +15,7 @@
 #include "Equipment.hpp"
 #include "Dice.hpp"
 #include "Game.h"
+#include "Cursor.hpp"
 
 
 //Made by Kilian

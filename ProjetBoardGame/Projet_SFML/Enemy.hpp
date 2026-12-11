@@ -13,6 +13,7 @@ typedef enum EnemyType
 	MINI_BOSS_GOBLIN,
 	MINI_BOSS_CURSED_SLIME,
 	BOSS_RAT_KING,
+	BOSS_2,
 
 }EnemyType;
 
@@ -55,7 +56,15 @@ public:
 	void TakeOffHp(int _Value) {
 		if (isBlocking)
 		{
-			hp = hp - _Value - blockPoint;
+			int blockedDamage = _Value - blockPoint;
+
+			if (blockedDamage < 0)
+			{
+				_Value = 0;
+			}
+
+			hp = hp - _Value;
+
 			if (hp < 0)
 			{
 				hp = 0;
@@ -89,6 +98,8 @@ public:
 
 	void SetIsBlocking(bool _isBlocking) { isBlocking = _isBlocking; };
 	bool GetIsBlocking() { return isBlocking; };
+
+	EnemyType type;
 
 protected:
 

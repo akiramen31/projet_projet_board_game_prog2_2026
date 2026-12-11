@@ -1,16 +1,31 @@
 #include "CombatScene.hpp"
 #include <random>
 
-CombatScene::CombatScene() : backgroundTexture("Assets/CombatScene/SkyBackground.png"), backgroundSprite(backgroundTexture), backgroundSprite2(backgroundTexture), shadowTexture("Assets/CombatScene/SingleShadow.png"), shadowSprite(shadowTexture), wallTexture("Assets/CombatScene/ChinaWall.png"), wallSprite(wallTexture)
+CombatScene::CombatScene() : backgroundTexture("Assets/CombatScene/SkyBackground.png")
+, backgroundSprite(backgroundTexture)
+, backgroundSprite2(backgroundTexture)
+, shadowTexture("Assets/CombatScene/SingleShadow.png")
+, shadowSprite(shadowTexture)
+, wallTexture("Assets/CombatScene/ChinaWall.png")
+, wallSprite(wallTexture)
+, blockTexture("Assets/CombatScene/Shield_Icon.png")
+, blockSprite(blockTexture)
+
 {
+
 	backgroundSprite.setTexture(backgroundTexture, true);
 	backgroundSprite2.setTexture(backgroundTexture, true);
 	shadowSprite.setTexture(shadowTexture, true);
+
 	wallSprite.setTexture(wallTexture, true);
+	blockSprite.setTexture(blockTexture, true);
 
 	shadowSprite.setOrigin(sf::Vector2f(shadowTexture.getSize().x / 2.f, shadowTexture.getSize().y / 2.f));
 	wallSprite.setOrigin(sf::Vector2f(wallTexture.getSize().x / 2.f, wallTexture.getSize().y / 2.f));
+	blockSprite.setOrigin(sf::Vector2f(blockTexture.getSize().x / 2.f, blockTexture.getSize().y / 2.f));
+
 	currentSequence = PLAYER_ROLL;
+
 }
 
 CombatScene::~CombatScene()
@@ -91,12 +106,19 @@ void CombatScene::DrawEnemyDice(sf::RenderWindow& _window, Dice& _dice, unsigned
 	_window.draw(face);
 }
 
-void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, Dice& _dice, InventoryManager& _inventoryManager)
+void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, Dice& _dice, Cursor& _cursor, InventoryManager& _inventoryManager)
 {
 	float skyWidth = (float)backgroundTexture.getSize().x;
 	skyOffset = fmodf(skyOffset + skySpeed * _dt, skyWidth);
 	backgroundSprite.setPosition({ skyOrigin.x - skyOffset, skyOrigin.y });
 	backgroundSprite2.setPosition({ skyOrigin.x - skyOffset + skyWidth, skyOrigin.y });
+	if (_player.GetAnimation().GetCurrentFrame() == _player.GetAnimation().GetTotalFrame() - 1 && _player.GetAnimation().GetCurrentState() == ATTACK_PLAYER)
+	{
+		_player.SetCurrentState(IDLE_PLAYER);
+		_player.GetAnimation().SetTotalFrame(4);
+		_player.GetAnimation().SetCurrentFrame(0);
+	}
+	_cursor.SetActiveOrNot(true);
 
 	for (unsigned i = 0; i < enemies.size(); )
 	{
@@ -147,6 +169,7 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		break;
 
 	case ENEMY_ROLL:
+		_cursor.SetActiveOrNot(false);
 		timer += _dt;
 
 		if (timer > 3.5f)
@@ -163,21 +186,21 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		{
 			int action = enemies[i].actionList[enemyDiceValues[i] - 1];
 			enemies[i].SetIsBlocking(action == BLOCK);
+
 		}
 
-		if (timer > 1.f)
-		{
-			timer = 0.f;
-			currentSequence = PLAYER_ACTION;
-		}
+
+		timer = 0.f;
+		currentSequence = PLAYER_ACTION;
 		break;
 
 	case PLAYER_ACTION:
 	{
+		timer += _dt;
+
 		int tempDamage = 0;
 		int blockPointTemp = 0;
 		int counterDamageTemp = 0;
-
 		equipmentsInCombat = _inventoryManager.EquipmentAtCol(_dice.GetValue());
 
 		for (unsigned i = 0; i < equipmentsInCombat.size(); i++)
@@ -210,21 +233,49 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		}
 		_player.SetBlockPoint(blockPointTemp);
 
-		if (!enemies.empty())
-		{
-			enemies[0].TakeOffHp(tempDamage);
-		}
 
-		timer = 0.f;
-		currentSequence = ENEMY_ACTION;
+		if (timer > 1.5f)
+		{
+			if (tempDamage > 0)
+			{
+				_player.SetCurrentState(ATTACK_PLAYER);
+				_player.GetAnimation().SetTotalFrame(8);
+
+			}
+
+			if (!enemies.empty())
+			{
+				enemies[0].TakeOffHp(tempDamage);
+
+				std::cout << tempDamage << std::endl;
+			}
+			timer = 0.f;
+			currentSequence = ENEMY_ACTION;
+
+		}
 		break;
 	}
 
 	case ENEMY_ACTION:
+		for (unsigned i = 0; i < enemies.size() && i < enemyDiceValues.size(); i++)
+		{
+
+			int action = enemies[i].actionList[enemyDiceValues[i] - 1];
+			if (action == ATTACK)
+			{
+				_player.TakeDamage(enemies[i].GetDamage());
+			}
+		}
+
+		if (_player.isAlive)
+		{
+			currentSequence = PLAYER_ROLL;
+		}
 		break;
 	default:
 		break;
 	}
+	
 }
 
 void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice)
@@ -235,13 +286,21 @@ void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice)
 
 	for (unsigned i = 0; i < enemies.size(); i++)
 	{
-
 		shadowSprite.setPosition(enemySpawns[i]);
 		_window.draw(shadowSprite);
 	}
+
 	for (unsigned i = 0; i < enemies.size(); i++)
 	{
-		enemies[i].GetAnimation().GetSprite().setPosition(enemySpawns[i]);
+		sf::FloatRect bounds = enemies[i].GetAnimation().GetSprite().getGlobalBounds();
+		int frameWidth = enemies[i].GetAnimation().GetFrameWidth();
+
+		enemies[i].GetAnimation().GetSprite().setPosition(sf::Vector2f(enemySpawns[i].x - frameWidth / 8, enemySpawns[i].y));
+
+		if (enemies[i].type == ENRAGED_RAT)
+		{
+			enemies[i].GetAnimation().GetSprite().setPosition(sf::Vector2f(enemySpawns[i].x + frameWidth / 7, enemySpawns[i].y));
+		}
 		_window.draw(enemies[i].GetAnimation().GetSprite());
 	}
 
@@ -262,10 +321,21 @@ void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice)
 		break;
 
 	case ENEMY_BLOCK:
-		break;
 	case PLAYER_ACTION:
+
+		for (unsigned i = 0; i < enemies.size(); i++)
+		{
+			if (enemies[i].GetIsBlocking())
+			{
+				sf::FloatRect bounds = enemies[i].GetAnimation().GetSprite().getGlobalBounds();
+				blockSprite.setPosition(sf::Vector2f(enemySpawns[i].x, enemySpawns[i].y - bounds.size.y / 2));
+				_window.draw(blockSprite);
+			}
+		}
+
 		break;
 	case ENEMY_ACTION:
+
 		break;
 	default:
 		break;
