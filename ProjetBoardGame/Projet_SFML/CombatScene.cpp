@@ -1,16 +1,31 @@
 #include "CombatScene.hpp"
 #include <random>
 
-CombatScene::CombatScene() : backgroundTexture("Assets/CombatScene/SkyBackground.png"), backgroundSprite(backgroundTexture), backgroundSprite2(backgroundTexture), shadowTexture("Assets/CombatScene/SingleShadow.png"), shadowSprite(shadowTexture), wallTexture("Assets/CombatScene/ChinaWall.png"), wallSprite(wallTexture)
+CombatScene::CombatScene() : backgroundTexture("Assets/CombatScene/SkyBackground.png")
+, backgroundSprite(backgroundTexture)
+, backgroundSprite2(backgroundTexture)
+, shadowTexture("Assets/CombatScene/SingleShadow.png")
+, shadowSprite(shadowTexture)
+, wallTexture("Assets/CombatScene/ChinaWall.png")
+, wallSprite(wallTexture)
+, blockTexture("Assets/CombatScene/Shield_Icon.png")
+, blockSprite(blockTexture)
+
 {
+
 	backgroundSprite.setTexture(backgroundTexture, true);
 	backgroundSprite2.setTexture(backgroundTexture, true);
 	shadowSprite.setTexture(shadowTexture, true);
+
 	wallSprite.setTexture(wallTexture, true);
+	blockSprite.setTexture(blockTexture, true);
 
 	shadowSprite.setOrigin(sf::Vector2f(shadowTexture.getSize().x / 2.f, shadowTexture.getSize().y / 2.f));
 	wallSprite.setOrigin(sf::Vector2f(wallTexture.getSize().x / 2.f, wallTexture.getSize().y / 2.f));
+	blockSprite.setOrigin(sf::Vector2f(blockTexture.getSize().x / 2.f, blockTexture.getSize().y / 2.f));
+
 	currentSequence = PLAYER_ROLL;
+
 }
 
 CombatScene::~CombatScene()
@@ -163,13 +178,12 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		{
 			int action = enemies[i].actionList[enemyDiceValues[i] - 1];
 			enemies[i].SetIsBlocking(action == BLOCK);
+
 		}
 
-		if (timer > 1.f)
-		{
-			timer = 0.f;
-			currentSequence = PLAYER_ACTION;
-		}
+
+		timer = 0.f;
+		currentSequence = PLAYER_ACTION;
 		break;
 
 	case PLAYER_ACTION:
@@ -213,11 +227,18 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		_player.SetBlockPoint(blockPointTemp);
 
 
-		if (timer > 3.5f)
+		if (timer > 1.5f)
 		{
+			_player.SetCurrentState(ATTACK_PLAYER);
+			_player.GetAnimation().SetTotalFrame(8);
+			_player.GetAnimation().SetFrameWidth();
+			_player.GetAnimation().IsLoopingActivate(false);
+
 			if (!enemies.empty())
 			{
 				enemies[0].TakeOffHp(tempDamage);
+
+				std::cout << tempDamage << std::endl;
 			}
 			timer = 0.f;
 			currentSequence = ENEMY_ACTION;
@@ -229,6 +250,7 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 	case ENEMY_ACTION:
 		for (unsigned i = 0; i < enemies.size() && i < enemyDiceValues.size(); i++)
 		{
+
 			int action = enemies[i].actionList[enemyDiceValues[i] - 1];
 			if (action == ATTACK)
 			{
@@ -254,13 +276,21 @@ void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice)
 
 	for (unsigned i = 0; i < enemies.size(); i++)
 	{
-
 		shadowSprite.setPosition(enemySpawns[i]);
 		_window.draw(shadowSprite);
 	}
+
 	for (unsigned i = 0; i < enemies.size(); i++)
 	{
-		enemies[i].GetAnimation().GetSprite().setPosition(enemySpawns[i]);
+		sf::FloatRect bounds = enemies[i].GetAnimation().GetSprite().getGlobalBounds();
+		int frameWidth = enemies[i].GetAnimation().GetFrameWidth();
+
+		enemies[i].GetAnimation().GetSprite().setPosition(sf::Vector2f(enemySpawns[i].x - frameWidth / 8, enemySpawns[i].y));
+
+		if (enemies[i].type == ENRAGED_RAT)
+		{
+			enemies[i].GetAnimation().GetSprite().setPosition(sf::Vector2f(enemySpawns[i].x + frameWidth / 7, enemySpawns[i].y));
+		}
 		_window.draw(enemies[i].GetAnimation().GetSprite());
 	}
 
@@ -281,8 +311,16 @@ void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice)
 		break;
 
 	case ENEMY_BLOCK:
-		break;
 	case PLAYER_ACTION:
+		for (unsigned i = 0; i < enemies.size(); i++)
+		{
+			if (enemies[i].GetIsBlocking())
+			{
+				sf::FloatRect bounds = enemies[i].GetAnimation().GetSprite().getGlobalBounds();
+				blockSprite.setPosition(sf::Vector2f(enemySpawns[i].x, enemySpawns[i].y - bounds.size.y / 2));
+				_window.draw(blockSprite);
+			}
+		}
 		break;
 	case ENEMY_ACTION:
 		break;

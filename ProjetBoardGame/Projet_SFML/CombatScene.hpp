@@ -65,4 +65,7 @@ private:
 
 	sf::Sprite shadowSprite;
 	sf::Texture shadowTexture;
+
+	sf::Sprite blockSprite;
+	sf::Texture blockTexture;
 };

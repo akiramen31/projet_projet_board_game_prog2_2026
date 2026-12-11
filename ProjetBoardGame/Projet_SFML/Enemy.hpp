@@ -98,6 +98,8 @@ public:
 	void SetIsBlocking(bool _isBlocking) { isBlocking = _isBlocking; };
 	bool GetIsBlocking() { return isBlocking; };
 
+	EnemyType type;
+
 protected:
 
 
