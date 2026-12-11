@@ -5,7 +5,7 @@
 #include "Inventory.hpp"
 #include "Enemy.hpp"
 #include "CombatScene.hpp"
-//#include "BlackSmith.hpp"
+#include "BlackSmith.hpp"
 #include "Market.h"
 
 
@@ -29,7 +29,7 @@ AnimationManager animBunnySlime = AnimationManager("Assets/Enemy/Bunny_Slime_Ani
 
 
 CombatScene combatScene;
-//BlackSmith blackSmith;
+BlackSmith blackSmith;
 
 AnimationManager animDice = AnimationManager("Assets/DDE.png", board.m_board[0].position, 8, 8, 32, 32, 0, 0.05f, true, true);
 Dice dice(animDice);
@@ -92,18 +92,19 @@ void Game::Load()
 	dice.GetAnimation().UpdateAnimation(0.000001f);
 	dice.GetAnimation().GetSprite().setOrigin({ dice.GetAnimation().GetSprite().getGlobalBounds().size.x / 2, dice.GetAnimation().GetSprite().getGlobalBounds().size.y / 2 });
 
-	
-	
-
-
 	board.NewBoardRound();
 
-	gameView.inGameState = IN_MARKET;
+
+	gameView.inGameState = IN_SMITH;
+
 
 }
 
 void Game::PollEvent(sf::RenderWindow& _window)
-{}
+{
+
+}
+
 
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
@@ -140,6 +141,8 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 
 		break;
 	case IN_SMITH:
+
+		blackSmith.UpdateBlackSmith(_dt, inventoryManager, inventoryManager.GetIsEquipmentTaken());
 
 		break;
 	case IN_BATTLE:
@@ -179,7 +182,7 @@ void Game::Draw(sf::RenderWindow& _window)
 		break;
 	case IN_SMITH:
 		_window.setView(gameView.viewSmith);
-		//blackSmith.DrawBlackSmith(_window);
+		blackSmith.DrawBlackSmith(_window, inventoryManager);
 		_window.setView(gameView.viewInventory);
 		inventoryManager.Draw(_window);
 		break;
@@ -220,10 +223,10 @@ void LaunchCellEvent()
 	case ENEMY:
 		break;
 	case BUFF:
-		//eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager);
+		eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager);
 		break;
 	case DEBUFF:
-		//eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, false);
+		eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, false);
 		break;
 	case GOLD:
 		eventCellManager.DrawCoinCell(player);

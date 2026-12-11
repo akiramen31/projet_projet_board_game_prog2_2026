@@ -3,6 +3,7 @@
 #define BLACKSMITH_H
 
 #include "Common.h"
+#include "Inventory.hpp"
 
 #define DISPLAY_BLACKSMITH_SIZE_X 97
 #define DISPLAY_BLACKSMITH_SIZE_Y 60
@@ -37,7 +38,9 @@ public:
 	~BlackSmith();
 
 	
-	void DrawBlackSmith(sf::RenderWindow& _window);
+	void UpdateBlackSmith(float _dt, InventoryManager _inventory, bool _isEquipmentTaken);
+
+	void DrawBlackSmith(sf::RenderWindow& _window, InventoryManager _inventory);
 
 private:
 	sf::Texture textureBlackSmithBackGround;

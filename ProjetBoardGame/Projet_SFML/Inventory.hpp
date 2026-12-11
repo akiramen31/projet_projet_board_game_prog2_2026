@@ -83,6 +83,13 @@ public:
 	int GetRandomEquipedEquipementIndex();
 #pragma endregion
 
+#pragma region Loris
+
+	bool GetIsEquipmentTaken() { return isEquipementTaken; };
+	void SetIsEquipmentTaken(bool _state) { isEquipementTaken = _state;  };
+
+#pragma endregion
+
 private:
 #pragma region Kilian
 	// Initialize the position of the cases based on the inventory sprite's position and scale
@@ -116,7 +123,9 @@ private:
 
 	void SetTextureFromRarity(EquipmentRarity _rarity);
 
-	Equipment* equipementTaken;
+	void SetTextureForEquipement(EquipmentName _name);
+
+	Equipment* equipmentTaken;
 	bool isEquipementTaken = false;
 
 	bool isInventoryShown = false;
@@ -127,6 +136,9 @@ private:
 
 	sf::Texture textureScroll;
 	sf::Sprite spriteScroll;
+
+	sf::Texture textureWeapon;
+	sf::Sprite spriteEquipement;
 
 	sf::Texture textureContainer1;
 	sf::Texture textureContainer2;
