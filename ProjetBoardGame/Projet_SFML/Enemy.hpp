@@ -1,0 +1,125 @@
+#pragma once
+#ifndef ENEMY_H
+#define ENEMY_H
+
+#include "Common.h"
+
+typedef enum EnemyType
+{
+	GOBLIN,
+	GOBLIN_SHAMAN,
+	ENRAGED_RAT,
+	SLIME_BEAR,
+	MINI_BOSS_GOBLIN,
+	MINI_BOSS_CURSED_SLIME,
+	BOSS_RAT_KING,
+	BOSS_2,
+
+}EnemyType;
+
+typedef enum EnemyState
+{
+	IDLE_ENEMY,
+	ATTACK_ENEMY
+}EnemyState;
+
+
+typedef enum EnemyAction
+{
+	ATTACK,
+	ATTACK_DOUBLE,
+	BLOCK,
+	BLOCK_ATTACK,
+	CURSE,
+	NONE
+
+}EnemyAction;;
+
+
+class EnemyClass
+{
+public:
+
+
+
+	//Constructeur de création de l'ennemi
+	EnemyClass(AnimationManager _animation, EnemyType _type);
+	~EnemyClass();
+
+	int GetHp() { return hp; };
+	int GetMaxHp() { return maxHp; };
+
+	AnimationManager& GetAnimation() { return spriteAnimation; };
+
+	//Gestion des hp de l'ennemi
+	void SetHp(int _hp) { hp = _hp; };
+	void TakeOffHp(int _Value) {
+		if (isBlocking)
+		{
+			int blockedDamage = _Value - blockPoint;
+
+			if (blockedDamage < 0)
+			{
+				_Value = 0;
+			}
+
+			hp = hp - _Value;
+
+			if (hp < 0)
+			{
+				hp = 0;
+			}
+		}
+		else
+		{
+			hp = hp - _Value;
+			if (hp < 0)
+			{
+				hp = 0;
+			}
+		}
+		std::cout << "Enemy HP after taking damage: " << GetHp() << std::endl;
+
+	};
+	void AddHp(int _hp) { hp += _hp; };
+
+
+	int GetDamage() { return damage; };
+	void SetDamage(int _damage) { damage = _damage; };
+
+	void ActivateFight(bool _activate) { enemyInFight = _activate; };
+
+	void ActiveDeadEnemy(bool _dead) { enemyDead = _dead; };
+	bool GetEnemyDead() { return enemyDead; };
+	int DropCoins() { return (int)(maxHp * 0.80f); };
+	void Update(float _dt, int combatPhase);
+	void Draw(sf::RenderWindow& _window);
+	std::vector<EnemyAction> actionList;
+
+	void SetIsBlocking(bool _isBlocking) { isBlocking = _isBlocking; };
+	bool GetIsBlocking() { return isBlocking; };
+
+	EnemyType type;
+
+protected:
+
+
+	AnimationManager spriteAnimation;
+	int hp;
+	int maxHp;
+	int blockPoint;
+	int damage;
+
+	int dropCoins;
+	int rollValue;
+
+
+	bool enemyDead = false;
+	bool isBlocking = false;
+	bool enemyInFight = false;
+
+
+};
+
+
+#endif

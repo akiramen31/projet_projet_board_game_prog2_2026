@@ -1,46 +1,134 @@
+// Biggest part made by : Kilian
+//
+// Modification by : Loris
+//	- modification : Move and animation
+//
+// Modification by : Akira
+//	- modification : Malediction and dice
+// 
+//
+
 #pragma once
+#ifndef PLAYER_HPP
+#define PLAYER_HPP
 #include "Common.h"
+#include "Equipment.hpp"
+#include "Dice.hpp"
+#include "Game.h"
+#include "Cursor.hpp"
+
+
+//Made by Kilian
+#define PLAYER_SPEED 20
+#define MARGE 5.f
 
 typedef struct Potion
 {
 	float HealthRatio = 0.3f;
 	bool isEmpty = false;
 }Potion;
+///////////////////
+
+//Made by Loris
+typedef enum PlayerState
+{
+	IDLE_PLAYER,
+	WALK_PLAYER,
+	ATTACK_PLAYER
+
+}PlayerState;
+///////////////////
+
 
 
 class Player
 {
 public:
-
-	Player(int _HP, int _Damage, std::string _path);
+	//Made by Kilian
+	Player(int _HP, int _Damage, AnimationManager _animation, string _pathBattleScene);
 	~Player();
 
-	int GetHP() { return hp; };
-	int GetDamage() { return damage; };
-	int GetCoins() { return coins; };
-	int GetCaseIndex() { return caseIndex; };
+	// Basic attributes setters for the player
+	void SetHP(int _value);
+	void SetDamage(int _equipment1, int _equipment2);
+	void SetCaseIndex(int _caseIndex);
+	void SetCoin(int _value) { coins = _value; };
+	void SetBlockPoint(int _value) { blockPoint = _value; };
 
-	float GetVisualDamage() { return visualDamage; };
+	// Basic attributes getter for the player
+	int GetHP();
+	int GetDamage();
+	int GetCoins();
+	int GetCaseIndex();
 
+	// Function to retrieve a specific equipment from the player's inventory based on the provided index.
+	Equipment GetEquipmentFromInventory(int _index);
+
+	// Function to add equipment to the player's inventory, allowing for future management and usage of equipment items.
+	void SendToInventory(Equipment* _equipment);
+
+	float GetVisualDamage();
+	// function to make the player take damages
 	void TakeDamage(int _Damage);
+
+	// function to make the player consumme a full potion
 	void UsePotion();
-	int SetCaseIndex(int _caseIndex) { caseIndex = _caseIndex; };
-	int SetDamage(int _equipment1, int _equipment2) { damage = _equipment1 + _equipment2; };
-	void SetHP(int _value) { hp = _value; };
 
+
+	// the 2 vectors below are the player's inventory for potions and equipment, allowing for management and usage of these items during gameplay.
 	std::vector<Potion> potionInventory;
+	std::vector<Equipment> equipmentInventory;
+	
+	void Draw(sf::RenderWindow& _window);
 
-	sf::Sprite GetSprite() { return sprite; };
-	sf::Texture GetTexture() { return texture; };
 
-	void Draw(sf::RenderWindow* _window) { _window->draw(sprite); };
-	void Update(float _dt);
+	void MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1, std::map<int, Cell>& _m_board, bool _diceThrow);
 
+	void Update(float _dt, Dice& _dice, sf::View& _playerView, map<int, Cell>& _m_board, int scene);
+
+	AnimationManager& GetAnimation() { return playerSpriteAnimation; };
+
+	int numberMove = 0;
 	int maxHP = 100;
 	bool isAlive = true;
+	//////////////////
+
+
+
+	////Made by Akira
+	int GetDiceAmount();
+	int GetTurnLeftCursed();
+	void SetDiceAmount(int _value) { diceAmount = _value; };
+	void SetTurnLeftCursed(int _value) { turnLeftCursed = _value; };
+	////////////////
+
+	//Made by Loris
+	void MovePlayer(float _dt, int _numberMove, sf::View& _view, sf::Vector2f _case1, sf::Vector2f _case2);
+	void ActivateFight(bool _fight) { isFighting = _fight; };
+	void MoveTimerIncremente(float _dt) { moveTimer += _dt; };
+	float GetMoveTimer() { return moveTimer; };
+	void SetMoveTimer(float _moveTimerValue) { moveTimer = _moveTimerValue; };
+
+	void SetIsMoving(bool _isMoving) { isMoving = _isMoving; };
+	bool GetIsMoving() { return isMoving; };
+
+	void SetCurrentState(PlayerState _state) { state = _state; playerSpriteAnimation.SetCurrentState((int)state); };
+	//////////////////////
+
+	void Case10TravelConfirm(bool _confirm) { case10Travel = _confirm; };
+	void Case20TravelConfirm(bool _confirm) { case20Travel = _confirm; };
+	void Case30TravelConfirm(bool _confirm) { case30Travel = _confirm; };
+
+	bool GetCase10Travel() { return case10Travel; };
+	bool GetCase20Travel() { return case20Travel; };
+	bool GetCase30Travel() { return case30Travel; };
+
+	int GetSemiTurnCount() { return semiTurnCount; };
+	void IncrementeSemiTurnCount() { semiTurnCount++; };
+
 
 private:
-
+	//Made by Kilian
 	int hp = 100;
 	int coins = 200;
 
@@ -48,56 +136,50 @@ private:
 	int damage = 25;
 
 	int caseIndex = 0;
+	int blockPoint = 0;
+	AnimationManager playerSpriteAnimation;
+	///////////////////
 
-	sf::Sprite sprite;
-	sf::Texture texture;
+
+
+	//Made by Akira
+	int diceAmount = 1;
+	int turnLeftCursed = 0;
+	int lockedValue = -1;
+	///////////////////
+
+
+	//Made by Loris
+
+
+	PlayerState state= IDLE_PLAYER;
+
+
+	bool isFighting = false;
+
+	float moveTimer = 0.0f;
+	float isMoving = false;
+
+	///////////////////
+
+
+	bool case10Travel = false;
+	bool case20Travel = false;
+	bool case30Travel = false;
+
+	//Check to know if the player travel the fountain location
+	bool fountainTravel = false;
+
+	//can use these bool to put player in forge or market
+
+	bool isInMarket = false;
+	bool isInBlackSmith = false;
+
+	int stepCount = 0;
+
+	int semiTurnCount = 0;
+
+
 };
 
-
-
-Player::Player(int _HP, int _Damage, std::string _path) : texture(_path), sprite(texture)
-{
-	hp = _HP;
-	maxHP = _HP;
-	damage = _Damage;
-	for (int i = 0; i < 2; i++)
-	{
-		Potion healthPotion;
-		potionInventory.push_back(healthPotion);
-	}
-
-}
-Player::~Player()
-{
-}
-
-inline void Player::TakeDamage(int _Damage)
-{
-	hp -= _Damage;
-	if (hp <= 0)
-	{
-		isAlive = false;
-		hp = 0;
-	}
-}
-void Player::UsePotion()
-{
-	for (int i = 0; i < potionInventory.size(); i++)
-	{
-		if (!potionInventory[i].isEmpty)
-		{
-			SetHP(hp +(maxHP * potionInventory[i].HealthRatio));
-
-			if (hp > maxHP)
-			{
-				hp = maxHP;
-			}
-			potionInventory[i].isEmpty = true;
-			return;
-		}
-	}
-}
-void Player::Update(float _dt)
-{
-
-}
+#endif

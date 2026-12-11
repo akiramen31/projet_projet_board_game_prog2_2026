@@ -1,11 +1,23 @@
+// Biggest part made by : Loris
+//
+// Modification by : xxxx
+//	- modification : 
+//
+// Modification by : xxxx
+//	- modification :
+// 
+//
+
 #include "AssetManager.h"
 
 
-sf::Sprite AssetManager::CreateSprite(sf::Texture& _texture, sf::Vector2f _pos, sf::Vector2f _origin)
+sf::Sprite AssetManager::CreateSprite(sf::Texture& _texture, sf::Vector2f _pos, sf::Vector2f _origin, sf::Vector2f _scale)
 {
 	sf::Sprite sprite(_texture);
 	sprite.setOrigin(_origin);
 	sprite.setPosition(_pos);
+	sprite.setScale(_scale);
+	
 
 	return sprite;
 }
