@@ -5,7 +5,7 @@
 #include "Player.hpp"
 #include "Dice.hpp"
 #include "Inventory.hpp"
-
+//made by Kilian, only temporary, will clean it tonight
 enum CombatSequence
 {
 	PLAYER_ROLL,

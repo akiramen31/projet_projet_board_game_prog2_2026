@@ -1,6 +1,9 @@
 #include "CombatScene.hpp"
-#include <random>
 
+//Entirely Made by Kilian others than the cursor thingy
+
+//It isn't clean since its only temporary to see if it works
+//I'll make it clean tonight
 static void CenterOrigin(sf::Sprite& sprite)
 {
 	sf::Vector2f size(sprite.getTexture().getSize());
