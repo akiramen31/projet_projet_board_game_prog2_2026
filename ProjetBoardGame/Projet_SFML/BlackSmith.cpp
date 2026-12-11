@@ -86,7 +86,7 @@ void BlackSmith::UpdateBlackSmith(sf::RenderWindow& _window, float _dt, Inventor
 		{
 			if (spriteEquipmentSlotBeforeUpgrade.getGlobalBounds().contains(worldPos))
 			{
-				if (_inventory->GetIsEquipmentTaken())
+				if (_inventory->IsEquipementInHand())
 				{
 					equipment = _inventory->GetEquipementInHand();
 					isEquipmentInForge = true;

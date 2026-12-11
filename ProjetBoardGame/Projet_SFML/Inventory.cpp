@@ -1,6 +1,8 @@
 #include "Inventory.hpp"
 
-InventoryManager::InventoryManager(string _texturePath) : textureEquiped(_texturePath), spriteEquiped(textureEquiped), spriteContainer(textureContainer0), spriteInventory(textureInventory), spriteScroll(textureScroll), spriteEquipement(textureWeapon), equipmentTaken(nullptr)
+InventoryManager::InventoryManager(string _texturePath) : textureEquiped(_texturePath), spriteEquiped(textureEquiped),
+spriteContainer(textureContainer0), spriteContainerInventory(textureContainerInventory0), spriteInventory(textureInventory),
+spriteScroll(textureScroll), spriteEquipement(textureWeapon), equipmentTaken(nullptr)
 {
 	spriteEquiped.setOrigin(sf::Vector2f(0, float(textureEquiped.getSize().y)));
 
@@ -29,7 +31,34 @@ InventoryManager::InventoryManager(string _texturePath) : textureEquiped(_textur
 		std::cout << "Impossible de charger ItemContainer_4.png" << std::endl;
 		return;
 	}
-	spriteContainer.setTexture(textureContainer2, true);
+	spriteContainer.setTexture(textureContainer0, true);
+
+	if (!textureContainerInventory0.loadFromFile("Assets/EquippedInventory/Baseinventory_Item_0.png"))
+	{
+		std::cout << "Impossible de charger ItemContainer_0.png" << std::endl;
+		return;
+	}
+	if (!textureContainerInventory1.loadFromFile("Assets/EquippedInventory/Baseinventory_Item_1.png"))
+	{
+		std::cout << "Impossible de charger ItemContainer_1.png" << std::endl;
+		return;
+	}
+	if (!textureContainerInventory2.loadFromFile("Assets/EquippedInventory/Baseinventory_Item_2.png"))
+	{
+		std::cout << "Impossible de charger ItemContainer_2.png" << std::endl;
+		return;
+	}
+	if (!textureContainerInventory3.loadFromFile("Assets/EquippedInventory/Baseinventory_Item_3.png"))
+	{
+		std::cout << "Impossible de charger ItemContainer_3.png" << std::endl;
+		return;
+	}
+	if (!textureContainerInventory4.loadFromFile("Assets/EquippedInventory/Baseinventory_Item_4.png"))
+	{
+		std::cout << "Impossible de charger ItemContainer_4.png" << std::endl;
+		return;
+	}
+	spriteContainerInventory.setTexture(textureContainerInventory0, true);
 
 	if (!textureWeapon.loadFromFile("Assets/Weapon.png"))
 	{
@@ -136,7 +165,7 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 
 			spriteContainer.setTextureRect(sf::IntRect({ 0, int(CELL_HEIGHT_WITH_OFFSET * (cell.size - 1)) }, { (int)CELL_WIDTH * cell.size, (int)CELL_HEIGHT }));
 			spriteContainer.setPosition(cell.position);
-			SetTextureFromRarity(cell.equipment->GetRarity());
+			SetTextureFromRarityEquiped(cell.equipment->GetRarity());
 			_window.draw(spriteContainer);
 
 			SetTextureForEquipement(cell.equipment->GetName());
@@ -149,14 +178,13 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 	sf::Text text(font);
 	text.setCharacterSize(50);
 	text.setScale(sf::Vector2f(0.125, 0.125));
+	text.setOutlineColor(sf::Color::Black);
+	text.setOutlineThickness(5.f);
 
 	if (isInventoryShown)
 	{
 		sf::FloatRect floatRect = spriteInventory.getGlobalBounds();
-
-		sf::RectangleShape shape;
-		shape.setFillColor(sf::Color::Black);
-		sf::IntRect rect;
+		sf::FloatRect rect;
 
 		for (int row = 0; row < ROW_INVENTORY; row++)
 		{
@@ -166,10 +194,11 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 
 				if ((m_Inventory.find(index) != m_Inventory.end()))
 				{
-					rect = sf::IntRect({ int(floatRect.position.x + col * CELL_WIDTH_INVENTORY), int(floatRect.position.y + row * CELL_HEIGHT_INVENTORY) }, { int(CELL_WIDTH_INVENTORY), int(CELL_HEIGHT_INVENTORY) });
-					shape.setPosition(sf::Vector2f(rect.position));
-					shape.setSize(sf::Vector2f(rect.size));
-					_window.draw(shape);
+					spriteContainerInventory.setTextureRect(sf::IntRect({ 0, int(CELL_HEIGHT_INVENTORY * (m_Inventory[index]->GetCaseSize() - 1))}, {(int)CELL_WIDTH_INVENTORY , (int)CELL_HEIGHT_INVENTORY}));
+					spriteContainerInventory.setPosition(sf::Vector2f(float(floatRect.position.x + col * CELL_WIDTH_INVENTORY), float(floatRect.position.y + row * CELL_HEIGHT_INVENTORY)));
+					_window.draw(spriteContainerInventory);
+
+					rect = spriteContainerInventory.getGlobalBounds();
 
 					text.setPosition(sf::Vector2f(float(rect.position.x + rect.size.x / 2), float(rect.position.y)));
 					text.setString(EquipementDataToString(m_Inventory[index]));
@@ -198,8 +227,6 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 
 	if (spriteEquiped.getGlobalBounds().contains(worldPos) && !isEquipementTaken)
 	{
-		text.setOutlineColor(sf::Color::Black);
-		text.setOutlineThickness(5.f);
 		text.setPosition(sf::Vector2f(float(worldPos.x), float(worldPos.y)));
 
 		for (int row = 0; row < MAX_ROW; row++)
@@ -227,7 +254,7 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 	{
 		spriteContainer.setTextureRect(sf::IntRect({ 0, int(CELL_HEIGHT_WITH_OFFSET * (equipmentTaken->GetCaseSize() - 1)) }, { (int)CELL_WIDTH * equipmentTaken->GetCaseSize(), (int)CELL_HEIGHT_WITH_OFFSET }));
 		spriteContainer.setPosition(worldPos);
-		SetTextureFromRarity(equipmentTaken->GetRarity());
+		SetTextureFromRarityEquiped(equipmentTaken->GetRarity());
 		_window.draw(spriteContainer);
 
 		SetTextureForEquipement(equipmentTaken->GetName());
@@ -495,7 +522,7 @@ int InventoryManager::GetFirstInventoryFree()
 	return -1;
 }
 
-void InventoryManager::SetTextureFromRarity(EquipmentRarity _rarity)
+void InventoryManager::SetTextureFromRarityEquiped(EquipmentRarity _rarity)
 {
 	switch (_rarity)
 	{
@@ -513,6 +540,30 @@ void InventoryManager::SetTextureFromRarity(EquipmentRarity _rarity)
 		break;
 	case LEGENDARY_RARITY:
 		spriteContainer.setTexture(textureContainer4);
+		break;
+	default:
+		break;
+	}
+}
+
+void InventoryManager::SetTextureFromRarityInventory(EquipmentRarity _rarity)
+{
+	switch (_rarity)
+	{
+	case COMMON_RARITY:
+		spriteContainerInventory.setTexture(textureContainerInventory0);
+		break;
+	case UNCOMMON_RARITY:
+		spriteContainerInventory.setTexture(textureContainerInventory1);
+		break;
+	case RARE_RARITY:
+		spriteContainerInventory.setTexture(textureContainerInventory2);
+		break;
+	case EPIC_RARITY:
+		spriteContainerInventory.setTexture(textureContainerInventory3);
+		break;
+	case LEGENDARY_RARITY:
+		spriteContainerInventory.setTexture(textureContainerInventory4);
 		break;
 	default:
 		break;
@@ -611,7 +662,7 @@ std::vector<Equipment*> InventoryManager::EquipmentAtCol(int _col)
 {
 	std::vector<Equipment*> vectorEquipement;
 
-	int col = _col - 1; 
+	int col = _col - 1;
 	if (col < 0 || col >= MAX_COL)
 	{
 		return vectorEquipement;
