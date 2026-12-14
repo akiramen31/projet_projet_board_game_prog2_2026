@@ -60,7 +60,7 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 		actionList.push_back(ATTACK_DOUBLE);
 		type = ENRAGED_RAT;
 		break;
-	case SLIME_BEAR:
+	case SLIME_BUNNY:
 		hp = 300;
 		damage = 80;
 		blockPoint = 40;
@@ -72,7 +72,7 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 		actionList.push_back(BLOCK);
 		actionList.push_back(BLOCK);
 		actionList.push_back(BLOCK);
-		type = SLIME_BEAR;
+		type = SLIME_BUNNY;
 
 		break;
 	case MINI_BOSS_GOBLIN:

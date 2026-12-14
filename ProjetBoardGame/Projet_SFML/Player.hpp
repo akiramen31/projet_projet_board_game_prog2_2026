@@ -78,7 +78,7 @@ public:
 	// the 2 vectors below are the player's inventory for potions and equipment, allowing for management and usage of these items during gameplay.
 	std::vector<Potion> potionInventory;
 	std::vector<Equipment> equipmentInventory;
-	
+
 	void Draw(sf::RenderWindow& _window);
 
 
@@ -92,7 +92,7 @@ public:
 	int maxHP = 100;
 	bool isAlive = true;
 	//////////////////
-
+	int Getlevel() { return level; }
 
 
 	////Made by Akira
@@ -159,7 +159,7 @@ private:
 	//Made by Loris
 
 
-	PlayerState state= IDLE_PLAYER;
+	PlayerState state = IDLE_PLAYER;
 
 
 	bool isFighting = false;
@@ -186,7 +186,9 @@ private:
 
 	int semiTurnCount = 0;
 
-	
+	int level = 0;
+	int templevel = 0;
+
 
 
 };

@@ -166,11 +166,25 @@ void Game::LaunchCellEvent()
 		//gameView.inGameState = IN_SMITH;
 		break;
 	case ENEMY:
-		
+
 		if (player.GetAnimation().GetCurrentState() == WALK_PLAYER)
 		{
 			player.GetAnimation().SetCurrentState(IDLE_ENEMY);
 		}
+
+		switch (player.Getlevel())
+		{
+		case 0:
+		case 1:
+			StartBattle({ EnemyClass(animBunnySlime, SLIME_BUNNY), EnemyClass(animBunnySlime, SLIME_BUNNY)});
+			break;
+		case 2:
+			StartBattle({ EnemyClass(animBunnySlime, SLIME_BUNNY), EnemyClass(animBunnySlime, SLIME_BUNNY) });
+
+		default:
+			break;
+		}
+
 
 		StartBattle({ EnemyClass(animGoblin, GOBLIN) });
 		break;
@@ -195,7 +209,7 @@ void Game::LaunchCellEvent()
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
 
-	
+
 
 	_window.setView(gameView.viewInventory);
 	inventoryManager.Update(_window, _dt);
@@ -229,7 +243,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 		}
 
 		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
-		
+
 		break;
 	case IN_MARKET:
 		_window.setView(gameView.viewMarket);
