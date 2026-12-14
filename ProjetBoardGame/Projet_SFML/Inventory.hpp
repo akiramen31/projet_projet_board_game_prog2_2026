@@ -1,6 +1,8 @@
 #pragma once
 #include "Common.h"
 #include "Equipment.hpp"
+#include "Player.hpp"
+#include "LootableEquipment.hpp"
 
 #define CELL_WIDTH 30.f
 #define CELL_HEIGHT 30.f
@@ -81,6 +83,8 @@ public:
 	std::vector <Equipment*> EquipmentAtCol(int _row);
 	Equipment* GetEquipedEquipementAtIndex(int _index, bool unequip = true);
 	int GetRandomEquipedEquipementIndex();
+
+	void SetRandomEquipementFromLootable(LootableEquipmentManager& _lootableEquipement, Player& _player);
 #pragma endregion
 
 private:

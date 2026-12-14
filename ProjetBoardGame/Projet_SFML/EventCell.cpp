@@ -71,8 +71,7 @@ void EventCellManager::DrawBuffEvent(Player& _player, Dice& _dice, InventoryMana
 		break;
 	case BONUS_EQUIPEMENT:
 	{
-		Equipment* RandomEquipment = new Equipment(_lootableEquipement.LootableEquipmentManager::LootRandomEquipment());
-		_inventory.SendToInventory(RandomEquipment);
+		_inventory.SetRandomEquipementFromLootable(_lootableEquipement, _player);
 	}
 	break;
 	case BONUS_REFILL_POTIONS:
@@ -170,7 +169,6 @@ void EventCellManager::DrawBlessing(Player& _player, Dice& _dice, InventoryManag
 			tempEquipment->GetRarityValues(LEGENDARY_RARITY);
 			_inventory.SetEquipmentToCase(tempEquipment, index);
 		}
-	
 	}
 	break;
 	case BLESSING_ADD_ACTIVATION_ITEM:
