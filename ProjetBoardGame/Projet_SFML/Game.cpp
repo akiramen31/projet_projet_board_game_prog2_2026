@@ -232,6 +232,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 		
 		break;
 	case IN_MARKET:
+		_window.setView(gameView.viewMarket);
 		market.IncrementeTimerMarketIsActive(_dt);
 
 		if (market.GetTimerMarketIsActive() < 0.03f)
@@ -248,7 +249,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 
 		break;
 	case IN_SMITH:
-
+		_window.setView(gameView.viewSmith);
 		blackSmith.IncrementeTimerBlackSmithActivate(_dt);
 
 		if (blackSmith.GetTimerBlackSmithActivate() < 0.03f)
@@ -265,8 +266,8 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 
 		break;
 	case IN_BATTLE:
-		combatScene.Update(_window, _dt, player, dice, cursor, inventoryManager);
 		_window.setView(gameView.viewBattle);
+		combatScene.Update(_window, _dt, player, dice, cursor, inventoryManager);
 		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
 		cursor.Update(_dt);
 

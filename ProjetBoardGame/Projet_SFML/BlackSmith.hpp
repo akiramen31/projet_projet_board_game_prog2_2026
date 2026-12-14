@@ -44,7 +44,6 @@ public:
 	void UpdateBlackSmith(sf::RenderWindow& _window, float _dt, InventoryManager* _inventory, Player& _player);
 	void DrawBlackSmith(sf::RenderWindow& _window);
 
-
 	void SetBlackSmithActivate(bool _state) { blackSmithActive = _state; };
 	bool GetBlackSmithActivate() { return blackSmithActive; };
 
@@ -52,9 +51,7 @@ public:
 	void SetTimerBlackSmithActivate(float _value) { timerBlackSmithActivate = _value; };
 	void IncrementeTimerBlackSmithActivate(float _dt) { timerBlackSmithActivate += _dt; };
 
-
-
-	//void ExitBlackSmith(InventoryManager* _inventory);
+	void ExitBlackSmith(InventoryManager* _inventory);
 
 private:
 	std::string EquipementDataToString(Equipment* _equipement);

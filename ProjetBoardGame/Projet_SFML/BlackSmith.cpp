@@ -75,99 +75,76 @@ void BlackSmith::UpdateBlackSmith(sf::RenderWindow& _window, float _dt, Inventor
 	sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
 	sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
 
-
-	if (blackSmithActive)
+	if (!isEquipmentInForge)
 	{
-		if (KEY(KEY_CHOICE::P))
-
+		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && !isMousePressed)
 		{
-			blackSmithActive = false;
-		}
-
-		sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
-		//std::cout << "pos in window " << pixelPos.x << " " << pixelPos.y << std::endl;
-		sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
-		//std::cout << "pos in word " << worldPos.x << " " << worldPos.y << std::endl;
-		//std::cout << "blackSmith  pos " << spriteBlackSmithBackground.getGlobalBounds().position.x << " " << spriteBlackSmithBackground.getGlobalBounds().position.y << std::endl;
-		//std::cout << "blackSmith  size " << spriteBlackSmithBackground.getGlobalBounds().size.x << " " << spriteBlackSmithBackground.getGlobalBounds().size.y << std::endl;
-		//std::cout << "blackSmith  pos " << spriteBlackSmithBackground.getGlobalBounds().getCenter().x << " " << spriteBlackSmithBackground.getGlobalBounds().getCenter().y << std::endl;
-
-		if (!isEquipmentInForge)
-		{
-			if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Right))
+			if (spriteEquipmentSlotBeforeUpgrade.getGlobalBounds().contains(worldPos))
 			{
-				if (spriteEquipmentSlotBeforeUpgrade.getGlobalBounds().contains(worldPos))
+				if (_inventory->IsEquipementInHand())
 				{
-					if (_inventory->IsEquipementInHand())
+					equipment = _inventory->GetEquipementInHand();
+					isEquipmentInForge = true;
+
+					if (equipment->GetRarity() != LEGENDARY_RARITY)
 					{
-						equipment = _inventory->GetEquipementInHand();
-						isEquipmentInForge = true;
-
-						if (equipment->GetRarity() != LEGENDARY_RARITY)
-						{
-							equipmentBeforeUpgrade = EquipementDataToString(equipment);
-							equipment->GetRarityValues();
-							equipmentAfterUpgrade = EquipementDataToString(equipment);
-							equipment->GetRarityValues(GetPrecendentRarity(equipment->GetRarity()));
-						}
-						else
-						{
-							equipmentBeforeUpgrade = EquipementDataToString(equipment);
-							equipmentAfterUpgrade = EquipementDataToString(equipment);
-						}
-
-						switch (equipment->GetRarity())
-						{
-						case COMMON_RARITY:
-							goldCost = UNCOMMON_VALUE;
-							break;
-						case UNCOMMON_RARITY:
-							goldCost = RARE_VALUE;
-							break;
-						case RARE_RARITY:
-							goldCost = EPIC_VALUE;
-							break;
-						case EPIC_RARITY:
-							goldCost = LEGENDARY_VALUE;
-							break;
-						default:
-							goldCost = 0;
-							break;
-						}
-						stringGoldCost = to_string(goldCost);
-						stringGoldCost += " Coins";
-						_inventory->SetIsEquipementInHand(false);
+						equipmentBeforeUpgrade = EquipementDataToString(equipment);
+						equipment->GetRarityValues();
+						equipmentAfterUpgrade = EquipementDataToString(equipment);
+						equipment->GetRarityValues(GetPrecendentRarity(equipment->GetRarity()));
 					}
+					else
+					{
+						equipmentBeforeUpgrade = EquipementDataToString(equipment);
+						equipmentAfterUpgrade = EquipementDataToString(equipment);
+					}
+
+					switch (equipment->GetRarity())
+					{
+					case COMMON_RARITY:
+						goldCost = UNCOMMON_VALUE;
+						break;
+					case UNCOMMON_RARITY:
+						goldCost = RARE_VALUE;
+						break;
+					case RARE_RARITY:
+						goldCost = EPIC_VALUE;
+						break;
+					case EPIC_RARITY:
+						goldCost = LEGENDARY_VALUE;
+						break;
+					default:
+						goldCost = 0;
+						break;
+					}
+					stringGoldCost = to_string(goldCost);
+					stringGoldCost += " Coins";
+					_inventory->SetIsEquipementInHand(false);
 				}
 			}
 		}
 	}
 	else
 	{
-		//if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && !isMousePressed)
-
-		else
+		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && !isMousePressed)
 		{
-			if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
+			if (spriteEquipmentSlotBeforeUpgrade.getGlobalBounds().contains(worldPos))
 			{
-				if (spriteEquipmentSlotBeforeUpgrade.getGlobalBounds().contains(worldPos))
+				_inventory->SetEquipementInHand(equipment);
+				_inventory->SetIsEquipementInHand(true);
+				isEquipmentInForge = false;
+			}
+			else if (spriteUpgradeButton.getGlobalBounds().contains(worldPos))
+			{
+				int coins = _player.GetCoins();
+				if (coins >= goldCost)
 				{
+					equipment->GetRarityValues();
 					_inventory->SetEquipementInHand(equipment);
 					_inventory->SetIsEquipementInHand(true);
 					isEquipmentInForge = false;
-				}
-				else if (spriteUpgradeButton.getGlobalBounds().contains(worldPos))
-				{
-					int coins = _player.GetCoins();
-					if (coins >= goldCost)
-					{
-						equipment->GetRarityValues();
-						_inventory->SetEquipementInHand(equipment);
-						_inventory->SetIsEquipementInHand(true);
-						isEquipmentInForge = false;
-						coins -= goldCost;
-						_player.SetCoin(coins);
-					}
+					coins -= goldCost;
+					_player.SetCoin(coins);
 				}
 			}
 		}
@@ -190,61 +167,49 @@ BlackSmith::~BlackSmith()
 
 void BlackSmith::DrawBlackSmith(sf::RenderWindow& _window)
 {
-	// _window.draw(spriteBlackSmithBackground);
-	// _window.draw(spriteEquipmentSlotBeforeUpgrade);
-	// _window.draw(spriteEquipmentSlotAfterUpgrade);
-	// _window.draw(spriteCostContainer);
-	// _window.draw(spriteUpgradeButton);
+	_window.draw(spriteBlackSmithBackground);
+	_window.draw(spriteEquipmentSlotBeforeUpgrade);
+	_window.draw(spriteEquipmentSlotAfterUpgrade);
+	_window.draw(spriteCostContainer);
+	_window.draw(spriteUpgradeButton);
 
 
-
-	if (blackSmithActive)
+	if (isEquipmentInForge)
 	{
+		sf::Text text(font);
+		text.setCharacterSize(50);
+		text.setScale(sf::Vector2f(0.25, 0.25));
 
-		_window.draw(spriteEquipmentSlotBeforeUpgrade);
-		_window.draw(spriteEquipmentSlotAfterUpgrade);
-		_window.draw(spriteCostContainer);
-		_window.draw(spriteUpgradeButton);
+		SetTextureForEquipement(equipment->GetName());
 
+		sf::FloatRect rectEquipment = spriteEquipement.getGlobalBounds();
+		sf::FloatRect rect = spriteEquipmentSlotBeforeUpgrade.getGlobalBounds();
 
-		if (isEquipmentInForge)
-		{
-			sf::Text text(font);
-			text.setCharacterSize(50);
-			text.setScale(sf::Vector2f(0.25, 0.25));
+		text.setString(equipmentBeforeUpgrade);
+		text.setPosition(rect.getCenter());
+		text.setOrigin(sf::Vector2f((text.getLocalBounds().size.x / 2), 0));
+		_window.draw(text);
 
-			SetTextureForEquipement(equipment->GetName());
+		spriteEquipement.setOrigin(sf::Vector2f(floor(rectEquipment.size.x / 2), floor(rectEquipment.size.y / 2)));
+		spriteEquipement.setPosition(sf::Vector2f(rect.getCenter().x, (rect.getCenter().y - (rect.size.y / 4))));
+		_window.draw(spriteEquipement);
 
-			sf::FloatRect rectEquipment = spriteEquipement.getGlobalBounds();
-			sf::FloatRect rect = spriteEquipmentSlotBeforeUpgrade.getGlobalBounds();
+		rect = spriteEquipmentSlotAfterUpgrade.getGlobalBounds();
 
-			text.setString(equipmentBeforeUpgrade);
-			text.setPosition(rect.getCenter());
-			text.setOrigin(sf::Vector2f((text.getLocalBounds().size.x / 2), 0));
-			_window.draw(text);
+		text.setString(equipmentAfterUpgrade);
+		text.setPosition(rect.getCenter());
+		text.setOrigin(sf::Vector2f((text.getLocalBounds().size.x / 2), 0));
+		_window.draw(text);
 
-			spriteEquipement.setOrigin(sf::Vector2f(floor(rectEquipment.size.x / 2), floor(rectEquipment.size.y / 2)));
-			spriteEquipement.setPosition(sf::Vector2f(rect.getCenter().x, (rect.getCenter().y - (rect.size.y / 4))));
-			_window.draw(spriteEquipement);
+		spriteEquipement.setPosition(sf::Vector2f(rect.getCenter().x, (rect.getCenter().y - (rect.size.y / 4))));
+		_window.draw(spriteEquipement);
 
-			rect = spriteEquipmentSlotAfterUpgrade.getGlobalBounds();
+		text.setString(stringGoldCost);
+		text.setFillColor(sf::Color::Black);
+		text.setPosition(spriteCostContainer.getGlobalBounds().getCenter());
+		text.setOrigin(sf::Vector2f((text.getLocalBounds().size.x / 2), (text.getLocalBounds().size.y / 1)));
 
-			text.setString(equipmentAfterUpgrade);
-			text.setPosition(rect.getCenter());
-			text.setOrigin(sf::Vector2f((text.getLocalBounds().size.x / 2), 0));
-			_window.draw(text);
-
-			spriteEquipement.setPosition(sf::Vector2f(rect.getCenter().x, (rect.getCenter().y - (rect.size.y / 4))));
-			_window.draw(spriteEquipement);
-
-			text.setString(stringGoldCost);
-			text.setFillColor(sf::Color::Black);
-			text.setPosition(spriteCostContainer.getGlobalBounds().getCenter());
-			text.setOrigin(sf::Vector2f((text.getLocalBounds().size.x / 2), (text.getLocalBounds().size.y / 1)));
-
-			_window.draw(text);
-
-		}
+		_window.draw(text);
 	}
 }
 
