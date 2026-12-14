@@ -44,7 +44,7 @@ public:
 	void UpdateBlackSmith(sf::RenderWindow& _window, float _dt, InventoryManager* _inventory, Player& _player);
 	void DrawBlackSmith(sf::RenderWindow& _window);
 
-
+	void ExitBlackSmith(InventoryManager* _inventory);
 private:
 	std::string EquipementDataToString(Equipment* _equipement);
 

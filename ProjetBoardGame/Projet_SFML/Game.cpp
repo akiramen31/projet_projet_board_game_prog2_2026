@@ -90,12 +90,12 @@ void Game::Load()
 	board.NewBoardRound();
 
 	gameView.inGameState = IN_BOARD;
-	StartBattle({
-	EnemyClass(animRat, ENRAGED_RAT),
-	EnemyClass(animBunnySlime, SLIME_BEAR),
-	EnemyClass(animGoblinShaman, GOBLIN_SHAMAN),
-	EnemyClass(animGoblin, GOBLIN)
-		});
+	//StartBattle({
+	//EnemyClass(animRat, ENRAGED_RAT),
+	//EnemyClass(animBunnySlime, SLIME_BEAR),
+	//EnemyClass(animGoblinShaman, GOBLIN_SHAMAN),
+	//EnemyClass(animGoblin, GOBLIN)
+	//	});
 
 }
 
@@ -118,6 +118,7 @@ void Game::PollEvent(sf::RenderWindow& _window)
 					break;
 				case Game::IN_SMITH:
 					gameView.inGameState = IN_BOARD;
+					blackSmith.ExitBlackSmith(&inventoryManager);
 					break;
 				case Game::IN_BATTLE:
 					break;
@@ -141,7 +142,6 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 {
 	_window.setView(gameView.viewInventory);
 	inventoryManager.Update(_window, _dt);
-
 
 	//sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
 	//sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);

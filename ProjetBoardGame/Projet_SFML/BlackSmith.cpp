@@ -213,6 +213,15 @@ void BlackSmith::DrawBlackSmith(sf::RenderWindow& _window)
 	}
 }
 
+void BlackSmith::ExitBlackSmith(InventoryManager* _inventory)
+{
+	if (isEquipmentInForge)
+	{
+		isEquipmentInForge = false;
+		_inventory->SendToInventory(equipment);
+	}
+}
+
 std::string BlackSmith::EquipementDataToString(Equipment* _equipement)
 {
 	std::string tempString;
