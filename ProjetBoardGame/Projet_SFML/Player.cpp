@@ -232,7 +232,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			else
 			{
 				stepCount += 40 - currentCase;
-
+				semiTurnCount++;
 				sprite.setPosition(_m_board[nextCase].position);
 				SetIsMoving(false);
 				SetCaseIndex(nextCase);
