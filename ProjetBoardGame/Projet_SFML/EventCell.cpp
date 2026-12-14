@@ -267,37 +267,22 @@ void EventCellManager::EventPotion(Player& _player, bool isBuff, bool changePot)
 	{
 		if (isBuff)
 		{
-			Potion healthPotion;
-			_player.potionInventory.push_back(healthPotion);
+			_player.AddPotion();
 		}
 		else
 		{
-			_player.potionInventory.erase(_player.potionInventory.end() + _player.potionInventory.size() - 1);
+			_player.LoosePotion();
 		}
 	}
 	else
 	{
 		if (isBuff)
 		{
-			for (unsigned int i = 0; i < _player.potionInventory.size(); i++)
-			{
-				if (_player.potionInventory[i].isEmpty)
-				{
-					_player.potionInventory[i].isEmpty = false;
-					return;
-				}
-			}
+			_player.FillPotion(false);
 		}
 		else
 		{
-			for (unsigned int i = 0; i < _player.potionInventory.size(); i++)
-			{
-				if (!_player.potionInventory[i].isEmpty)
-				{
-					_player.potionInventory[i].isEmpty = true;
-					return;
-				}
-			}
+			_player.EmptyPotion();
 		}
 	}
 }
@@ -354,13 +339,7 @@ void EventCellManager::FountainCase(Player& _player)
 {
 	if (!travelFountain)
 	{
-		for (unsigned int i = 0; i < _player.potionInventory.size(); i++)
-		{
-			if (_player.potionInventory[i].isEmpty)
-			{
-				_player.potionInventory[i].isEmpty = false;
-			}
-		}
+		_player.FillPotion(true);
 
 		travelFountain = true;
 	}
@@ -378,7 +357,6 @@ void EventCellManager::MarketCase(Player& _player)
 {
 	if (!travelMarket)
 	{
-
 		travelMarket = true;
 	}
 }
@@ -388,7 +366,6 @@ void EventCellManager::ForgeCase(Player& _player)
 	if (!travelForge)
 	{
 		_player.IncrementeSemiTurnCount();
-
 	}
 }
 

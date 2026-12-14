@@ -143,8 +143,9 @@ void BlackSmith::UpdateBlackSmith(sf::RenderWindow& _window, float _dt, Inventor
 					_inventory->SetEquipementInHand(equipment);
 					_inventory->SetIsEquipementInHand(true);
 					isEquipmentInForge = false;
-					coins -= goldCost;
-					_player.SetCoin(coins);
+					_player.LooseCoins(goldCost); // need to be tested
+					//coins -= goldCost;
+					//_player.SetCoin(coins);
 				}
 			}
 		}

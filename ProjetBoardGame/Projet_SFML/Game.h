@@ -31,6 +31,7 @@ namespace Game
 		sf::View viewBattle;
 		sf::View viewMap;
 		sf::View viewInventory;
+		sf::View viewPotion;
 
 		sf::View CreateView(sf::FloatRect viewSize, sf::Vector2f centerPosition, sf::FloatRect viewPort);
 	private:
