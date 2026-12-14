@@ -130,7 +130,7 @@ public:
 private:
 	//Made by Kilian
 	int hp = 100;
-	int coins = 200;
+	int coins = 200000;
 
 	float visualDamage = 0;
 	int damage = 25;

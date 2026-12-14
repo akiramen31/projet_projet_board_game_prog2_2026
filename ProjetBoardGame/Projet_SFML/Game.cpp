@@ -59,12 +59,7 @@ void Game::Load()
 	inventoryManager.SendToInventory(RandomEquipment2);
 
 
-	StartBattle({
-		EnemyClass(animRat, ENRAGED_RAT),
-		EnemyClass(animBunnySlime, SLIME_BEAR),
-		EnemyClass(animGoblinShaman, GOBLIN_SHAMAN),
-		EnemyClass(animGoblin, GOBLIN)
-		});
+
 
 	inventoryManager.SetPosition(sf::Vector2f(SCREEN_WIDTH * 1.5f, SCREEN_HEIGHT * 0.5f));
 	combatScene.setPosition(sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 1.5));
@@ -94,8 +89,13 @@ void Game::Load()
 	dice.GetAnimation().GetSprite().setOrigin({ dice.GetAnimation().GetSprite().getGlobalBounds().size.x / 2, dice.GetAnimation().GetSprite().getGlobalBounds().size.y / 2 });
 
 	board.NewBoardRound();
-
 	gameView.inGameState = IN_BOARD;
+	//StartBattle({
+	//EnemyClass(animRat, ENRAGED_RAT),
+	//EnemyClass(animBunnySlime, SLIME_BEAR),
+	//EnemyClass(animGoblinShaman, GOBLIN_SHAMAN),
+	//EnemyClass(animGoblin, GOBLIN)
+	//	});
 
 }
 
