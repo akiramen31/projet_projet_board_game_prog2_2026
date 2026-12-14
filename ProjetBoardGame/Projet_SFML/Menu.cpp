@@ -21,13 +21,31 @@ void Menu::Load()
 	PlayButton.setTexture(PlayButtonTexture);
 	ExitButton.setTexture(ExitButtonTexture);
 
-	PlayButton = AssetManager::CreateSprite(PlayButtonTexture, sf::Vector2f(SCREEN_WIDTH / 8, SCREEN_HEIGHT / 8 - 64), sf::Vector2f(32, 16), {1.f, 1.f});
+	PlayButton = AssetManager::CreateSprite(PlayButtonTexture, sf::Vector2f(SCREEN_WIDTH / 8, SCREEN_HEIGHT / 8 - 64), sf::Vector2f(32, 16), { 1.f, 1.f });
 	PlayButton.setTextureRect(sf::IntRect({ 0, 0 }, { 64, 32 }));
 
-	ExitButton = AssetManager::CreateSprite(ExitButtonTexture, sf::Vector2f(SCREEN_WIDTH / 8, SCREEN_HEIGHT / 8 + 64), sf::Vector2f(32, 16), {1.f, 1.f});
+	ExitButton = AssetManager::CreateSprite(ExitButtonTexture, sf::Vector2f(SCREEN_WIDTH / 8, SCREEN_HEIGHT / 8 + 64), sf::Vector2f(32, 16), { 1.f, 1.f });
 	ExitButton.setTextureRect(sf::IntRect({ 0, 32 }, { 64, 32 }));
 
 	viewCamera.setCenter(sf::Vector2f(SCREEN_WIDTH / 8, SCREEN_HEIGHT / 8));
+}
+
+void Menu::PollEvent(sf::RenderWindow& _window)
+{
+	while (const std::optional event = _window.pollEvent())
+	{
+		if (event->is<sf::Event::Closed>())
+		{
+			_window.close();
+		}
+		else if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>())
+		{
+			if (keyPressed->scancode == sf::Keyboard::Scancode::Escape)
+			{
+				_window.close();
+			}
+		}
+	}
 }
 
 
@@ -49,10 +67,6 @@ void Menu::Update(sf::RenderWindow& _window, float _dt)
 		{
 			_window.close();
 		}
-	}
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Escape))
-	{
-		//_window.close();
 	}
 }
 

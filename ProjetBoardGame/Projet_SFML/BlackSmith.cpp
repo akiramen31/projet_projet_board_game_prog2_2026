@@ -15,7 +15,7 @@ BlackSmith::BlackSmith() : spriteBlackSmithBackground(textureBlackSmithBackGroun
 spriteEquipmentSlotAfterUpgrade(textureEquipmentSlot), spriteCostContainer(textureCostContainer), spriteUpgradeButton(textureUpgradeButton),
 spriteEquipement(textureWeapon), equipment(nullptr)
 {
-	if (!textureBlackSmithBackGround.loadFromFile("Assets/BlackSmith/IDEA_OF_BLACKSMITH.png"))
+	if (!textureBlackSmithBackGround.loadFromFile("Assets/BlackSmith/BlackSmith.png"))
 	{
 		std::cout << "Error loading background texture" << std::endl;
 	}
@@ -50,18 +50,18 @@ spriteEquipement(textureWeapon), equipment(nullptr)
 	spriteCostContainer.setOrigin(sf::Vector2f(textureCostContainer.getSize().x / 2.f, textureCostContainer.getSize().y / 2.f));
 	spriteUpgradeButton.setOrigin(sf::Vector2f(textureUpgradeButton.getSize().x / 2.f, textureUpgradeButton.getSize().y / 2.f));
 
-	sf::Vector2i upgradeButtonPos = sf::Vector2i(45, 60);
-	sf::Vector2i equipmentBeforeUpgradePos = sf::Vector2i(-165, -70);
-	sf::Vector2i equipmentAfterUpgradePos = sf::Vector2i(45, -70);
-	sf::Vector2i costContainerPos = sf::Vector2i(-60, -70);
+	sf::Vector2f upgradeButtonPos(45.f, 60.f);
+	sf::Vector2f equipmentBeforeUpgradePos(-165.f, -70.f);
+	sf::Vector2f equipmentAfterUpgradePos(45, -70.f);
+	sf::Vector2f costContainerPos(-60, -70);
 
-	sf::Vector2i position(int(SCREEN_WIDTH * 0.5f), int(SCREEN_HEIGHT * 1.5f));
+	sf::Vector2f position(float(SCREEN_WIDTH * 0.5f), float(SCREEN_HEIGHT * 1.5f));
 
-	spriteBlackSmithBackground.setPosition(sf::Vector2f(float(position.x), float(position.y)));
-	spriteEquipmentSlotBeforeUpgrade.setPosition(sf::Vector2f(float(position.x + equipmentBeforeUpgradePos.x), float(position.y + equipmentBeforeUpgradePos.y)));
-	spriteEquipmentSlotAfterUpgrade.setPosition(sf::Vector2f(float(position.x + equipmentAfterUpgradePos.x), float(position.y + equipmentAfterUpgradePos.y)));
-	spriteCostContainer.setPosition(sf::Vector2f(float(position.x + costContainerPos.x), float(position.y + costContainerPos.y)));
-	spriteUpgradeButton.setPosition(sf::Vector2f(float(position.x + upgradeButtonPos.x), float(position.y + upgradeButtonPos.y)));
+	spriteBlackSmithBackground.setPosition(position);
+	spriteEquipmentSlotBeforeUpgrade.setPosition(position + equipmentBeforeUpgradePos);
+	spriteEquipmentSlotAfterUpgrade.setPosition(position + equipmentAfterUpgradePos);
+	spriteCostContainer.setPosition(position + costContainerPos);
+	spriteUpgradeButton.setPosition(position + upgradeButtonPos);
 
 	if (!font.openFromFile(FONT))
 	{
@@ -73,16 +73,11 @@ spriteEquipement(textureWeapon), equipment(nullptr)
 void BlackSmith::UpdateBlackSmith(sf::RenderWindow& _window, float _dt, InventoryManager* _inventory, Player& _player)
 {
 	sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
-	//std::cout << "pos in window " << pixelPos.x << " " << pixelPos.y << std::endl;
 	sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
-	//std::cout << "pos in word " << worldPos.x << " " << worldPos.y << std::endl;
-	//std::cout << "blackSmith  pos " << spriteBlackSmithBackground.getGlobalBounds().position.x << " " << spriteBlackSmithBackground.getGlobalBounds().position.y << std::endl;
-	//std::cout << "blackSmith  size " << spriteBlackSmithBackground.getGlobalBounds().size.x << " " << spriteBlackSmithBackground.getGlobalBounds().size.y << std::endl;
-	//std::cout << "blackSmith  pos " << spriteBlackSmithBackground.getGlobalBounds().getCenter().x << " " << spriteBlackSmithBackground.getGlobalBounds().getCenter().y << std::endl;
 
 	if (!isEquipmentInForge)
 	{
-		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Right))
+		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && !isMousePressed)
 		{
 			if (spriteEquipmentSlotBeforeUpgrade.getGlobalBounds().contains(worldPos))
 			{
@@ -131,7 +126,7 @@ void BlackSmith::UpdateBlackSmith(sf::RenderWindow& _window, float _dt, Inventor
 	}
 	else
 	{
-		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
+		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && !isMousePressed)
 		{
 			if (spriteEquipmentSlotBeforeUpgrade.getGlobalBounds().contains(worldPos))
 			{
@@ -154,9 +149,16 @@ void BlackSmith::UpdateBlackSmith(sf::RenderWindow& _window, float _dt, Inventor
 			}
 		}
 	}
+
+	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
+	{
+		isMousePressed = true;
+	}
+	else
+	{
+		isMousePressed = false;
+	}
 }
-
-
 
 BlackSmith::~BlackSmith()
 {
@@ -165,8 +167,7 @@ BlackSmith::~BlackSmith()
 
 void BlackSmith::DrawBlackSmith(sf::RenderWindow& _window)
 {
-	//_window.draw(spriteBlackSmithBackground);
-
+	_window.draw(spriteBlackSmithBackground);
 	_window.draw(spriteEquipmentSlotBeforeUpgrade);
 	_window.draw(spriteEquipmentSlotAfterUpgrade);
 	_window.draw(spriteCostContainer);
@@ -237,7 +238,7 @@ std::string BlackSmith::EquipementDataToString(Equipment* _equipement)
 		tempString += "Multispell\n";
 		break;
 	case MONOSPELL:
-		tempString += "Monospel\n";
+		tempString += "Monospell\n";
 		break;
 	case HELMET:
 		tempString += "Helmet\n";
@@ -330,6 +331,7 @@ void BlackSmith::SetTextureForEquipement(EquipmentName _name)
 	case MULTISPELL:
 		spriteEquipement.setTexture(textureWeapon);
 		spriteEquipement.setTextureRect(sf::IntRect({ 28 , 3 }, { 25 , 31 }));
+		break;
 	case MONOSPELL:
 		spriteEquipement.setTexture(textureWeapon);
 		spriteEquipement.setTextureRect(sf::IntRect({ 28 , 3 }, { 25 , 31 }));

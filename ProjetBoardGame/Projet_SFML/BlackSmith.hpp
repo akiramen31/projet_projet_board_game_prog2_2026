@@ -74,10 +74,11 @@ private:
 
 	string equipmentBeforeUpgrade;
 	string equipmentAfterUpgrade;
-	int goldCost;
+	int goldCost = 0;
 	string stringGoldCost;
 
 	bool isEquipmentInForge = false;
+	bool isMousePressed = false;
 };
 #pragma endregion
 #endif

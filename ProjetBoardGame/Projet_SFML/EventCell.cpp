@@ -283,7 +283,7 @@ void EventCellManager::EventPotion(Player& _player, bool isBuff, bool changePot)
 			{
 				if (_player.potionInventory[i].isEmpty)
 				{
-					_player.potionInventory[i].isEmpty = true;
+					_player.potionInventory[i].isEmpty = false;
 					return;
 				}
 			}
@@ -294,7 +294,8 @@ void EventCellManager::EventPotion(Player& _player, bool isBuff, bool changePot)
 			{
 				if (!_player.potionInventory[i].isEmpty)
 				{
-					_player.potionInventory[i].isEmpty = false;
+					_player.potionInventory[i].isEmpty = true;
+					return;
 				}
 			}
 		}

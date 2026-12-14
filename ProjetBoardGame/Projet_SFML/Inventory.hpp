@@ -120,6 +120,7 @@ private:
 
 	bool isInventoryShown = false;
 	bool isKeyPressed = false;
+	bool isMousePressed = false;
 
 	sf::Texture textureInventory;
 	sf::Sprite spriteInventory;

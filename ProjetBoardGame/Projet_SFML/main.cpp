@@ -53,17 +53,10 @@ void Load()
 
 void PollEvent(MainData& mainData)
 {
-	while (const std::optional event = mainData.window.pollEvent())
-	{
-		if (event->is<sf::Event::Closed>())
-		{
-			mainData.window.close();
-		}
-	}
-
 	switch (GetGameState())
 	{
 	case MENU:
+		Menu::PollEvent(mainData.window);
 		break;
 	case GAME:
 		Game::PollEvent(mainData.window);
@@ -95,7 +88,7 @@ void Update(MainData& _mainData)
 void Draw(MainData& _mainData)
 {
 
-	_mainData.window.clear(sf::Color(0,0,0));
+	_mainData.window.clear(sf::Color(0, 0, 0));
 
 
 
