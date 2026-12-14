@@ -1,3 +1,13 @@
+// Entirely made by : Alice
+//
+// Modification by : xxxx
+//	- modification : 
+//
+// Modification by : xxxx
+//	- modification :
+// 
+//
+
 #pragma once
 #ifndef CURSOR_HPP
 #define CURSOR_HPP

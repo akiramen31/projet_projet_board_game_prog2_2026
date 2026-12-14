@@ -83,7 +83,7 @@ DroppableEquipment LootableEquipmentManager::LootRandomEquipment()
 	{
 		//return a bugged item to tell team there's no more item
 		bool flagItemAvailable = false; // to delete
-		EquipmentRarity tempRarity = LEGENDARY_RARITY;
+		EquipmentRarity tempRarity = COMMON_RARITY;
 		int randomValue = ((rand() % 21) + 1);
 		// FROM IR ALICE TO
 		/*if (*demiTurnNbr == 1)

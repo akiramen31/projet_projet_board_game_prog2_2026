@@ -1,3 +1,13 @@
+// Entirely made by : Alice
+//
+// Modification by : xxxx
+//	- modification : 
+//
+// Modification by : xxxx
+//	- modification :
+// 
+//
+
 #include "TutorialManager.hpp"
 
 TutorialManager::TutorialManager() : tutorialBoard1texture("tutorialBoard1texture.png"), tutorialSprite(tutorialBoard1texture),

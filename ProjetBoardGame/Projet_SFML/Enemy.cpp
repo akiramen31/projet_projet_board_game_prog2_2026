@@ -1,5 +1,7 @@
 #include "Enemy.hpp"
 
+//Made by kilian, temporary solution, will make it so the update functions works with the sequence of the fight
+
 
 EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAnimation(_animation)
 {
@@ -9,6 +11,8 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 	dropCoins = 0;
 	maxHp = hp;
 	rollValue = 0;
+	type = GOBLIN;
+
 	switch (_type)
 	{
 	case GOBLIN:	

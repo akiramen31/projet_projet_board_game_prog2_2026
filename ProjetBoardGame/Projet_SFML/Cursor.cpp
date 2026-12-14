@@ -1,3 +1,13 @@
+// Entirely made by : Alice
+//
+// Modification by : xxxx
+//	- modification : 
+//
+// Modification by : xxxx
+//	- modification :
+// 
+//
+
 #include "Cursor.hpp"
 
 Cursor::Cursor(AnimationManager _animation) : cursorSpriteAnimation(_animation)
@@ -17,3 +27,4 @@ void Cursor::Update(float _dt)
 {
 	cursorSpriteAnimation.UpdateAnimation(_dt);
 }
+
