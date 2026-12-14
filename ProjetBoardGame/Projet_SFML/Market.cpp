@@ -10,7 +10,7 @@
 //Made by Loris
 
 
-#include "Equipment.hpp".h"
+#include "Equipment.hpp"
 
 
 MarketPlace::MarketPlace() : texture("Assets/Market/Market holder2.png"), displayMarket(texture), casesForEquipment(texture), caseForBenediction(texture), caseForDice(texture)
