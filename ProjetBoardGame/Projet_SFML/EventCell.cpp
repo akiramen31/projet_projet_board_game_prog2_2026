@@ -72,7 +72,6 @@ void EventCellManager::DrawBuffEvent(Player& _player, Dice& _dice, InventoryMana
 	case BONUS_EQUIPEMENT:
 	{
 		Equipment* RandomEquipment = new Equipment(_lootableEquipement.LootableEquipmentManager::LootRandomEquipment());
-		Equipment* RandomEquipment2 = new Equipment(_lootableEquipement.LootableEquipmentManager::LootRandomEquipment());
 		_inventory.SendToInventory(RandomEquipment);
 	}
 	break;
