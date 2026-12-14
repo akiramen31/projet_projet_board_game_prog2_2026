@@ -34,6 +34,7 @@ namespace Game
 
 		sf::View CreateView(sf::FloatRect viewSize, sf::Vector2f centerPosition, sf::FloatRect viewPort);
 	private:
+
 	};
 
 
@@ -43,6 +44,7 @@ namespace Game
 	void Draw(sf::RenderWindow& _window);
 	void CleanUp();
 	void LaunchCellEvent();
+
 }
 
 
