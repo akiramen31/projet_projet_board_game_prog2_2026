@@ -104,7 +104,11 @@ void Game::PollEvent(sf::RenderWindow& _window)
 {
 	while (const std::optional event = _window.pollEvent())
 	{
-		if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>())
+		if (event->is<sf::Event::Closed>())
+		{
+			_window.close();
+		}
+		else if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>())
 		{
 			switch (keyPressed->scancode)
 			{
