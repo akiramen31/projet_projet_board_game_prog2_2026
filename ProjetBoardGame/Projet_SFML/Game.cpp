@@ -127,7 +127,13 @@ void Game::LaunchCellEvent()
 		//gameView.inGameState = IN_SMITH;
 		break;
 	case ENEMY:
-		//StartBattle({ EnemyClass(animGoblin, GOBLIN) });
+		
+		if (player.GetAnimation().GetCurrentState() == WALK_PLAYER)
+		{
+			player.GetAnimation().SetCurrentState(IDLE_ENEMY);
+		}
+
+		StartBattle({ EnemyClass(animGoblin, GOBLIN) });
 		break;
 	case BUFF:
 		eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager);
@@ -149,6 +155,9 @@ void Game::LaunchCellEvent()
 
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
+
+	
+
 	_window.setView(gameView.viewInventory);
 	inventoryManager.Update(_window, _dt);
 
@@ -172,7 +181,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 	case IN_BOARD:
 		_window.setView(gameView.viewPlayer);
 		dice.GetAnimation().GetSprite().setPosition({ player.GetAnimation().GetSprite().getPosition().x, player.GetAnimation().GetSprite().getPosition().y - 70.f });
-		dice.DisplayDiceValue(_dt, (KEY(KEY_CHOICE::Space)));
+		dice.DisplayDiceValue(_dt, KEY(KEY_CHOICE::Space));
 
 
 
@@ -181,7 +190,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 			market.SetTimerMarketIsActive(0.0f);
 			player.SetIsInMarket(false);
 		}
-		else if (player.GetCaseIndex() % 40 != 19)
+		else if ((player.GetCaseIndex() % 40) != 19)
 		{
 			blackSmith.SetTimerBlackSmithActivate(0.0f);
 			player.SetIsInBlackSmith(false);

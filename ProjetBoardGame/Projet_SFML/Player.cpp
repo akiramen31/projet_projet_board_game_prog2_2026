@@ -166,6 +166,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			else if (posPlayer.x >= _m_board[20].position.x && GetCaseIndex() != 20)
 			{
 				stepCount += (20 - currentCase);
+				semiTurnCount++;
 				Case20TravelConfirm(true);
 				SetIsMoving(false);
 				SetCaseIndex(20);
@@ -178,7 +179,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 		{
 
 
-			if (posPlayer.x < _m_board[nextCase].position.x - MARGE)
+			if (posPlayer.x < _m_board[nextCase].position.x)
 			{
 				sprite.move({ distX / (speed * numberMove), distY / (speed * numberMove) });
 			}
@@ -197,9 +198,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			float tempDistX = _m_board[30].position.x - _m_board[currentCase].position.x;
 			float tempDistY = _m_board[30].position.y - _m_board[currentCase].position.y;
 
-			if (!isInBlackSmith)
-			{
-
+			
 				if (posPlayer.x < _m_board[30].position.x)
 				{
 					sprite.move({ tempDistX / (speed * (30 - currentCase)), tempDistY / (speed * (30 - currentCase)) });
@@ -215,7 +214,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 					SetIsMoving(false);
 					isInBlackSmith = true;
 				}
-			}
+			//}
 
 
 		}
@@ -250,6 +249,8 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 		SetCurrentState(IDLE_PLAYER);
 	}
 
+
+
 	_view.setCenter(playerSpriteAnimation.GetSprite().getPosition());
 
 }
@@ -257,6 +258,8 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 
 void Player::Update(float _dt, Dice& _dice, sf::View& _playerView, map<int, Cell>& _m_board, int scene)
 {
+	cout << semiTurnCount << endl;
+
 	switch (scene)
 	{
 	case Game::IN_BOARD:
