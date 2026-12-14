@@ -331,6 +331,7 @@ void BlackSmith::SetTextureForEquipement(EquipmentName _name)
 	case MULTISPELL:
 		spriteEquipement.setTexture(textureWeapon);
 		spriteEquipement.setTextureRect(sf::IntRect({ 28 , 3 }, { 25 , 31 }));
+		break;
 	case MONOSPELL:
 		spriteEquipement.setTexture(textureWeapon);
 		spriteEquipement.setTextureRect(sf::IntRect({ 28 , 3 }, { 25 , 31 }));
