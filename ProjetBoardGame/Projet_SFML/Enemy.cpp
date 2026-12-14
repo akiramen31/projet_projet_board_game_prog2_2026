@@ -15,13 +15,13 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 
 	switch (_type)
 	{
-	case GOBLIN:	
+	case GOBLIN:
 		hp = 70;
 		damage = 25;
 		blockPoint = 10;
 		maxHp = hp;
 		dropCoins = 100;
-		
+
 		actionList.push_back(NONE);
 		actionList.push_back(ATTACK);
 		actionList.push_back(ATTACK);
@@ -128,6 +128,19 @@ EnemyClass::~EnemyClass()
 {
 
 
+}
+
+void EnemyClass::SetCurrentState(EnemyState _state)
+{
+
+	if (state != _state)
+	{
+		spriteAnimation.Restart();
+
+	}
+
+	state = _state;
+	spriteAnimation.SetCurrentState((int)state);
 }
 
 void EnemyClass::Update(float _dt, int combatPhase)

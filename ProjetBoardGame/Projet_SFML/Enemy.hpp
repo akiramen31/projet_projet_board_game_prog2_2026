@@ -80,8 +80,7 @@ public:
 		}
 	};
 	void AddHp(int _hp) { hp += _hp; };
-
-	void SetCurrentState(EnemyState _state) { state = _state; spriteAnimation.SetCurrentState((int)state); };
+	void SetCurrentState(EnemyState _state);
 	int GetDamage() { return damage; };
 	void SetDamage(int _damage) { damage = _damage; };
 
@@ -106,9 +105,9 @@ public:
 	bool GetIsCursing() { return isCursing; };
 	bool GetEnemyDead() { return enemyDead; };
 
-	
+
 	int DropCoins() { return (int)(maxHp * 0.80f); };
-	
+
 	EnemyType type;
 	EnemyState state = IDLE_ENEMY;
 
