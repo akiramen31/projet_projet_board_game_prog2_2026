@@ -255,12 +255,14 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 	if (isEquipementTaken)
 	{
 		spriteContainer.setTextureRect(sf::IntRect({ 0, int(CELL_HEIGHT_WITH_OFFSET * (equipmentTaken->GetCaseSize() - 1)) }, { (int)CELL_WIDTH * equipmentTaken->GetCaseSize(), (int)CELL_HEIGHT_WITH_OFFSET }));
-		spriteContainer.setPosition(worldPos);
+		sf::Vector2f positionCenter(-16.f, -16.f);
+		spriteContainer.setPosition(worldPos + positionCenter);
 		SetTextureFromRarityEquiped(equipmentTaken->GetRarity());
 		_window.draw(spriteContainer);
 
+
 		SetTextureForEquipement(equipmentTaken->GetName());
-		spriteEquipement.setPosition(sf::Vector2f(worldPos.x + CELL_WIDTH / 2, worldPos.y + CELL_HEIGHT / 2));
+		spriteEquipement.setPosition(sf::Vector2f(worldPos.x + positionCenter.x + CELL_WIDTH / 2, worldPos.y + positionCenter.y + CELL_HEIGHT / 2));
 		spriteEquipement.setOrigin(sf::Vector2f(floor(spriteEquipement.getGlobalBounds().size.x / 2), floor(spriteEquipement.getGlobalBounds().size.y / 2)));
 		_window.draw(spriteEquipement);
 	}
