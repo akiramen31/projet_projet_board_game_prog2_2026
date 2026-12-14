@@ -9,20 +9,60 @@
 //
 #include "Player.hpp"
 
+PotionManager* Player::potionManager = nullptr;
+sf::Vector2f PotionManager::basePosition = sf::Vector2f(0.f,0.f);
+
+PotionManager::PotionManager() : potionEmptyTexture("Assets/Ui/Empty_Potion_icon_placeholder.png"), potionFilledTexture("Assets/Ui/Filled_Potion_Icon_Placeholder.png"), potionSprite(potionFilledTexture)
+{
+	potionSprite.setScale(sf::Vector2f(0.9f, 0.9f));
+}
+
+void PotionManager::LoadPotion()
+{
+	PotionManager::basePosition = sf::Vector2f((SCREEN_WIDTH * 2.5f) - 55, (SCREEN_HEIGHT * 0.5f) + 16);
+	Potion healthPotion = Potion{ 0.3f, false, potionSprite };
+	for (int i = 0; i < MAX_POTION; i++)
+	{
+		potionInventory.push_back(healthPotion);
+	}
+	for (int i = 0; i < potionInventory.size(); i++)
+	{
+		potionInventory[i].potionSprite.setPosition(sf::Vector2f(basePosition.x, basePosition.y + (i * 30)));
+	}
+}
+
+sf::Sprite PotionManager::GetSprite()
+{
+	return potionSprite;
+}
+
+void PotionManager::Update(float _dt)
+{
+
+}
+
+void PotionManager::Draw(sf::RenderWindow& _window)
+{
+	for (int i = 0; i < MAX_POTION; i++)
+	{
+		_window.draw(potionInventory[i].potionSprite);
+	}
+}
+
+PotionManager::~PotionManager()
+{}
+
 Player::Player(int _HP, int _Damage, AnimationManager _animation, string _pathBattleScene) : playerSpriteAnimation(_animation)
 {
+	static PotionManager tempPotionManager = PotionManager();
 	// Base stats of the player
 	hp = _HP;
 	maxHP = _HP;
 	damage = _Damage;
 	blockPoint = 0;
+	Player::LoadPotionManagerLink(&tempPotionManager);
 
 	// Adding 2 potions to the player's inventory at the creation of the player, each potion restores 30% of the player's maximum health
-	for (int i = 0; i < 2; i++)
-	{
-		Potion healthPotion;
-		potionInventory.push_back(healthPotion);
-	}
 
 
 
@@ -33,11 +73,72 @@ Player::Player(int _HP, int _Damage, AnimationManager _animation, string _pathBa
 
 
 }
+void Player::LoadPotionManagerLink(PotionManager* _potionmanager)
+{
+	Player::potionManager = _potionmanager;
+}
 
+void Player::AddPotion()
+{
+	if (potionManager->potionInventory.size() >= MAX_POTION)
+	{
+		AddCoins(300);
+	}
+	else
+	{
+		Potion healthPotion = Potion{ 0.3f, false, potionManager->GetSprite() };
+		potionManager->potionInventory.push_back(healthPotion);
+	}
+}
+
+void Player::LoosePotion()
+{
+	if (potionManager->potionInventory.size() > 0)
+	{
+		potionManager->potionInventory.erase(potionManager->potionInventory.end() + potionManager->potionInventory.size() - 1);
+	}
+	else
+	{
+		LooseCoins(200);
+	}
+}
+
+void Player::FillPotion(bool _allPotion)
+{
+	if (potionManager->potionInventory.size() > 0)
+	{
+		for (unsigned int i = 0; i < potionManager->potionInventory.size(); i++)
+		{
+			if (potionManager->potionInventory[i].isEmpty)
+			{
+				potionManager->potionInventory[i].isEmpty = false;
+			}
+			if (!_allPotion)
+			{
+				return;
+			}
+		}
+	}
+}
+
+void Player::EmptyPotion()
+{
+	if (potionManager->potionInventory.size() > 0)
+	{
+		for (unsigned int i = potionManager->potionInventory.size(); i > 0; i--)
+		{
+			if (potionManager->potionInventory[i].isEmpty)
+			{
+				potionManager->potionInventory[i].isEmpty = true;
+				return;
+			}
+			
+		}
+	}
+}
 
 Player::~Player()
-{
-}
+{}
 
 void Player::Draw(sf::RenderWindow& _window)
 {
@@ -343,18 +444,21 @@ void Player::TakeDamage(int _Damage)
 // Function to use a potion from the player's inventory, restoring health based on the potion's health ration
 void Player::UsePotion()
 {
-	for (unsigned int i = 0; i < potionInventory.size(); i++)
+	// added this to don't waste potion
+	if (hp != maxHP)
 	{
-		if (!potionInventory[i].isEmpty)
+		for (unsigned int i = 0; i < potionManager->potionInventory.size(); i++)
 		{
-			SetHP((int)(hp + (maxHP * potionInventory[i].HealthRatio)));
-			// Make sure that the player's health does not exceed the maximum health after using a potion
-			if (hp > maxHP)
+			if (!potionManager->potionInventory[i].isEmpty)
 			{
-				hp = maxHP;
+				SetHP((int)(hp + (maxHP * potionManager->potionInventory[i].HealthRatio)));
+				if (hp > maxHP)
+				{
+					hp = maxHP;
+				}
+				potionManager->potionInventory[i].isEmpty = true;
+				return;
 			}
-			potionInventory[i].isEmpty = true;
-			return;
 		}
 	}
 }

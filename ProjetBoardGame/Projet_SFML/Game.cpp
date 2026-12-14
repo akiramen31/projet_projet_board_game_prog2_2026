@@ -17,6 +17,7 @@ EventCellManager eventCellManager;
 
 AnimationManager animPlayer = AnimationManager("Assets/Player/Sprite_Sheet_Hero.png", board.m_board[0].position, 4, 3, 47, 59, IDLE_PLAYER, 0.15f, true, true);
 Player player(100, 20, animPlayer, "Assets/Background/background_3.png");
+
 InventoryManager inventoryManager("Assets/EquippedInventory/BaseUI_2.png");
 
 AnimationManager animWarrior = AnimationManager("Assets/Enemy/Sprite_Sheet_GoblinWarrior.png", sf::Vector2f(0, 0), 4, 2, 45, 52, IDLE_ENEMY, 0.15f, true, true);
@@ -60,15 +61,6 @@ void Game::Load()
 	inventoryManager.SendToInventory(RandomEquipment2);
 
 
-
-	//StartBattle({
-	//	EnemyClass(animRat, ENRAGED_RAT),
-	//	EnemyClass(animBunnySlime, SLIME_BEAR),
-	//	EnemyClass(animGoblinShaman, GOBLIN_SHAMAN),
-	//	EnemyClass(animGoblin, GOBLIN)
-	//	});
-
-
 	inventoryManager.SetPosition(sf::Vector2f(SCREEN_WIDTH * 1.5f, SCREEN_HEIGHT * 0.5f));
 	combatScene.setPosition(sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 1.5));
 
@@ -82,11 +74,13 @@ void Game::Load()
 	gameView.viewMarket = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewBattle = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), sf::Vector2f(SCREEN_WIDTH * 1.5f, SCREEN_HEIGHT * 1.5f), sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewInventory = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), sf::Vector2f(SCREEN_WIDTH * 1.5f, SCREEN_HEIGHT * 0.5f), sf::FloatRect({ 0,0 }, { 1, 1 }));
+	gameView.viewPotion = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), sf::Vector2f(SCREEN_WIDTH * 2.5f, SCREEN_HEIGHT * 0.5f), sf::FloatRect({ 0,0 }, { 1, 1 }));
 	gameView.viewMap = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewSmith = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), sf::Vector2f(SCREEN_WIDTH * 0.5f, SCREEN_HEIGHT * 1.5f), sf::FloatRect({ 0, 0 }, { 1, 1 }));
 
 	player.GetAnimation().GetSprite().setPosition(board.m_board[0].position);
 	player.GetAnimation().GetSprite().setScale({ -1, 1 });
+	player.potionManager->LoadPotion();
 
 	dice.GetAnimation().UpdateAnimation(0.000001f);
 	dice.GetAnimation().GetSprite().setOrigin({ dice.GetAnimation().GetSprite().getGlobalBounds().size.x / 2, dice.GetAnimation().GetSprite().getGlobalBounds().size.y / 2 });
@@ -262,22 +256,9 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 		dice.GetAnimation().GetSprite().setPosition({ player.GetAnimation().GetSprite().getPosition().x, player.GetAnimation().GetSprite().getPosition().y - 70.f });
 		dice.DisplayDiceValue(_dt, KEY(KEY_CHOICE::Space));
 
-		board.Update(_dt);
-
-
-
-		if ((player.GetCaseIndex() % 40) != 0)
-		{
-			market.SetTimerMarketIsActive(0.0f);
-			player.SetIsInMarket(false);
-		}
-		else if ((player.GetCaseIndex() % 40) != 19)
-		{
-			blackSmith.SetTimerBlackSmithActivate(0.0f);
-			player.SetIsInBlackSmith(false);
-		}
-
 		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
+		_window.setView(gameView.viewPotion);
+		player.potionManager->Update(_dt);
 
 		break;
 	case IN_MARKET:
@@ -352,6 +333,8 @@ void Game::Draw(sf::RenderWindow& _window)
 		board.Draw(_window);
 		_window.setView(gameView.viewInventory);
 		inventoryManager.Draw(_window);
+		_window.setView(gameView.viewPotion);
+		player.potionManager->Draw(_window);
 		break;
 
 	case IN_MARKET:

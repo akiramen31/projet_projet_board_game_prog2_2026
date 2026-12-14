@@ -22,7 +22,6 @@ public:
 	~Equipment();
 	static void LoadEquipmentLink(EquipmentDataManager* _equipmentDataManager, LootableEquipmentManager* _lootableEquipmentManager);
 
-
 	void GetNextRarity();
 	void GetRarityValues();
 	void GetNewPriceFromRarity();

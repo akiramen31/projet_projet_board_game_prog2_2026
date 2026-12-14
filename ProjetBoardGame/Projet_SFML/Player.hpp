@@ -21,12 +21,16 @@
 //Made by Kilian
 #define PLAYER_SPEED 20
 #define MARGE 5.f
+#define MAX_POTION 4
+#define BASE_POTION 2
 
 typedef struct Potion
 {
 	float HealthRatio = 0.3f;
 	bool isEmpty = false;
+	sf::Sprite potionSprite;
 }Potion;
+
 ///////////////////
 
 //Made by Loris
@@ -39,7 +43,23 @@ typedef enum PlayerState
 }PlayerState;
 ///////////////////
 
+class PotionManager
+{
+public:
+	PotionManager();
+	~PotionManager();
+	void LoadPotion();
+	void Update(float _dt);
+	void Draw(sf::RenderWindow& _window);
+	static sf::Vector2f basePosition;
+	sf::Sprite GetSprite();
+	std::vector<Potion> potionInventory;
+private:
 
+	sf::Texture potionFilledTexture;
+	sf::Texture potionEmptyTexture;
+	sf::Sprite potionSprite;
+};
 
 class Player
 {
@@ -61,6 +81,9 @@ public:
 	int GetCoins();
 	int GetCaseIndex();
 
+	void AddCoins(int _coins) { coins += _coins; };
+	void LooseCoins(int _coins) { coins -= -coins; };
+
 	// Function to retrieve a specific equipment from the player's inventory based on the provided index.
 	Equipment GetEquipmentFromInventory(int _index);
 
@@ -72,11 +95,15 @@ public:
 	void TakeDamage(int _Damage);
 
 	// function to make the player consumme a full potion
+	static void LoadPotionManagerLink(PotionManager* _potionmanager);
 	void UsePotion();
+	void AddPotion();
+	void LoosePotion();
 
+	void FillPotion(bool _allPotion);
+	void EmptyPotion();
 
 	// the 2 vectors below are the player's inventory for potions and equipment, allowing for management and usage of these items during gameplay.
-	std::vector<Potion> potionInventory;
 	std::vector<Equipment> equipmentInventory;
 
 	void Draw(sf::RenderWindow& _window);
@@ -126,16 +153,7 @@ public:
 	int GetSemiTurnCount() { return semiTurnCount; };
 	void IncrementeSemiTurnCount() { semiTurnCount++; };
 
-	int GetStepCount() { return stepCount; };
-
-	void SetIsInMarket(bool _state) { isInMarket = _state; };
-	bool GetIsInMarket() { return isInMarket; };
-
-	void SetIsInBlackSmith(bool _state) { isInBlackSmith = _state; };
-	bool GetIsInBlackSmith() { return isInBlackSmith; };
-
-	bool GetInCurrentCellState() { return inCurrentCell; };
-	void SetInCurrentCellState(bool _state) { inCurrentCell = _state; };
+	static PotionManager* potionManager;
 
 private:
 	//Made by Kilian
