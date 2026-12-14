@@ -1,5 +1,7 @@
 #include "Enemy.hpp"
 
+//Made by kilian, temporary solution, will make it so the update functions works with the sequence of the fight
+
 
 EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAnimation(_animation)
 {
@@ -9,9 +11,11 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 	dropCoins = 0;
 	maxHp = hp;
 	rollValue = 0;
+	type = GOBLIN;
+
 	switch (_type)
 	{
-	case GOBLIN:
+	case GOBLIN:	
 		hp = 70;
 		damage = 25;
 		blockPoint = 10;
@@ -24,7 +28,7 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 		actionList.push_back(ATTACK);
 		actionList.push_back(BLOCK);
 		actionList.push_back(BLOCK);
-
+		type = GOBLIN;
 
 		break;
 	case GOBLIN_SHAMAN:
@@ -40,7 +44,7 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 		actionList.push_back(ATTACK);
 		actionList.push_back(ATTACK);
 		actionList.push_back(ATTACK);
-
+		type = GOBLIN_SHAMAN;
 		break;
 	case ENRAGED_RAT:
 		hp = 175;
@@ -54,7 +58,7 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 		actionList.push_back(BLOCK);
 		actionList.push_back(ATTACK);
 		actionList.push_back(ATTACK_DOUBLE);
-
+		type = ENRAGED_RAT;
 		break;
 	case SLIME_BEAR:
 		hp = 300;
@@ -68,6 +72,7 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 		actionList.push_back(BLOCK);
 		actionList.push_back(BLOCK);
 		actionList.push_back(BLOCK);
+		type = SLIME_BEAR;
 
 		break;
 	case MINI_BOSS_GOBLIN:
@@ -82,6 +87,7 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 		actionList.push_back(ATTACK);
 		actionList.push_back(BLOCK);
 		actionList.push_back(BLOCK);
+		type = MINI_BOSS_GOBLIN;
 
 		break;
 	case MINI_BOSS_CURSED_SLIME:
@@ -96,7 +102,7 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 		actionList.push_back(BLOCK);
 		actionList.push_back(BLOCK);
 		actionList.push_back(BLOCK);
-
+		type = MINI_BOSS_CURSED_SLIME;
 
 		break;
 	case BOSS_RAT_KING:
@@ -111,7 +117,7 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 		actionList.push_back(BLOCK_ATTACK);
 		actionList.push_back(ATTACK_DOUBLE);
 		actionList.push_back(ATTACK);
-
+		type = BOSS_RAT_KING;
 		break;
 	default:
 		break;

@@ -5,14 +5,15 @@
 #include "Player.hpp"
 #include "Dice.hpp"
 #include "Inventory.hpp"
-
+//made by Kilian, only temporary, will clean it tonight
 enum CombatSequence
 {
 	PLAYER_ROLL,
 	ENEMY_ROLL,
-	ENEMY_BLOCK,
+	ENEMY_PREPARATION,
 	PLAYER_ACTION,
-	ENEMY_ACTION
+	ENEMY_ACTION,
+	VICTORY
 };
 
 class CombatScene
@@ -33,36 +34,60 @@ public:
 	void SetShadowsPosition();
 	void SendEnemyToCombat(EnemyClass _enemy);
 	void setPosition(sf::Vector2f _position);
+	void StartCombat(const std::vector<EnemyClass>& _enemies, Cursor& _cursor);
+	void EndCombat(Player& _player);
+	bool IsVictory() const { return victoryReached; }
 	sf::Vector2f ImageToWorld(sf::Vector2f _pixel);
 
 	void Load();
-	void Update(sf::RenderWindow& _window, float _dt, Player& _player, Dice& _dice, InventoryManager& _inventoryManager);
-	void Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice);
+	void Update(sf::RenderWindow& _window, float _dt, Player& _player, Dice& _dice, Cursor& _cursor, InventoryManager& _inventoryManager);
+	void Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice, Cursor& _cursor);
 
 	float timer = 0.f;
+	float timerCursor = 0.f;
 	CombatSequence currentSequence = PLAYER_ROLL;
 
 	float enemyRollDuration = 1.5f;
 	float diceFrameRate = 10.f;
 
 	bool playerDiceRolled = false;
+
+
+	float victoryDuration = 1.5f;
+	bool victoryReached = false;
 	float resultDisplayDuration = 1.f;
 private:
 	void DrawEnemyDice(sf::RenderWindow& _window, Dice& _dice, unsigned _index, int _value, sf::Vector2f _position);
 	void RollEnemyDices();
 	void DrawDiceFace(sf::RenderWindow& _window, Dice& _dice, int _value, sf::Vector2f _position);
 
-	sf::Sprite backgroundSprite;
 	sf::Texture backgroundTexture;
-
+	sf::Sprite backgroundSprite;
 	sf::Sprite backgroundSprite2;
+
 	sf::Vector2f skyOrigin;
 	float skyOffset = 0.f;
 	float skySpeed = 5.f;
 
-	sf::Sprite wallSprite;
 	sf::Texture wallTexture;
+	sf::Sprite wallSprite;
 
-	sf::Sprite shadowSprite;
 	sf::Texture shadowTexture;
+	sf::Sprite shadowSprite;
+
+	sf::Texture ActionBlockTexture;
+	sf::Sprite ActionBlockSprite;
+
+	sf::Texture ActionAttackTexture;
+	sf::Sprite ActionAttackSprite;
+
+	sf::Texture ActionDoubleAttackTexture;
+	sf::Sprite ActionDoubleAttackSprite;
+
+	sf::Texture ActionBlockAttackTexture;
+	sf::Sprite ActionBlockAttackSprite;
+
+	sf::Texture ActionCurseTexture;
+	sf::Sprite ActionCurseSprite;
+
 };

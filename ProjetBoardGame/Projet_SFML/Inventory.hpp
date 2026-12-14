@@ -83,13 +83,6 @@ public:
 	int GetRandomEquipedEquipementIndex();
 #pragma endregion
 
-#pragma region Loris
-
-	bool GetIsEquipmentTaken() { return isEquipementTaken; };
-	void SetIsEquipmentTaken(bool _state) { isEquipementTaken = _state;  };
-
-#pragma endregion
-
 private:
 #pragma region Kilian
 	// Initialize the position of the cases based on the inventory sprite's position and scale
@@ -106,10 +99,6 @@ private:
 	// Sprite and texture of the inventory background
 	sf::Texture textureEquiped;
 	sf::Sprite spriteEquiped;
-
-	// Sprite and texture of the case that has equipment in it, used to draw the background of the equipped equipment cases
-	sf::Texture textureContainer0;
-	sf::Sprite spriteContainer;
 #pragma endregion
 #pragma region Akira
 
@@ -121,7 +110,8 @@ private:
 	int GetInventoryIndexAtPosition(sf::Vector2f _position);
 	int GetFirstInventoryFree();
 
-	void SetTextureFromRarity(EquipmentRarity _rarity);
+	void SetTextureFromRarityEquiped(EquipmentRarity _rarity);
+	void SetTextureFromRarityInventory(EquipmentRarity _rarity);
 
 	void SetTextureForEquipement(EquipmentName _name);
 
@@ -140,10 +130,20 @@ private:
 	sf::Texture textureWeapon;
 	sf::Sprite spriteEquipement;
 
+	sf::Texture textureContainer0;
 	sf::Texture textureContainer1;
 	sf::Texture textureContainer2;
 	sf::Texture textureContainer3;
 	sf::Texture textureContainer4;
+	sf::Sprite spriteContainer;
+
+
+	sf::Texture textureContainerInventory0;
+	sf::Texture textureContainerInventory1;
+	sf::Texture textureContainerInventory2;
+	sf::Texture textureContainerInventory3;
+	sf::Texture textureContainerInventory4;
+	sf::Sprite spriteContainerInventory;
 
 
 	sf::Font font;

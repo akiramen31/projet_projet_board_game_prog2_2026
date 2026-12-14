@@ -4,6 +4,9 @@
 
 #include "Common.h"
 #include "Inventory.hpp"
+#include "Player.hpp"
+
+#pragma region Akira
 
 #define DISPLAY_BLACKSMITH_SIZE_X 97
 #define DISPLAY_BLACKSMITH_SIZE_Y 60
@@ -37,25 +40,44 @@ public:
 	BlackSmith();
 	~BlackSmith();
 
-	
-	void UpdateBlackSmith(float _dt, InventoryManager _inventory, bool _isEquipmentTaken);
 
-	void DrawBlackSmith(sf::RenderWindow& _window, InventoryManager _inventory);
+	void UpdateBlackSmith(sf::RenderWindow& _window, float _dt, InventoryManager* _inventory, Player& _player);
+	void DrawBlackSmith(sf::RenderWindow& _window);
+
 
 private:
+	std::string EquipementDataToString(Equipment* _equipement);
+
+	EquipmentRarity GetPrecendentRarity(EquipmentRarity _rarity);
+
+	void SetTextureForEquipement(EquipmentName _name);
+
 	sf::Texture textureBlackSmithBackGround;
-	sf::Sprite blackSmithBackgroundSprite;
+	sf::Sprite spriteBlackSmithBackground;
 
 	sf::Texture textureEquipmentSlot;
-	sf::Sprite equipmentSlotBeforeUpgradeSprite;
-	sf::Sprite equipmentSlotAfterUpgradeSprite;
+	sf::Sprite spriteEquipmentSlotBeforeUpgrade;
+	sf::Sprite spriteEquipmentSlotAfterUpgrade;
+
+	sf::Texture textureWeapon;
+	sf::Sprite spriteEquipement;
 
 	sf::Texture textureUpgradeButton;
-	sf::Sprite upgradeButtonSprite;
+	sf::Sprite spriteUpgradeButton;
 
 	sf::Texture textureCostContainer;
-	sf::Sprite costContainerSprite;
+	sf::Sprite spriteCostContainer;
 
 	sf::Font font;
+
+	Equipment* equipment;
+
+	string equipmentBeforeUpgrade;
+	string equipmentAfterUpgrade;
+	int goldCost;
+	string stringGoldCost;
+
+	bool isEquipmentInForge = false;
 };
+#pragma endregion
 #endif

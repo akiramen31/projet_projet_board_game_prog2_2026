@@ -319,11 +319,26 @@ float Player::GetVisualDamage()
 // Function to handle the player taking damage, updating health and alive status accordingly.
 void Player::TakeDamage(int _Damage)
 {
-	hp -= _Damage;
-	if (hp <= 0)
+	int blockedDamage = _Damage - blockPoint;
+
+	if (blockedDamage < 0)
 	{
-		isAlive = false;
+		_Damage = 0;
+	}
+
+	hp = hp - _Damage;
+
+	if (hp < 0)
+	{
 		hp = 0;
+	}
+	else
+	{
+		hp = hp - _Damage;
+		if (hp < 0)
+		{
+			hp = 0;
+		}
 	}
 }
 

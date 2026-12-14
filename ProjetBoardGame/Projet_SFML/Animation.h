@@ -43,6 +43,9 @@ public:
 	void SetCurrentState(int _state) { currentState = _state; };
 	void SetTotalFrame(int _totalFrame) { totalFrameByRow = _totalFrame; };
 	void SetTotalLine(int _totalLine) { totalLine = _totalLine; };
+	void SetFrameWidth(float _frameWidth) { frameWidth = _frameWidth; };
+	void SetFrameHeight(float _frameHeight) { frameHeight = _frameHeight; };
+
 
 	//La fonction update à appeler dans la boucle while afin d'animer le sprite
 	void UpdateAnimation(float _dt);
@@ -59,7 +62,7 @@ public:
 	int GetCurrentState() { return currentState; };
 	int GetFrameWidth() { return frameWidth; };
 	int GetFrameHeight() { return frameHeight; };
-
+	
 
 private:
 
