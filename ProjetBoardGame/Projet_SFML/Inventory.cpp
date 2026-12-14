@@ -59,6 +59,7 @@ spriteScroll(textureScroll), spriteEquipement(textureWeapon), equipmentTaken(nul
 		return;
 	}
 	spriteContainerInventory.setTexture(textureContainerInventory0, true);
+	spriteContainerInventory.setOrigin(sf::Vector2f(-1.f, -1.f));
 
 	if (!textureWeapon.loadFromFile("Assets/Weapon.png"))
 	{
@@ -194,7 +195,7 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 
 				if ((m_Inventory.find(index) != m_Inventory.end()))
 				{
-					spriteContainerInventory.setTextureRect(sf::IntRect({ 0, int(CELL_HEIGHT_INVENTORY * (m_Inventory[index]->GetCaseSize() - 1))}, {(int)CELL_WIDTH_INVENTORY , (int)CELL_HEIGHT_INVENTORY}));
+					spriteContainerInventory.setTextureRect(sf::IntRect({ 0, int(CELL_HEIGHT_INVENTORY * (m_Inventory[index]->GetCaseSize() - 1)) }, { (int)CELL_WIDTH_INVENTORY , (int)CELL_HEIGHT_INVENTORY }));
 					spriteContainerInventory.setPosition(sf::Vector2f(float(floatRect.position.x + col * CELL_WIDTH_INVENTORY), float(floatRect.position.y + row * CELL_HEIGHT_INVENTORY)));
 					SetTextureFromRarityInventory(m_Inventory[index]->GetRarity());
 					_window.draw(spriteContainerInventory);
@@ -285,7 +286,7 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt)
 
 	if (isEquipementTaken)
 	{
-		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Right))
+		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && !isMousePressed)
 		{
 			if (spriteEquiped.getGlobalBounds().contains(worldPos))
 			{
@@ -306,7 +307,7 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt)
 	}
 	else
 	{
-		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
+		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && !isMousePressed)
 		{
 			if (spriteEquiped.getGlobalBounds().contains(worldPos))
 			{
@@ -380,6 +381,14 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt)
 			spriteInventory.setOrigin(sf::Vector2f(float(spriteInventory.getOrigin().x), float(-(spriteInventory.getPosition().y - spriteScroll.getPosition().y))));
 		}
 	}
+	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
+	{
+		isMousePressed = true;
+	}
+	else
+	{
+		isMousePressed = false;
+	}
 }
 
 int InventoryManager::GetCellIndexAtPosition(sf::Vector2f _position)
@@ -424,7 +433,7 @@ std::string InventoryManager::EquipementDataToString(Equipment* _equipement, boo
 		tempString += "Multispell\n";
 		break;
 	case MONOSPELL:
-		tempString += "Monospel\n";
+		tempString += "Monospell\n";
 		break;
 	case HELMET:
 		tempString += "Helmet\n";

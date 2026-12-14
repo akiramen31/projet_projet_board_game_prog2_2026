@@ -77,7 +77,7 @@ void BlackSmith::UpdateBlackSmith(sf::RenderWindow& _window, float _dt, Inventor
 
 	if (!isEquipmentInForge)
 	{
-		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Right))
+		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && !isMousePressed)
 		{
 			if (spriteEquipmentSlotBeforeUpgrade.getGlobalBounds().contains(worldPos))
 			{
@@ -126,7 +126,7 @@ void BlackSmith::UpdateBlackSmith(sf::RenderWindow& _window, float _dt, Inventor
 	}
 	else
 	{
-		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
+		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && !isMousePressed)
 		{
 			if (spriteEquipmentSlotBeforeUpgrade.getGlobalBounds().contains(worldPos))
 			{
@@ -148,6 +148,15 @@ void BlackSmith::UpdateBlackSmith(sf::RenderWindow& _window, float _dt, Inventor
 				}
 			}
 		}
+	}
+
+	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
+	{
+		isMousePressed = true;
+	}
+	else
+	{
+		isMousePressed = false;
 	}
 }
 
@@ -229,7 +238,7 @@ std::string BlackSmith::EquipementDataToString(Equipment* _equipement)
 		tempString += "Multispell\n";
 		break;
 	case MONOSPELL:
-		tempString += "Monospel\n";
+		tempString += "Monospell\n";
 		break;
 	case HELMET:
 		tempString += "Helmet\n";

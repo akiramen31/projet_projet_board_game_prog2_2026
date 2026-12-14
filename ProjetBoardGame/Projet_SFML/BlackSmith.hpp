@@ -78,6 +78,7 @@ private:
 	string stringGoldCost;
 
 	bool isEquipmentInForge = false;
+	bool isMousePressed = false;
 };
 #pragma endregion
 #endif
