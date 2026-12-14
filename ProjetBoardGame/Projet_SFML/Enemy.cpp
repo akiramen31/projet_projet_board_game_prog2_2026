@@ -11,11 +11,11 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 	dropCoins = 0;
 	maxHp = hp;
 	rollValue = 0;
-	type = GOBLIN;
+	type = GOBLIN_SHAMAN;
 
 	switch (_type)
 	{
-	case GOBLIN:
+	case GOBLIN_SHAMAN:
 		hp = 70;
 		damage = 25;
 		blockPoint = 10;
@@ -28,10 +28,10 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 		actionList.push_back(ATTACK);
 		actionList.push_back(BLOCK);
 		actionList.push_back(BLOCK);
-		type = GOBLIN;
+		type = GOBLIN_SHAMAN;
 
 		break;
-	case GOBLIN_SHAMAN:
+	case SKELETON:
 		hp = 150;
 		damage = 60;
 		blockPoint = 20;
@@ -44,9 +44,9 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 		actionList.push_back(ATTACK);
 		actionList.push_back(ATTACK);
 		actionList.push_back(ATTACK);
-		type = GOBLIN_SHAMAN;
+		type = SKELETON;
 		break;
-	case ENRAGED_RAT:
+	case WARRIOR_GOBLIN:
 		hp = 175;
 		damage = 50;
 		blockPoint = 40;
@@ -58,9 +58,9 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 		actionList.push_back(BLOCK);
 		actionList.push_back(ATTACK);
 		actionList.push_back(ATTACK_DOUBLE);
-		type = ENRAGED_RAT;
+		type = WARRIOR_GOBLIN;
 		break;
-	case SLIME_BUNNY:
+	case ENRAGED_RAT:
 		hp = 300;
 		damage = 80;
 		blockPoint = 40;
@@ -72,7 +72,7 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 		actionList.push_back(BLOCK);
 		actionList.push_back(BLOCK);
 		actionList.push_back(BLOCK);
-		type = SLIME_BUNNY;
+		type = ENRAGED_RAT;
 
 		break;
 	case MINI_BOSS_GOBLIN:
