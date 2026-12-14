@@ -93,6 +93,7 @@ spriteScroll(textureScroll), spriteEquipement(textureWeapon), equipmentTaken(nul
 	}
 
 	InitCasePosition();
+	SetPosition(sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 0.5));
 }
 
 InventoryManager::~InventoryManager()
