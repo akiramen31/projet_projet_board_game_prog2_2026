@@ -19,8 +19,8 @@ AnimationManager animPlayer = AnimationManager("Assets/Player/Sprite_Sheet_Hero.
 Player player(100, 20, animPlayer, "Assets/Background/background_3.png");
 InventoryManager inventoryManager("Assets/EquippedInventory/BaseUI_2.png");
 
-AnimationManager animGoblin = AnimationManager("Assets/Enemy/Sprite_Sheet_Goblin.png", sf::Vector2f(0, 0), 4, 2, 40, 40, IDLE_ENEMY, 0.15f, true, true);
-AnimationManager animGoblinShaman = AnimationManager("Assets/Enemy/Sprite_Sheet_GoblinShaman.png", sf::Vector2f(0, 0), 4, 1, 40, 48, IDLE_ENEMY, 0.15f, true, true);
+AnimationManager animGoblin = AnimationManager("Assets/Enemy/Sprite_Sheet_GoblinWarrior.png", sf::Vector2f(0, 0), 4, 2, 40, 40, IDLE_ENEMY, 0.15f, true, true);
+AnimationManager animGoblinShaman = AnimationManager("Assets/Enemy/Sprite_Sheet_GoblinShaman.png", sf::Vector2f(0, 0), 4, 1, 40, 49, IDLE_ENEMY, 0.15f, true, true);
 AnimationManager animRat = AnimationManager("Assets/Enemy/Sprite_Sheet_Rat.png", sf::Vector2f(0, 0), 4, 2, 102, 39, IDLE_ENEMY, 0.15f, true, true);
 AnimationManager animBossKing = AnimationManager("Assets/Enemy/animation_miniboss_rat_attaque.png", sf::Vector2f(0, 0), 11, 1, 181, 125, IDLE_ENEMY, 0.15f, true, true);
 AnimationManager animBunnySlime = AnimationManager("Assets/Enemy/Bunny_Slime_Anim.png", sf::Vector2f(0, 0), 7, 2, 90, 64, IDLE_ENEMY, 0.15f, true, true);
@@ -91,12 +91,12 @@ void Game::Load()
 	board.NewBoardRound();
 
 	gameView.inGameState = IN_BOARD;
-	//StartBattle({
-	//EnemyClass(animRat, ENRAGED_RAT),
-	//EnemyClass(animBunnySlime, SLIME_BEAR),
-	//EnemyClass(animGoblinShaman, GOBLIN_SHAMAN),
-	//EnemyClass(animGoblin, GOBLIN)
-	//	});
+	StartBattle({
+	EnemyClass(animRat, ENRAGED_RAT),
+	EnemyClass(animBunnySlime, SLIME_BEAR),
+	EnemyClass(animGoblinShaman, GOBLIN_SHAMAN),
+	EnemyClass(animGoblin, GOBLIN)
+		});
 
 }
 

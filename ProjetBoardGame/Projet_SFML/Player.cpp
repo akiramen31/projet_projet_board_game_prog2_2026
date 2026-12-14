@@ -293,7 +293,7 @@ int Player::GetCoins()
 int Player::GetCaseIndex()
 {
 	return caseIndex;
-}
+}	
 
 int Player::GetDiceAmount()
 {

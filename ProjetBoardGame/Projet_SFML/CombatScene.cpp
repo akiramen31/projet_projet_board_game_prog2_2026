@@ -153,12 +153,19 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 	skyOffset = fmodf(skyOffset + skySpeed * _dt, skyWidth);
 	backgroundSprite.setPosition({ skyOrigin.x - skyOffset, skyOrigin.y });
 	backgroundSprite2.setPosition({ skyOrigin.x - skyOffset + skyWidth, skyOrigin.y });
+
+	//Player and enemies stop Attack annimation
+
 	if (_player.GetAnimation().GetCurrentFrame() == _player.GetAnimation().GetTotalFrame() - 1 && _player.GetAnimation().GetCurrentState() == ATTACK_PLAYER)
 	{
 		_player.SetCurrentState(IDLE_PLAYER);
 		_player.GetAnimation().SetTotalFrame(4);
 		_player.GetAnimation().SetCurrentFrame(0);
 	}
+
+
+
+
 	_cursor.SetActiveOrNot(true);
 	if (enemies.empty() && currentSequence != VICTORY)
 	{
@@ -171,6 +178,12 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		enemies[i].GetAnimation().GetSprite().setScale(sf::Vector2f(-1.f, 1.f));
 		enemies[i].Update(_dt, currentSequence);
 
+		if (enemies[i].GetAnimation().GetCurrentFrame() == enemies[i].GetAnimation().GetTotalFrame() - 1 && enemies[i].GetAnimation().GetCurrentState() == ATTACK_ENEMY)
+		{
+			enemies[i].SetCurrentState(IDLE_ENEMY);
+			enemies[i].GetAnimation().SetTotalFrame(4);
+			enemies[i].GetAnimation().SetCurrentFrame(0);
+		}
 		if (enemies[i].GetEnemyDead())
 		{
 			enemies.erase(enemies.begin() + i);
@@ -351,6 +364,14 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 			int action = enemies[i].actionList[enemyDiceValues[i] - 1];
 			if (action == ATTACK)
 			{
+				enemies[i].SetCurrentState(ATTACK_ENEMY);
+				enemies[i].GetAnimation().SetTotalFrame(5);
+
+				if (enemies[i].type == ENRAGED_RAT)
+				{
+					enemies[i].GetAnimation().SetTotalFrame(4);
+
+				}
 				_player.TakeDamage(enemies[i].GetDamage());
 			}
 			else if (action == ATTACK_DOUBLE)
