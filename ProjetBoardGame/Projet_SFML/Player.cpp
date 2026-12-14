@@ -361,6 +361,7 @@ void Player::UsePotion()
 
 void Player::SetCaseIndex(int _caseIndex)
 {
+	inCurrentCell = false;
 	caseIndex = _caseIndex;
 }
 

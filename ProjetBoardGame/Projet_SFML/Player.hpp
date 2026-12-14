@@ -134,6 +134,9 @@ public:
 	void SetIsInBlackSmith(bool _state) { isInBlackSmith = _state; };
 	bool GetIsInBlackSmith() { return isInBlackSmith; };
 
+	bool GetInCurrentCellState() { return inCurrentCell; };
+	void SetInCurrentCellState(bool _state) { inCurrentCell = _state; };
+
 private:
 	//Made by Kilian
 	int hp = 100;
@@ -187,7 +190,7 @@ private:
 	int semiTurnCount = 0;
 
 	
-
+	bool inCurrentCell = false;
 
 };
 

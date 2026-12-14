@@ -163,25 +163,43 @@ void Game::LaunchCellEvent()
 			gameView.inGameState = IN_SMITH;
 		}
 
-		//gameView.inGameState = IN_SMITH;
 		break;
 	case ENEMY:
 		
-		if (player.GetAnimation().GetCurrentState() == WALK_PLAYER)
+		if (!player.GetInCurrentCellState())
 		{
-			player.GetAnimation().SetCurrentState(IDLE_ENEMY);
-		}
+			if (player.GetAnimation().GetCurrentState() == WALK_PLAYER)
+			{
+				player.GetAnimation().SetCurrentState(IDLE_ENEMY);
+			}
 
-		StartBattle({ EnemyClass(animGoblin, GOBLIN) });
+			StartBattle({ EnemyClass(animGoblin, GOBLIN) });
+		}
 		break;
 	case BUFF:
-		eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager);
+
+		if (!player.GetInCurrentCellState())
+		{
+			cout << "The test" << endl;
+			eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager);
+			player.SetInCurrentCellState(true);
+		}
 		break;
 	case DEBUFF:
-		eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, false);
+		if (!player.GetInCurrentCellState())
+		{
+			cout << "The test" << endl;
+			eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, false);
+			player.SetInCurrentCellState(true);
+		}
 		break;
 	case GOLD:
-		eventCellManager.DrawCoinCell(player);
+		if (!player.GetInCurrentCellState())
+		{
+			cout << "The test" << endl;
+			eventCellManager.DrawCoinCell(player);
+			player.SetInCurrentCellState(true);
+		}
 		break;
 	case MINI_BOSS:
 		break;
