@@ -126,12 +126,16 @@ void Equipment::GetNewPriceFromRarity()
 	{
 	case LEGENDARY_RARITY:
 		this->worthValue += LEGENDARY_VALUE;
+		break;
 	case EPIC_RARITY:
 		this->worthValue += EPIC_VALUE;
+		break;
 	case RARE_RARITY:
 		this->worthValue += RARE_VALUE;
+		break;
 	case UNCOMMON_RARITY:
 		this->worthValue += UNCOMMON_VALUE;
+		break;
 	case COMMON_RARITY:
 		this->worthValue += this->equipmentDataManager->GetEquipmentInfo(this->name, this->caseSize, this->rarity, COST);
 		break;

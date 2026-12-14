@@ -126,6 +126,16 @@ public:
 	int GetSemiTurnCount() { return semiTurnCount; };
 	void IncrementeSemiTurnCount() { semiTurnCount++; };
 
+	int GetStepCount() { return stepCount; };
+
+	void SetIsInMarket(bool _state) { isInMarket = _state; };
+	bool GetIsInMarket() { return isInMarket; };
+
+	void SetIsInBlackSmith(bool _state) { isInBlackSmith = _state; };
+	bool GetIsInBlackSmith() { return isInBlackSmith; };
+
+	bool GetInCurrentCellState() { return inCurrentCell; };
+	void SetInCurrentCellState(bool _state) { inCurrentCell = _state; };
 
 private:
 	//Made by Kilian
@@ -168,7 +178,7 @@ private:
 	bool case30Travel = false;
 
 	//Check to know if the player travel the fountain location
-	bool fountainTravel = false;
+	bool marketTravel = false;
 
 	//can use these bool to put player in forge or market
 
@@ -179,6 +189,8 @@ private:
 
 	int semiTurnCount = 0;
 
+	
+	bool inCurrentCell = false;
 
 };
 

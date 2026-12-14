@@ -64,6 +64,8 @@ public:
 	int GetFrameHeight() { return frameHeight; };
 	
 
+	void Restart() { currentFrame = 0; animationTimer = 0.f; isPlaying = true; };
+
 private:
 
 	//nombre de frame dans le sprite réparti dans ces 2 variables
