@@ -72,13 +72,9 @@ void Game::Load()
 	inventoryManager.SetPosition(sf::Vector2f(SCREEN_WIDTH * 1.5f, SCREEN_HEIGHT * 0.5f));
 	combatScene.setPosition(sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 1.5));
 
-
 	/*std::cout << "Type: " << RandomEquipment->GetType() << std::endl;
 	std::cout << "Rarity: " << RandomEquipment->GetRarity() << std::endl;
 	std::cout << "Damage: " << RandomEquipment->GetDamage() << std::endl;*/
-
-
-	inventoryManager.SetPosition(sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 0.5));
 
 	gameView.viewPlayer = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewUI = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
@@ -165,14 +161,16 @@ void Game::LaunchCellEvent()
 			gameView.inGameState = IN_SMITH;
 		}
 
-		//gameView.inGameState = IN_SMITH;
 		break;
 	case ENEMY:
 
-		if (player.GetAnimation().GetCurrentState() == WALK_PLAYER)
+		if (player.GetAnimation().GetCurrentState() == WALK_PLAYER)		
+		if (!player.GetInCurrentCellState())
 		{
-			player.GetAnimation().SetCurrentState(IDLE_ENEMY);
-		}
+			if (player.GetAnimation().GetCurrentState() == WALK_PLAYER)
+			{
+				player.GetAnimation().SetCurrentState(IDLE_ENEMY);
+			}
 
 		switch (player.Getlevel())
 		{
@@ -207,17 +205,31 @@ void Game::LaunchCellEvent()
 		default:
 			break;
 		}
-
-
 		break;
 	case BUFF:
-		eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager);
+
+		if (!player.GetInCurrentCellState())
+		{
+			cout << "The test" << endl;
+			eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager);
+			player.SetInCurrentCellState(true);
+		}
 		break;
 	case DEBUFF:
-		eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, false);
+		if (!player.GetInCurrentCellState())
+		{
+			cout << "The test" << endl;
+			eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, false);
+			player.SetInCurrentCellState(true);
+		}
 		break;
 	case GOLD:
-		eventCellManager.DrawCoinCell(player);
+		if (!player.GetInCurrentCellState())
+		{
+			cout << "The test" << endl;
+			eventCellManager.DrawCoinCell(player);
+			player.SetInCurrentCellState(true);
+		}
 		break;
 	case MINI_BOSS:
 		break;
