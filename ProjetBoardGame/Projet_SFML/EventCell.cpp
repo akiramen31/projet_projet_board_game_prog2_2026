@@ -171,12 +171,12 @@ void EventCellManager::DrawBlessing(Player& _player, Dice& _dice, InventoryManag
 		}
 	}
 	break;
-	case BLESSING_ADD_ACTIVATION_ITEM:
+	//case BLESSING_ADD_ACTIVATION_ITEM:
 
-		break;
-	case BLESSING_ADD_LINE:
+	//	break;
+	//case BLESSING_ADD_LINE:
 
-		break;
+	//	break;
 	default:
 		break;
 	}
