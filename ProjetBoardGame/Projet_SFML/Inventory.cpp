@@ -93,6 +93,7 @@ spriteScroll(textureScroll), spriteEquipement(textureWeapon), equipmentTaken(nul
 	}
 
 	InitCasePosition();
+	SetPosition(sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 0.5));
 }
 
 InventoryManager::~InventoryManager()
@@ -778,6 +779,103 @@ int InventoryManager::GetRandomEquipedEquipementIndex()
 	}
 
 	return -1;
+}
+
+void InventoryManager::SetRandomEquipementFromLootable(LootableEquipmentManager& _lootableEquipement, Player& _player)
+{
+	Equipment* randomEquipment = new Equipment(_lootableEquipement.LootableEquipmentManager::LootRandomEquipment());
+
+	int val = rand() % 100;
+
+	switch (_player.GetSemiTurnCount())
+	{
+	case 0:
+		randomEquipment->GetRarityValues(COMMON_RARITY);
+		break;
+	case 1:
+		if (val < 60)
+		{
+			randomEquipment->GetRarityValues(COMMON_RARITY);
+		}
+		else
+		{
+			randomEquipment->GetRarityValues(UNCOMMON_RARITY);
+		}
+		break;
+	case 2:
+		if (val < 20)
+		{
+			randomEquipment->GetRarityValues(COMMON_RARITY);
+		}		
+		else if (val >= 90)
+		{
+			randomEquipment->GetRarityValues(RARE_RARITY);
+		}
+		else
+		{
+			randomEquipment->GetRarityValues(UNCOMMON_RARITY);
+		}
+		break;
+	case 3:
+		if (val < 85)
+		{
+			randomEquipment->GetRarityValues(UNCOMMON_RARITY);
+		}
+		else
+		{
+			randomEquipment->GetRarityValues(RARE_RARITY);
+		}
+		break;
+	case 4:
+		if (val < 75)
+		{
+			randomEquipment->GetRarityValues(UNCOMMON_RARITY);
+		}
+		else
+		{
+			randomEquipment->GetRarityValues(RARE_RARITY);
+		}
+		break;
+	case 5:
+		if (val < 40)
+		{
+			randomEquipment->GetRarityValues(UNCOMMON_RARITY);
+		}
+		else if (val >= 90)
+		{
+			randomEquipment->GetRarityValues(EPIC_RARITY);
+		}
+		else
+		{
+			randomEquipment->GetRarityValues(RARE_RARITY);
+		}
+		break;
+	case 6:
+		if (val < 80)
+		{
+			randomEquipment->GetRarityValues(RARE_RARITY);
+		}
+		else
+		{
+			randomEquipment->GetRarityValues(EPIC_RARITY);
+		}
+		break;
+	case 7:
+		if (val < 60)
+		{
+			randomEquipment->GetRarityValues(RARE_RARITY);
+		}
+		else
+		{
+			randomEquipment->GetRarityValues(EPIC_RARITY);
+		}
+		break;
+	default:
+		randomEquipment->GetRarityValues(LEGENDARY_RARITY);
+		break;
+	}
+
+	SendToInventory(randomEquipment);
 }
 
 void InventoryManager::SetSecondRowUnlocked(bool _value)
