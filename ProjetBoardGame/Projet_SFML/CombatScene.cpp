@@ -403,6 +403,8 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		if (timer > victoryDuration)
 		{
 			victoryReached = true;
+			_player.GetAnimation().GetSprite().setScale({ 1.f, 1.f });
+
 		}
 		break;
 	default:

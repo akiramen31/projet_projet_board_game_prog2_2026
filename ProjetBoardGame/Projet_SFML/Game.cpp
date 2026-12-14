@@ -164,48 +164,48 @@ void Game::LaunchCellEvent()
 		break;
 	case ENEMY:
 
-		if (player.GetAnimation().GetCurrentState() == WALK_PLAYER)		
-		if (!player.GetInCurrentCellState())
-		{
-			if (player.GetAnimation().GetCurrentState() == WALK_PLAYER)
+		if (player.GetAnimation().GetCurrentState() == WALK_PLAYER)
+			if (!player.GetInCurrentCellState())
 			{
-				player.GetAnimation().SetCurrentState(IDLE_ENEMY);
-			}
+				if (player.GetAnimation().GetCurrentState() == WALK_PLAYER)
+				{
+					player.GetAnimation().SetCurrentState(IDLE_ENEMY);
+				}
 
-		switch (player.Getlevel())
-		{
-		case 0:
-		case 1:
-			StartBattle({ EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
-			break;
-		case 2:
-			StartBattle({ EnemyClass(animGoblinShaman, GOBLIN_SHAMAN), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
-			break;
-		case 3:
-			StartBattle({ EnemyClass(animSkeleton, SKELETON), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
-			break;
-		case 4:
-			StartBattle({ EnemyClass(animSkeleton, SKELETON), EnemyClass(animSkeleton, SKELETON), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
-			break;
-		case 5:
-			StartBattle({ EnemyClass(animWarrior, WARRIOR_GOBLIN) });
-			break;
-		case 6:
-			StartBattle({ EnemyClass(animWarrior, WARRIOR_GOBLIN), EnemyClass(animSkeleton, SKELETON) });
-			break;
-		case 7:
-			StartBattle({ EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animSkeleton, SKELETON) });
-			break;
-		case 8:
-			StartBattle({ EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animWarrior, WARRIOR_GOBLIN) });
-			break;
-		case 9:
-			StartBattle({ EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT) });
-			break;
-		default:
-			break;
-		}
-		break;
+				switch (player.Getlevel())
+				{
+				case 0:
+				case 1:
+					StartBattle({ EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
+					break;
+				case 2:
+					StartBattle({ EnemyClass(animGoblinShaman, GOBLIN_SHAMAN), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
+					break;
+				case 3:
+					StartBattle({ EnemyClass(animSkeleton, SKELETON), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
+					break;
+				case 4:
+					StartBattle({ EnemyClass(animSkeleton, SKELETON), EnemyClass(animSkeleton, SKELETON), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
+					break;
+				case 5:
+					StartBattle({ EnemyClass(animWarrior, WARRIOR_GOBLIN) });
+					break;
+				case 6:
+					StartBattle({ EnemyClass(animWarrior, WARRIOR_GOBLIN), EnemyClass(animSkeleton, SKELETON) });
+					break;
+				case 7:
+					StartBattle({ EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animSkeleton, SKELETON) });
+					break;
+				case 8:
+					StartBattle({ EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animWarrior, WARRIOR_GOBLIN) });
+					break;
+				case 9:
+					StartBattle({ EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT) });
+					break;
+				default:
+					break;
+				}
+				break;
 	case BUFF:
 
 		if (!player.GetInCurrentCellState())
@@ -237,6 +237,7 @@ void Game::LaunchCellEvent()
 		break;
 	default:
 		break;
+			}
 	}
 }
 
