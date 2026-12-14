@@ -196,6 +196,7 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 				{
 					spriteContainerInventory.setTextureRect(sf::IntRect({ 0, int(CELL_HEIGHT_INVENTORY * (m_Inventory[index]->GetCaseSize() - 1))}, {(int)CELL_WIDTH_INVENTORY , (int)CELL_HEIGHT_INVENTORY}));
 					spriteContainerInventory.setPosition(sf::Vector2f(float(floatRect.position.x + col * CELL_WIDTH_INVENTORY), float(floatRect.position.y + row * CELL_HEIGHT_INVENTORY)));
+					SetTextureFromRarityInventory(m_Inventory[index]->GetRarity());
 					_window.draw(spriteContainerInventory);
 
 					rect = spriteContainerInventory.getGlobalBounds();
@@ -597,6 +598,7 @@ void InventoryManager::SetTextureForEquipement(EquipmentName _name)
 	case MULTISPELL:
 		spriteEquipement.setTexture(textureWeapon);
 		spriteEquipement.setTextureRect(sf::IntRect({ 28 , 7 }, { 25 , 27 }));
+		break;
 	case MONOSPELL:
 		spriteEquipement.setTexture(textureWeapon);
 		spriteEquipement.setTextureRect(sf::IntRect({ 28 , 7 }, { 25 , 27 }));

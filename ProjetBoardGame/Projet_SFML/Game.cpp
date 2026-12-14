@@ -89,6 +89,7 @@ void Game::Load()
 	dice.GetAnimation().GetSprite().setOrigin({ dice.GetAnimation().GetSprite().getGlobalBounds().size.x / 2, dice.GetAnimation().GetSprite().getGlobalBounds().size.y / 2 });
 
 	board.NewBoardRound();
+
 	gameView.inGameState = IN_BOARD;
 	//StartBattle({
 	//EnemyClass(animRat, ENRAGED_RAT),
