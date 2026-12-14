@@ -376,6 +376,13 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 			}
 			else if (action == ATTACK_DOUBLE)
 			{
+				enemies[i].SetCurrentState(ATTACK_ENEMY);
+
+				if (enemies[i].type == ENRAGED_RAT)
+				{
+					enemies[i].GetAnimation().SetTotalFrame(4);
+
+				}
 				_player.TakeDamage(enemies[i].GetDamage());
 				_player.TakeDamage(enemies[i].GetDamage());
 			}
