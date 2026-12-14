@@ -60,6 +60,13 @@ void Game::Load()
 
 
 
+	//StartBattle({
+	//	EnemyClass(animRat, ENRAGED_RAT),
+	//	EnemyClass(animBunnySlime, SLIME_BEAR),
+	//	EnemyClass(animGoblinShaman, GOBLIN_SHAMAN),
+	//	EnemyClass(animGoblin, GOBLIN)
+	//	});
+
 
 	inventoryManager.SetPosition(sf::Vector2f(SCREEN_WIDTH * 1.5f, SCREEN_HEIGHT * 0.5f));
 	combatScene.setPosition(sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 1.5));
@@ -137,36 +144,121 @@ void Game::PollEvent(sf::RenderWindow& _window)
 	}
 }
 
+void Game::LaunchCellEvent()
+{
+	switch (board.m_board.at(player.GetCaseIndex()).type)
+	{
+	case MARKET:
+
+		if (player.GetStepCount() > 0 && !player.GetIsInMarket())
+		{
+			gameView.inGameState = IN_MARKET;
+		}
+
+		break;
+	case SMITH:
+
+		if (!player.GetIsInBlackSmith())
+		{
+			gameView.inGameState = IN_SMITH;
+		}
+
+		//gameView.inGameState = IN_SMITH;
+		break;
+	case ENEMY:
+		
+		if (player.GetAnimation().GetCurrentState() == WALK_PLAYER)
+		{
+			player.GetAnimation().SetCurrentState(IDLE_ENEMY);
+		}
+
+		StartBattle({ EnemyClass(animGoblin, GOBLIN) });
+		break;
+	case BUFF:
+		eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager);
+		break;
+	case DEBUFF:
+		eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, false);
+		break;
+	case GOLD:
+		eventCellManager.DrawCoinCell(player);
+		break;
+	case MINI_BOSS:
+		break;
+	case FOUNTAIN:
+		break;
+	default:
+		break;
+	}
+}
 
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
+
+	
+
 	_window.setView(gameView.viewInventory);
 	inventoryManager.Update(_window, _dt);
 
 	//sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
 	//sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
+	//cout << player.potionInventory.size() << endl;
+
+	LaunchCellEvent();
 
 	switch (gameView.inGameState)
 	{
 	case IN_BOARD:
-		//dice.Update(_dt, { player.GetAnimation().GetSprite().getPosition().x, player.GetAnimation().GetSprite().getPosition().y - 70.f }, player.GetIsMoving());
 		_window.setView(gameView.viewPlayer);
 		dice.GetAnimation().GetSprite().setPosition({ player.GetAnimation().GetSprite().getPosition().x, player.GetAnimation().GetSprite().getPosition().y - 70.f });
-		dice.DisplayDiceValue(_dt, (KEY(KEY_CHOICE::Space)));
+		dice.DisplayDiceValue(_dt, KEY(KEY_CHOICE::Space));
 
+
+
+		if ((player.GetCaseIndex() % 40) != 0)
+		{
+			market.SetTimerMarketIsActive(0.0f);
+			player.SetIsInMarket(false);
+		}
+		else if ((player.GetCaseIndex() % 40) != 19)
+		{
+			blackSmith.SetTimerBlackSmithActivate(0.0f);
+			player.SetIsInBlackSmith(false);
+		}
 
 		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
-
-		//player.MovePlayer(_dt, 4, gameView.viewPlayer, player.GetCaseIndex(), board.m_board);
+		
 		break;
 	case IN_MARKET:
+		market.IncrementeTimerMarketIsActive(_dt);
 
+		if (market.GetTimerMarketIsActive() < 0.03f)
+		{
+			market.ActivateMarket(true);
+			player.SetIsInMarket(true);
+		}
+		else if (market.GetTimerMarketIsActive() > 0.03f && !market.GetMarketIsActive())
+		{
+			gameView.inGameState = IN_BOARD;
+		}
 
+		market.Update();
 
 		break;
 	case IN_SMITH:
-		//std::cout << "UpdateBlackSmith" << std::endl;
-		_window.setView(gameView.viewSmith);
+
+		blackSmith.IncrementeTimerBlackSmithActivate(_dt);
+
+		if (blackSmith.GetTimerBlackSmithActivate() < 0.03f)
+		{
+			player.SetIsInBlackSmith(true);
+			blackSmith.SetBlackSmithActivate(true);
+		}
+		else if (!blackSmith.GetBlackSmithActivate() && blackSmith.GetTimerBlackSmithActivate() > 0.03f)
+		{
+			gameView.inGameState = IN_BOARD;
+		}
+
 		blackSmith.UpdateBlackSmith(_window, _dt, &inventoryManager, player);
 
 		break;
@@ -183,9 +275,8 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 			gameView.inGameState = IN_BOARD;
 			// J'ai pas encore fait le truc de récompenses :c
 		}
+
 		break;
-		//case IN_MAP:
-		//	break;
 	default:
 		break;
 	}
@@ -247,31 +338,3 @@ sf::View GameView::CreateView(sf::FloatRect viewSize, sf::Vector2f centerPositio
 	return tempView;
 }
 
-void LaunchCellEvent()
-{
-	switch (board.m_board.at(player.GetCaseIndex()).type)
-	{
-	case MARKET:
-		break;
-	case SMITH:
-		break;
-	case ENEMY:
-		StartBattle({ EnemyClass(animGoblin, GOBLIN) });
-		break;
-	case BUFF:
-		eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager);
-		break;
-	case DEBUFF:
-		eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, false);
-		break;
-	case GOLD:
-		eventCellManager.DrawCoinCell(player);
-		break;
-	case MINI_BOSS:
-		break;
-	case FOUNTAIN:
-		break;
-	default:
-		break;
-	}
-}

@@ -48,7 +48,21 @@ MarketPlace::MarketPlace() : texture("Assets/Market/Market holder2.png"), displa
 
 }
 
+void MarketPlace::Update()
+{
+	if (marketIsActive)
+	{
+		cout << "tab" << endl;
+		if (KEY(KEY_CHOICE::P))
+		{
+			marketIsActive = false;
+			return;
+		}
 
+
+	}
+
+}
 
 void MarketPlace::Draw(sf::RenderWindow& _window)
 {

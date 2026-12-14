@@ -744,7 +744,18 @@ int InventoryManager::GetRandomEquipedEquipementIndex()
 
 	std::cout << "number of equipement equiped " << quantityEquipedEquipment << std::endl;
 
-	int randomVal = rand() % quantityEquipedEquipment;
+	int randomVal;
+
+	if (quantityEquipedEquipment > 0)
+	{
+		randomVal = rand() % quantityEquipedEquipment;
+	}
+	else
+	{
+		randomVal = 1;
+	}
+
+
 	int val = 0;
 
 	for (int row = 0; row < MAX_ROW; row++)

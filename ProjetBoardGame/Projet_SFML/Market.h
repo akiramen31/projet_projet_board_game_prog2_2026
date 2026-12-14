@@ -62,6 +62,11 @@ public:
 	void Update();
 	void Draw(sf::RenderWindow& _window);
 
+	void SetTimerMarketIsActive(float _value) { timerMarketIsActive = _value; };
+	void IncrementeTimerMarketIsActive(float _dt) { timerMarketIsActive += _dt; };
+	float GetTimerMarketIsActive() { return timerMarketIsActive; };
+
+	bool GetMarketIsActive() { return marketIsActive; };
 
 private:
 
@@ -78,7 +83,8 @@ private:
 	std::vector<MarketCase> cases;
 
 
-	bool marketIsActive = true;
+	bool marketIsActive = false;
+	float timerMarketIsActive = 0.0f;
 
 };
 
