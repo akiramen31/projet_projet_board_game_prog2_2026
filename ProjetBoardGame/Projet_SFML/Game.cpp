@@ -34,7 +34,6 @@ Dice dice(animDice);
 AnimationManager animCursor = AnimationManager("Assets/Battle_Cursor-Anim.png", sf::Vector2f(0, 0), 6, 0, 18, 18, 0, 0.1f, true, true);
 Cursor cursor(animCursor);
 
-
 static EquipmentDataManager equipmentDataManager;
 static LootableEquipmentManager lootableEquipmentManager = LootableEquipmentManager(&equipmentDataManager);
 
@@ -98,12 +97,12 @@ void Game::Load()
 	board.NewBoardRound();
 
 	gameView.inGameState = IN_BOARD;
-	StartBattle({
-	EnemyClass(animRat, ENRAGED_RAT),
-	EnemyClass(animBunnySlime, SLIME_BEAR),
-	EnemyClass(animGoblinShaman, GOBLIN_SHAMAN),
-	EnemyClass(animGoblin, GOBLIN)
-		});
+	//StartBattle({
+	//EnemyClass(animRat, ENRAGED_RAT),
+	//EnemyClass(animBunnySlime, SLIME_BEAR),
+	//EnemyClass(animGoblinShaman, GOBLIN_SHAMAN),
+	//EnemyClass(animGoblin, GOBLIN)
+	//	});
 
 }
 
@@ -126,6 +125,7 @@ void Game::PollEvent(sf::RenderWindow& _window)
 					break;
 				case Game::IN_SMITH:
 					gameView.inGameState = IN_BOARD;
+					blackSmith.ExitBlackSmith(&inventoryManager);
 					break;
 				case Game::IN_BATTLE:
 					break;
@@ -213,6 +213,8 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 		dice.GetAnimation().GetSprite().setPosition({ player.GetAnimation().GetSprite().getPosition().x, player.GetAnimation().GetSprite().getPosition().y - 70.f });
 		dice.DisplayDiceValue(_dt, KEY(KEY_CHOICE::Space));
 
+		board.Update(_dt);
+
 
 
 		if ((player.GetCaseIndex() % 40) != 0)
@@ -286,7 +288,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 void Game::Draw(sf::RenderWindow& _window)
 {
 	_window.setView(gameView.viewPlayer);
-	board.draw(_window);
+	board.Draw(_window);
 
 	player.Draw(_window);
 	dice.Draw(_window);
@@ -297,7 +299,7 @@ void Game::Draw(sf::RenderWindow& _window)
 	{
 	case IN_BOARD:
 		_window.setView(gameView.viewBoard);
-		board.draw(_window);
+		board.Draw(_window);
 		_window.setView(gameView.viewInventory);
 		inventoryManager.Draw(_window);
 		break;
