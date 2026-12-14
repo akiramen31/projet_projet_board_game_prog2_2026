@@ -80,18 +80,16 @@ public:
 		}
 	};
 	void AddHp(int _hp) { hp += _hp; };
-
-
+	void SetCurrentState(EnemyState _state);
 	int GetDamage() { return damage; };
 	void SetDamage(int _damage) { damage = _damage; };
 
-	void ActivateFight(bool _activate) { enemyInFight = _activate; };
 
+	void ActivateFight(bool _activate) { enemyInFight = _activate; };
 	void ActiveDeadEnemy(bool _dead) { enemyDead = _dead; };
-	bool GetEnemyDead() { return enemyDead; };
-	int DropCoins() { return (int)(maxHp * 0.80f); };
 	void Update(float _dt, int combatPhase);
 	void Draw(sf::RenderWindow& _window);
+
 	std::vector<EnemyAction> actionList;
 
 	void SetIsBlocking(bool _isBlocking) { isBlocking = _isBlocking; };
@@ -105,8 +103,13 @@ public:
 	bool GetIsBlockingAndAttacking() { return isBlockingAndAttacking; };
 	bool GetIsDoubleAttacking() { return isDoubleAttacking; };
 	bool GetIsCursing() { return isCursing; };
+	bool GetEnemyDead() { return enemyDead; };
+
+
+	int DropCoins() { return (int)(maxHp * 0.80f); };
 
 	EnemyType type;
+	EnemyState state = IDLE_ENEMY;
 
 protected:
 
