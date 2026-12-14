@@ -19,11 +19,13 @@ AnimationManager animPlayer = AnimationManager("Assets/Player/Sprite_Sheet_Hero.
 Player player(100, 20, animPlayer, "Assets/Background/background_3.png");
 InventoryManager inventoryManager("Assets/EquippedInventory/BaseUI_2.png");
 
-AnimationManager animGoblin = AnimationManager("Assets/Enemy/Sprite_Sheet_GoblinWarrior.png", sf::Vector2f(0, 0), 4, 2, 45, 52, IDLE_ENEMY, 0.15f, true, true);
+AnimationManager animWarrior = AnimationManager("Assets/Enemy/Sprite_Sheet_GoblinWarrior.png", sf::Vector2f(0, 0), 4, 2, 45, 52, IDLE_ENEMY, 0.15f, true, true);
 AnimationManager animGoblinShaman = AnimationManager("Assets/Enemy/Sprite_Sheet_GoblinShaman.png", sf::Vector2f(0, 0), 4, 1, 40, 49, IDLE_ENEMY, 0.15f, true, true);
 AnimationManager animRat = AnimationManager("Assets/Enemy/Sprite_Sheet_Rat.png", sf::Vector2f(0, 0), 4, 2, 102, 39, IDLE_ENEMY, 0.15f, true, true);
 AnimationManager animBossKing = AnimationManager("Assets/Enemy/animation_miniboss_rat_attaque.png", sf::Vector2f(0, 0), 11, 1, 181, 125, IDLE_ENEMY, 0.15f, true, true);
 AnimationManager animBunnySlime = AnimationManager("Assets/Enemy/Bunny_Slime_Anim.png", sf::Vector2f(0, 0), 7, 2, 90, 64, IDLE_ENEMY, 0.15f, true, true);
+AnimationManager animSkeleton = AnimationManager("Assets/Enemy/Sprite_Sheet_Squelette.png", sf::Vector2f(0, 0), 4, 2, 88, 11, IDLE_ENEMY, 0.15f, true, true);
+
 
 CombatScene combatScene;
 BlackSmith blackSmith;
@@ -176,17 +178,37 @@ void Game::LaunchCellEvent()
 		{
 		case 0:
 		case 1:
-			StartBattle({ EnemyClass(animBunnySlime, SLIME_BUNNY), EnemyClass(animBunnySlime, SLIME_BUNNY)});
+			StartBattle({ EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
 			break;
 		case 2:
-			StartBattle({ EnemyClass(animBunnySlime, SLIME_BUNNY), EnemyClass(animBunnySlime, SLIME_BUNNY) });
-
+			StartBattle({ EnemyClass(animGoblinShaman, GOBLIN_SHAMAN), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
+			break;
+		case 3:
+			StartBattle({ EnemyClass(animSkeleton, SKELETON), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
+			break;
+		case 4:
+			StartBattle({ EnemyClass(animSkeleton, SKELETON), EnemyClass(animSkeleton, SKELETON), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
+			break;
+		case 5:
+			StartBattle({ EnemyClass(animWarrior, WARRIOR_GOBLIN) });
+			break;
+		case 6:
+			StartBattle({ EnemyClass(animWarrior, WARRIOR_GOBLIN), EnemyClass(animSkeleton, SKELETON) });
+			break;
+		case 7:
+			StartBattle({ EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animSkeleton, SKELETON) });
+			break;
+		case 8:
+			StartBattle({ EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animWarrior, WARRIOR_GOBLIN) });
+			break;
+		case 9:
+			StartBattle({ EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT) });
+			break;
 		default:
 			break;
 		}
 
 
-		StartBattle({ EnemyClass(animGoblin, GOBLIN) });
 		break;
 	case BUFF:
 		eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager);
