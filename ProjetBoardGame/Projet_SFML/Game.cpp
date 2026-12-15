@@ -99,7 +99,7 @@ void Game::Load()
 
 
 
-	
+
 	board.NewBoardRound();
 
 	gameView.inGameState = IN_BOARD;
@@ -152,100 +152,105 @@ void Game::PollEvent(sf::RenderWindow& _window)
 
 void Game::LaunchCellEvent()
 {
-	switch (board.m_board.at(player.GetCaseIndex()).type)
+	if (!player.GetIsMoving())
 	{
-	case MARKET:
-
-		if (player.GetStepCount() > 0 && !player.GetIsInMarket())
+		switch (board.m_board.at(player.GetCaseIndex()).type)
 		{
-			gameView.inGameState = IN_MARKET;
-		}
+		case MARKET:
 
-		break;
-	case SMITH:
+			if (player.GetStepCount() > 0 && !player.GetIsInMarket())
+			{
+				gameView.inGameState = IN_MARKET;
+			}
 
-		if (!player.GetIsInBlackSmith())
-		{
-			gameView.inGameState = IN_SMITH;
-		}
+			break;
+		case SMITH:
 
-		break;
-	case ENEMY:
+			if (!player.GetIsInBlackSmith())
+			{
+				gameView.inGameState = IN_SMITH;
+			}
 
-		if (player.GetAnimation().GetCurrentState() == WALK_PLAYER)
+			break;
+		case ENEMY:
+			break;
+			if (player.GetAnimation().GetCurrentState() == WALK_PLAYER)
+				if (!player.GetInCurrentCellState())
+				{
+					if (player.GetAnimation().GetCurrentState() == WALK_PLAYER)
+					{
+						player.GetAnimation().SetCurrentState(IDLE_ENEMY);
+					}
+
+					switch (player.Getlevel())
+					{
+					case 0:
+					case 1:
+						StartBattle({ EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
+						break;
+					case 2:
+						StartBattle({ EnemyClass(animGoblinShaman, GOBLIN_SHAMAN), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
+						break;
+					case 3:
+						StartBattle({ EnemyClass(animSkeleton, SKELETON), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
+						break;
+					case 4:
+						StartBattle({ EnemyClass(animSkeleton, SKELETON), EnemyClass(animSkeleton, SKELETON), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
+						break;
+					case 5:
+						StartBattle({ EnemyClass(animWarrior, WARRIOR_GOBLIN) });
+						break;
+					case 6:
+						StartBattle({ EnemyClass(animWarrior, WARRIOR_GOBLIN), EnemyClass(animSkeleton, SKELETON) });
+						break;
+					case 7:
+						StartBattle({ EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animSkeleton, SKELETON) });
+						break;
+					case 8:
+						StartBattle({ EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animWarrior, WARRIOR_GOBLIN) });
+						break;
+					case 9:
+						StartBattle({ EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT) });
+						break;
+					default:
+						break;
+					}
+					break;
+				
+		
+		case BUFF:
+
 			if (!player.GetInCurrentCellState())
 			{
-				if (player.GetAnimation().GetCurrentState() == WALK_PLAYER)
-				{
-					player.GetAnimation().SetCurrentState(IDLE_ENEMY);
-				}
-
-				switch (player.Getlevel())
-				{
-				case 0:
-				case 1:
-					StartBattle({ EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
-					break;
-				case 2:
-					StartBattle({ EnemyClass(animGoblinShaman, GOBLIN_SHAMAN), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
-					break;
-				case 3:
-					StartBattle({ EnemyClass(animSkeleton, SKELETON), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
-					break;
-				case 4:
-					StartBattle({ EnemyClass(animSkeleton, SKELETON), EnemyClass(animSkeleton, SKELETON), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
-					break;
-				case 5:
-					StartBattle({ EnemyClass(animWarrior, WARRIOR_GOBLIN) });
-					break;
-				case 6:
-					StartBattle({ EnemyClass(animWarrior, WARRIOR_GOBLIN), EnemyClass(animSkeleton, SKELETON) });
-					break;
-				case 7:
-					StartBattle({ EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animSkeleton, SKELETON) });
-					break;
-				case 8:
-					StartBattle({ EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animWarrior, WARRIOR_GOBLIN) });
-					break;
-				case 9:
-					StartBattle({ EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT) });
-					break;
-				default:
-					break;
-				}
-				break;
-	case BUFF:
-
-		if (!player.GetInCurrentCellState())
-		{
-			cout << "The test" << endl;
-			eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager);
-			player.SetInCurrentCellState(true);
-		}
-		break;
-	case DEBUFF:
-		if (!player.GetInCurrentCellState())
-		{
-			cout << "The test" << endl;
-			eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, false);
-			player.SetInCurrentCellState(true);
-		}
-		break;
-	case GOLD:
-		if (!player.GetInCurrentCellState())
-		{
-			cout << "The test" << endl;
-			eventCellManager.DrawCoinCell(player);
-			player.SetInCurrentCellState(true);
-		}
-		break;
-	case MINI_BOSS:
-		break;
-	case FOUNTAIN:
-		break;
-	default:
-		break;
+				cout << "The test" << endl;
+				eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager);
+				player.SetInCurrentCellState(true);
 			}
+			break;
+		case DEBUFF:
+			if (!player.GetInCurrentCellState())
+			{
+				cout << "The test" << endl;
+				eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, false);
+				player.SetInCurrentCellState(true);
+			}
+			break;
+		case GOLD:
+			if (!player.GetInCurrentCellState())
+			{
+				cout << "The test" << endl;
+				eventCellManager.DrawCoinCell(player);
+				player.SetInCurrentCellState(true);
+			}
+			break;
+		case MINI_BOSS:
+			break;
+		case FOUNTAIN:
+			break;
+		default:
+			break;
+				}
+		}
 	}
 }
 

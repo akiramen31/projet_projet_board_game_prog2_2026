@@ -137,6 +137,15 @@ public:
 	bool GetInCurrentCellState() { return inCurrentCell; };
 	void SetInCurrentCellState(bool _state) { inCurrentCell = _state; };
 
+	int GetLastCell() { return lastCell; };
+	void SetLastCell(int _lastCell) { lastCell = _lastCell; };
+
+	int GetNumberMovePlayer() { return numberMovePlayer; };
+	void SetNumberMoveplayer(int _numberMovePlayer) { numberMovePlayer = _numberMovePlayer; };
+
+	int GetNumberMoveInterCell() { return numberMoveInterCell; };
+	void SetNumberMoveInterCell(int _numberMoveInterCell) { numberMoveInterCell = _numberMoveInterCell; };
+
 private:
 	//Made by Kilian
 	int hp = 100;
@@ -193,6 +202,10 @@ private:
 	int templevel = 0;
 	
 	bool inCurrentCell = false;
+
+	int lastCell = 0;
+	int numberMovePlayer = 0;
+	int numberMoveInterCell = 0;
 
 };
 
