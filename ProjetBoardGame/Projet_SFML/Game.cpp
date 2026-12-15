@@ -155,10 +155,12 @@ void Game::LaunchCellEvent()
 			}
 			break;
 		case ENEMY:
+			if (!player.GetInCurrentCellState())
+			{
 
-			combatScene.LaunchBattle(player);
-			gameView.inGameState = IN_BATTLE;
-
+				combatScene.LaunchBattle(player);
+				gameView.inGameState = IN_BATTLE;
+			}
 			break;
 		case BUFF:
 
