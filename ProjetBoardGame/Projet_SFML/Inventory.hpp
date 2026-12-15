@@ -156,6 +156,9 @@ private:
 	int scrollHeigthMax = 0;
 	int scrollHeigthMin = 0;
 
+	float timerNewItem = 0;
+	Equipment* newEquipement;
+
 	map<int, Equipment*> m_Inventory;
 #pragma endregion
 };

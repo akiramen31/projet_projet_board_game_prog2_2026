@@ -2,7 +2,7 @@
 
 InventoryManager::InventoryManager(string _texturePath) : textureEquiped(_texturePath), spriteEquiped(textureEquiped),
 spriteContainer(textureContainer0), spriteContainerInventory(textureContainerInventory0), spriteInventory(textureInventory),
-spriteScroll(textureScroll), spriteEquipement(textureWeapon), equipmentTaken(nullptr)
+spriteScroll(textureScroll), spriteEquipement(textureWeapon), equipmentTaken(nullptr), newEquipement(nullptr)
 {
 	spriteEquiped.setOrigin(sf::Vector2f(0, float(textureEquiped.getSize().y)));
 
@@ -267,6 +267,35 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 		spriteEquipement.setOrigin(sf::Vector2f(floor(spriteEquipement.getGlobalBounds().size.x / 2), floor(spriteEquipement.getGlobalBounds().size.y / 2)));
 		_window.draw(spriteEquipement);
 	}
+
+	if (timerNewItem > 0)
+	{
+		sf::FloatRect rect;
+
+		spriteContainerInventory.setTextureRect(sf::IntRect({ 0, int(CELL_HEIGHT_INVENTORY * (newEquipement->GetCaseSize() - 1)) }, { (int)CELL_WIDTH_INVENTORY , (int)CELL_HEIGHT_INVENTORY }));
+		spriteContainerInventory.setPosition(sf::Vector2f(float(SCREEN_WIDTH * 1.5 - CELL_WIDTH_INVENTORY / 2), float(SCREEN_HEIGHT * 0.5 - CELL_HEIGHT_INVENTORY / 2)));
+		SetTextureFromRarityInventory(newEquipement->GetRarity());
+		_window.draw(spriteContainerInventory);
+
+		rect = spriteContainerInventory.getGlobalBounds();
+
+		text.setPosition(sf::Vector2f(float(rect.position.x + rect.size.x / 2), float(rect.position.y)));
+		text.setString(EquipementDataToString(newEquipement));
+		if (newEquipement->GetName() == SPIKE_SHIELD)
+		{
+			text.setCharacterSize(40);
+		}
+		else
+		{
+			text.setCharacterSize(50);
+		}
+		_window.draw(text);
+
+		SetTextureForEquipement(newEquipement->GetName());
+		spriteEquipement.setPosition(sf::Vector2f(rect.position.x + CELL_WIDTH / 2, rect.position.y + CELL_HEIGHT / 2));
+		spriteEquipement.setOrigin(sf::Vector2f(floor(spriteEquipement.getGlobalBounds().size.x / 2), (floor(spriteEquipement.getGlobalBounds().size.y / 2))));
+		_window.draw(spriteEquipement);
+	}
 }
 
 void InventoryManager::Update(sf::RenderWindow& _window, float _dt, Player* _player)
@@ -394,6 +423,11 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt, Player* _pla
 	else
 	{
 		isMousePressed = false;
+	}
+
+	if (timerNewItem > 0)
+	{
+		timerNewItem -= _dt;
 	}
 }
 
@@ -911,6 +945,8 @@ void InventoryManager::SetRandomEquipementFromLootable(LootableEquipmentManager&
 	}
 
 	SendToInventory(randomEquipment);
+	timerNewItem = 2.f;
+	newEquipement = randomEquipment;
 }
 
 void InventoryManager::SetSecondRowUnlocked(bool _value)
