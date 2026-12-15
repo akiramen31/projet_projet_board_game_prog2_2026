@@ -196,6 +196,14 @@ public:
 	void SetNumberMoveInterCell(int _numberMoveInterCell) { numberMoveInterCell = _numberMoveInterCell; };
 	int GetCounterDamage() { return counterDamage; };
 
+	float GetTimerTransitionBoardToFight() { return timerTransitionBoardToFight; };
+	void SetTimerTransitionBoardToFight(float _timer) { timerTransitionBoardToFight = _timer; };
+	void IncrementationTimerTransitionBoardToFight(float _dt) { timerTransitionBoardToFight += _dt; };
+
+	bool GetInCurrentBattleState() { return inCurrentBattle; };
+	void SetInCurrentBattleState(bool _state) { inCurrentBattle = _state; };
+
+
 private:
 	//Made by Kilian
 	int hp = 100;
@@ -257,6 +265,10 @@ private:
 	int lastCell = 0;
 	int numberMovePlayer = 0;
 	int numberMoveInterCell = 0;
+
+	float timerTransitionBoardToFight = 0.0f;
+
+	bool inCurrentBattle = false;
 
 };
 

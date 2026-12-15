@@ -19,15 +19,15 @@ spriteEquipement(textureWeapon), equipment(nullptr)
 	{
 		std::cout << "Error loading background texture" << std::endl;
 	}
-	if (!textureEquipmentSlot.loadFromFile("Assets/BlackSmith/EQUIPMENT_SLOT_BLACKSMITH.png"))
+	if (!textureEquipmentSlot.loadFromFile("Assets/BlackSmith/Forge_Item_Container.png"))
 	{
 		std::cout << "Error loading equipmentSlot texture" << std::endl;
 	}
-	if (!textureCostContainer.loadFromFile("Assets/BlackSmith/COST_BLACKSMITH.png"))
+	if (!textureCostContainer.loadFromFile("Assets/BlackSmith/Forge_Arrow_Upgrade.png"))
 	{
 		std::cout << "Error loading cost container texture" << std::endl;
 	}
-	if (!textureUpgradeButton.loadFromFile("Assets/BlackSmith/UPGRADE_BUTTON_BLACKSMITH.png"))
+	if (!textureUpgradeButton.loadFromFile("Assets/BlackSmith/Forge_Button_Upgrade.png"))
 	{
 		std::cout << "Error loading upgrade button texture" << std::endl;
 	}
@@ -47,8 +47,8 @@ spriteEquipement(textureWeapon), equipment(nullptr)
 	spriteBlackSmithBackground.setOrigin(sf::Vector2f(textureBlackSmithBackGround.getSize().x / 2.f, textureBlackSmithBackGround.getSize().y / 2.f));
 	spriteEquipmentSlotBeforeUpgrade.setOrigin(sf::Vector2f(textureEquipmentSlot.getSize().x / 2.f, textureEquipmentSlot.getSize().y / 2.f));
 	spriteEquipmentSlotAfterUpgrade.setOrigin(sf::Vector2f(textureEquipmentSlot.getSize().x / 2.f, textureEquipmentSlot.getSize().y / 2.f));
-	spriteCostContainer.setOrigin(sf::Vector2f(textureCostContainer.getSize().x / 2.f, textureCostContainer.getSize().y / 2.f));
-	spriteUpgradeButton.setOrigin(sf::Vector2f(textureUpgradeButton.getSize().x / 2.f, textureUpgradeButton.getSize().y / 2.f));
+	spriteCostContainer.setOrigin(sf::Vector2f(textureCostContainer.getSize().x / 2.f, textureCostContainer.getSize().y / 2.f / 4.f));
+	spriteUpgradeButton.setOrigin(sf::Vector2f(textureUpgradeButton.getSize().x / 2.f, textureUpgradeButton.getSize().y / 2.f / 4.f));
 
 	sf::Vector2f upgradeButtonPos(45.f, 60.f);
 	sf::Vector2f equipmentBeforeUpgradePos(-165.f, -70.f);
@@ -117,6 +117,7 @@ void BlackSmith::UpdateBlackSmith(sf::RenderWindow& _window, float _dt, Inventor
 						goldCost = 0;
 						break;
 					}
+					playerCoin = _player.GetCoins();
 					stringGoldCost = to_string(goldCost);
 					stringGoldCost += " Coins";
 					_inventory->SetIsEquipementInHand(false);
@@ -128,7 +129,7 @@ void BlackSmith::UpdateBlackSmith(sf::RenderWindow& _window, float _dt, Inventor
 	{
 		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && !isMousePressed)
 		{
-			if (spriteEquipmentSlotBeforeUpgrade.getGlobalBounds().contains(worldPos))
+			if (spriteEquipmentSlotBeforeUpgrade.getGlobalBounds().contains(worldPos) && !_inventory->IsEquipementInHand())
 			{
 				_inventory->SetEquipementInHand(equipment);
 				_inventory->SetIsEquipementInHand(true);
@@ -136,7 +137,7 @@ void BlackSmith::UpdateBlackSmith(sf::RenderWindow& _window, float _dt, Inventor
 			}
 			else if (spriteUpgradeButton.getGlobalBounds().contains(worldPos))
 			{
-				if (_player.GetCoins() >= goldCost)
+				if (playerCoin >= goldCost && goldCost != 0)
 				{
 					equipment->GetRarityValues();
 					_inventory->SetEquipementInHand(equipment);
@@ -157,6 +158,38 @@ void BlackSmith::UpdateBlackSmith(sf::RenderWindow& _window, float _dt, Inventor
 	else
 	{
 		isMousePressed = false;
+	}
+
+	if (spriteUpgradeButton.getGlobalBounds().contains(worldPos))
+	{
+		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
+		{
+			spriteUpgradeButton.setTextureRect(sf::IntRect({ 0, 29 * 2 }, { 76, 29 }));
+		}
+		else
+		{
+			spriteUpgradeButton.setTextureRect(sf::IntRect({ 0, 29 }, { 76, 29 }));
+		}
+	}
+	else
+	{
+		spriteUpgradeButton.setTextureRect(sf::IntRect({ 0, 0 }, { 76, 29 }));
+	}
+
+	if (!isEquipmentInForge)
+	{
+		spriteCostContainer.setTextureRect(sf::IntRect({ 0, 0 }, { 64, 40 }));
+	}
+	else
+	{
+		if (playerCoin >= goldCost && goldCost != 0)
+		{
+			spriteCostContainer.setTextureRect(sf::IntRect({ 0, 80 }, { 64, 40 }));
+		}
+		else
+		{
+			spriteCostContainer.setTextureRect(sf::IntRect({ 0, 40 }, { 64, 40 }));
+		}
 	}
 }
 
@@ -186,8 +219,10 @@ void BlackSmith::DrawBlackSmith(sf::RenderWindow& _window)
 		sf::FloatRect rect = spriteEquipmentSlotBeforeUpgrade.getGlobalBounds();
 
 		text.setString(equipmentBeforeUpgrade);
-		text.setPosition(rect.getCenter());
-		text.setOrigin(sf::Vector2f((text.getLocalBounds().size.x / 2), 0));
+		text.setPosition(sf::Vector2f(rect.getCenter().x, (rect.getCenter().y + (rect.size.y / 4))));
+		text.setOrigin(sf::Vector2f((text.getLocalBounds().size.x / 2), (text.getLocalBounds().size.y / 2)));
+		text.setOutlineColor(sf::Color::Black);
+		text.setOutlineThickness(5.f);
 		_window.draw(text);
 
 		spriteEquipement.setOrigin(sf::Vector2f(floor(rectEquipment.size.x / 2), floor(rectEquipment.size.y / 2)));
@@ -197,16 +232,15 @@ void BlackSmith::DrawBlackSmith(sf::RenderWindow& _window)
 		rect = spriteEquipmentSlotAfterUpgrade.getGlobalBounds();
 
 		text.setString(equipmentAfterUpgrade);
-		text.setPosition(rect.getCenter());
-		text.setOrigin(sf::Vector2f((text.getLocalBounds().size.x / 2), 0));
+		text.setPosition(sf::Vector2f(rect.getCenter().x, (rect.getCenter().y + (rect.size.y / 4))));
+		text.setOrigin(sf::Vector2f((text.getLocalBounds().size.x / 2), (text.getLocalBounds().size.y / 2)));
 		_window.draw(text);
 
 		spriteEquipement.setPosition(sf::Vector2f(rect.getCenter().x, (rect.getCenter().y - (rect.size.y / 4))));
 		_window.draw(spriteEquipement);
 
 		text.setString(stringGoldCost);
-		text.setFillColor(sf::Color::Black);
-		text.setPosition(spriteCostContainer.getGlobalBounds().getCenter());
+		text.setPosition(spriteCostContainer.getGlobalBounds().getCenter() + sf::Vector2f(0.f, 30.f));
 		text.setOrigin(sf::Vector2f((text.getLocalBounds().size.x / 2), (text.getLocalBounds().size.y / 1)));
 
 		_window.draw(text);

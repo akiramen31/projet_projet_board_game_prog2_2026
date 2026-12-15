@@ -85,6 +85,8 @@ private:
 	int goldCost = 0;
 	string stringGoldCost;
 
+	int playerCoin = 0;
+
 	bool isEquipmentInForge = false;
 
 	bool isMousePressed = false;

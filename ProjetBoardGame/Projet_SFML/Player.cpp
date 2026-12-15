@@ -202,6 +202,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			SetCurrentState(WALK_PLAYER);
 		}
 
+		
 		SetMoveTimer(0.0f);
 	}
 
@@ -244,6 +245,9 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 
 		if (numberMovePlayer < numberMove)
 		{
+			//remettre à false le combat pendant que le joueur bouge plutot que sur la case pour éviter de boucler le combat
+			inCurrentBattle = false;
+
 			if (numberMoveInterCell < speed)
 			{
 				playerSpriteAnimation.GetSprite().move({ -distXInterCell / speed, -distYInterCell / speed });
@@ -318,6 +322,8 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 void Player::Update(float _dt, Dice& _dice, sf::View& _playerView, map<int, Cell>& _m_board, int scene)
 {
 	//cout << semiTurnCount << endl;
+
+	//timerTransitionBoardToFight += _dt;
 
 	switch (scene)
 	{
