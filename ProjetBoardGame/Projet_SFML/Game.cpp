@@ -249,7 +249,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 
 
 	_window.setView(gameView.viewInventory);
-	inventoryManager.Update(_window, _dt);
+	inventoryManager.Update(_window, _dt, &player);
 
 	//sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
 	//sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
