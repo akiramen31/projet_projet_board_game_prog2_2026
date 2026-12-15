@@ -131,6 +131,7 @@ public:
 	int Getlevel() { return level; }
 	sf::Vector2f GetTempScale() { return tempScale; };
 	void SetTempScale(sf::Vector2f _tempScale) { tempScale = _tempScale; };
+	void SetCounterDamage(bool _isActive, int _value);
 
 	////Made by Akira
 	int GetDiceAmount();
@@ -193,6 +194,7 @@ public:
 
 	int GetNumberMoveInterCell() { return numberMoveInterCell; };
 	void SetNumberMoveInterCell(int _numberMoveInterCell) { numberMoveInterCell = _numberMoveInterCell; };
+	int GetCounterDamage() { return counterDamage; };
 
 	float GetTimerTransitionBoardToFight() { return timerTransitionBoardToFight; };
 	void SetTimerTransitionBoardToFight(float _timer) { timerTransitionBoardToFight = _timer; };
@@ -210,6 +212,7 @@ private:
 	float visualDamage = 0;
 	int blockPoint = 0;
 	int damage = 25;
+	int counterDamage = 0;
 
 	int caseIndex = 0;
 	AnimationManager playerSpriteAnimation;
