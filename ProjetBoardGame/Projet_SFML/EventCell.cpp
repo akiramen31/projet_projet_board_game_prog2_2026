@@ -85,7 +85,7 @@ void EventCellManager::DrawBuffEvent(Player& _player, Dice& _dice, InventoryMana
 	}
 }
 
-bool EventCellManager::DrawDebuffEvent(Player& _player, Dice& _dice, InventoryManager& _inventory, CombatScene& _combatScene)
+bool EventCellManager::DrawDebuffEvent(Player& _player, Dice& _dice, InventoryManager& _inventory)
 {
 	int totalWeight = 0;
 
@@ -111,6 +111,7 @@ bool EventCellManager::DrawDebuffEvent(Player& _player, Dice& _dice, InventoryMa
 	{
 	case BONUS_LOST_VALUE:
 		cout << "test debuff 1" << endl;
+		EventDice(_player, _dice, false);
 		break;
 	case BONUS_LOST_COIN:
 		cout << "test debuff 2" << endl;
@@ -118,7 +119,6 @@ bool EventCellManager::DrawDebuffEvent(Player& _player, Dice& _dice, InventoryMa
 		break;
 	case BONUS_BATTLE:
 		cout << "test debuff 3" << endl;
-		_combatScene.LaunchBattle(_player);
 		return true;
 		break;
 	case BONUS_CURSE:
@@ -237,7 +237,7 @@ void EventCellManager::DrawCoinCell(Player& _player)
 	_player.SetCoin(coin);
 }
 
-bool EventCellManager::DrawEventCell(Player& _player, Dice& _dice, InventoryManager& _inventory, LootableEquipmentManager& _lootableEquipement, CombatScene& _combatScene, bool isBuff)
+bool EventCellManager::DrawEventCell(Player& _player, Dice& _dice, InventoryManager& _inventory, LootableEquipmentManager& _lootableEquipement, bool isBuff)
 {
 	if (isBuff)
 	{
@@ -248,7 +248,7 @@ bool EventCellManager::DrawEventCell(Player& _player, Dice& _dice, InventoryMana
 
 		//
 		// << "test event cell" << endl;
-		return DrawDebuffEvent(_player, _dice, _inventory, _combatScene);
+		return DrawDebuffEvent(_player, _dice, _inventory);
 	}
 	return false;
 }

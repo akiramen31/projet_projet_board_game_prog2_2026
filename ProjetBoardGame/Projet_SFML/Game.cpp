@@ -169,7 +169,7 @@ void Game::LaunchCellEvent()
 		if (!player.GetInCurrentCellState())
 		{
 			cout << "The test" << endl;
-			eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, combatScene, true);
+			eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, true);
 			player.SetInCurrentCellState(true);
 		}
 		break;
@@ -177,8 +177,9 @@ void Game::LaunchCellEvent()
 		if (!player.GetInCurrentCellState())
 		{
 			cout << "The test" << endl;
-			if (eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, combatScene, false));
+			if (eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, false));
 			{
+				combatScene.LaunchBattle(player);
 				gameView.inGameState = IN_BATTLE;
 			}
 			player.SetInCurrentCellState(true);
