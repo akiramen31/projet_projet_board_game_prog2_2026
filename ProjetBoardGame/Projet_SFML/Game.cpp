@@ -123,6 +123,9 @@ void Game::PollEvent(sf::RenderWindow& _window)
 			case sf::Keyboard::Scancode::F:
 				gameView.inGameState = IN_SMITH;
 				break;
+			case sf::Keyboard::Scancode::L:
+				player.AddCoins(9999);
+				break;
 			default:
 				break;
 			}
