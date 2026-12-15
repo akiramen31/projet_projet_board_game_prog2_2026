@@ -37,7 +37,7 @@ public:
 	void SendEnemyToCombat(EnemyClass _enemy);
 	void setPosition(sf::Vector2f _position);
 	void StartCombat(const std::vector<EnemyClass>& _enemies);
-	void EndCombat(Player& _player);
+	void EndCombat(Player& _player, InventoryManager& _inventoryManager, LootableEquipmentManager& _lootableManager);
 	bool IsVictory() const { return victoryReached; }
 	bool IsDefeat() const { return defeatReached; }
 

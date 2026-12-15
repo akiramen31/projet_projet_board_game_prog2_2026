@@ -24,6 +24,7 @@ static void CenterOrigin(sf::Sprite& sprite)
 {
 	sf::Vector2f size(sprite.getTexture().getSize());
 	sprite.setOrigin(size / 2.f);
+
 }
 
 CombatScene::CombatScene()
@@ -96,15 +97,23 @@ void CombatScene::StartCombat(const std::vector<EnemyClass>& _enemies)
 	currentSequence = PLAYER_ROLL;
 }
 
-void CombatScene::EndCombat(Player& _player)
+void CombatScene::EndCombat(Player& _player, InventoryManager& _inventoryManager, LootableEquipmentManager& _lootableManager)
 {
+	if (victoryReached)
+	{
+		int gambleEquipement = rand() % 2;
+
+		if (gambleEquipement == 1)
+		{
+			_inventoryManager.SetRandomEquipementFromLootable(_lootableManager, _player);
+		}
+	}
 
 	_player.SetCurrentState(IDLE_PLAYER);
 	_player.GetAnimation().SetTotalFrame(4);
 	_player.GetAnimation().SetCurrentFrame(0);
 	enemyDiceValues.clear();
 	victoryReached = false;
-
 }
 void CombatScene::SendEnemyToCombat(EnemyClass _enemy)
 {

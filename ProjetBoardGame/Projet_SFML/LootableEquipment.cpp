@@ -77,13 +77,13 @@ DroppableEquipment LootableEquipmentManager::LootRandomEquipment()
 	{
 		tempDroppedEquipment.equipmentName = SWORD;
 		tempDroppedEquipment.size = 1;
-		tempDroppedEquipment.equipmentRarity = COMMON_RARITY;
+		tempDroppedEquipment.equipmentRarity = LEGENDARY_RARITY;
 	}
 	else
 	{
 		//return a bugged item to tell team there's no more item
 		bool flagItemAvailable = false; // to delete
-		EquipmentRarity tempRarity = LEGENDARY_RARITY;
+		EquipmentRarity tempRarity = COMMON_RARITY;
 		int randomValue = ((rand() % 21) + 1);
 		// FROM IR ALICE TO
 		/*if (*demiTurnNbr == 1)

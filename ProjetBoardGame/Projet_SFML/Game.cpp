@@ -193,7 +193,7 @@ void Game::LaunchCellEvent()
 
 				if (player.GetTimerTransitionBoardToFight() > 0.2f)
 				{
-					if (eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, false));
+					if (eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, false))
 					{
 						dice.GetAnimation().SetCurrentState(0);
 						dice2.GetAnimation().SetCurrentState(0);
@@ -315,7 +315,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 
 		if (combatScene.IsVictory())
 		{
-			combatScene.EndCombat(player);
+			combatScene.EndCombat(player, inventoryManager, lootableEquipmentManager);
 			player.GetAnimation().GetSprite().setPosition(board.m_board[player.GetCaseIndex()].position);
 			gameView.inGameState = IN_BOARD;
 			player.GetAnimation().GetSprite().setScale(player.GetTempScale());
@@ -323,7 +323,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 
 		if (combatScene.IsDefeat())
 		{
-			combatScene.EndCombat(player);
+			combatScene.EndCombat(player, inventoryManager, lootableEquipmentManager);
 			player.GetAnimation().GetSprite().setPosition(board.m_board[player.GetCaseIndex()].position);
 			gameView.inGameState = IN_BOARD;
 			player.GetAnimation().GetSprite().setScale(player.GetTempScale());
