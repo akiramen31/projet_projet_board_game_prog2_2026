@@ -20,16 +20,6 @@ Player player(100, 20, animPlayer, "Assets/Background/background_3.png");
 
 InventoryManager inventoryManager("Assets/EquippedInventory/BaseUI_2.png");
 
-AnimationManager animWarrior = AnimationManager("Assets/Enemy/Sprite_Sheet_GoblinWarrior.png", sf::Vector2f(0, 0), 4, 2, 45, 52, IDLE_ENEMY, 0.15f, true, true);
-AnimationManager animGoblinShaman = AnimationManager("Assets/Enemy/Sprite_Sheet_GoblinShaman.png", sf::Vector2f(0, 0), 4, 1, 40, 49, IDLE_ENEMY, 0.15f, true, true);
-AnimationManager animRat = AnimationManager("Assets/Enemy/Sprite_Sheet_Rat.png", sf::Vector2f(0, 0), 4, 2, 102, 39, IDLE_ENEMY, 0.15f, true, true);
-AnimationManager animBossKing = AnimationManager("Assets/Enemy/animation_miniboss_rat_attaque.png", sf::Vector2f(0, 0), 11, 1, 181, 125, IDLE_ENEMY, 0.15f, true, true);
-AnimationManager animBunnySlime = AnimationManager("Assets/Enemy/Bunny_Slime_Anim.png", sf::Vector2f(0, 0), 7, 2, 90, 64, IDLE_ENEMY, 0.15f, true, true);
-AnimationManager animSkeleton = AnimationManager("Assets/Enemy/Sprite_Sheet_Squelette.png", sf::Vector2f(0, 0), 4, 2, 88, 111, IDLE_ENEMY, 0.15f, true, true);
-AnimationManager animBossGoblin = AnimationManager("Assets/Enemy/Sprite_Sheet_Boss1.png", sf::Vector2f(0, 0), 10, 2, 338, 262, IDLE_ENEMY, 0.15f, true, true);
-
-
-
 CombatScene combatScene;
 BlackSmith blackSmith;
 
@@ -37,20 +27,10 @@ AnimationManager animDice = AnimationManager("Assets/DDE.png", board.m_board[0].
 Dice dice(animDice);
 Dice dice2(animDice);
 
-AnimationManager animCursor = AnimationManager("Assets/Battle_Cursor-Anim.png", sf::Vector2f(0, 0), 6, 0, 18, 18, 0, 0.1f, true, true);
-Cursor cursor(animCursor);
-
 static EquipmentDataManager equipmentDataManager;
 static LootableEquipmentManager lootableEquipmentManager = LootableEquipmentManager(&equipmentDataManager);
 
 MarketPlace market;
-
-static void StartBattle(const std::vector<EnemyClass>& _enemies)
-{
-	player.SetTempScale(player.GetAnimation().GetSprite().getScale());
-	combatScene.StartCombat(_enemies, cursor);
-	gameView.inGameState = IN_BATTLE;
-}
 
 void Game::Load()
 {
@@ -96,7 +76,7 @@ void Game::Load()
 
 
 
-	
+
 	board.NewBoardRound();
 
 	gameView.inGameState = IN_BOARD;
@@ -180,46 +160,16 @@ void Game::LaunchCellEvent()
 					player.GetAnimation().SetCurrentState(IDLE_ENEMY);
 				}
 
-				switch (player.Getlevel())
-				{
-				case 0:
-				case 1:
-					StartBattle({ EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
-					break;
-				case 2:
-					StartBattle({ EnemyClass(animGoblinShaman, GOBLIN_SHAMAN), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
-					break;
-				case 3:
-					StartBattle({ EnemyClass(animSkeleton, SKELETON), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
-					break;
-				case 4:
-					StartBattle({ EnemyClass(animSkeleton, SKELETON), EnemyClass(animSkeleton, SKELETON), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
-					break;
-				case 5:
-					StartBattle({ EnemyClass(animWarrior, GOBLIN_WARRIOR) });
-					break;
-				case 6:
-					StartBattle({ EnemyClass(animWarrior, GOBLIN_WARRIOR), EnemyClass(animSkeleton, SKELETON) });
-					break;
-				case 7:
-					StartBattle({ EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animSkeleton, SKELETON) });
-					break;
-				case 8:
-					StartBattle({ EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animWarrior, GOBLIN_WARRIOR) });
-					break;
-				case 9:
-					StartBattle({ EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT) });
-					break;
-				default:
-					break;
-				}
+				combatScene.LaunchBattle(player);
+				gameView.inGameState = IN_BATTLE;
+
 				break;
 	case BUFF:
 
 		if (!player.GetInCurrentCellState())
 		{
 			cout << "The test" << endl;
-			eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager);
+			eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, combatScene, true);
 			player.SetInCurrentCellState(true);
 		}
 		break;
@@ -227,7 +177,10 @@ void Game::LaunchCellEvent()
 		if (!player.GetInCurrentCellState())
 		{
 			cout << "The test" << endl;
-			eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, false);
+			if (eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, combatScene, false));
+			{
+				gameView.inGameState = IN_BATTLE;
+			}
 			player.SetInCurrentCellState(true);
 		}
 		break;
@@ -311,9 +264,8 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 		break;
 	case IN_BATTLE:
 		_window.setView(gameView.viewBattle);
-		combatScene.Update(_window, _dt, player, dice, dice2, cursor, inventoryManager);
+		combatScene.Update(_window, _dt, player, dice, dice2, inventoryManager);
 		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
-		cursor.Update(_dt);
 
 		if (combatScene.IsVictory())
 		{
@@ -338,8 +290,6 @@ void Game::Draw(sf::RenderWindow& _window)
 
 	player.Draw(_window);
 	dice.Draw(_window);
-	cursor.Draw(_window);
-
 
 	switch (gameView.inGameState)
 	{
@@ -364,7 +314,7 @@ void Game::Draw(sf::RenderWindow& _window)
 		break;
 	case IN_BATTLE:
 		_window.setView(gameView.viewBattle);
-		combatScene.Draw(_window, player, dice, dice2, cursor);
+		combatScene.Draw(_window, player, dice, dice2);
 		player.Draw(_window);
 		_window.setView(gameView.viewInventory);
 		inventoryManager.Draw(_window);
