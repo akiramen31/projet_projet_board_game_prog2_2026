@@ -217,6 +217,25 @@ void Game::LaunchCellEvent()
 			}
 			break;
 		case MINI_BOSS:
+			if (!player.GetInCurrentBattleState())
+			{
+				if (player.GetAnimation().GetCurrentState() != WALK_PLAYER)
+				{
+					player.IncrementationTimerTransitionBoardToFight(0.016f);
+
+					if (player.GetTimerTransitionBoardToFight() > 0.2f)
+					{
+						combatScene.LaunchBattle(player);
+						dice.GetAnimation().SetCurrentState(0);
+						dice2.GetAnimation().SetCurrentState(0);
+						gameView.inGameState = IN_BATTLE;
+						player.SetTimerTransitionBoardToFight(0.0f);
+						player.SetInCurrentBattleState(true);
+					}
+
+				}
+
+			}
 			break;
 		case FOUNTAIN:
 			break;
@@ -295,6 +314,14 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 		combatScene.Update(_window, _dt, player, dice, dice2, inventoryManager);
 
 		if (combatScene.IsVictory())
+		{
+			combatScene.EndCombat(player);
+			player.GetAnimation().GetSprite().setPosition(board.m_board[player.GetCaseIndex()].position);
+			gameView.inGameState = IN_BOARD;
+			player.GetAnimation().GetSprite().setScale(player.GetTempScale());
+		}
+
+		if (combatScene.IsDefeat())
 		{
 			combatScene.EndCombat(player);
 			player.GetAnimation().GetSprite().setPosition(board.m_board[player.GetCaseIndex()].position);

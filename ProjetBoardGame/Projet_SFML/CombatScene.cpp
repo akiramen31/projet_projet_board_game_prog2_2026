@@ -13,8 +13,9 @@ AnimationManager animBunnySlime = AnimationManager("Assets/Enemy/Bunny_Slime_Ani
 AnimationManager animSkeleton = AnimationManager("Assets/Enemy/Sprite_Sheet_Squelette.png", sf::Vector2f(0, 0), 4, 2, 88, 111, IDLE_ENEMY, 0.15f, true, true);
 AnimationManager animBossGoblin = AnimationManager("Assets/Enemy/Sprite_Sheet_Boss1.png", sf::Vector2f(0, 0), 10, 2, 338, 262, IDLE_ENEMY, 0.15f, true, true);
 AnimationManager animBossSlime = AnimationManager("Assets/Enemy/Boss_Slime-Anim.png", sf::Vector2f(0, 0), 5, 3, 80, 80, IDLE_ENEMY, 0.15f, true, true);
+AnimationManager animBossMage = AnimationManager("Assets/Enemy/Sprite_Sheet_Boss_Mage.png", sf::Vector2f(0, 0), 9, 2, 327, 135, IDLE_ENEMY, 0.2f, true, true);
 
-//
+
 
 AnimationManager animCursor = AnimationManager("Assets/Battle_Cursor-Anim.png", sf::Vector2f(0, 0), 6, 0, 18, 18, 0, 0.1f, true, true);
 Cursor cursor(animCursor);
@@ -101,8 +102,6 @@ void CombatScene::EndCombat(Player& _player)
 	_player.SetCurrentState(IDLE_PLAYER);
 	_player.GetAnimation().SetTotalFrame(4);
 	_player.GetAnimation().SetCurrentFrame(0);
-	_player.GetAnimation().GetSprite().setScale({ -1.f, 1.f });
-
 	enemyDiceValues.clear();
 	victoryReached = false;
 
@@ -147,39 +146,58 @@ void CombatScene::StartBattle(Player& _player, const std::vector<EnemyClass>& _e
 
 void CombatScene::LaunchBattle(Player& _player)
 {
-	switch (_player.Getlevel())
+	if (_player.GetCaseIndex() == 30)
 	{
-	case 0:
-	case 1:
-		StartBattle(_player, { EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
-		break;
-	case 2:
-		StartBattle(_player, { EnemyClass(animGoblinShaman, GOBLIN_SHAMAN), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
-		break;
-	case 3:
-		StartBattle(_player, { EnemyClass(animBossSlime, MINI_BOSS_CURSED_SLIME), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
-		break;
-	case 4:
-		StartBattle(_player, { EnemyClass(animSkeleton, SKELETON), EnemyClass(animSkeleton, SKELETON), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
-		break;
-	case 5:
-		StartBattle(_player, { EnemyClass(animWarrior, GOBLIN_WARRIOR) });
-		break;
-	case 6:
-		StartBattle(_player, { EnemyClass(animWarrior, GOBLIN_WARRIOR), EnemyClass(animSkeleton, SKELETON) });
-		break;
-	case 7:
-		StartBattle(_player, { EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animSkeleton, SKELETON) });
-		break;
-	case 8:
-		StartBattle(_player, { EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animWarrior, GOBLIN_WARRIOR) });
-		break;
-	case 9:
-		StartBattle(_player, { EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT) });
-		break;
-	default:
-		break;
+		switch (_player.GetSemiTurnCount())
+		{
+		case 1:
+			StartBattle(_player, { EnemyClass(animBossGoblin, MINI_BOSS_GOBLIN) });
+			break;
+		case 2:
+			StartBattle(_player, { EnemyClass(animBossSlime, MINI_BOSS_CURSED_SLIME) });
+			break;
+		default:
+			break;
+		}
 	}
+	else
+	{
+		switch (_player.Getlevel())
+		{
+		case 0:
+		case 1:
+			StartBattle(_player, { EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
+			break;
+		case 2:
+			StartBattle(_player, { EnemyClass(animGoblinShaman, GOBLIN_SHAMAN), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
+			break;
+		case 3:
+			StartBattle(_player, { EnemyClass(animSkeleton, SKELETON), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
+			break;
+		case 4:
+			StartBattle(_player, { EnemyClass(animSkeleton, SKELETON), EnemyClass(animSkeleton, SKELETON), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
+			break;
+		case 5:
+			StartBattle(_player, { EnemyClass(animWarrior, GOBLIN_WARRIOR) });
+			break;
+		case 6:
+			StartBattle(_player, { EnemyClass(animWarrior, GOBLIN_WARRIOR), EnemyClass(animSkeleton, SKELETON) });
+			break;
+		case 7:
+			StartBattle(_player, { EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animSkeleton, SKELETON) });
+			break;
+		case 8:
+			StartBattle(_player, { EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animWarrior, GOBLIN_WARRIOR) });
+			break;
+		case 9:
+			StartBattle(_player, { EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT) });
+			break;
+		default:
+			break;
+		}
+
+	}
+
 }
 
 void CombatScene::DrawEnemyDice(sf::RenderWindow& _window, Dice& _dice, unsigned _index, int _value, sf::Vector2f _position)
@@ -248,13 +266,18 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 	{
 		enemies[i].GetAnimation().GetSprite().setOrigin(sf::Vector2f((float)enemies[i].GetAnimation().GetFrameWidth() / 2.f, (float)enemies[i].GetAnimation().GetFrameHeight()));
 		enemies[i].GetAnimation().GetSprite().setScale(sf::Vector2f(-1.f, 1.f));
+		int prevFrame = enemies[i].GetAnimation().GetCurrentFrame();
 		enemies[i].Update(_dt, currentSequence);
 
-		if (enemies[i].GetAnimation().GetCurrentFrame() == enemies[i].GetAnimation().GetTotalFrame() - 1 && enemies[i].GetAnimation().GetCurrentState() == ATTACK_ENEMY)
+		if (enemies[i].GetAnimation().GetCurrentState() == ATTACK_ENEMY
+			&& prevFrame == enemies[i].GetAnimation().GetTotalFrame() - 1
+			&& enemies[i].GetAnimation().GetCurrentFrame() == 0)
 		{
 			enemies[i].SetCurrentState(IDLE_ENEMY);
+			enemies[i].GetAnimation().SetAnimationSpeed(0.15f);
 			enemies[i].GetAnimation().SetTotalFrame(4);
-			enemies[i].GetAnimation().SetCurrentFrame(0);
+
+			//enemies[i].GetAnimation().SetCurrentFrame(0);
 		}
 		if (enemies[i].GetAnimation().GetCurrentFrame() == enemies[i].GetAnimation().GetTotalFrame() - 1 && enemies[i].GetAnimation().GetCurrentState() == CURSE_ENEMY)
 		{
@@ -514,6 +537,7 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 				enemies[i].SetCurrentState(ATTACK_ENEMY);
 				enemies[i].GetAnimation().SetTotalFrame(5);
 
+
 				if (enemies[i].type == ENRAGED_RAT)
 				{
 					enemies[i].GetAnimation().SetTotalFrame(4);
@@ -567,10 +591,13 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		}
 		break;
 	case DEFEAT:
+		cursor.SetActiveOrNot(false);
+
 		timer += _dt;
 		if (timer > defeatDuration)
 		{
 			defeatReached = true;
+			SetGameState(GAME_OVER);
 			//VOIR LA SUITE HIHI
 
 		}
@@ -616,7 +643,7 @@ void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice, 
 		if (!enemies.empty())
 		{
 			sf::Vector2f target = enemySpawns[cursor.GetWhoIsLock()];
-			cursor.GetAnimation().GetSprite().setPosition({ target.x, target.y - 70.f });
+			cursor.GetAnimation().GetSprite().setPosition({ target.x, target.y - enemies[cursor.GetWhoIsLock()].GetAnimation().GetFrameHeight() - 10 });
 			if (enemies[cursor.GetWhoIsLock()].type == ENRAGED_RAT)
 			{
 				target.x += enemies[cursor.GetWhoIsLock()].GetAnimation().GetFrameWidth() / 7;
@@ -638,7 +665,7 @@ void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice, 
 	case ENEMY_ROLL:
 		for (unsigned i = 0; i < enemies.size() && i < enemyDiceValues.size(); i++)
 		{
-			DrawEnemyDice(_window, _dice, i, enemyDiceValues[i], { enemySpawns[i].x, enemySpawns[i].y - 70.f });
+			DrawEnemyDice(_window, _dice, i, enemyDiceValues[i], { enemySpawns[i].x, enemySpawns[i].y - enemies[i].GetAnimation().GetFrameHeight() });
 		}
 		break;
 

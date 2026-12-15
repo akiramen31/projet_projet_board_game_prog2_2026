@@ -62,6 +62,8 @@ void PollEvent(MainData& mainData)
 		Game::PollEvent(mainData.window);
 		break;
 	case GAME_OVER:
+		GameOver::PollEvent(mainData.window);
+
 		break;
 	}
 }
@@ -80,7 +82,7 @@ void Update(MainData& _mainData)
 		Game::Update(_mainData.window, dt);
 		break;
 	case GAME_OVER:
-		GameOver::Update(dt);
+		GameOver::Update(_mainData.window,dt);
 		break;
 	}
 }
