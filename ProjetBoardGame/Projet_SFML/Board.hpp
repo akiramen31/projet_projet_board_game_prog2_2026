@@ -45,36 +45,15 @@ public:
 	void NewBoardRound();
 	void SetBoardPosition();
 	sf::Vector2f GetBoardCenterPosition();
-	void draw(sf::RenderWindow& window);
+
+	void Update(float _dt);
+	void Draw(sf::RenderWindow& window);
 	std::map<int, Cell> m_board;
 private:
 	int RandomFromVectorCell(const std::vector<Cell>& cells);
 	void CellInsert(int index, std::vector<Cell>& cell, int val);
 	const int cellWidth = 72;
 	const int cellHeight = 36;
-
-	//if (textureGoldTile.loadFromFile("Assets/Tiles/Tile_Gold.png", false, rectTexture))
-	//{
-	//}
-	//if (textureBuffTile.loadFromFile("Assets/Tiles/Tile_Buff.png", false, rectTexture))
-	//{
-	//}
-	//if (textureDebuffTile.loadFromFile("Assets/Tiles/Tile_Debuff.png", false, rectTexture))
-	//{
-	//}
-	//if (textureEnemyTile.loadFromFile("Assets/Tiles/Tile_Enemy.png", false, rectTexture))
-	//{
-	//}
-	//if (textureCornerTile.loadFromFile("Assets/Tiles/Tile_Corner.png", false, rectTexture))
-	//{
-	//}
-	//if (textureBGFront.loadFromFile("Assets/Background/Board_BG_Front.png", false))
-	//{
-	//}
-	//if (textureBGBack.loadFromFile("Assets/Background/Board_BG_Back.png", false))
-	//{
-	//}
-
 
 	sf::Texture gold = sf::Texture("Assets/Tiles/Tile_Gold.png");
 	sf::Texture buff = sf::Texture("Assets/Tiles/Tile_Buff.png");
@@ -84,10 +63,9 @@ private:
 	sf::Texture front = sf::Texture("Assets/Background/Board_BG_Front.png");
 	sf::Texture back = sf::Texture("Assets/Background/Board_BG_Back.png");
 
-
-
-
-
+	sf::Texture textureBackground = sf::Texture("Assets/Background/Board_BG_Sky.png");
+	sf::Sprite spriteBackground;
+	sf::Vector2f moveSpeed = sf::Vector2f(-5.f, 5.f);
 };
 
 //Board::~Board()

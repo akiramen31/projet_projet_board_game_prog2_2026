@@ -1,6 +1,8 @@
 #pragma once
 #include "Common.h"
 #include "Equipment.hpp"
+#include "Player.hpp"
+#include "LootableEquipment.hpp"
 
 #define CELL_WIDTH 30.f
 #define CELL_HEIGHT 30.f
@@ -67,7 +69,7 @@ public:
 #pragma endregion
 
 #pragma region Akira
-	void Update(sf::RenderWindow& _window, float _dt);
+	void Update(sf::RenderWindow& _window, float _dt, Player* _player);
 	void Draw(sf::RenderWindow& _window);
 
 	void SendToInventory(Equipment* _equipment);
@@ -81,6 +83,8 @@ public:
 	std::vector <Equipment*> EquipmentAtCol(int _row);
 	Equipment* GetEquipedEquipementAtIndex(int _index, bool unequip = true);
 	int GetRandomEquipedEquipementIndex();
+
+	void SetRandomEquipementFromLootable(LootableEquipmentManager& _lootableEquipement, Player& _player);
 #pragma endregion
 
 private:
@@ -110,6 +114,8 @@ private:
 	int GetInventoryIndexAtPosition(sf::Vector2f _position);
 	int GetFirstInventoryFree();
 
+	void SetNewPlayerMaxHP(Player* player);
+
 	void SetTextureFromRarityEquiped(EquipmentRarity _rarity);
 	void SetTextureFromRarityInventory(EquipmentRarity _rarity);
 
@@ -138,7 +144,6 @@ private:
 	sf::Texture textureContainer4;
 	sf::Sprite spriteContainer;
 
-
 	sf::Texture textureContainerInventory0;
 	sf::Texture textureContainerInventory1;
 	sf::Texture textureContainerInventory2;
@@ -146,11 +151,13 @@ private:
 	sf::Texture textureContainerInventory4;
 	sf::Sprite spriteContainerInventory;
 
-
 	sf::Font font;
 
 	int scrollHeigthMax = 0;
 	int scrollHeigthMin = 0;
+
+	float timerNewItem = 0;
+	Equipment* newEquipement;
 
 	map<int, Equipment*> m_Inventory;
 #pragma endregion

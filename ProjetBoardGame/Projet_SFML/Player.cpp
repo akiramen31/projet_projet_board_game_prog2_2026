@@ -252,7 +252,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			float tempDistY = _m_board[10].position.y - _m_board[_case1].position.y;
 
 
-			if (posPlayer.x > _m_board[10].position.x && !fountainTravel)
+			if (posPlayer.x > _m_board[10].position.x && !marketTravel)
 			{
 				//SetCurrentState(WALK);
 				sprite.move({ tempDistX / (speed * (10 - currentCase)), tempDistY / (speed * (10 - currentCase)) });
@@ -260,11 +260,11 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			}
 			else
 			{
-				fountainTravel = true;
+				marketTravel = true;
 			}
 
 
-			if (fountainTravel)
+			if (marketTravel)
 			{
 				if (posPlayer.x <= _m_board[nextCase].position.x)
 				{
@@ -302,6 +302,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			else if (posPlayer.x >= _m_board[20].position.x && GetCaseIndex() != 20)
 			{
 				stepCount += (20 - currentCase);
+				semiTurnCount++;
 				Case20TravelConfirm(true);
 				SetIsMoving(false);
 				SetCaseIndex(20);
@@ -314,7 +315,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 		{
 
 
-			if (posPlayer.x < _m_board[nextCase].position.x - MARGE)
+			if (posPlayer.x < _m_board[nextCase].position.x)
 			{
 				sprite.move({ distX / (speed * numberMove), distY / (speed * numberMove) });
 			}
@@ -333,9 +334,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			float tempDistX = _m_board[30].position.x - _m_board[currentCase].position.x;
 			float tempDistY = _m_board[30].position.y - _m_board[currentCase].position.y;
 
-			if (!isInBlackSmith)
-			{
-
+			
 				if (posPlayer.x < _m_board[30].position.x)
 				{
 					sprite.move({ tempDistX / (speed * (30 - currentCase)), tempDistY / (speed * (30 - currentCase)) });
@@ -351,7 +350,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 					SetIsMoving(false);
 					isInBlackSmith = true;
 				}
-			}
+			//}
 
 
 		}
@@ -366,10 +365,10 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			{
 				sprite.move({ tempDistX / (speed * (40 - currentCase)), tempDistY / (speed * (40 - currentCase)) });
 			}
-			else //if (posPlayer.x >= _m_board[nextCase].position.x)
+			else
 			{
 				stepCount += 40 - currentCase;
-
+				semiTurnCount++;
 				sprite.setPosition(_m_board[nextCase].position);
 				SetIsMoving(false);
 				SetCaseIndex(nextCase);
@@ -377,31 +376,30 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 				Case10TravelConfirm(false);
 				Case20TravelConfirm(false);
 				Case30TravelConfirm(false);
-				fountainTravel = false;
+				marketTravel = false;
 			}
-
 		}
-
-
 	}
 	else
 	{
 		SetCurrentState(IDLE_PLAYER);
 	}
+
+
+
 	_view.setCenter(playerSpriteAnimation.GetSprite().getPosition());
-
-
 
 }
 
 
 void Player::Update(float _dt, Dice& _dice, sf::View& _playerView, map<int, Cell>& _m_board, int scene, sf::RenderWindow& _window)
 {
+	//cout << semiTurnCount << endl;
+
 	switch (scene)
 	{
 	case Game::IN_BOARD:
-
-		MovePlayer(_dt, _dice.GetValue()/*_dice.GetDiceValue(_dice.GetAnimation().GetCurrentFrame())*/, _playerView, GetCaseIndex(), _m_board, !_dice.GetPlayAnimationState());
+		MovePlayer(_dt, _dice.GetValue(), _playerView, GetCaseIndex(), _m_board, !_dice.GetPlayAnimationState());
 		break;
 	case Game::IN_BATTLE:
 
@@ -508,7 +506,7 @@ int Player::GetCoins()
 int Player::GetCaseIndex()
 {
 	return caseIndex;
-}
+}	
 
 int Player::GetDiceAmount()
 {
@@ -568,7 +566,13 @@ void Player::UsePotion(int _index)
 			SetHP((int)(hp + (maxHP * potionManager->potionInventory[_index].HealthRatio)));
 			if (hp > maxHP)
 			{
-				hp = maxHP;
+				SetHP((int)(hp + (maxHP * potionManager->potionInventory[i].HealthRatio)));
+				if (hp > maxHP)
+				{
+					hp = maxHP;
+				}
+				potionManager->potionInventory[i].isEmpty = true;
+				return;
 			}
 			potionManager->potionInventory[_index].isEmpty = true;
 			return;
@@ -578,6 +582,7 @@ void Player::UsePotion(int _index)
 
 void Player::SetCaseIndex(int _caseIndex)
 {
+	inCurrentCell = false;
 	caseIndex = _caseIndex;
 }
 

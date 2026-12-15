@@ -136,8 +136,7 @@ void BlackSmith::UpdateBlackSmith(sf::RenderWindow& _window, float _dt, Inventor
 			}
 			else if (spriteUpgradeButton.getGlobalBounds().contains(worldPos))
 			{
-				int coins = _player.GetCoins();
-				if (coins >= goldCost)
+				if (_player.GetCoins() >= goldCost)
 				{
 					equipment->GetRarityValues();
 					_inventory->SetEquipementInHand(equipment);
@@ -211,6 +210,15 @@ void BlackSmith::DrawBlackSmith(sf::RenderWindow& _window)
 		text.setOrigin(sf::Vector2f((text.getLocalBounds().size.x / 2), (text.getLocalBounds().size.y / 1)));
 
 		_window.draw(text);
+	}
+}
+
+void BlackSmith::ExitBlackSmith(InventoryManager* _inventory)
+{
+	if (isEquipmentInForge)
+	{
+		isEquipmentInForge = false;
+		_inventory->SendToInventory(equipment);
 	}
 }
 

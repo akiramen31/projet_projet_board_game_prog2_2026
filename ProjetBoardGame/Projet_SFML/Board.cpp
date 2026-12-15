@@ -9,8 +9,10 @@
 //
 #include "Board.hpp"
 
-Board::Board()
+Board::Board() : spriteBackground(textureBackground)
 {
+	spriteBackground.setTexture(textureBackground);
+
 	NewBoardRound();
 }
 
@@ -132,8 +134,8 @@ void Board::SetBoardPosition()
 
 	for (size_t i = 2; i < 10; i++)
 	{
-			m_board[20 - i].position = { m_board[21 - i].position.x - tempPosition.x, m_board[21 - i].position.y + tempPosition.y };
-			m_board[20 + i].position = { m_board[19 + i].position.x + tempPosition.x, m_board[19 + i].position.y + tempPosition.y };
+		m_board[20 - i].position = { m_board[21 - i].position.x - tempPosition.x, m_board[21 - i].position.y + tempPosition.y };
+		m_board[20 + i].position = { m_board[19 + i].position.x + tempPosition.x, m_board[19 + i].position.y + tempPosition.y };
 	}
 
 	m_board[10].position = { m_board[11].position.x - tempPosition.x - tempPosition2.x, m_board[11].position.y + tempPosition.y + tempPosition2.y };
@@ -144,8 +146,8 @@ void Board::SetBoardPosition()
 
 	for (size_t i = 2; i < 10; i++)
 	{
-			m_board[10 - i].position = { m_board[11 - i].position.x + tempPosition.x, m_board[11 - i].position.y + tempPosition.y };
-			m_board[30 + i].position = { m_board[29 + i].position.x - tempPosition.x, m_board[29 + i].position.y + tempPosition.y };
+		m_board[10 - i].position = { m_board[11 - i].position.x + tempPosition.x, m_board[11 - i].position.y + tempPosition.y };
+		m_board[30 + i].position = { m_board[29 + i].position.x - tempPosition.x, m_board[29 + i].position.y + tempPosition.y };
 	}
 
 	m_board[0].position = { m_board[1].position.x + tempPosition.x + tempPosition2.x, m_board[1].position.y + tempPosition.y + tempPosition2.y };
@@ -156,28 +158,56 @@ sf::Vector2f Board::GetBoardCenterPosition()
 	return sf::Vector2f(m_board[20].position.x, m_board[10].position.y);
 }
 
-void Board::draw(sf::RenderWindow& window)
+void Board::Update(float _dt)
 {
-	/*sf::Texture textureGoldTile;
-	sf::Texture textureBuffTile;
-	sf::Texture textureDebuffTile;
-	sf::Texture textureEnemyTile;
-	sf::Texture textureCornerTile;
-	sf::Texture textureBGFront;
-	sf::Texture textureBGBack;*/
+	spriteBackground.move(moveSpeed * _dt);
+
+	sf::Vector2f positionTemp = spriteBackground.getPosition();
+	sf::Vector2f size = spriteBackground.getGlobalBounds().size;
+
+	if (positionTemp.x <= 0)
+	{
+		spriteBackground.move(sf::Vector2f(size.x, 0));
+	}
+	if (positionTemp.y <= 0)
+	{
+		spriteBackground.move(sf::Vector2f(0, size.y));
+	}
+	if (positionTemp.y >= size.y)
+	{
+		spriteBackground.move(sf::Vector2f(0, -size.y));
+	}
+}
+
+void Board::Draw(sf::RenderWindow& window)
+{
+	{
+		sf::Vector2f positionTemp = spriteBackground.getPosition();
+		sf::Vector2f size = spriteBackground.getGlobalBounds().size;
+		sf::Vector2f positionTemp2 = positionTemp - size;
+		positionTemp2.y -= size.y;
+
+		for (size_t y = 0; y < 5; y++)
+		{
+			for (size_t x = 0; x < 3; x++)
+			{
+				spriteBackground.setPosition(sf::Vector2f((positionTemp2.x + size.x * x), (positionTemp2.y + size.y * y)));
+				window.draw(spriteBackground);
+			}
+		}
+
+		spriteBackground.setPosition(positionTemp);
+	}
 
 	sf::IntRect rectTexture({ 0, 18 }, { cellWidth, cellHeight });
-
 
 	sf::Sprite spriteBG(back);
 	spriteBG.setOrigin(sf::Vector2f(988 / 2, 35));
 	spriteBG.setPosition(sf::Vector2f(SCREEN_WIDTH / 2, 0));
 	window.draw(spriteBG);
 
-
 	sf::Sprite spriteTile(buff);
 	spriteTile.setOrigin({ cellWidth / 2.f, cellHeight / 2.f });
-
 
 	for (size_t i = 0; i < 40; i++)
 	{

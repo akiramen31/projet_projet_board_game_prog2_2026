@@ -17,11 +17,14 @@
 #include "Inventory.hpp"
 #include "Dice.hpp"
 #include "LootableEquipment.hpp"
+#include "CombatScene.hpp"
+#include "Enemy.hpp"
 
+#pragma region Akira
 enum BuffEvent
 {
 	BONUS_COIN, //done
-	BONUS_COIN_COIN, //done
+	BONUS_COIN_RAND, //done
 	BONUS_BLESSING, //done
 	BONUS_EQUIPEMENT, //done
 	BONUS_REFILL_POTIONS, //done
@@ -30,9 +33,9 @@ enum BuffEvent
 
 enum DebuffEvent
 {
-	BONUS_LOST_VALUE,
+	BONUS_LOST_VALUE, //done
 	BONUS_LOST_COIN, //done
-	BONUS_BATTLE,
+	BONUS_BATTLE, //done
 	BONUS_CURSE, //done
 	BONUS_EMPTY_POTIONS, //done
 };
@@ -40,18 +43,18 @@ enum DebuffEvent
 enum BlessingEvent
 {
 	BLESSING_COIN, //done
-	BLESSING_ADD_DICE,
+	BLESSING_ADD_DICE, //done
 	BLESSING_UPGRADE_ITEM, //done
-	BLESSING_ADD_ACTIVATION_ITEM,
-	BLESSING_ADD_LINE
+	//BLESSING_ADD_ACTIVATION_ITEM,
+	//BLESSING_ADD_LINE
 };
 
 enum CurseEvent
 {
 	CURSE_LOST_POTION, //done
-	CURSE_TWO_CELL_DEACTIVATED,
-	CURSE_EQUIPEMENT_DEACTIVATED,
-	CURSE_DICE_DEACTIVATED
+	//CURSE_TWO_CELL_DEACTIVATED,
+	//CURSE_EQUIPEMENT_DEACTIVATED,
+	//CURSE_DICE_DEACTIVATED
 };
 
 enum CornerEvent
@@ -72,7 +75,7 @@ class EventCellManager
 public:
 	EventCellManager();
 	void DrawCoinCell(Player& _player);
-	void DrawEventCell(Player& _player, Dice& _dice, InventoryManager& _inventory, LootableEquipmentManager& _lootableEquipement, bool isBuff = true);
+	bool DrawEventCell(Player& _player, Dice& _dice, InventoryManager& _inventory, LootableEquipmentManager& _lootableEquipement, CombatScene& _combatScene, bool isBuff = true);
 	void DrawBlessing(Player& _player, Dice& _dice, InventoryManager& _inventory);
 private:
 	std::map<int, Event> m_buffEvent;
@@ -81,7 +84,7 @@ private:
 	std::map<int, Event> m_curseEvent;
 	//draw cards event
 	void DrawBuffEvent(Player& _player, Dice& _dice, InventoryManager& _inventory, LootableEquipmentManager& _lootableEquipement);
-	void DrawDebuffEvent(Player& _player, Dice& _dice, InventoryManager& _inventory);
+	bool DrawDebuffEvent(Player& _player, Dice& _dice, InventoryManager& _inventory, CombatScene& _combatScene);
 	void DrawCurse(Player& _player, Dice& _dice, InventoryManager& _inventory);
 	//effect from card
 	void EventCoin(Player& _player, int amount = 0, bool isBuff = true);
@@ -105,4 +108,5 @@ private:
 
 };
 
+#pragma endregion
 #endif

@@ -84,7 +84,7 @@ public:
 	int GetCaseIndex();
 
 	void AddCoins(int _coins) { coins += _coins; };
-	void LooseCoins(int _coins) { coins -= -coins; };
+	void LooseCoins(int _coins) { coins -= _coins; };
 
 	// Function to retrieve a specific equipment from the player's inventory based on the provided index.
 	Equipment GetEquipmentFromInventory(int _index);
@@ -125,8 +125,12 @@ public:
 	int maxHP = 100;
 	bool isAlive = true;
 	//////////////////
+	sf::Vector2f tempScale;
 
 
+	int Getlevel() { return level; }
+	sf::Vector2f GetTempScale() { return tempScale; };
+	void SetTempScale(sf::Vector2f _tempScale) { tempScale = _tempScale; };
 
 	////Made by Akira
 	int GetDiceAmount();
@@ -170,6 +174,16 @@ public:
 	bool isMousePressed = false;
 
 	// TO HERE //
+	int GetStepCount() { return stepCount; };
+
+	void SetIsInMarket(bool _state) { isInMarket = _state; };
+	bool GetIsInMarket() { return isInMarket; };
+
+	void SetIsInBlackSmith(bool _state) { isInBlackSmith = _state; };
+	bool GetIsInBlackSmith() { return isInBlackSmith; };
+
+	bool GetInCurrentCellState() { return inCurrentCell; };
+	void SetInCurrentCellState(bool _state) { inCurrentCell = _state; };
 
 private:
 	//Made by Kilian
@@ -212,7 +226,7 @@ private:
 	bool case30Travel = false;
 
 	//Check to know if the player travel the fountain location
-	bool fountainTravel = false;
+	bool marketTravel = false;
 
 	//can use these bool to put player in forge or market
 
@@ -223,6 +237,10 @@ private:
 
 	int semiTurnCount = 0;
 
+	int level = 3;
+	int templevel = 0;
+
+	bool inCurrentCell = false;
 
 };
 
