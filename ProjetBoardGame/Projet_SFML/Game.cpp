@@ -158,7 +158,6 @@ void Game::LaunchCellEvent()
 
 			if (!player.GetInCurrentBattleState())
 			{
-				cout << "test enemy" << endl;
 				if (player.GetAnimation().GetCurrentState() != WALK_PLAYER)
 				{
 					player.IncrementationTimerTransitionBoardToFight(0.016f);
