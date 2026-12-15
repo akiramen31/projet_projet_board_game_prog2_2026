@@ -242,6 +242,11 @@ void EventCellManager::EventCoin(Player& _player, int amount, bool isBuff)
 		int val = rand() % 6 + 1;
 		coin -= val * 50;
 		SetTextEvent(("You lost " + to_string(val * 50) + " coins"));
+
+		if (coin < 0)
+		{
+			coin = 0;
+		}
 	}
 	_player.SetCoin(coin);
 }
