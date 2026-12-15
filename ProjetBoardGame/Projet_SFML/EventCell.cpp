@@ -85,7 +85,7 @@ void EventCellManager::DrawBuffEvent(Player& _player, Dice& _dice, InventoryMana
 	}
 }
 
-void EventCellManager::DrawDebuffEvent(Player& _player, Dice& _dice, InventoryManager& _inventory)
+bool EventCellManager::DrawDebuffEvent(Player& _player, Dice& _dice, InventoryManager& _inventory)
 {
 	int totalWeight = 0;
 
@@ -100,7 +100,7 @@ void EventCellManager::DrawDebuffEvent(Player& _player, Dice& _dice, InventoryMa
 
 	while (randVal > val)
 	{
-		
+
 		val += m_debuffEvent[index].probabilityWeight;
 		index++;
 	}
@@ -111,6 +111,7 @@ void EventCellManager::DrawDebuffEvent(Player& _player, Dice& _dice, InventoryMa
 	{
 	case BONUS_LOST_VALUE:
 		cout << "test debuff 1" << endl;
+		EventDice(_player, _dice, false);
 		break;
 	case BONUS_LOST_COIN:
 		cout << "test debuff 2" << endl;
@@ -118,9 +119,10 @@ void EventCellManager::DrawDebuffEvent(Player& _player, Dice& _dice, InventoryMa
 		break;
 	case BONUS_BATTLE:
 		cout << "test debuff 3" << endl;
+		return true;
 		break;
 	case BONUS_CURSE:
-		cout << "test debuffk 4" << endl;
+		cout << "test debuff 4" << endl;
 		DrawCurse(_player, _dice, _inventory);
 		break;
 	case BONUS_EMPTY_POTIONS:
@@ -130,6 +132,7 @@ void EventCellManager::DrawDebuffEvent(Player& _player, Dice& _dice, InventoryMa
 	default:
 		break;
 	}
+	return false;
 }
 
 void EventCellManager::DrawBlessing(Player& _player, Dice& _dice, InventoryManager& _inventory)
@@ -178,6 +181,7 @@ void EventCellManager::DrawBlessing(Player& _player, Dice& _dice, InventoryManag
 
 	//	break;
 	default:
+		cout << "default blessing" << endl;
 		break;
 	}
 }
@@ -204,18 +208,21 @@ void EventCellManager::DrawCurse(Player& _player, Dice& _dice, InventoryManager&
 	switch (index)
 	{
 	case CURSE_LOST_POTION:
+		cout << "test curse 1" << endl;
+
 		EventPotion(_player, false, true);
 		break;
-	//case CURSE_TWO_CELL_DEACTIVATED:
+		//case CURSE_TWO_CELL_DEACTIVATED:
 
-	//	break;
-	//case CURSE_EQUIPEMENT_DEACTIVATED:
+		//	break;
+		//case CURSE_EQUIPEMENT_DEACTIVATED:
 
-	//	break;
-	//case CURSE_DICE_DEACTIVATED:
-	//	EventDice(_player, _dice, false);
-	//	break;
+		//	break;
+		//case CURSE_DICE_DEACTIVATED:
+		//	EventDice(_player, _dice, false);
+		//	break;
 	default:
+		cout << "default curse" << endl;
 		break;
 	}
 }
@@ -230,7 +237,7 @@ void EventCellManager::DrawCoinCell(Player& _player)
 	_player.SetCoin(coin);
 }
 
-void EventCellManager::DrawEventCell(Player& _player, Dice& _dice, InventoryManager& _inventory, LootableEquipmentManager& _lootableEquipement, bool isBuff)
+bool EventCellManager::DrawEventCell(Player& _player, Dice& _dice, InventoryManager& _inventory, LootableEquipmentManager& _lootableEquipement, bool isBuff)
 {
 	if (isBuff)
 	{
@@ -241,8 +248,9 @@ void EventCellManager::DrawEventCell(Player& _player, Dice& _dice, InventoryMana
 
 		//
 		// << "test event cell" << endl;
-		DrawDebuffEvent(_player, _dice, _inventory);
+		return DrawDebuffEvent(_player, _dice, _inventory);
 	}
+	return false;
 }
 
 void EventCellManager::EventCoin(Player& _player, int amount, bool isBuff)
@@ -275,44 +283,22 @@ void EventCellManager::EventPotion(Player& _player, bool isBuff, bool changePot)
 	{
 		if (isBuff)
 		{
-			Potion healthPotion;
-			_player.potionInventory.push_back(healthPotion);
+			_player.AddPotion();
 		}
 		else
 		{
-			cout << "erase test" << endl;
-			cout << _player.potionInventory.size() << endl;
-
-			if (_player.potionInventory.size() > 0)
-			{
-				_player.potionInventory.pop_back();
-			}
+			_player.LoosePotion();
 		}
 	}
 	else
 	{
 		if (isBuff)
 		{
-			for (unsigned int i = 0; i < _player.potionInventory.size(); i++)
-			{
-				if (_player.potionInventory[i].isEmpty)
-				{
-					_player.potionInventory[i].isEmpty = false;
-					return;
-				}
-			}
+			_player.FillPotion(false);
 		}
 		else
 		{
-			cout << "is not empty" << endl;
-			for (unsigned int i = 0; i < _player.potionInventory.size(); i++)
-			{
-				if (!_player.potionInventory[i].isEmpty)
-				{
-					_player.potionInventory[i].isEmpty = true;
-					return;
-				}
-			}
+			_player.EmptyPotion();
 		}
 	}
 }
@@ -321,8 +307,7 @@ void EventCellManager::EventDice(Player& _player, Dice& _dice, bool isBuff)
 {
 	if (isBuff)
 	{
-		
-		//_player.equipmentInventory.push_back();
+		_player.SetDiceAmount(_player.GetDiceAmount() + 1);
 	}
 	else
 	{
@@ -370,13 +355,7 @@ void EventCellManager::FountainCase(Player& _player)
 {
 	if (!travelFountain)
 	{
-		for (unsigned int i = 0; i < _player.potionInventory.size(); i++)
-		{
-			if (_player.potionInventory[i].isEmpty)
-			{
-				_player.potionInventory[i].isEmpty = false;
-			}
-		}
+		_player.FillPotion(true);
 
 		travelFountain = true;
 	}
@@ -394,7 +373,6 @@ void EventCellManager::MarketCase(Player& _player)
 {
 	if (!travelMarket)
 	{
-
 		travelMarket = true;
 	}
 }
@@ -404,7 +382,6 @@ void EventCellManager::ForgeCase(Player& _player)
 	if (!travelForge)
 	{
 		_player.IncrementeSemiTurnCount();
-
 	}
 }
 

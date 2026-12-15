@@ -55,11 +55,11 @@
     <Filter Include="Fichiers sources\Entities\Dice">
       <UniqueIdentifier>{368bd41c-f9ca-4350-a955-64bc86ebd41b}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Fichiers sources\Entities\Equipment\InventoryDataManager">
-      <UniqueIdentifier>{034ed034-a6c6-4926-8111-67122439ed49}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Fichiers sources\Entities\Equipment\LootableEquipment">
       <UniqueIdentifier>{c124c9c7-13ca-4d15-8570-b66ef584ae49}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\Entities\Equipment\EquipmentDataManager">
+      <UniqueIdentifier>{034ed034-a6c6-4926-8111-67122439ed49}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -90,9 +90,6 @@
     <ClCompile Include="Player.cpp">
       <Filter>Fichiers sources\Entities\Player</Filter>
     </ClCompile>
-    <ClCompile Include="EquippedInventory.cpp">
-      <Filter>Fichiers sources\HUD</Filter>
-    </ClCompile>
     <ClCompile Include="Equipment.cpp">
       <Filter>Fichiers sources\Entities\Equipment</Filter>
     </ClCompile>
@@ -105,20 +102,32 @@
     <ClCompile Include="Market.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClCompile Include="Forge.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
     <ClCompile Include="EquipmentDataManager.cpp">
-      <Filter>Fichiers sources\Entities\Equipment\InventoryDataManager</Filter>
+      <Filter>Fichiers sources\Entities\Equipment\EquipmentDataManager</Filter>
     </ClCompile>
     <ClCompile Include="LootableEquipment.cpp">
       <Filter>Fichiers sources\Entities\Equipment\LootableEquipment</Filter>
     </ClCompile>
     <ClCompile Include="Enemy.cpp">
       <Filter>Fichiers sources</Filter>
-	</ClCompile>
+    </ClCompile>
     <ClCompile Include="CombatScene.cpp">
       <Filter>Fichiers sources\GameState\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="Cursor.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="BlackSmith.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Inventory.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="TutorialManager.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="HUD.cpp">
+      <Filter>Fichiers sources\HUD</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -149,9 +158,6 @@
     <ClInclude Include="AssetManager.h">
       <Filter>Fichiers sources\Tools\AssetManager</Filter>
     </ClInclude>
-    <ClInclude Include="EquippedInventory.hpp">
-      <Filter>Fichiers sources\HUD</Filter>
-    </ClInclude>
     <ClInclude Include="Equipment.hpp">
       <Filter>Fichiers sources\Entities\Equipment</Filter>
     </ClInclude>
@@ -164,11 +170,8 @@
     <ClInclude Include="Market.h">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
-    <ClInclude Include="Forge.hpp">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
     <ClInclude Include="EquipmentDataManager.hpp">
-      <Filter>Fichiers sources\Entities\Equipment\InventoryDataManager</Filter>
+      <Filter>Fichiers sources\Entities\Equipment\EquipmentDataManager</Filter>
     </ClInclude>
     <ClInclude Include="Fountain.hpp">
       <Filter>Fichiers d%27en-tête</Filter>
@@ -181,6 +184,21 @@
     </ClInclude>
     <ClInclude Include="CombatScene.hpp">
       <Filter>Fichiers sources\GameState\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Cursor.hpp">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="Inventory.hpp">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="BlackSmith.hpp">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="TutorialManager.hpp">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="HUD.hpp">
+      <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

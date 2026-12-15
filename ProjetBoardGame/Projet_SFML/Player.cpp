@@ -9,20 +9,91 @@
 //
 #include "Player.hpp"
 
+PotionManager* Player::potionManager = nullptr;
+sf::Vector2f PotionManager::basePosition = sf::Vector2f(0.f, 0.f);
+
+PotionManager::PotionManager() : potionTexture("Assets/Ui/Baseinventory_Potion_spriteSheet.png"), potionSprite(potionTexture)
+{
+	potionSprite.setTextureRect({ { 38, 0 },{ 38, 38 } });
+}
+
+void PotionManager::LoadPotion()
+{
+	PotionManager::basePosition = sf::Vector2f((SCREEN_WIDTH * 2.5f) - 55, (SCREEN_HEIGHT * 0.5f)  + 12);
+	Potion healthPotion = Potion{ 0.3f, false, false, potionSprite };
+	for (int i = 0; i < MAX_POTION; i++)
+	{
+		potionInventory.push_back(healthPotion);
+		potionInventory[i].potionSprite.setPosition(sf::Vector2f(basePosition.x, basePosition.y + (i * 39)));
+	}
+	potionInventory[1].isEmpty = true;
+}
+
+sf::Sprite PotionManager::GetSprite()
+{
+	return potionSprite;
+}
+
+void PotionManager::Update()
+{}
+
+void PotionManager::Draw(sf::RenderWindow& _window)
+{
+	for (int i = 0; i < activePotion; i++)
+	{
+		if (potionInventory[i].isEmpty)
+		{
+			if (potionInventory[i].isHovered)
+			{
+				potionInventory[i].potionSprite.setTextureRect({ { 76, 38 },{ 38, 38 } });
+			}
+			else
+			{
+				potionInventory[i].potionSprite.setTextureRect({ { 76, 0 },{ 38, 38 } });
+			}
+		}
+		else
+		{
+			if (potionInventory[i].isHovered)
+			{
+				potionInventory[i].potionSprite.setTextureRect({ { 38, 38 },{ 38, 38 } });
+			}
+			else
+			{
+				potionInventory[i].potionSprite.setTextureRect({ { 38, 0 },{ 38, 38 } });
+			}
+		}
+		_window.draw(potionInventory[i].potionSprite);
+	}
+	for (int i = activePotion; i < potionInventory.size(); i++)
+	{
+		if (potionInventory[i].isHovered)
+		{
+			potionInventory[i].potionSprite.setTextureRect({ { 0, 38 },{ 38, 38 } });
+		}
+		else
+		{
+			potionInventory[i].potionSprite.setTextureRect({ { 0, 0 },{ 38, 38 } });
+
+		}
+		_window.draw(potionInventory[i].potionSprite);
+	}
+}
+
+PotionManager::~PotionManager()
+{}
+
 Player::Player(int _HP, int _Damage, AnimationManager _animation, string _pathBattleScene) : playerSpriteAnimation(_animation)
 {
+	static PotionManager tempPotionManager = PotionManager();
 	// Base stats of the player
 	hp = _HP;
 	maxHP = _HP;
 	damage = _Damage;
 	blockPoint = 0;
+	Player::LoadPotionManagerLink(&tempPotionManager);
 
 	// Adding 2 potions to the player's inventory at the creation of the player, each potion restores 30% of the player's maximum health
-	for (int i = 0; i < 2; i++)
-	{
-		Potion healthPotion;
-		potionInventory.push_back(healthPotion);
-	}
 
 
 
@@ -33,11 +104,75 @@ Player::Player(int _HP, int _Damage, AnimationManager _animation, string _pathBa
 
 
 }
+void Player::LoadPotionManagerLink(PotionManager* _potionmanager)
+{
+	Player::potionManager = _potionmanager;
+}
 
+void Player::AddPotion()
+{
+	if (potionManager->activePotion >= MAX_POTION)
+	{
+		AddCoins(300);
+	}
+	else
+	{
+		potionManager->activePotion += 1;
+		potionManager->potionInventory[potionManager->activePotion - 1].isEmpty = false;
+	}
+}
+
+void Player::LoosePotion()
+{
+	if (potionManager->activePotion > 0)
+	{
+		potionManager->potionInventory[potionManager->activePotion - 1].isEmpty = true;
+		potionManager->activePotion -= 1;
+	}
+	else
+	{
+		LooseCoins(200);
+	}
+}
+
+void Player::FillPotion(bool _allPotion)
+{
+	bool potionFilled = false;
+	if (potionManager->activePotion > 0)
+	{
+		for (unsigned int i = 0; i < potionManager->activePotion; i++)
+		{
+			if (potionManager->potionInventory[i].isEmpty)
+			{
+				potionManager->potionInventory[i].isEmpty = false;
+				potionFilled = true;
+			}
+			if (!_allPotion && potionFilled)
+			{
+				return;
+			}
+		}
+	}
+}
+
+void Player::EmptyPotion()
+{
+	if (potionManager->activePotion > 0)
+	{
+		for (unsigned int i = potionManager->activePotion; i > 0; i--)
+		{
+			if (!potionManager->potionInventory[(i - 1)].isEmpty)
+			{
+				potionManager->potionInventory[(i - 1)].isEmpty = true;
+				return;
+			}
+
+		}
+	}
+}
 
 Player::~Player()
-{
-}
+{}
 
 void Player::Draw(sf::RenderWindow& _window)
 {
@@ -195,8 +330,87 @@ void Player::Update(float _dt, Dice& _dice, sf::View& _playerView, map<int, Cell
 	default:
 		break;
 	}
-
 	playerSpriteAnimation.UpdateAnimation(_dt);
+
+
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::P) && !isKeyPPressed)
+	{
+		Player::FillPotion(false);
+	}
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::O) && !isKeyOPressed)
+	{
+		Player::EmptyPotion();
+	}
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::K) && !isKeyKPressed)
+	{
+		Player::AddPotion();
+	}
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::L) && !isKeyLPressed)
+	{
+		Player::LoosePotion();
+	}
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::P))
+	{
+		isKeyPPressed = true;
+	}
+	else
+	{
+		isKeyPPressed = false;
+	}
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::O))
+	{
+		isKeyOPressed = true;
+	}
+	else
+	{
+		isKeyOPressed = false;
+	}
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::K))
+	{
+		isKeyKPressed = true;
+	}
+	else
+	{
+		isKeyKPressed = false;
+	}
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::L))
+	{
+		isKeyLPressed = true;
+	}
+	else
+	{
+		isKeyLPressed = false;
+	}
+	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
+	{
+		isMousePressed = true;
+	}
+	else
+	{
+		isMousePressed = false;
+	}
+}
+
+void Player::Update(sf::RenderWindow& _window)
+{
+	sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
+	sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
+
+	for (int i = 0; i < potionManager->potionInventory.size(); i++)
+	{
+		if (potionManager->potionInventory[i].potionSprite.getGlobalBounds().contains(worldPos))
+		{
+			potionManager->potionInventory[i].isHovered = true;
+		}
+		else if (potionManager->potionInventory[i].isHovered)
+		{
+			potionManager->potionInventory[i].isHovered = false;
+		}
+		if (potionManager->potionInventory[i].potionSprite.getGlobalBounds().contains(worldPos) && !potionManager->potionInventory[i].isEmpty && sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
+		{
+			UsePotion(i);
+		}
+	}
 }
 
 // Baic getters and setters for the player's attributes, including health, damage, coins, and inventory management.
@@ -265,23 +479,26 @@ void Player::TakeDamage(int _Damage)
 }
 
 // Function to use a potion from the player's inventory, restoring health based on the potion's health ration
-void Player::UsePotion()
+void Player::UsePotion(int _index)
 {
-	for (unsigned int i = 0; i < potionInventory.size(); i++)
+	// added this to don't waste potion
+	if (hp != maxHP)
 	{
-		if (!potionInventory[i].isEmpty)
+		if (!potionManager->potionInventory[_index].isEmpty)
 		{
-			SetHP((int)(hp + (maxHP * potionInventory[i].HealthRatio)));
-			// Make sure that the player's health does not exceed the maximum health after using a potion
+			SetHP((int)(hp + (maxHP * potionManager->potionInventory[_index].HealthRatio)));
 			if (hp > maxHP)
 			{
 				hp = maxHP;
 			}
-			potionInventory[i].isEmpty = true;
+			potionManager->potionInventory[_index].isEmpty = true;
 			return;
 		}
+		potionManager->potionInventory[_index].isEmpty = true;
+		return;
 	}
 }
+
 
 void Player::SetCaseIndex(int _caseIndex)
 {

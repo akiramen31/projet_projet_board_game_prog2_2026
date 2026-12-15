@@ -13,9 +13,12 @@
 sf::Texture PlayButtonTexture("Assets/Title_Button_Play.png");
 sf::Texture ExitButtonTexture("Assets/Title_Button_Exit.png");
 sf::Texture BGTexture("Assets/Background/Illustration_Titlescreen.png");
+sf::Texture TitleTexture("Assets/Title_Game.png");
 sf::Sprite PlayButton(PlayButtonTexture);
 sf::Sprite ExitButton(ExitButtonTexture);
 sf::Sprite BGSprite(BGTexture);
+sf::Sprite TitleSprite(TitleTexture);
+
 sf::View viewCamera(sf::FloatRect({ 0.f, 0.f }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }));
 
 void Menu::Load()
@@ -23,6 +26,8 @@ void Menu::Load()
 	PlayButton = AssetManager::CreateSprite(PlayButtonTexture, sf::Vector2f(0, 0), sf::Vector2f(0, 0), sf::Vector2f(1, 1));
 	ExitButton = AssetManager::CreateSprite(ExitButtonTexture, sf::Vector2f(0, 0), sf::Vector2f(0, 0), sf::Vector2f(1, 1));
 	BGSprite = AssetManager::CreateSprite(BGTexture, sf::Vector2f(0, 0), sf::Vector2f(0, 0), sf::Vector2f(1, 1));
+	TitleSprite = AssetManager::CreateSprite(TitleTexture, sf::Vector2f(0, 0), sf::Vector2f(0, 0), sf::Vector2f(1, 1));
+
 
 	PlayButton.setTextureRect(sf::IntRect({ 0, 0 }, { 80, 40 }));
 	ExitButton.setTextureRect(sf::IntRect({ 0, 0 }, { 80, 40 }));
@@ -30,14 +35,17 @@ void Menu::Load()
 	PlayButton.setOrigin(sf::Vector2f(40, 20));
 	ExitButton.setOrigin(sf::Vector2f(40, 20));
 	BGSprite.setOrigin(sf::Vector2f(240, 135));
+	TitleSprite.setOrigin(sf::Vector2f(72, 88));
 
 	BGSprite.setPosition(sf::Vector2f(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2));
 
 	sf::Vector2f position = BGSprite.getGlobalBounds().getCenter();
 	sf::Vector2f shifted = sf::Vector2f(0.f, 50.f);
+	sf::Vector2f shifted2 = sf::Vector2f(50.f, 0.f);
 
-	PlayButton.setPosition(position - shifted);
-	ExitButton.setPosition(position + shifted);
+	TitleSprite.setPosition(position);
+	PlayButton.setPosition(position + shifted - shifted2);
+	ExitButton.setPosition(position + shifted + shifted2);
 
 	viewCamera.setCenter(sf::Vector2f(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2));
 }
@@ -103,6 +111,7 @@ void Menu::Update(sf::RenderWindow& _window, float _dt)
 void Menu::Draw(sf::RenderWindow& _window)
 {
 	_window.draw(BGSprite);
+	_window.draw(TitleSprite);
 	_window.draw(PlayButton);
 	_window.draw(ExitButton);
 	_window.setView(viewCamera);
