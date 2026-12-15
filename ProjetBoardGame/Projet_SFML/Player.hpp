@@ -113,7 +113,7 @@ public:
 
 	void MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1, std::map<int, Cell>& _m_board, bool _diceThrow);
 
-	void Update(float _dt, Dice& _dice, sf::View& _playerView, map<int, Cell>& _m_board, int scene, sf::RenderWindow& _window);
+	void Update(float _dt, Dice& _dice, sf::View& _playerView, map<int, Cell>& _m_board, int scene);
 
 	//overload for the use potion
 	void Update(sf::RenderWindow& _window);
@@ -191,10 +191,10 @@ private:
 	int coins = 200;
 
 	float visualDamage = 0;
+	int blockPoint = 0;
 	int damage = 25;
 
 	int caseIndex = 0;
-	int blockPoint = 0;
 	AnimationManager playerSpriteAnimation;
 	///////////////////
 

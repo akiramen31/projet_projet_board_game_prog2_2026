@@ -397,7 +397,6 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 				break;
 			}
 		}
-		_player.SetBlockPoint(blockPointTemp);
 
 
 		if (timer > 1.5f)

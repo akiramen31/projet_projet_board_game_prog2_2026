@@ -24,7 +24,7 @@ namespace Game
 	public:
 		InGameState inGameState = IN_BOARD;
 		sf::View viewPlayer;
-		sf::View viewUI;
+		sf::View viewHUD;
 		sf::View viewBoard;
 		sf::View viewMarket;
 		sf::View viewSmith;

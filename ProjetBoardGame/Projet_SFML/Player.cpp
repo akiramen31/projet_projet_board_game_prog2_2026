@@ -19,7 +19,7 @@ PotionManager::PotionManager() : potionTexture("Assets/Ui/Baseinventory_Potion_s
 
 void PotionManager::LoadPotion()
 {
-	PotionManager::basePosition = sf::Vector2f((SCREEN_WIDTH * 2.5f) - 55, (SCREEN_HEIGHT * 0.5f) + 12);
+	PotionManager::basePosition = sf::Vector2f((SCREEN_WIDTH * 2.5f) - 55, (SCREEN_HEIGHT * 0.5f)  + 12);
 	Potion healthPotion = Potion{ 0.3f, false, false, potionSprite };
 	for (int i = 0; i < MAX_POTION; i++)
 	{
@@ -35,8 +35,7 @@ sf::Sprite PotionManager::GetSprite()
 }
 
 void PotionManager::Update()
-{
-}
+{}
 
 void PotionManager::Draw(sf::RenderWindow& _window)
 {
@@ -334,22 +333,22 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			float tempDistX = _m_board[30].position.x - _m_board[currentCase].position.x;
 			float tempDistY = _m_board[30].position.y - _m_board[currentCase].position.y;
 
-			
-				if (posPlayer.x < _m_board[30].position.x)
-				{
-					sprite.move({ tempDistX / (speed * (30 - currentCase)), tempDistY / (speed * (30 - currentCase)) });
-				}
-				else if (posPlayer.x >= _m_board[30].position.x)
-				{
-					stepCount += (30 - currentCase);
 
-					numberMove = nextCase - 30;
-					Case30TravelConfirm(true);
-					sprite.setPosition(_m_board[30].position);
-					SetCaseIndex(30);
-					SetIsMoving(false);
-					isInBlackSmith = true;
-				}
+			if (posPlayer.x < _m_board[30].position.x)
+			{
+				sprite.move({ tempDistX / (speed * (30 - currentCase)), tempDistY / (speed * (30 - currentCase)) });
+			}
+			else if (posPlayer.x >= _m_board[30].position.x)
+			{
+				stepCount += (30 - currentCase);
+
+				numberMove = nextCase - 30;
+				Case30TravelConfirm(true);
+				sprite.setPosition(_m_board[30].position);
+				SetCaseIndex(30);
+				SetIsMoving(false);
+				isInBlackSmith = true;
+			}
 			//}
 
 
@@ -392,7 +391,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 }
 
 
-void Player::Update(float _dt, Dice& _dice, sf::View& _playerView, map<int, Cell>& _m_board, int scene, sf::RenderWindow& _window)
+void Player::Update(float _dt, Dice& _dice, sf::View& _playerView, map<int, Cell>& _m_board, int scene)
 {
 	//cout << semiTurnCount << endl;
 
@@ -506,7 +505,7 @@ int Player::GetCoins()
 int Player::GetCaseIndex()
 {
 	return caseIndex;
-}	
+}
 
 int Player::GetDiceAmount()
 {
@@ -566,19 +565,16 @@ void Player::UsePotion(int _index)
 			SetHP((int)(hp + (maxHP * potionManager->potionInventory[_index].HealthRatio)));
 			if (hp > maxHP)
 			{
-				SetHP((int)(hp + (maxHP * potionManager->potionInventory[i].HealthRatio)));
-				if (hp > maxHP)
-				{
-					hp = maxHP;
-				}
-				potionManager->potionInventory[i].isEmpty = true;
-				return;
+				hp = maxHP;
 			}
 			potionManager->potionInventory[_index].isEmpty = true;
 			return;
 		}
+		potionManager->potionInventory[_index].isEmpty = true;
+		return;
 	}
 }
+
 
 void Player::SetCaseIndex(int _caseIndex)
 {
