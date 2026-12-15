@@ -206,15 +206,15 @@ void EventCellManager::DrawCurse(Player& _player, Dice& _dice, InventoryManager&
 	case CURSE_LOST_POTION:
 		EventPotion(_player, false, true);
 		break;
-	case CURSE_TWO_CELL_DEACTIVATED:
+	//case CURSE_TWO_CELL_DEACTIVATED:
 
-		break;
-	case CURSE_EQUIPEMENT_DEACTIVATED:
+	//	break;
+	//case CURSE_EQUIPEMENT_DEACTIVATED:
 
-		break;
-	case CURSE_DICE_DEACTIVATED:
-		EventDice(_player, _dice, false);
-		break;
+	//	break;
+	//case CURSE_DICE_DEACTIVATED:
+	//	EventDice(_player, _dice, false);
+	//	break;
 	default:
 		break;
 	}
