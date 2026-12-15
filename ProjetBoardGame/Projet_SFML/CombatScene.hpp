@@ -13,7 +13,8 @@ enum CombatSequence
 	ENEMY_PREPARATION,
 	PLAYER_ACTION,
 	ENEMY_ACTION,
-	VICTORY
+	VICTORY,
+	DEFEAT
 };
 
 class CombatScene
@@ -55,7 +56,10 @@ public:
 
 
 	float victoryDuration = 1.5f;
+	float defeatDuration = 1.5f;
+
 	bool victoryReached = false;
+	bool defeatReached = false;
 	float resultDisplayDuration = 1.f;
 
 	void LaunchBattle(Player& _player);

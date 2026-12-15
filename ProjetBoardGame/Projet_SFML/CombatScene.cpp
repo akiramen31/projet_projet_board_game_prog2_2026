@@ -235,9 +235,18 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		currentSequence = VICTORY;
 		timer = 0.f;
 	}
+
+	if (_player.isAlive == true && _player.GetHP() <= 0)
+	{
+		_player.isAlive = false;
+		timer = 0.f;
+		currentSequence = DEFEAT;
+		std::cout << "MORT EZ BAHDSHAHDSADHAS" << std::endl;
+	}
+
 	for (unsigned i = 0; i < enemies.size(); )
 	{
-		enemies[i].GetAnimation().GetSprite().setOrigin(sf::Vector2f(enemies[i].GetAnimation().GetFrameWidth() / 2.f, enemies[i].GetAnimation().GetFrameHeight()));
+		enemies[i].GetAnimation().GetSprite().setOrigin(sf::Vector2f((float)enemies[i].GetAnimation().GetFrameWidth() / 2.f, (float)enemies[i].GetAnimation().GetFrameHeight()));
 		enemies[i].GetAnimation().GetSprite().setScale(sf::Vector2f(-1.f, 1.f));
 		enemies[i].Update(_dt, currentSequence);
 
@@ -471,12 +480,12 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 				enemies[cursor.GetWhoIsLock()].TakeOffHp(tempDamage);
 				if (tempSubDamage > 0 && enemies.size() > 1)
 				{
-					if (cursor.GetWhoIsLock() + 1 < enemies.size())
+					if (cursor.GetWhoIsLock() + (unsigned)1 < enemies.size())
 					{
 						enemies[cursor.GetWhoIsLock() + 1].TakeOffHp(tempSubDamage);
 
 					}
-					if (cursor.GetWhoIsLock() + 2 < enemies.size())
+					if (cursor.GetWhoIsLock() + (unsigned)2 < enemies.size())
 					{
 						enemies[cursor.GetWhoIsLock() + 2].TakeOffHp(tempSubDamage);
 					}
@@ -554,6 +563,15 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		{
 			victoryReached = true;
 			_player.GetAnimation().GetSprite().setScale({ 1.f, 1.f });
+
+		}
+		break;
+	case DEFEAT:
+		timer += _dt;
+		if (timer > defeatDuration)
+		{
+			defeatReached = true;
+			//VOIR LA SUITE HIHI
 
 		}
 		break;

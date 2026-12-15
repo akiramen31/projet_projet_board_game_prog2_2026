@@ -8,7 +8,6 @@
 #include "BlackSmith.hpp"
 #include "Market.h"
 
-
 using namespace Game;
 
 Board board;

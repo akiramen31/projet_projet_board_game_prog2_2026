@@ -35,7 +35,7 @@ public:
 	//Basuc getters and setters for the dice's attributes, allowing for retrieval and modification of its properties such as value, last value, deactivated value, and deactivated value turn left.
 	int GetDiceValue();
 	void SubtractDiceValue(int _value);
-	void GenerateRandomValue(int _minimum, int _maximum, int _forbiddenValue);
+	void GenerateRandomValue(int _minimum, int _maximum);
 
 	void DisplayDiceValue(float _dt, bool _condition);
 
