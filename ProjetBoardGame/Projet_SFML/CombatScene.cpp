@@ -147,7 +147,7 @@ void CombatScene::DrawEnemyDice(sf::RenderWindow& _window, Dice& _dice, unsigned
 	_window.draw(face);
 }
 
-void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, Dice& _dice, Cursor& _cursor, InventoryManager& _inventoryManager)
+void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, Dice& _dice, Dice& _dice2, Cursor& _cursor, InventoryManager& _inventoryManager)
 {
 	float skyWidth = (float)backgroundTexture.getSize().x;
 	skyOffset = fmodf(skyOffset + skySpeed * _dt, skyWidth);
@@ -208,8 +208,13 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 	{
 	case PLAYER_ROLL:
 		timerCursor += _dt;
-		_dice.GetAnimation().GetSprite().setPosition({ playerSpawn.x, playerSpawn.y - 70.f });
+		_dice.GetAnimation().GetSprite().setPosition({ playerSpawn.x + 20.f, playerSpawn.y - 70.f });
 		_dice.DisplayDiceValue(_dt, (KEY(KEY_CHOICE::Space)));
+		_dice2.GetAnimation().GetSprite().setPosition({ playerSpawn.x - 20.f, playerSpawn.y - 70.f });
+		_dice2.DisplayDiceValue(_dt, (KEY(KEY_CHOICE::Space)));
+
+
+
 		if (!enemies.empty() && timerCursor > 0.2)
 		{
 			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Q) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left))
@@ -224,7 +229,7 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 			}
 
 		}
-		if (_dice.GetPlayAnimationState())
+		if (_dice.GetPlayAnimationState() && _dice2.GetPlayAnimationState())
 		{
 			playerDiceRolled = true;
 			timer = 0.f;
@@ -428,7 +433,7 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 
 }
 
-void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice, Cursor& _cursor)
+void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice, Dice& _dice2, Cursor& _cursor)
 {
 	_window.draw(backgroundSprite);
 	_window.draw(backgroundSprite2);
@@ -479,6 +484,7 @@ void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice, 
 	{
 	case PLAYER_ROLL:
 		_window.draw(_dice.GetAnimation().GetSprite());
+		_window.draw(_dice2.GetAnimation().GetSprite());
 		break;
 
 	case ENEMY_ROLL:

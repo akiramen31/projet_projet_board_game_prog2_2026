@@ -206,15 +206,15 @@ void EventCellManager::DrawCurse(Player& _player, Dice& _dice, InventoryManager&
 	case CURSE_LOST_POTION:
 		EventPotion(_player, false, true);
 		break;
-	case CURSE_TWO_CELL_DEACTIVATED:
+	//case CURSE_TWO_CELL_DEACTIVATED:
 
-		break;
-	case CURSE_EQUIPEMENT_DEACTIVATED:
+	//	break;
+	//case CURSE_EQUIPEMENT_DEACTIVATED:
 
-		break;
-	case CURSE_DICE_DEACTIVATED:
-		EventDice(_player, _dice, false);
-		break;
+	//	break;
+	//case CURSE_DICE_DEACTIVATED:
+	//	EventDice(_player, _dice, false);
+	//	break;
 	default:
 		break;
 	}
@@ -275,44 +275,22 @@ void EventCellManager::EventPotion(Player& _player, bool isBuff, bool changePot)
 	{
 		if (isBuff)
 		{
-			Potion healthPotion;
-			_player.potionInventory.push_back(healthPotion);
+			_player.AddPotion();
 		}
 		else
 		{
-			cout << "erase test" << endl;
-			cout << _player.potionInventory.size() << endl;
-
-			if (_player.potionInventory.size() > 0)
-			{
-				_player.potionInventory.pop_back();
-			}
+			_player.LoosePotion();
 		}
 	}
 	else
 	{
 		if (isBuff)
 		{
-			for (unsigned int i = 0; i < _player.potionInventory.size(); i++)
-			{
-				if (_player.potionInventory[i].isEmpty)
-				{
-					_player.potionInventory[i].isEmpty = false;
-					return;
-				}
-			}
+			_player.FillPotion(false);
 		}
 		else
 		{
-			cout << "is not empty" << endl;
-			for (unsigned int i = 0; i < _player.potionInventory.size(); i++)
-			{
-				if (!_player.potionInventory[i].isEmpty)
-				{
-					_player.potionInventory[i].isEmpty = true;
-					return;
-				}
-			}
+			_player.EmptyPotion();
 		}
 	}
 }
@@ -370,13 +348,7 @@ void EventCellManager::FountainCase(Player& _player)
 {
 	if (!travelFountain)
 	{
-		for (unsigned int i = 0; i < _player.potionInventory.size(); i++)
-		{
-			if (_player.potionInventory[i].isEmpty)
-			{
-				_player.potionInventory[i].isEmpty = false;
-			}
-		}
+		_player.FillPotion(true);
 
 		travelFountain = true;
 	}
@@ -394,7 +366,6 @@ void EventCellManager::MarketCase(Player& _player)
 {
 	if (!travelMarket)
 	{
-
 		travelMarket = true;
 	}
 }
@@ -404,7 +375,6 @@ void EventCellManager::ForgeCase(Player& _player)
 	if (!travelForge)
 	{
 		_player.IncrementeSemiTurnCount();
-
 	}
 }
 

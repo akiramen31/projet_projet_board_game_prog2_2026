@@ -269,7 +269,7 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 	}
 }
 
-void InventoryManager::Update(sf::RenderWindow& _window, float _dt)
+void InventoryManager::Update(sf::RenderWindow& _window, float _dt, Player* _player)
 {
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::I))
 	{
@@ -296,6 +296,7 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt)
 				if (SetEquipmentToCase(equipmentTaken, GetCellIndexAtPosition(worldPos)))
 				{
 					isEquipementTaken = false;
+					SetNewPlayerMaxHP(_player);
 				}
 			}
 			else if (spriteInventory.getGlobalBounds().contains(worldPos) && isInventoryShown)
@@ -331,6 +332,8 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt)
 							UnequipEquipment(cell.index);
 							isEquipementTaken = true;
 						}
+
+						SetNewPlayerMaxHP(_player);
 					}
 				}
 			}
@@ -533,6 +536,38 @@ int InventoryManager::GetFirstInventoryFree()
 		}
 	}
 	return -1;
+}
+
+void InventoryManager::SetNewPlayerMaxHP(Player* _player)
+{
+	int tempMaxHP = 100;
+
+	for (int row = 0; row < MAX_ROW; row++)
+	{
+		for (int col = 0; col < MAX_COL; col++)
+		{
+			InventoryCase& cell = caseArray[row][col];
+			if (!cell.hasEquipment)
+			{
+				continue;
+			}
+
+			if (cell.equipment->GetBonusHP() > 0)
+			{
+				tempMaxHP += cell.equipment->GetBonusHP();
+			}
+		}
+	}
+
+	std::cout << "HP MAX : " << tempMaxHP << std::endl;
+	std::cout << "HP : " << _player->GetHP() << std::endl;
+
+	_player->maxHP = tempMaxHP;
+
+	if (_player->GetHP() > tempMaxHP)
+	{
+		_player->SetHP(tempMaxHP);
+	}
 }
 
 void InventoryManager::SetTextureFromRarityEquiped(EquipmentRarity _rarity)
@@ -806,7 +841,7 @@ void InventoryManager::SetRandomEquipementFromLootable(LootableEquipmentManager&
 		if (val < 20)
 		{
 			randomEquipment->GetRarityValues(COMMON_RARITY);
-		}		
+		}
 		else if (val >= 90)
 		{
 			randomEquipment->GetRarityValues(RARE_RARITY);
