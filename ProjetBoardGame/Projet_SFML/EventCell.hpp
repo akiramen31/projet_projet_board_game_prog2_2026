@@ -35,7 +35,7 @@ enum DebuffEvent
 {
 	BONUS_LOST_VALUE, //done
 	BONUS_LOST_COIN, //done
-	BONUS_BATTLE, 
+	BONUS_BATTLE, //done
 	BONUS_CURSE, //done
 	BONUS_EMPTY_POTIONS, //done
 };
