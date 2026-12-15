@@ -39,6 +39,8 @@ public:
 	void StartCombat(const std::vector<EnemyClass>& _enemies);
 	void EndCombat(Player& _player);
 	bool IsVictory() const { return victoryReached; }
+	bool IsDefeat() const { return defeatReached; }
+
 	sf::Vector2f ImageToWorld(sf::Vector2f _pixel);
 
 	void Load();

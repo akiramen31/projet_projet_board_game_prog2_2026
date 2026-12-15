@@ -16,6 +16,7 @@ namespace Game
 		IN_MARKET,
 		IN_SMITH,
 		IN_BATTLE,
+		IN_TRANSITION
 		//IN_MAP,
 	};
 

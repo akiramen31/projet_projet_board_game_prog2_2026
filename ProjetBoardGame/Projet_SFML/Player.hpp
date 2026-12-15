@@ -257,7 +257,7 @@ private:
 
 	int semiTurnCount = 0;
 
-	int level = 3;
+	int level = 1;
 	int templevel = 0;
 
 	bool inCurrentCell = false;
