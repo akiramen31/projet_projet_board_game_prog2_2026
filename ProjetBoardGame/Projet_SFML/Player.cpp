@@ -359,7 +359,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 
 void Player::Update(float _dt, Dice& _dice, sf::View& _playerView, map<int, Cell>& _m_board, int scene)
 {
-	cout << semiTurnCount << endl;
+	//cout << semiTurnCount << endl;
 
 	switch (scene)
 	{
