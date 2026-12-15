@@ -105,6 +105,7 @@ void Game::PollEvent(sf::RenderWindow& _window)
 				switch (gameView.inGameState)
 				{
 				case Game::IN_MARKET:
+					gameView.inGameState = IN_BOARD;
 					break;
 				case Game::IN_SMITH:
 					gameView.inGameState = IN_BOARD;
@@ -129,6 +130,9 @@ void Game::PollEvent(sf::RenderWindow& _window)
 			case sf::Keyboard::Scancode::N:
 				eventCellManager.DrawCoinCell(player);
 				break;
+			case sf::Keyboard::Scancode::C:
+				gameView.inGameState = IN_MARKET;
+				break;
 			default:
 				break;
 			}
@@ -147,6 +151,7 @@ void Game::LaunchCellEvent()
 			if (player.GetStepCount() > 0 && !player.GetIsInMarket())
 			{
 				gameView.inGameState = IN_MARKET;
+				market.EnterMarket();
 			}
 
 			break;
@@ -261,7 +266,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 
 		if (market.GetTimerMarketIsActive() < 0.03f)
 		{
-			market.ActivateMarket(true);
+			market.EnterMarket();
 			player.SetIsInMarket(true);
 		}
 		else if (market.GetTimerMarketIsActive() > 0.03f && !market.GetMarketIsActive())
