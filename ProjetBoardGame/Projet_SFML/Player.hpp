@@ -21,13 +21,14 @@
 //Made by Kilian
 #define PLAYER_SPEED 20
 #define MARGE 5.f
-#define MAX_POTION 4
+#define MAX_POTION 3
 #define BASE_POTION 2
 
 typedef struct Potion
 {
 	float HealthRatio = 0.3f;
 	bool isEmpty = false;
+	bool isHovered = false;
 	sf::Sprite potionSprite;
 }Potion;
 
@@ -49,15 +50,16 @@ public:
 	PotionManager();
 	~PotionManager();
 	void LoadPotion();
-	void Update(float _dt);
+	void Update();
 	void Draw(sf::RenderWindow& _window);
 	static sf::Vector2f basePosition;
 	sf::Sprite GetSprite();
 	std::vector<Potion> potionInventory;
+	int activePotion = BASE_POTION;
+
 private:
 
-	sf::Texture potionFilledTexture;
-	sf::Texture potionEmptyTexture;
+	sf::Texture potionTexture;
 	sf::Sprite potionSprite;
 };
 
@@ -96,7 +98,7 @@ public:
 
 	// function to make the player consumme a full potion
 	static void LoadPotionManagerLink(PotionManager* _potionmanager);
-	void UsePotion();
+	void UsePotion(int _index);
 	void AddPotion();
 	void LoosePotion();
 
@@ -111,7 +113,11 @@ public:
 
 	void MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1, std::map<int, Cell>& _m_board, bool _diceThrow);
 
-	void Update(float _dt, Dice& _dice, sf::View& _playerView, map<int, Cell>& _m_board, int scene);
+	void Update(float _dt, Dice& _dice, sf::View& _playerView, map<int, Cell>& _m_board, int scene, sf::RenderWindow& _window);
+
+	//overload for the use potion
+	void Update(sf::RenderWindow& _window);
+
 
 	AnimationManager& GetAnimation() { return playerSpriteAnimation; };
 
@@ -154,6 +160,16 @@ public:
 	void IncrementeSemiTurnCount() { semiTurnCount++; };
 
 	static PotionManager* potionManager;
+
+	// HERE ALICE //
+
+	bool isKeyPPressed = false;
+	bool isKeyOPressed = false;
+	bool isKeyKPressed = false;
+	bool isKeyLPressed = false;
+	bool isMousePressed = false;
+
+	// TO HERE //
 
 private:
 	//Made by Kilian

@@ -140,6 +140,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 {
 	_window.setView(gameView.viewInventory);
 	inventoryManager.Update(_window, _dt);
+	_window.setView(gameView.viewPotion);
 
 	//sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
 	//sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
@@ -152,9 +153,9 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 		dice.GetAnimation().GetSprite().setPosition({ player.GetAnimation().GetSprite().getPosition().x, player.GetAnimation().GetSprite().getPosition().y - 70.f });
 		dice.DisplayDiceValue(_dt, (KEY(KEY_CHOICE::Space)));
 
-		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
+		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState, _window);
 		_window.setView(gameView.viewPotion);
-		player.potionManager->Update(_dt);
+		player.Update(_window);
 
 		//player.MovePlayer(_dt, 4, gameView.viewPlayer, player.GetCaseIndex(), board.m_board);
 		break;
@@ -172,7 +173,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 	case IN_BATTLE:
 		combatScene.Update(_window, _dt, player, dice, cursor, inventoryManager);
 		_window.setView(gameView.viewBattle);
-		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
+		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState, _window);
 		cursor.Update(_dt);
 
 		if (combatScene.IsVictory())
@@ -206,10 +207,10 @@ void Game::Draw(sf::RenderWindow& _window)
 	case IN_BOARD:
 		_window.setView(gameView.viewBoard);
 		board.draw(_window);
-		_window.setView(gameView.viewInventory);
-		inventoryManager.Draw(_window);
 		_window.setView(gameView.viewPotion);
 		player.potionManager->Draw(_window);
+		_window.setView(gameView.viewInventory);
+		inventoryManager.Draw(_window);
 		break;
 
 	case IN_MARKET:
@@ -219,6 +220,8 @@ void Game::Draw(sf::RenderWindow& _window)
 	case IN_SMITH:
 		_window.setView(gameView.viewSmith);
 		blackSmith.DrawBlackSmith(_window);
+		_window.setView(gameView.viewPotion);
+		player.potionManager->Draw(_window);
 		_window.setView(gameView.viewInventory);
 		inventoryManager.Draw(_window);
 		break;
@@ -226,6 +229,8 @@ void Game::Draw(sf::RenderWindow& _window)
 		_window.setView(gameView.viewBattle);
 		combatScene.Draw(_window, player, dice, cursor);
 		player.Draw(_window);
+		_window.setView(gameView.viewPotion);
+		player.potionManager->Draw(_window);
 		_window.setView(gameView.viewInventory);
 		inventoryManager.Draw(_window);
 		break;

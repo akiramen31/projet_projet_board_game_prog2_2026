@@ -10,25 +10,23 @@
 #include "Player.hpp"
 
 PotionManager* Player::potionManager = nullptr;
-sf::Vector2f PotionManager::basePosition = sf::Vector2f(0.f,0.f);
+sf::Vector2f PotionManager::basePosition = sf::Vector2f(0.f, 0.f);
 
-PotionManager::PotionManager() : potionEmptyTexture("Assets/Ui/Empty_Potion_icon_placeholder.png"), potionFilledTexture("Assets/Ui/Filled_Potion_Icon_Placeholder.png"), potionSprite(potionFilledTexture)
+PotionManager::PotionManager() : potionTexture("Assets/Ui/Baseinventory_Potion_spriteSheet.png"), potionSprite(potionTexture)
 {
-	potionSprite.setScale(sf::Vector2f(0.9f, 0.9f));
+	potionSprite.setTextureRect({ { 38, 0 },{ 38, 38 } });
 }
 
 void PotionManager::LoadPotion()
 {
-	PotionManager::basePosition = sf::Vector2f((SCREEN_WIDTH * 2.5f) - 55, (SCREEN_HEIGHT * 0.5f) + 16);
-	Potion healthPotion = Potion{ 0.3f, false, potionSprite };
+	PotionManager::basePosition = sf::Vector2f((SCREEN_WIDTH * 2.5f) - 55, (SCREEN_HEIGHT * 0.5f) + 12);
+	Potion healthPotion = Potion{ 0.3f, false, false, potionSprite };
 	for (int i = 0; i < MAX_POTION; i++)
 	{
 		potionInventory.push_back(healthPotion);
+		potionInventory[i].potionSprite.setPosition(sf::Vector2f(basePosition.x, basePosition.y + (i * 39)));
 	}
-	for (int i = 0; i < potionInventory.size(); i++)
-	{
-		potionInventory[i].potionSprite.setPosition(sf::Vector2f(basePosition.x, basePosition.y + (i * 30)));
-	}
+	potionInventory[1].isEmpty = true;
 }
 
 sf::Sprite PotionManager::GetSprite()
@@ -36,15 +34,49 @@ sf::Sprite PotionManager::GetSprite()
 	return potionSprite;
 }
 
-void PotionManager::Update(float _dt)
+void PotionManager::Update()
 {
-
 }
 
 void PotionManager::Draw(sf::RenderWindow& _window)
 {
-	for (int i = 0; i < MAX_POTION; i++)
+	for (int i = 0; i < activePotion; i++)
 	{
+		if (potionInventory[i].isEmpty)
+		{
+			if (potionInventory[i].isHovered)
+			{
+				potionInventory[i].potionSprite.setTextureRect({ { 76, 38 },{ 38, 38 } });
+			}
+			else
+			{
+				potionInventory[i].potionSprite.setTextureRect({ { 76, 0 },{ 38, 38 } });
+			}
+		}
+		else
+		{
+			if (potionInventory[i].isHovered)
+			{
+				potionInventory[i].potionSprite.setTextureRect({ { 38, 38 },{ 38, 38 } });
+			}
+			else
+			{
+				potionInventory[i].potionSprite.setTextureRect({ { 38, 0 },{ 38, 38 } });
+			}
+		}
+		_window.draw(potionInventory[i].potionSprite);
+	}
+	for (int i = activePotion; i < potionInventory.size(); i++)
+	{
+		if (potionInventory[i].isHovered)
+		{
+			potionInventory[i].potionSprite.setTextureRect({ { 0, 38 },{ 38, 38 } });
+		}
+		else
+		{
+			potionInventory[i].potionSprite.setTextureRect({ { 0, 0 },{ 38, 38 } });
+
+		}
 		_window.draw(potionInventory[i].potionSprite);
 	}
 }
@@ -80,22 +112,23 @@ void Player::LoadPotionManagerLink(PotionManager* _potionmanager)
 
 void Player::AddPotion()
 {
-	if (potionManager->potionInventory.size() >= MAX_POTION)
+	if (potionManager->activePotion >= MAX_POTION)
 	{
 		AddCoins(300);
 	}
 	else
 	{
-		Potion healthPotion = Potion{ 0.3f, false, potionManager->GetSprite() };
-		potionManager->potionInventory.push_back(healthPotion);
+		potionManager->activePotion += 1;
+		potionManager->potionInventory[potionManager->activePotion - 1].isEmpty = false;
 	}
 }
 
 void Player::LoosePotion()
 {
-	if (potionManager->potionInventory.size() > 0)
+	if (potionManager->activePotion > 0)
 	{
-		potionManager->potionInventory.erase(potionManager->potionInventory.end() + potionManager->potionInventory.size() - 1);
+		potionManager->potionInventory[potionManager->activePotion - 1].isEmpty = true;
+		potionManager->activePotion -= 1;
 	}
 	else
 	{
@@ -105,15 +138,17 @@ void Player::LoosePotion()
 
 void Player::FillPotion(bool _allPotion)
 {
-	if (potionManager->potionInventory.size() > 0)
+	bool potionFilled = false;
+	if (potionManager->activePotion > 0)
 	{
-		for (unsigned int i = 0; i < potionManager->potionInventory.size(); i++)
+		for (unsigned int i = 0; i < potionManager->activePotion; i++)
 		{
 			if (potionManager->potionInventory[i].isEmpty)
 			{
 				potionManager->potionInventory[i].isEmpty = false;
+				potionFilled = true;
 			}
-			if (!_allPotion)
+			if (!_allPotion && potionFilled)
 			{
 				return;
 			}
@@ -123,16 +158,16 @@ void Player::FillPotion(bool _allPotion)
 
 void Player::EmptyPotion()
 {
-	if (potionManager->potionInventory.size() > 0)
+	if (potionManager->activePotion > 0)
 	{
-		for (unsigned int i = potionManager->potionInventory.size(); i > 0; i--)
+		for (unsigned int i = potionManager->activePotion; i > 0; i--)
 		{
-			if (potionManager->potionInventory[i].isEmpty)
+			if (!potionManager->potionInventory[(i - 1)].isEmpty)
 			{
-				potionManager->potionInventory[i].isEmpty = true;
+				potionManager->potionInventory[(i - 1)].isEmpty = true;
 				return;
 			}
-			
+
 		}
 	}
 }
@@ -360,7 +395,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 }
 
 
-void Player::Update(float _dt, Dice& _dice, sf::View& _playerView, map<int, Cell>& _m_board, int scene)
+void Player::Update(float _dt, Dice& _dice, sf::View& _playerView, map<int, Cell>& _m_board, int scene, sf::RenderWindow& _window)
 {
 	switch (scene)
 	{
@@ -374,8 +409,87 @@ void Player::Update(float _dt, Dice& _dice, sf::View& _playerView, map<int, Cell
 	default:
 		break;
 	}
-
 	playerSpriteAnimation.UpdateAnimation(_dt);
+
+
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::P) && !isKeyPPressed)
+	{
+		Player::FillPotion(false);
+	}
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::O) && !isKeyOPressed)
+	{
+		Player::EmptyPotion();
+	}
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::K) && !isKeyKPressed)
+	{
+		Player::AddPotion();
+	}
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::L) && !isKeyLPressed)
+	{
+		Player::LoosePotion();
+	}
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::P))
+	{
+		isKeyPPressed = true;
+	}
+	else
+	{
+		isKeyPPressed = false;
+	}
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::O))
+	{
+		isKeyOPressed = true;
+	}
+	else
+	{
+		isKeyOPressed = false;
+	}
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::K))
+	{
+		isKeyKPressed = true;
+	}
+	else
+	{
+		isKeyKPressed = false;
+	}
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::L))
+	{
+		isKeyLPressed = true;
+	}
+	else
+	{
+		isKeyLPressed = false;
+	}
+	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
+	{
+		isMousePressed = true;
+	}
+	else
+	{
+		isMousePressed = false;
+	}
+}
+
+void Player::Update(sf::RenderWindow& _window)
+{
+	sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
+	sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
+
+	for (int i = 0; i < potionManager->potionInventory.size(); i++)
+	{
+		if (potionManager->potionInventory[i].potionSprite.getGlobalBounds().contains(worldPos))
+		{
+			potionManager->potionInventory[i].isHovered = true;
+		}
+		else if (potionManager->potionInventory[i].isHovered)
+		{
+			potionManager->potionInventory[i].isHovered = false;
+		}
+		if (potionManager->potionInventory[i].potionSprite.getGlobalBounds().contains(worldPos) && !potionManager->potionInventory[i].isEmpty && sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
+		{
+			UsePotion(i);
+		}
+	}
 }
 
 // Baic getters and setters for the player's attributes, including health, damage, coins, and inventory management.
@@ -444,23 +558,20 @@ void Player::TakeDamage(int _Damage)
 }
 
 // Function to use a potion from the player's inventory, restoring health based on the potion's health ration
-void Player::UsePotion()
+void Player::UsePotion(int _index)
 {
 	// added this to don't waste potion
 	if (hp != maxHP)
 	{
-		for (unsigned int i = 0; i < potionManager->potionInventory.size(); i++)
+		if (!potionManager->potionInventory[_index].isEmpty)
 		{
-			if (!potionManager->potionInventory[i].isEmpty)
+			SetHP((int)(hp + (maxHP * potionManager->potionInventory[_index].HealthRatio)));
+			if (hp > maxHP)
 			{
-				SetHP((int)(hp + (maxHP * potionManager->potionInventory[i].HealthRatio)));
-				if (hp > maxHP)
-				{
-					hp = maxHP;
-				}
-				potionManager->potionInventory[i].isEmpty = true;
-				return;
+				hp = maxHP;
 			}
+			potionManager->potionInventory[_index].isEmpty = true;
+			return;
 		}
 	}
 }
