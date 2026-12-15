@@ -100,7 +100,7 @@ void EventCellManager::DrawDebuffEvent(Player& _player, Dice& _dice, InventoryMa
 
 	while (randVal > val)
 	{
-		
+
 		val += m_debuffEvent[index].probabilityWeight;
 		index++;
 	}
@@ -120,7 +120,7 @@ void EventCellManager::DrawDebuffEvent(Player& _player, Dice& _dice, InventoryMa
 		cout << "test debuff 3" << endl;
 		break;
 	case BONUS_CURSE:
-		cout << "test debuffk 4" << endl;
+		cout << "test debuff 4" << endl;
 		DrawCurse(_player, _dice, _inventory);
 		break;
 	case BONUS_EMPTY_POTIONS:
@@ -178,6 +178,7 @@ void EventCellManager::DrawBlessing(Player& _player, Dice& _dice, InventoryManag
 
 	//	break;
 	default:
+		cout << "default blessing" << endl;
 		break;
 	}
 }
@@ -204,18 +205,21 @@ void EventCellManager::DrawCurse(Player& _player, Dice& _dice, InventoryManager&
 	switch (index)
 	{
 	case CURSE_LOST_POTION:
+		cout << "test curse 1" << endl;
+
 		EventPotion(_player, false, true);
 		break;
-	//case CURSE_TWO_CELL_DEACTIVATED:
+		//case CURSE_TWO_CELL_DEACTIVATED:
 
-	//	break;
-	//case CURSE_EQUIPEMENT_DEACTIVATED:
+		//	break;
+		//case CURSE_EQUIPEMENT_DEACTIVATED:
 
-	//	break;
-	//case CURSE_DICE_DEACTIVATED:
-	//	EventDice(_player, _dice, false);
-	//	break;
+		//	break;
+		//case CURSE_DICE_DEACTIVATED:
+		//	EventDice(_player, _dice, false);
+		//	break;
 	default:
+		cout << "default curse" << endl;
 		break;
 	}
 }
@@ -299,8 +303,7 @@ void EventCellManager::EventDice(Player& _player, Dice& _dice, bool isBuff)
 {
 	if (isBuff)
 	{
-		
-		//_player.equipmentInventory.push_back();
+		_player.SetDiceAmount(_player.GetDiceAmount() + 1);
 	}
 	else
 	{
