@@ -155,6 +155,17 @@ public:
 
 	static PotionManager* potionManager;
 
+	int GetStepCount() { return stepCount; };
+
+	void SetIsInMarket(bool _state) { isInMarket = _state; };
+	bool GetIsInMarket() { return isInMarket; };
+
+	void SetIsInBlackSmith(bool _state) { isInBlackSmith = _state; };
+	bool GetIsInBlackSmith() { return isInBlackSmith; };
+
+	bool GetInCurrentCellState() { return inCurrentCell; };
+	void SetInCurrentCellState(bool _state) { inCurrentCell = _state; };
+
 private:
 	//Made by Kilian
 	int hp = 100;
