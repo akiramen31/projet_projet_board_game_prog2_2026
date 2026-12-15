@@ -117,7 +117,7 @@ void Game::PollEvent(sf::RenderWindow& _window)
 					break;
 				}
 				break;
-			case sf::Keyboard::Scancode::P:
+			case sf::Keyboard::Scancode::M:
 				inventoryManager.SetRandomEquipementFromLootable(lootableEquipmentManager, player);
 				break;
 			case sf::Keyboard::Scancode::F:
