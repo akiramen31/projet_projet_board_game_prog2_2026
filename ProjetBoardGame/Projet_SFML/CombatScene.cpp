@@ -413,14 +413,17 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 				enemies[cursor.GetWhoIsLock()].TakeOffHp(tempDamage);
 				if (tempSubDamage > 0 && enemies.size() > 1)
 				{
-					if (cursor.GetWhoIsLock() + 1 <= enemies.size())
+					if (cursor.GetWhoIsLock() + 1 < enemies.size())
 					{
-						enemies[cursor.GetWhoIsLock() + 1].TakeOffHp(tempDamage);
+						cout << "test" << endl;
+						enemies[cursor.GetWhoIsLock() + 1].TakeOffHp(tempSubDamage);
 
 					}
-					if (cursor.GetWhoIsLock() + 2 <= enemies.size())
+					if (cursor.GetWhoIsLock() + 2 < enemies.size())
 					{
-						enemies[cursor.GetWhoIsLock() + 2].TakeOffHp(tempDamage);
+						cout << "test1" << endl;
+						enemies[cursor.GetWhoIsLock() + 2].TakeOffHp(tempSubDamage);
+
 					}
 
 
