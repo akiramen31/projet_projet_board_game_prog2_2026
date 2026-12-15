@@ -40,8 +40,8 @@ public:
 	sf::Vector2f ImageToWorld(sf::Vector2f _pixel);
 
 	void Load();
-	void Update(sf::RenderWindow& _window, float _dt, Player& _player, Dice& _dice, Cursor& _cursor, InventoryManager& _inventoryManager);
-	void Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice, Cursor& _cursor);
+	void Update(sf::RenderWindow& _window, float _dt, Player& _player, Dice& _dice, Dice& _dice2, Cursor& _cursor, InventoryManager& _inventoryManager);
+	void Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice, Dice& _dice2, Cursor& _cursor);
 
 	float timer = 0.f;
 	float timerCursor = 0.f;

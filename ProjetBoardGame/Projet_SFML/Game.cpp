@@ -30,6 +30,7 @@ BlackSmith blackSmith;
 
 AnimationManager animDice = AnimationManager("Assets/DDE.png", board.m_board[0].position, 8, 8, 32, 32, 0, 0.05f, true, true);
 Dice dice(animDice);
+Dice dice2(animDice);
 
 AnimationManager animCursor = AnimationManager("Assets/Battle_Cursor-Anim.png", sf::Vector2f(0, 0), 6, 0, 18, 18, 0, 0.1f, true, true);
 Cursor cursor(animCursor);
@@ -94,6 +95,13 @@ void Game::Load()
 	dice.GetAnimation().GetSprite().setOrigin({ dice.GetAnimation().GetSprite().getGlobalBounds().size.x / 2, dice.GetAnimation().GetSprite().getGlobalBounds().size.y / 2 });
 	dice.GetAnimation().GetSprite().setOrigin({ dice.GetAnimation().GetSprite().getGlobalBounds().size.x / 2, dice.GetAnimation().GetSprite().getGlobalBounds().size.y / 2 });
 
+	dice2.GetAnimation().UpdateAnimation(0.000001f);
+	dice2.GetAnimation().GetSprite().setOrigin({ dice.GetAnimation().GetSprite().getGlobalBounds().size.x / 2, dice.GetAnimation().GetSprite().getGlobalBounds().size.y / 2 });
+	dice2.GetAnimation().GetSprite().setOrigin({ dice.GetAnimation().GetSprite().getGlobalBounds().size.x / 2, dice.GetAnimation().GetSprite().getGlobalBounds().size.y / 2 });
+
+
+
+	
 	board.NewBoardRound();
 
 	gameView.inGameState = IN_BOARD;
@@ -285,7 +293,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 		break;
 	case IN_BATTLE:
 		_window.setView(gameView.viewBattle);
-		combatScene.Update(_window, _dt, player, dice, cursor, inventoryManager);
+		combatScene.Update(_window, _dt, player, dice, dice2, cursor, inventoryManager);
 		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
 		cursor.Update(_dt);
 
@@ -335,7 +343,7 @@ void Game::Draw(sf::RenderWindow& _window)
 		break;
 	case IN_BATTLE:
 		_window.setView(gameView.viewBattle);
-		combatScene.Draw(_window, player, dice, cursor);
+		combatScene.Draw(_window, player, dice, dice2, cursor);
 		player.Draw(_window);
 		_window.setView(gameView.viewInventory);
 		inventoryManager.Draw(_window);
