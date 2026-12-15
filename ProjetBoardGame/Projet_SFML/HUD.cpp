@@ -2,21 +2,72 @@
 
 sf::Vector2f HUDManager::basePosition = sf::Vector2f(0.f, 0.f);
 
-HUDManager::HUDManager(int* _playerHP, int* _playerDamage, int* _playerBlock, int* _playerCoins) : hudTexture("Assets/Ui/hud.png"), hudSprite(hudTexture), lifebarSprite(hudTexture)
+HUDManager::HUDManager() : hudTexture("Assets/Ui/hud.png"), hudSprite(hudTexture), lifebarSprite(hudTexture), damageText(font), blockText(font), coinsText(font)
 {
-	HUDManager::basePosition = sf::Vector2f((SCREEN_WIDTH * 2.5f) - 240, (SCREEN_HEIGHT * 1.5f) - 135);
+
+
+	HUDManager::basePosition = sf::Vector2f((SCREEN_WIDTH * 2.5f) - 238, (SCREEN_HEIGHT * 1.5f) - 133);
 	hudSprite.setTextureRect({ { 0,0 },{ 84,50 } });
 	lifebarSprite.setTextureRect({ { 84,0 },{ 68,5 } });
 	hudSprite.setPosition(sf::Vector2f(basePosition.x, basePosition.y));
-	lifebarSprite.setPosition(sf::Vector2f(basePosition.x + 85, basePosition.y));
+	lifebarSprite.setPosition(sf::Vector2f(basePosition.x + 14, basePosition.y));
+	if (!font.openFromFile(FONT))
+	{
+		std::cout << "Impossible de charger " << FONT << std::endl;
+		return;
+	}
+	coinsText.setCharacterSize(50);
+	coinsText.setScale(sf::Vector2f(0.2, 0.2));
+	coinsText.setOutlineColor(sf::Color::Black);
+	coinsText.setOutlineThickness(5.f);
+	coinsText.setString(std::to_string(playerCoins));
+	coinsText.setPosition(sf::Vector2f(basePosition.x + 14, basePosition.y + 10));
+
+	damageText.setCharacterSize(50);
+	damageText.setScale(sf::Vector2f(0.2, 0.2));
+	damageText.setOutlineColor(sf::Color::Black);
+	damageText.setOutlineThickness(5.f);
+	damageText.setString(std::to_string(playerDamage));
+	damageText.setPosition(sf::Vector2f(basePosition.x + 14, basePosition.y + 23));
+
+	blockText.setCharacterSize(50);
+	blockText.setScale(sf::Vector2f(0.2, 0.2));
+	blockText.setOutlineColor(sf::Color::Black);
+	blockText.setOutlineThickness(5.f);
+	blockText.setString(std::to_string(playerBlock));
+	blockText.setPosition(sf::Vector2f(basePosition.x + 14, basePosition.y + 37));
+}
+
+void HUDManager::Update(int _playerHP, int _playerMaxHP, int _playerDamage, int _playerBlock, int _playerCoins, sf::RenderWindow& _window)
+{
+	playerMaxHP = _playerMaxHP;
 	playerHP = _playerHP;
 	playerDamage = _playerDamage;
 	playerBlock = _playerBlock;
 	playerCoins = _playerCoins;
-}
 
-void HUDManager::Update()
-{
+	sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
+	sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
+
+	lifebarSprite.setTextureRect({ { 84,0 },{ (int)(68.f),5 } });
+	if (lifebarSprite.getGlobalBounds().contains(worldPos))
+	{
+		hpBarHover = true;
+	}
+	else
+	{
+		hpBarHover = false;
+	}
+
+	float pourcentHPBar = (float)((float)playerHP / (float)playerMaxHP);
+	if (pourcentHPBar > 1)
+	{
+		pourcentHPBar = 1;
+	}
+
+	lifebarSprite.setTextureRect({ { 84,0 },{ (int)(68.f * pourcentHPBar),5 } });
+
+
 
 }
 
@@ -24,6 +75,25 @@ void HUDManager::Draw(sf::RenderWindow& _window)
 {
 	_window.draw(hudSprite);
 	_window.draw(lifebarSprite);
+
+	sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
+	sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
+
+	sf::Text HP_on_maxHP(font);
+
+	if (hpBarHover)
+	{
+		HP_on_maxHP.setCharacterSize(50);
+		HP_on_maxHP.setScale(sf::Vector2f(0.125, 0.125));
+		HP_on_maxHP.setOutlineColor(sf::Color::Black);
+		HP_on_maxHP.setOutlineThickness(5.f);
+		HP_on_maxHP.setString("  " + std::to_string(playerHP) + " / " + std::to_string(playerMaxHP));
+		HP_on_maxHP.setPosition(sf::Vector2f(float(worldPos.x), float(worldPos.y)));
+		_window.draw(HP_on_maxHP);
+	}
+	_window.draw(damageText);
+	_window.draw(blockText);
+	_window.draw(coinsText);
 }
 
 HUDManager::~HUDManager()

@@ -7,6 +7,7 @@
 #include "CombatScene.hpp"
 #include "BlackSmith.hpp"
 #include "Market.h"
+#include "HUD.hpp"
 
 
 using namespace Game;
@@ -17,6 +18,7 @@ EventCellManager eventCellManager;
 
 AnimationManager animPlayer = AnimationManager("Assets/Player/Sprite_Sheet_Hero.png", board.m_board[0].position, 4, 3, 47, 59, IDLE_PLAYER, 0.15f, true, true);
 Player player(100, 20, animPlayer, "Assets/Background/background_3.png");
+HUDManager hud;
 
 InventoryManager inventoryManager("Assets/EquippedInventory/BaseUI_2.png");
 
@@ -224,8 +226,8 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 
 		dice.DisplayDiceValue(_dt, (KEY(KEY_CHOICE::Space)));
 
-		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
 		_window.setView(gameView.viewPotion);
+		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
 		player.Update(_window);
 		break;
 	case IN_MARKET:
@@ -266,7 +268,8 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 		_window.setView(gameView.viewBattle);
       
 		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
-
+		_window.setView(gameView.viewPotion);
+		player.Update(_window);
 		combatScene.Update(_window, _dt, player, dice, dice2, inventoryManager);
 
 		if (combatScene.IsVictory())
@@ -283,7 +286,8 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 	default:
 		break;
 	}
-
+	_window.setView(gameView.viewHUD);
+	hud.Update(player.GetHP(), player.maxHP, 16, 16, player.GetCoins(), _window);
 }
 
 void Game::Draw(sf::RenderWindow& _window)
@@ -331,6 +335,8 @@ void Game::Draw(sf::RenderWindow& _window)
 	default:
 		break;
 	}
+	_window.setView(gameView.viewHUD);
+	hud.Draw(_window);
 }
 
 void Game::CleanUp()

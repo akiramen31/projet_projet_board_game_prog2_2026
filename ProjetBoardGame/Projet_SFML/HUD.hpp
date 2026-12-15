@@ -7,20 +7,27 @@
 class HUDManager
 {
 public:
-	HUDManager(int* _playerHP, int* _playerDamage, int* _playerBlock, int* _playerCoins);
+	HUDManager();
 	~HUDManager();
-	void Update();
+	void Update(int _playerHP, int _playerMaxHP, int _playerDamage, int _playerBlock, int _playerCoins, sf::RenderWindow& _window);
 	void Draw(sf::RenderWindow& _window);
 
 	static sf::Vector2f basePosition;
-	int* playerHP = nullptr;
-	int* playerDamage = nullptr;
-	int* playerBlock = nullptr;
-	int* playerCoins = nullptr;
+	int playerMaxHP = 0;
+	int playerHP = 0;
+	int playerDamage = 0;
+	int playerBlock = 0;
+	int playerCoins = 0;
 
 	sf::Texture hudTexture;
 	sf::Sprite hudSprite;
 	sf::Sprite lifebarSprite;
+
+	sf::Font font;
+	sf::Text damageText;
+	sf::Text blockText;
+	sf::Text coinsText;
+	bool hpBarHover = false;
 
 private:
 

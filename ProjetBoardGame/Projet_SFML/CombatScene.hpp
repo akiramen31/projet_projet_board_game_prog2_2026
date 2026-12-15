@@ -94,4 +94,10 @@ private:
 	sf::Texture ActionCurseTexture;
 	sf::Sprite ActionCurseSprite;
 
+	sf::Texture actionTableTexture;
+	sf::Sprite actionTableSprite;
+
+	sf::Font font;
+	sf::Text enemyDescription;
+	bool someoneIsHovered = false;
 };

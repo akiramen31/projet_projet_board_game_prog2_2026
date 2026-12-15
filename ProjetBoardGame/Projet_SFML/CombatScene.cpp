@@ -40,10 +40,21 @@ CombatScene::CombatScene()
 	, ActionBlockAttackSprite(ActionBlockAttackTexture)
 	, ActionCurseTexture("Assets/UI/Action_Icon_Curse.png")
 	, ActionCurseSprite(ActionCurseTexture)
-
-
+	, actionTableTexture("Assets/Tutorial_Sprite/Enemy_Table.png")
+	, actionTableSprite(actionTableTexture)
+	, enemyDescription(font)
 
 {
+	if (!font.openFromFile(FONT))
+	{
+		std::cout << "Impossible de charger " << FONT << std::endl;
+		return;
+	}
+	enemyDescription.setCharacterSize(50);
+	enemyDescription.setScale(sf::Vector2f(0.125, 0.125));
+	enemyDescription.setOutlineColor(sf::Color::Black);
+	enemyDescription.setOutlineThickness(5.f);
+
 	CenterOrigin(shadowSprite);
 	CenterOrigin(wallSprite);
 	CenterOrigin(ActionBlockSprite);
@@ -56,8 +67,7 @@ CombatScene::CombatScene()
 }
 
 CombatScene::~CombatScene()
-{
-}
+{}
 
 sf::Vector2f CombatScene::ImageToWorld(sf::Vector2f _pixel)
 {
@@ -222,8 +232,6 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 	}
 
 
-
-
 	cursor.SetActiveOrNot(true);
 	if (enemies.empty() && currentSequence != VICTORY)
 	{
@@ -254,6 +262,8 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		{
 			i++;
 		}
+
+
 	}
 	if (!enemies.empty() && (unsigned)cursor.GetWhoIsLock() >= enemies.size())
 	{
@@ -262,6 +272,27 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 	_player.GetAnimation().GetSprite().setScale(sf::Vector2f(1.f, 1.f));
 	_player.GetAnimation().GetSprite().setPosition(playerSpawn);
 
+	sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
+	sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
+	
+
+	// Alice part ofr enemy description
+	for (unsigned i = 0; i < enemies.size(); i++)
+	{
+		cout << ((int)enemies[i].GetAnimation().GetSprite().getGlobalBounds().getCenter().x % 480) << "   " << ((int)enemies[i].GetAnimation().GetSprite().getGlobalBounds().getCenter().y % 270) << endl;
+		if (enemies[i].GetAnimation().GetSprite().getGlobalBounds().contains(worldPos) && !someoneIsHovered)
+		{
+			someoneIsHovered = true;
+			enemyDescription.setString("  " + std::to_string(enemies[i].GetDamage()) + "deal to player");
+			enemyDescription.setPosition(sf::Vector2f(float(worldPos.x), float(worldPos.y)));
+		}
+		else
+		{
+			someoneIsHovered = false;
+		}
+	}
+
+	// To ir for alice part
 	switch (currentSequence)
 	{
 	case PLAYER_ROLL:
@@ -453,6 +484,7 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 
 				}
 				_player.TakeDamage(enemies[i].GetDamage());
+				cout << "dans ta gueule" << endl;
 			}
 			else if (action == ATTACK_DOUBLE)
 			{
@@ -498,6 +530,7 @@ void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice, 
 	_window.draw(backgroundSprite);
 	_window.draw(backgroundSprite2);
 	_window.draw(wallSprite);
+	_window.draw(enemyDescription);
 
 
 
@@ -535,6 +568,7 @@ void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice, 
 			}
 
 		}
+
 	}
 
 	shadowSprite.setPosition(playerSpawn);
