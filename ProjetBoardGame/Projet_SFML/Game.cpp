@@ -150,7 +150,7 @@ void Game::LaunchCellEvent()
 			{
 				gameView.inGameState = IN_SMITH;
 			}
-
+			break;
 		case ENEMY:
 
 			combatScene.LaunchBattle(player);
