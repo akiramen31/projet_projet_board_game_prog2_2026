@@ -2,7 +2,7 @@
 
 InventoryManager::InventoryManager(string _texturePath) : textureEquiped(_texturePath), spriteEquiped(textureEquiped),
 spriteContainer(textureContainer0), spriteContainerInventory(textureContainerInventory0), spriteInventory(textureInventory),
-spriteScroll(textureScroll), spriteEquipement(textureWeapon), equipmentTaken(nullptr)
+spriteScroll(textureScroll), spriteEquipement(textureWeapon), equipmentTaken(nullptr), newEquipement(nullptr)
 {
 	spriteEquiped.setOrigin(sf::Vector2f(0, float(textureEquiped.getSize().y)));
 
@@ -59,6 +59,7 @@ spriteScroll(textureScroll), spriteEquipement(textureWeapon), equipmentTaken(nul
 		return;
 	}
 	spriteContainerInventory.setTexture(textureContainerInventory0, true);
+	spriteContainerInventory.setOrigin(sf::Vector2f(-1.f, -1.f));
 
 	if (!textureWeapon.loadFromFile("Assets/Weapon.png"))
 	{
@@ -92,6 +93,7 @@ spriteScroll(textureScroll), spriteEquipement(textureWeapon), equipmentTaken(nul
 	}
 
 	InitCasePosition();
+	SetPosition(sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 0.5));
 }
 
 InventoryManager::~InventoryManager()
@@ -194,8 +196,9 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 
 				if ((m_Inventory.find(index) != m_Inventory.end()))
 				{
-					spriteContainerInventory.setTextureRect(sf::IntRect({ 0, int(CELL_HEIGHT_INVENTORY * (m_Inventory[index]->GetCaseSize() - 1))}, {(int)CELL_WIDTH_INVENTORY , (int)CELL_HEIGHT_INVENTORY}));
+					spriteContainerInventory.setTextureRect(sf::IntRect({ 0, int(CELL_HEIGHT_INVENTORY * (m_Inventory[index]->GetCaseSize() - 1)) }, { (int)CELL_WIDTH_INVENTORY , (int)CELL_HEIGHT_INVENTORY }));
 					spriteContainerInventory.setPosition(sf::Vector2f(float(floatRect.position.x + col * CELL_WIDTH_INVENTORY), float(floatRect.position.y + row * CELL_HEIGHT_INVENTORY)));
+					SetTextureFromRarityInventory(m_Inventory[index]->GetRarity());
 					_window.draw(spriteContainerInventory);
 
 					rect = spriteContainerInventory.getGlobalBounds();
@@ -253,18 +256,49 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 	if (isEquipementTaken)
 	{
 		spriteContainer.setTextureRect(sf::IntRect({ 0, int(CELL_HEIGHT_WITH_OFFSET * (equipmentTaken->GetCaseSize() - 1)) }, { (int)CELL_WIDTH * equipmentTaken->GetCaseSize(), (int)CELL_HEIGHT_WITH_OFFSET }));
-		spriteContainer.setPosition(worldPos);
+		sf::Vector2f positionCenter(-16.f, -16.f);
+		spriteContainer.setPosition(worldPos + positionCenter);
 		SetTextureFromRarityEquiped(equipmentTaken->GetRarity());
 		_window.draw(spriteContainer);
 
+
 		SetTextureForEquipement(equipmentTaken->GetName());
-		spriteEquipement.setPosition(sf::Vector2f(worldPos.x + CELL_WIDTH / 2, worldPos.y + CELL_HEIGHT / 2));
+		spriteEquipement.setPosition(sf::Vector2f(worldPos.x + positionCenter.x + CELL_WIDTH / 2, worldPos.y + positionCenter.y + CELL_HEIGHT / 2));
 		spriteEquipement.setOrigin(sf::Vector2f(floor(spriteEquipement.getGlobalBounds().size.x / 2), floor(spriteEquipement.getGlobalBounds().size.y / 2)));
+		_window.draw(spriteEquipement);
+	}
+
+	if (timerNewItem > 0)
+	{
+		sf::FloatRect rect;
+
+		spriteContainerInventory.setTextureRect(sf::IntRect({ 0, int(CELL_HEIGHT_INVENTORY * (newEquipement->GetCaseSize() - 1)) }, { (int)CELL_WIDTH_INVENTORY , (int)CELL_HEIGHT_INVENTORY }));
+		spriteContainerInventory.setPosition(sf::Vector2f(float(SCREEN_WIDTH * 1.5 - CELL_WIDTH_INVENTORY / 2), float(SCREEN_HEIGHT * 0.5 - CELL_HEIGHT_INVENTORY / 2)));
+		SetTextureFromRarityInventory(newEquipement->GetRarity());
+		_window.draw(spriteContainerInventory);
+
+		rect = spriteContainerInventory.getGlobalBounds();
+
+		text.setPosition(sf::Vector2f(float(rect.position.x + rect.size.x / 2), float(rect.position.y)));
+		text.setString(EquipementDataToString(newEquipement));
+		if (newEquipement->GetName() == SPIKE_SHIELD)
+		{
+			text.setCharacterSize(40);
+		}
+		else
+		{
+			text.setCharacterSize(50);
+		}
+		_window.draw(text);
+
+		SetTextureForEquipement(newEquipement->GetName());
+		spriteEquipement.setPosition(sf::Vector2f(rect.position.x + CELL_WIDTH / 2, rect.position.y + CELL_HEIGHT / 2));
+		spriteEquipement.setOrigin(sf::Vector2f(floor(spriteEquipement.getGlobalBounds().size.x / 2), (floor(spriteEquipement.getGlobalBounds().size.y / 2))));
 		_window.draw(spriteEquipement);
 	}
 }
 
-void InventoryManager::Update(sf::RenderWindow& _window, float _dt)
+void InventoryManager::Update(sf::RenderWindow& _window, float _dt, Player* _player)
 {
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::I))
 	{
@@ -284,13 +318,14 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt)
 
 	if (isEquipementTaken)
 	{
-		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Right))
+		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && !isMousePressed)
 		{
 			if (spriteEquiped.getGlobalBounds().contains(worldPos))
 			{
 				if (SetEquipmentToCase(equipmentTaken, GetCellIndexAtPosition(worldPos)))
 				{
 					isEquipementTaken = false;
+					SetNewPlayerMaxHP(_player);
 				}
 			}
 			else if (spriteInventory.getGlobalBounds().contains(worldPos) && isInventoryShown)
@@ -305,7 +340,7 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt)
 	}
 	else
 	{
-		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
+		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && !isMousePressed)
 		{
 			if (spriteEquiped.getGlobalBounds().contains(worldPos))
 			{
@@ -326,6 +361,8 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt)
 							UnequipEquipment(cell.index);
 							isEquipementTaken = true;
 						}
+
+						SetNewPlayerMaxHP(_player);
 					}
 				}
 			}
@@ -379,6 +416,19 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt)
 			spriteInventory.setOrigin(sf::Vector2f(float(spriteInventory.getOrigin().x), float(-(spriteInventory.getPosition().y - spriteScroll.getPosition().y))));
 		}
 	}
+	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
+	{
+		isMousePressed = true;
+	}
+	else
+	{
+		isMousePressed = false;
+	}
+
+	if (timerNewItem > 0)
+	{
+		timerNewItem -= _dt;
+	}
 }
 
 int InventoryManager::GetCellIndexAtPosition(sf::Vector2f _position)
@@ -423,7 +473,7 @@ std::string InventoryManager::EquipementDataToString(Equipment* _equipement, boo
 		tempString += "Multispell\n";
 		break;
 	case MONOSPELL:
-		tempString += "Monospel\n";
+		tempString += "Monospell\n";
 		break;
 	case HELMET:
 		tempString += "Helmet\n";
@@ -520,6 +570,38 @@ int InventoryManager::GetFirstInventoryFree()
 		}
 	}
 	return -1;
+}
+
+void InventoryManager::SetNewPlayerMaxHP(Player* _player)
+{
+	int tempMaxHP = 100;
+
+	for (int row = 0; row < MAX_ROW; row++)
+	{
+		for (int col = 0; col < MAX_COL; col++)
+		{
+			InventoryCase& cell = caseArray[row][col];
+			if (!cell.hasEquipment)
+			{
+				continue;
+			}
+
+			if (cell.equipment->GetBonusHP() > 0)
+			{
+				tempMaxHP += cell.equipment->GetBonusHP();
+			}
+		}
+	}
+
+	std::cout << "HP MAX : " << tempMaxHP << std::endl;
+	std::cout << "HP : " << _player->GetHP() << std::endl;
+
+	_player->maxHP = tempMaxHP;
+
+	if (_player->GetHP() > tempMaxHP)
+	{
+		_player->SetHP(tempMaxHP);
+	}
 }
 
 void InventoryManager::SetTextureFromRarityEquiped(EquipmentRarity _rarity)
@@ -732,7 +814,18 @@ int InventoryManager::GetRandomEquipedEquipementIndex()
 
 	std::cout << "number of equipement equiped " << quantityEquipedEquipment << std::endl;
 
-	int randomVal = rand() % quantityEquipedEquipment;
+	int randomVal;
+
+	if (quantityEquipedEquipment > 0)
+	{
+		randomVal = rand() % quantityEquipedEquipment;
+	}
+	else
+	{
+		randomVal = 1;
+	}
+
+
 	int val = 0;
 
 	for (int row = 0; row < MAX_ROW; row++)
@@ -755,6 +848,105 @@ int InventoryManager::GetRandomEquipedEquipementIndex()
 	}
 
 	return -1;
+}
+
+void InventoryManager::SetRandomEquipementFromLootable(LootableEquipmentManager& _lootableEquipement, Player& _player)
+{
+	Equipment* randomEquipment = new Equipment(_lootableEquipement.LootableEquipmentManager::LootRandomEquipment());
+
+	int val = rand() % 100;
+
+	switch (_player.GetSemiTurnCount())
+	{
+	case 0:
+		randomEquipment->GetRarityValues(COMMON_RARITY);
+		break;
+	case 1:
+		if (val < 60)
+		{
+			randomEquipment->GetRarityValues(COMMON_RARITY);
+		}
+		else
+		{
+			randomEquipment->GetRarityValues(UNCOMMON_RARITY);
+		}
+		break;
+	case 2:
+		if (val < 20)
+		{
+			randomEquipment->GetRarityValues(COMMON_RARITY);
+		}
+		else if (val >= 90)
+		{
+			randomEquipment->GetRarityValues(RARE_RARITY);
+		}
+		else
+		{
+			randomEquipment->GetRarityValues(UNCOMMON_RARITY);
+		}
+		break;
+	case 3:
+		if (val < 85)
+		{
+			randomEquipment->GetRarityValues(UNCOMMON_RARITY);
+		}
+		else
+		{
+			randomEquipment->GetRarityValues(RARE_RARITY);
+		}
+		break;
+	case 4:
+		if (val < 75)
+		{
+			randomEquipment->GetRarityValues(UNCOMMON_RARITY);
+		}
+		else
+		{
+			randomEquipment->GetRarityValues(RARE_RARITY);
+		}
+		break;
+	case 5:
+		if (val < 40)
+		{
+			randomEquipment->GetRarityValues(UNCOMMON_RARITY);
+		}
+		else if (val >= 90)
+		{
+			randomEquipment->GetRarityValues(EPIC_RARITY);
+		}
+		else
+		{
+			randomEquipment->GetRarityValues(RARE_RARITY);
+		}
+		break;
+	case 6:
+		if (val < 80)
+		{
+			randomEquipment->GetRarityValues(RARE_RARITY);
+		}
+		else
+		{
+			randomEquipment->GetRarityValues(EPIC_RARITY);
+		}
+		break;
+	case 7:
+		if (val < 60)
+		{
+			randomEquipment->GetRarityValues(RARE_RARITY);
+		}
+		else
+		{
+			randomEquipment->GetRarityValues(EPIC_RARITY);
+		}
+		break;
+	default:
+		randomEquipment->GetRarityValues(LEGENDARY_RARITY);
+		break;
+	}
+
+	SendToInventory(randomEquipment);
+	timerNewItem = 2.f;
+	newEquipement = randomEquipment;
 }
 
 void InventoryManager::SetSecondRowUnlocked(bool _value)

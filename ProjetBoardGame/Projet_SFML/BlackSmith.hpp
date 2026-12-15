@@ -44,6 +44,14 @@ public:
 	void UpdateBlackSmith(sf::RenderWindow& _window, float _dt, InventoryManager* _inventory, Player& _player);
 	void DrawBlackSmith(sf::RenderWindow& _window);
 
+	void SetBlackSmithActivate(bool _state) { blackSmithActive = _state; };
+	bool GetBlackSmithActivate() { return blackSmithActive; };
+
+	float GetTimerBlackSmithActivate() { return timerBlackSmithActivate; };
+	void SetTimerBlackSmithActivate(float _value) { timerBlackSmithActivate = _value; };
+	void IncrementeTimerBlackSmithActivate(float _dt) { timerBlackSmithActivate += _dt; };
+
+	void ExitBlackSmith(InventoryManager* _inventory);
 
 private:
 	std::string EquipementDataToString(Equipment* _equipement);
@@ -74,10 +82,21 @@ private:
 
 	string equipmentBeforeUpgrade;
 	string equipmentAfterUpgrade;
-	int goldCost;
+	int goldCost = 0;
 	string stringGoldCost;
 
+	int playerCoin = 0;
+
 	bool isEquipmentInForge = false;
+
+	bool isMousePressed = false;
+
+
+	bool blackSmithActive = false;
+
+	float timerBlackSmithActivate = 0.0f;
+		
+
 };
 #pragma endregion
 #endif

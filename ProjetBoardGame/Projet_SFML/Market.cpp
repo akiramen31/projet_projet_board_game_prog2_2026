@@ -10,7 +10,7 @@
 //Made by Loris
 
 
-#include "Equipment.hpp".h"
+#include "Equipment.hpp"
 
 
 MarketPlace::MarketPlace() : texture("Assets/Market/Market holder2.png"), displayMarket(texture), casesForEquipment(texture), caseForBenediction(texture), caseForDice(texture)
@@ -41,14 +41,27 @@ MarketPlace::MarketPlace() : texture("Assets/Market/Market holder2.png"), displa
 	temp = { EQUIPMENT,{ hitBoxDisplayMarket.x + SPACE_INTER_SIGN * 3.f, hitBoxDisplayMarket.y + SIGN_HEIGHT },{ SCALE_CASE_X, SCALE_CASE_Y } };
 	cases.push_back(temp);
 
-
 	caseForDice = AssetManager::CreateSprite(texture, {hitBoxDisplayMarket.x + 420.f, hitBoxDisplayMarket.y + 200.f}, {26 / 2, 27 / 2}, {1.f, 1.f});
 	caseForDice.setTextureRect({ { 302, 13 },{ 28, 27 } });
 
 
 }
 
+void MarketPlace::Update()
+{
+	if (marketIsActive)
+	{
+		cout << "tab" << endl;
+		if (KEY(KEY_CHOICE::P))
+		{
+			marketIsActive = false;
+			return;
+		}
 
+
+	}
+
+}
 
 void MarketPlace::Draw(sf::RenderWindow& _window)
 {

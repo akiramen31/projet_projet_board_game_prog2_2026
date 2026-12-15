@@ -17,6 +17,7 @@
 namespace Menu
 {
 	void Load();
+	void PollEvent(sf::RenderWindow& _window);
 	void Update(sf::RenderWindow& _window, float _dt);
 	void Draw(sf::RenderWindow& _window);
 	void CleanUp();

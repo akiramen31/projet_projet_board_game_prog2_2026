@@ -21,12 +21,17 @@
 //Made by Kilian
 #define PLAYER_SPEED 20
 #define MARGE 5.f
+#define MAX_POTION 3
+#define BASE_POTION 2
 
 typedef struct Potion
 {
 	float HealthRatio = 0.3f;
 	bool isEmpty = false;
+	bool isHovered = false;
+	sf::Sprite potionSprite;
 }Potion;
+
 ///////////////////
 
 //Made by Loris
@@ -39,7 +44,24 @@ typedef enum PlayerState
 }PlayerState;
 ///////////////////
 
+class PotionManager
+{
+public:
+	PotionManager();
+	~PotionManager();
+	void LoadPotion();
+	void Update();
+	void Draw(sf::RenderWindow& _window);
+	static sf::Vector2f basePosition;
+	sf::Sprite GetSprite();
+	std::vector<Potion> potionInventory;
+	int activePotion = BASE_POTION;
 
+private:
+
+	sf::Texture potionTexture;
+	sf::Sprite potionSprite;
+};
 
 class Player
 {
@@ -61,6 +83,9 @@ public:
 	int GetCoins();
 	int GetCaseIndex();
 
+	void AddCoins(int _coins) { coins += _coins; };
+	void LooseCoins(int _coins) { coins -= _coins; };
+
 	// Function to retrieve a specific equipment from the player's inventory based on the provided index.
 	Equipment GetEquipmentFromInventory(int _index);
 
@@ -72,13 +97,17 @@ public:
 	void TakeDamage(int _Damage);
 
 	// function to make the player consumme a full potion
-	void UsePotion();
+	static void LoadPotionManagerLink(PotionManager* _potionmanager);
+	void UsePotion(int _index);
+	void AddPotion();
+	void LoosePotion();
 
+	void FillPotion(bool _allPotion);
+	void EmptyPotion();
 
 	// the 2 vectors below are the player's inventory for potions and equipment, allowing for management and usage of these items during gameplay.
-	std::vector<Potion> potionInventory;
 	std::vector<Equipment> equipmentInventory;
-	
+
 	void Draw(sf::RenderWindow& _window);
 
 
@@ -86,14 +115,22 @@ public:
 
 	void Update(float _dt, Dice& _dice, sf::View& _playerView, map<int, Cell>& _m_board, int scene);
 
+	//overload for the use potion
+	void Update(sf::RenderWindow& _window);
+
+
 	AnimationManager& GetAnimation() { return playerSpriteAnimation; };
 
 	int numberMove = 0;
 	int maxHP = 100;
 	bool isAlive = true;
 	//////////////////
+	sf::Vector2f tempScale;
 
 
+	int Getlevel() { return level; }
+	sf::Vector2f GetTempScale() { return tempScale; };
+	void SetTempScale(sf::Vector2f _tempScale) { tempScale = _tempScale; };
 
 	////Made by Akira
 	int GetDiceAmount();
@@ -126,6 +163,36 @@ public:
 	int GetSemiTurnCount() { return semiTurnCount; };
 	void IncrementeSemiTurnCount() { semiTurnCount++; };
 
+	static PotionManager* potionManager;
+
+	// HERE ALICE //
+
+	bool isKeyPPressed = false;
+	bool isKeyOPressed = false;
+	bool isKeyKPressed = false;
+	bool isKeyLPressed = false;
+	bool isMousePressed = false;
+
+	// TO HERE //
+	int GetStepCount() { return stepCount; };
+
+	void SetIsInMarket(bool _state) { isInMarket = _state; };
+	bool GetIsInMarket() { return isInMarket; };
+
+	void SetIsInBlackSmith(bool _state) { isInBlackSmith = _state; };
+	bool GetIsInBlackSmith() { return isInBlackSmith; };
+
+	bool GetInCurrentCellState() { return inCurrentCell; };
+	void SetInCurrentCellState(bool _state) { inCurrentCell = _state; };
+
+	int GetLastCell() { return lastCell; };
+	void SetLastCell(int _lastCell) { lastCell = _lastCell; };
+
+	int GetNumberMovePlayer() { return numberMovePlayer; };
+	void SetNumberMoveplayer(int _numberMovePlayer) { numberMovePlayer = _numberMovePlayer; };
+
+	int GetNumberMoveInterCell() { return numberMoveInterCell; };
+	void SetNumberMoveInterCell(int _numberMoveInterCell) { numberMoveInterCell = _numberMoveInterCell; };
 
 private:
 	//Made by Kilian
@@ -133,10 +200,10 @@ private:
 	int coins = 200;
 
 	float visualDamage = 0;
+	int blockPoint = 0;
 	int damage = 25;
 
 	int caseIndex = 0;
-	int blockPoint = 0;
 	AnimationManager playerSpriteAnimation;
 	///////////////////
 
@@ -152,7 +219,7 @@ private:
 	//Made by Loris
 
 
-	PlayerState state= IDLE_PLAYER;
+	PlayerState state = IDLE_PLAYER;
 
 
 	bool isFighting = false;
@@ -168,7 +235,7 @@ private:
 	bool case30Travel = false;
 
 	//Check to know if the player travel the fountain location
-	bool fountainTravel = false;
+	bool marketTravel = false;
 
 	//can use these bool to put player in forge or market
 
@@ -179,6 +246,14 @@ private:
 
 	int semiTurnCount = 0;
 
+	int level = 3;
+	int templevel = 0;
+
+	bool inCurrentCell = false;
+
+	int lastCell = 0;
+	int numberMovePlayer = 0;
+	int numberMoveInterCell = 0;
 
 };
 

@@ -24,16 +24,18 @@ namespace Game
 	public:
 		InGameState inGameState = IN_BOARD;
 		sf::View viewPlayer;
-		sf::View viewUI;
+		sf::View viewHUD;
 		sf::View viewBoard;
 		sf::View viewMarket;
 		sf::View viewSmith;
 		sf::View viewBattle;
 		sf::View viewMap;
 		sf::View viewInventory;
+		sf::View viewPotion;
 
 		sf::View CreateView(sf::FloatRect viewSize, sf::Vector2f centerPosition, sf::FloatRect viewPort);
 	private:
+
 	};
 
 
@@ -43,8 +45,8 @@ namespace Game
 	void Draw(sf::RenderWindow& _window);
 	void CleanUp();
 	void LaunchCellEvent();
+
 }
 
 
-#endif 
-
+#endif
