@@ -273,6 +273,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 			player.GetAnimation().GetSprite().setPosition(board.m_board[player.GetCaseIndex()].position);
 			gameView.inGameState = IN_BOARD;
 			player.GetAnimation().GetSprite().setScale(player.GetTempScale());
+
 			// J'ai pas encore fait le truc de récompenses :c
 		}
 
