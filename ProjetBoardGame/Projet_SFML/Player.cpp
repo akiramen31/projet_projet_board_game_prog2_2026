@@ -431,6 +431,18 @@ int Player::GetCaseIndex()
 	return caseIndex;
 }
 
+void Player::SetCounterDamage(bool _isActive, int _value)
+{
+	if (_isActive)
+	{
+		counterDamage = _value;
+	}
+	else
+	{
+		counterDamage = 0;
+	}
+}
+
 int Player::GetDiceAmount()
 {
 	return diceAmount;
