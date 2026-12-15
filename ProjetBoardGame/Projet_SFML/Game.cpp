@@ -223,6 +223,8 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 
 		dice.DisplayDiceValue(_dt, (KEY(KEY_CHOICE::Space)));
 
+		board.Update(_dt);
+
 		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
 		_window.setView(gameView.viewPotion);
 		player.Update(_window);
