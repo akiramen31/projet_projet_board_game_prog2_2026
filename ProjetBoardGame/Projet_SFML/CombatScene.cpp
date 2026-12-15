@@ -368,6 +368,7 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		int blockPointTemp = 0;
 		int counterDamageTemp = 0;
 		equipmentsInCombat = _inventoryManager.EquipmentAtCol(_dice.GetValue());
+		equipmentsInCombat2 = _inventoryManager.EquipmentAtCol(_dice2.GetValue());
 
 		for (unsigned i = 0; i < equipmentsInCombat.size(); i++)
 		{
@@ -397,7 +398,6 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 				break;
 			}
 		}
-
 
 		if (timer > 1.5f)
 		{

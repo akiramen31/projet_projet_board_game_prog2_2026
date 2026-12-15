@@ -80,7 +80,7 @@ public:
 
 	void ChangeStateShownInventory();
 
-	std::vector <Equipment*> EquipmentAtCol(int _row);
+	std::vector <Equipment*> EquipmentAtCol(int _col);
 	Equipment* GetEquipedEquipementAtIndex(int _index, bool unequip = true);
 	int GetRandomEquipedEquipementIndex();
 

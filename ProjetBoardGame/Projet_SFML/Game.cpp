@@ -132,33 +132,24 @@ void Game::PollEvent(sf::RenderWindow& _window)
 
 void Game::LaunchCellEvent()
 {
-	switch (board.m_board.at(player.GetCaseIndex()).type)
+	if (!player.GetIsMoving())
 	{
-	case MARKET:
-
-		if (player.GetStepCount() > 0 && !player.GetIsInMarket())
+		switch (board.m_board.at(player.GetCaseIndex()).type)
 		{
-			gameView.inGameState = IN_MARKET;
-		}
+		case MARKET:
 
-		break;
-	case SMITH:
-
-		if (!player.GetIsInBlackSmith())
-		{
-			gameView.inGameState = IN_SMITH;
-		}
-
-		break;
-	case ENEMY:
-
-		if (player.GetAnimation().GetCurrentState() == WALK_PLAYER)
-			if (!player.GetInCurrentCellState())
+			if (player.GetStepCount() > 0 && !player.GetIsInMarket())
 			{
-				if (player.GetAnimation().GetCurrentState() == WALK_PLAYER)
-				{
-					player.GetAnimation().SetCurrentState(IDLE_ENEMY);
-				}
+				gameView.inGameState = IN_MARKET;
+			}
+
+			break;
+		case SMITH:
+
+			if (!player.GetIsInBlackSmith())
+			{
+				gameView.inGameState = IN_SMITH;
+			}
 
 				combatScene.LaunchBattle(player);
 				gameView.inGameState = IN_BATTLE;
@@ -200,6 +191,15 @@ void Game::LaunchCellEvent()
 	default:
 		break;
 			}
+			break;
+		case MINI_BOSS:
+			break;
+		case FOUNTAIN:
+			break;
+		default:
+			break;
+				}
+		}
 	}
 }
 
@@ -276,8 +276,6 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 			player.GetAnimation().GetSprite().setPosition(board.m_board[player.GetCaseIndex()].position);
 			gameView.inGameState = IN_BOARD;
 			player.GetAnimation().GetSprite().setScale(player.GetTempScale());
-
-			// J'ai pas encore fait le truc de récompenses :c
 		}
 
 		break;
