@@ -32,17 +32,13 @@ static LootableEquipmentManager lootableEquipmentManager = LootableEquipmentMana
 
 MarketPlace market;
 
-namespace MusicInBoard
-{
-	int volume = 10.f;
-	float timerVolume = 0.0f;
-	sf::Music musicGame("Assets/Sound and Music/Music Game.ogg");
-	bool volumeIncrementeOrDecremente = false;
-	float durationTimerMusic = 0.0f;
 
-}
 
-using namespace MusicInBoard;
+sf::Music musicGame("Assets/Sound and Music/Music Game.ogg");
+
+
+
+
 
 void Game::Load()
 {
@@ -92,15 +88,10 @@ void Game::Load()
 	board.NewBoardRound();
 
 	gameView.inGameState = IN_BOARD;
-	//StartBattle({
-	//EnemyClass(animRat, ENRAGED_RAT),
-	//EnemyClass(animBunnySlime, SLIME_BEAR),
-	//EnemyClass(animGoblinShaman, GOBLIN_SHAMAN),
-	//EnemyClass(animGoblin, GOBLIN)
-	//	});
 
-	musicGame.setVolume(volume);
+
 	musicGame.setLooping(true);
+	musicGame.setVolume(50.f);
 	musicGame.play();
 
 }
@@ -246,39 +237,41 @@ void Game::LaunchCellEvent()
 
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
-#pragma region Music
-	durationTimerMusic += _dt;
-	timerVolume += _dt;
-
-	if (timerVolume > 0.5f)
-	{
-		if (!volumeIncrementeOrDecremente)
-		{
-			volume += 2;
-
-			if (volume > 90)
-			{
-				volumeIncrementeOrDecremente = true;
-			}
-
-		}
-		else if(volumeIncrementeOrDecremente && durationTimerMusic > 90.f)
-		{
-			volume -= 2;
-		}
-
-		if (durationTimerMusic > 110.f)
-		{
-			volumeIncrementeOrDecremente = false;
-			durationTimerMusic = 0.0f;
-		}
-
-		musicGame.setVolume(volume);
-		timerVolume = 0.0f;
-	}
 
 
-#pragma endregion
+//#pragma region Music
+//	durationTimerMusic += _dt;
+//	timerVolume += _dt;
+//
+//	if (timerVolume > 0.5f)
+//	{
+//		if (!volumeIncrementeOrDecremente)
+//		{
+//			volume += 2;
+//
+//			if (volume > 90)
+//			{
+//				volumeIncrementeOrDecremente = true;
+//			}
+//
+//		}
+//		else if(volumeIncrementeOrDecremente && durationTimerMusic > 90.f)
+//		{
+//			volume -= 2;
+//		}
+//
+//		if (durationTimerMusic > 110.f)
+//		{
+//			volumeIncrementeOrDecremente = false;
+//			durationTimerMusic = 0.0f;
+//		}
+//
+//		musicGame.setVolume(volume);
+//		timerVolume = 0.0f;
+//	}
+//
+//
+//#pragma endregion
 
 
 	_window.setView(gameView.viewInventory);

@@ -13,7 +13,7 @@
 
 BlackSmith::BlackSmith() : spriteBlackSmithBackground(textureBlackSmithBackGround), spriteEquipmentSlotBeforeUpgrade(textureEquipmentSlot),
 spriteEquipmentSlotAfterUpgrade(textureEquipmentSlot), spriteCostContainer(textureCostContainer), spriteUpgradeButton(textureUpgradeButton),
-spriteEquipement(textureWeapon), equipment(nullptr)
+spriteEquipement(textureWeapon), equipment(nullptr), buyUpgradeBuffer("Assets/Sound and Music/Alice_coins_gather_medium.ogg"), buyUpgradeSound(buyUpgradeBuffer)
 {
 	if (!textureBlackSmithBackGround.loadFromFile("Assets/BlackSmith/BlackSmith.png"))
 	{
@@ -139,6 +139,7 @@ void BlackSmith::UpdateBlackSmith(sf::RenderWindow& _window, float _dt, Inventor
 			{
 				if (playerCoin >= goldCost && goldCost != 0)
 				{
+					buyUpgradeSound.play();
 					equipment->GetRarityValues();
 					_inventory->SetEquipementInHand(equipment);
 					_inventory->SetIsEquipementInHand(true);

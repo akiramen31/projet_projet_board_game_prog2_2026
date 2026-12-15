@@ -95,6 +95,9 @@ private:
 	bool blackSmithActive = false;
 
 	float timerBlackSmithActivate = 0.0f;
+
+	sf::SoundBuffer buyUpgradeBuffer;
+	sf::Sound buyUpgradeSound;
 		
 
 };

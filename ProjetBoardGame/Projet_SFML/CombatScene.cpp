@@ -40,6 +40,10 @@ CombatScene::CombatScene()
 	, ActionBlockAttackSprite(ActionBlockAttackTexture)
 	, ActionCurseTexture("Assets/UI/Action_Icon_Curse.png")
 	, ActionCurseSprite(ActionCurseTexture)
+	, fireBallBuffer("Assets/Sound and Music/Fireball 3.ogg")
+	, fireBallSound(fireBallBuffer)
+	, swordAttackBuffer("Assets/Sound and Music/Sword Attack 1.ogg")
+	, swordAttackSound(swordAttackBuffer)
 
 
 
@@ -377,12 +381,19 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 			switch (nameTemp)
 			{
 			case SWORD:
+				swordAttackSound.play();
 			case SCIMITAR:
+				swordAttackSound.play();
 			case DAGGER:
+				swordAttackSound.play();
 			case SPEAR:
+				swordAttackSound.play();
 			case AXE:
+				swordAttackSound.play();
 			case MULTISPELL:
+				fireBallSound.play();
 			case MONOSPELL:
+				fireBallSound.play();
 				tempDamage += equipmentsInCombat[i]->GetMainDamage();
 				tempSubDamage += equipmentsInCombat[i]->GetSecondDamage();
 				blockPointTemp += equipmentsInCombat[i]->GetBlockPoint();
@@ -474,6 +485,8 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 			int action = enemies[i].actionList[enemyDiceValues[i] - 1];
 			if (action == ATTACK)
 			{
+
+
 				enemies[i].SetCurrentState(ATTACK_ENEMY);
 				enemies[i].GetAnimation().SetTotalFrame(5);
 
