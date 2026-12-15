@@ -74,6 +74,10 @@ class EventCellManager
 {
 public:
 	EventCellManager();
+
+	void updateEventCellManager(float _dt);
+	void DrawEventCellManager(sf::RenderWindow& _window);
+
 	void DrawCoinCell(Player& _player);
 	bool DrawEventCell(Player& _player, Dice& _dice, InventoryManager& _inventory, LootableEquipmentManager& _lootableEquipement, bool isBuff = true);
 	void DrawBlessing(Player& _player, Dice& _dice, InventoryManager& _inventory);
@@ -95,6 +99,12 @@ private:
 	bool travelMarket = false;
 	bool travelForge = false;
 	bool travelStart = false;
+
+	void SetTextEvent(string _string);
+
+	sf::Font font;
+	sf::Text text;
+	float timerText = 0;
 
 #pragma region CornerCase
 
