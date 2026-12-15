@@ -136,15 +136,15 @@ void BlackSmith::UpdateBlackSmith(sf::RenderWindow& _window, float _dt, Inventor
 			}
 			else if (spriteUpgradeButton.getGlobalBounds().contains(worldPos))
 			{
-				int coins = _player.GetCoins();
-				if (coins >= goldCost)
+				if (_player.GetCoins() >= goldCost)
 				{
 					equipment->GetRarityValues();
 					_inventory->SetEquipementInHand(equipment);
 					_inventory->SetIsEquipementInHand(true);
 					isEquipmentInForge = false;
-					coins -= goldCost;
-					_player.SetCoin(coins);
+					_player.LooseCoins(goldCost); // need to be tested
+					//coins -= goldCost;
+					//_player.SetCoin(coins);
 				}
 			}
 		}

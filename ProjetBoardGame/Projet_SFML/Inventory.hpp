@@ -69,7 +69,7 @@ public:
 #pragma endregion
 
 #pragma region Akira
-	void Update(sf::RenderWindow& _window, float _dt);
+	void Update(sf::RenderWindow& _window, float _dt, Player* _player);
 	void Draw(sf::RenderWindow& _window);
 
 	void SendToInventory(Equipment* _equipment);
@@ -114,6 +114,8 @@ private:
 	int GetInventoryIndexAtPosition(sf::Vector2f _position);
 	int GetFirstInventoryFree();
 
+	void SetNewPlayerMaxHP(Player* player);
+
 	void SetTextureFromRarityEquiped(EquipmentRarity _rarity);
 	void SetTextureFromRarityInventory(EquipmentRarity _rarity);
 
@@ -142,7 +144,6 @@ private:
 	sf::Texture textureContainer4;
 	sf::Sprite spriteContainer;
 
-
 	sf::Texture textureContainerInventory0;
 	sf::Texture textureContainerInventory1;
 	sf::Texture textureContainerInventory2;
@@ -150,11 +151,13 @@ private:
 	sf::Texture textureContainerInventory4;
 	sf::Sprite spriteContainerInventory;
 
-
 	sf::Font font;
 
 	int scrollHeigthMax = 0;
 	int scrollHeigthMin = 0;
+
+	float timerNewItem = 0;
+	Equipment* newEquipement;
 
 	map<int, Equipment*> m_Inventory;
 #pragma endregion

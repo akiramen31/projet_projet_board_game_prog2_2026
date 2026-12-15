@@ -2,7 +2,7 @@
 
 InventoryManager::InventoryManager(string _texturePath) : textureEquiped(_texturePath), spriteEquiped(textureEquiped),
 spriteContainer(textureContainer0), spriteContainerInventory(textureContainerInventory0), spriteInventory(textureInventory),
-spriteScroll(textureScroll), spriteEquipement(textureWeapon), equipmentTaken(nullptr)
+spriteScroll(textureScroll), spriteEquipement(textureWeapon), equipmentTaken(nullptr), newEquipement(nullptr)
 {
 	spriteEquiped.setOrigin(sf::Vector2f(0, float(textureEquiped.getSize().y)));
 
@@ -267,9 +267,38 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 		spriteEquipement.setOrigin(sf::Vector2f(floor(spriteEquipement.getGlobalBounds().size.x / 2), floor(spriteEquipement.getGlobalBounds().size.y / 2)));
 		_window.draw(spriteEquipement);
 	}
+
+	if (timerNewItem > 0)
+	{
+		sf::FloatRect rect;
+
+		spriteContainerInventory.setTextureRect(sf::IntRect({ 0, int(CELL_HEIGHT_INVENTORY * (newEquipement->GetCaseSize() - 1)) }, { (int)CELL_WIDTH_INVENTORY , (int)CELL_HEIGHT_INVENTORY }));
+		spriteContainerInventory.setPosition(sf::Vector2f(float(SCREEN_WIDTH * 1.5 - CELL_WIDTH_INVENTORY / 2), float(SCREEN_HEIGHT * 0.5 - CELL_HEIGHT_INVENTORY / 2)));
+		SetTextureFromRarityInventory(newEquipement->GetRarity());
+		_window.draw(spriteContainerInventory);
+
+		rect = spriteContainerInventory.getGlobalBounds();
+
+		text.setPosition(sf::Vector2f(float(rect.position.x + rect.size.x / 2), float(rect.position.y)));
+		text.setString(EquipementDataToString(newEquipement));
+		if (newEquipement->GetName() == SPIKE_SHIELD)
+		{
+			text.setCharacterSize(40);
+		}
+		else
+		{
+			text.setCharacterSize(50);
+		}
+		_window.draw(text);
+
+		SetTextureForEquipement(newEquipement->GetName());
+		spriteEquipement.setPosition(sf::Vector2f(rect.position.x + CELL_WIDTH / 2, rect.position.y + CELL_HEIGHT / 2));
+		spriteEquipement.setOrigin(sf::Vector2f(floor(spriteEquipement.getGlobalBounds().size.x / 2), (floor(spriteEquipement.getGlobalBounds().size.y / 2))));
+		_window.draw(spriteEquipement);
+	}
 }
 
-void InventoryManager::Update(sf::RenderWindow& _window, float _dt)
+void InventoryManager::Update(sf::RenderWindow& _window, float _dt, Player* _player)
 {
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::I))
 	{
@@ -296,6 +325,7 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt)
 				if (SetEquipmentToCase(equipmentTaken, GetCellIndexAtPosition(worldPos)))
 				{
 					isEquipementTaken = false;
+					SetNewPlayerMaxHP(_player);
 				}
 			}
 			else if (spriteInventory.getGlobalBounds().contains(worldPos) && isInventoryShown)
@@ -331,6 +361,8 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt)
 							UnequipEquipment(cell.index);
 							isEquipementTaken = true;
 						}
+
+						SetNewPlayerMaxHP(_player);
 					}
 				}
 			}
@@ -391,6 +423,11 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt)
 	else
 	{
 		isMousePressed = false;
+	}
+
+	if (timerNewItem > 0)
+	{
+		timerNewItem -= _dt;
 	}
 }
 
@@ -533,6 +570,38 @@ int InventoryManager::GetFirstInventoryFree()
 		}
 	}
 	return -1;
+}
+
+void InventoryManager::SetNewPlayerMaxHP(Player* _player)
+{
+	int tempMaxHP = 100;
+
+	for (int row = 0; row < MAX_ROW; row++)
+	{
+		for (int col = 0; col < MAX_COL; col++)
+		{
+			InventoryCase& cell = caseArray[row][col];
+			if (!cell.hasEquipment)
+			{
+				continue;
+			}
+
+			if (cell.equipment->GetBonusHP() > 0)
+			{
+				tempMaxHP += cell.equipment->GetBonusHP();
+			}
+		}
+	}
+
+	std::cout << "HP MAX : " << tempMaxHP << std::endl;
+	std::cout << "HP : " << _player->GetHP() << std::endl;
+
+	_player->maxHP = tempMaxHP;
+
+	if (_player->GetHP() > tempMaxHP)
+	{
+		_player->SetHP(tempMaxHP);
+	}
 }
 
 void InventoryManager::SetTextureFromRarityEquiped(EquipmentRarity _rarity)
@@ -806,7 +875,7 @@ void InventoryManager::SetRandomEquipementFromLootable(LootableEquipmentManager&
 		if (val < 20)
 		{
 			randomEquipment->GetRarityValues(COMMON_RARITY);
-		}		
+		}
 		else if (val >= 90)
 		{
 			randomEquipment->GetRarityValues(RARE_RARITY);
@@ -876,6 +945,8 @@ void InventoryManager::SetRandomEquipementFromLootable(LootableEquipmentManager&
 	}
 
 	SendToInventory(randomEquipment);
+	timerNewItem = 2.f;
+	newEquipement = randomEquipment;
 }
 
 void InventoryManager::SetSecondRowUnlocked(bool _value)

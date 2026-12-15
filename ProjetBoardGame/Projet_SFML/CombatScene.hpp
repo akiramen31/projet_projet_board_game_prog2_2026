@@ -35,14 +35,14 @@ public:
 	void SetShadowsPosition();
 	void SendEnemyToCombat(EnemyClass _enemy);
 	void setPosition(sf::Vector2f _position);
-	void StartCombat(const std::vector<EnemyClass>& _enemies, Cursor& _cursor);
+	void StartCombat(const std::vector<EnemyClass>& _enemies);
 	void EndCombat(Player& _player);
 	bool IsVictory() const { return victoryReached; }
 	sf::Vector2f ImageToWorld(sf::Vector2f _pixel);
 
 	void Load();
-	void Update(sf::RenderWindow& _window, float _dt, Player& _player, Dice& _dice, Dice& _dice2, Cursor& _cursor, InventoryManager& _inventoryManager);
-	void Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice, Dice& _dice2, Cursor& _cursor);
+	void Update(sf::RenderWindow& _window, float _dt, Player& _player, Dice& _dice, Dice& _dice2 , InventoryManager& _inventoryManager);
+	void Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice, Dice& _dice2);
 
 	float timer = 0.f;
 	float timerCursor = 0.f;
@@ -57,10 +57,14 @@ public:
 	float victoryDuration = 1.5f;
 	bool victoryReached = false;
 	float resultDisplayDuration = 1.f;
+
+	void LaunchBattle(Player& _player);
+
 private:
 	void DrawEnemyDice(sf::RenderWindow& _window, Dice& _dice, unsigned _index, int _value, sf::Vector2f _position);
 	void RollEnemyDices();
 	void DrawDiceFace(sf::RenderWindow& _window, Dice& _dice, int _value, sf::Vector2f _position);
+	void StartBattle(Player& _player, const std::vector<EnemyClass>& _enemies);
 
 	sf::Texture backgroundTexture;
 	sf::Sprite backgroundSprite;
