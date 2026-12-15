@@ -29,6 +29,7 @@ public:
 	std::vector<int> enemyDiceValues;
 
 	std::vector<Equipment*> equipmentsInCombat;
+	std::vector<Equipment*> equipmentsInCombat2;
 
 
 	void SetShadowsPosition();

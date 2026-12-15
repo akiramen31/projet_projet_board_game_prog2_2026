@@ -333,7 +333,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 			combatScene.EndCombat(player);
 			player.GetAnimation().GetSprite().setPosition(board.m_board[player.GetCaseIndex()].position);
 			gameView.inGameState = IN_BOARD;
-			// J'ai pas encore fait le truc de récompenses :c
+			// J'ai pas encore fait le truc de récompenses 8==>
 		}
 
 		break;
