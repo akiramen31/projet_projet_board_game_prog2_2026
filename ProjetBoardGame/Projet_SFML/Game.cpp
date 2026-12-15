@@ -155,18 +155,32 @@ void Game::LaunchCellEvent()
 			}
 			break;
 		case ENEMY:
-			if (!player.GetInCurrentCellState())
-			{
 
-				combatScene.LaunchBattle(player);
-				gameView.inGameState = IN_BATTLE;
+			if (!player.GetInCurrentBattleState())
+			{
+				cout << "test enemy" << endl;
+				if (player.GetAnimation().GetCurrentState() != WALK_PLAYER)
+				{
+					player.IncrementationTimerTransitionBoardToFight(0.016f);
+
+					if (player.GetTimerTransitionBoardToFight() > 0.2f)
+					{
+						combatScene.LaunchBattle(player);
+						dice.GetAnimation().SetCurrentState(0);
+						dice2.GetAnimation().SetCurrentState(0);
+						gameView.inGameState = IN_BATTLE;
+						player.SetTimerTransitionBoardToFight(0.0f);
+						player.SetInCurrentBattleState(true);
+					}
+
+				}
+
 			}
 			break;
 		case BUFF:
 
 			if (!player.GetInCurrentCellState())
 			{
-				cout << "The test" << endl;
 				eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, true);
 				player.SetInCurrentCellState(true);
 			}
@@ -174,13 +188,23 @@ void Game::LaunchCellEvent()
 		case DEBUFF:
 			if (!player.GetInCurrentCellState())
 			{
-				cout << "The test" << endl;
-				if (eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, false));
+				player.IncrementationTimerTransitionBoardToFight(0.016f);
+
+				if (player.GetTimerTransitionBoardToFight() > 0.2f)
 				{
-					combatScene.LaunchBattle(player);
-					gameView.inGameState = IN_BATTLE;
+					if (eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, false));
+					{
+						dice.GetAnimation().SetCurrentState(0);
+						dice2.GetAnimation().SetCurrentState(0);
+						combatScene.LaunchBattle(player);
+						player.GetAnimation().SetCurrentState(IDLE_PLAYER);
+						gameView.inGameState = IN_BATTLE;
+						player.SetTimerTransitionBoardToFight(0.0f);
+
+					}
+					player.SetInCurrentCellState(true);
 				}
-				player.SetInCurrentCellState(true);
+
 			}
 			break;
 		case GOLD:
@@ -204,8 +228,6 @@ void Game::LaunchCellEvent()
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
 
-
-
 	_window.setView(gameView.viewInventory);
 	inventoryManager.Update(_window, _dt, &player);
 
@@ -228,6 +250,8 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
 		_window.setView(gameView.viewPotion);
 		player.Update(_window);
+
+
 		break;
 	case IN_MARKET:
 		_window.setView(gameView.viewMarket);

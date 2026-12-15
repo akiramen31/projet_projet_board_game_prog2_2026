@@ -399,6 +399,36 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 			}
 		}
 
+		for (unsigned i = 0; i < equipmentsInCombat2.size(); i++)
+		{
+			EquipmentName nameTemp = equipmentsInCombat2[i]->GetName();
+
+			switch (nameTemp)
+			{
+			case SWORD:
+			case SCIMITAR:
+			case DAGGER:
+			case SPEAR:
+			case AXE:
+			case MULTISPELL:
+			case MONOSPELL:
+				tempDamage += equipmentsInCombat2[i]->GetMainDamage();
+				tempSubDamage += equipmentsInCombat2[i]->GetSecondDamage();
+				blockPointTemp += equipmentsInCombat2[i]->GetBlockPoint();
+				break;
+			case HELMET:
+			case CHESTPLATE:
+			case SHIELD:
+			case SPIKE_SHIELD:
+				blockPointTemp += equipmentsInCombat2[i]->GetBlockPoint();
+				counterDamageTemp += equipmentsInCombat2[i]->GetCounterDamage();
+				break;
+			default:
+				break;
+			}
+		}
+
+
 		if (timer > 1.5f)
 		{
 			if (tempDamage > 0)
