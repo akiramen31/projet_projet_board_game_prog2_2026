@@ -82,7 +82,7 @@ public:
 	int GetCaseIndex();
 
 	void AddCoins(int _coins) { coins += _coins; };
-	void LooseCoins(int _coins) { coins -= -coins; };
+	void LooseCoins(int _coins) { coins -= _coins; };
 
 	// Function to retrieve a specific equipment from the player's inventory based on the provided index.
 	Equipment GetEquipmentFromInventory(int _index);
