@@ -141,14 +141,14 @@ void Dice::DisplayDiceValue(float _dt, bool _condition)
 
 		if (GetTimerDice() > 1.5f)
 		{
-			int forbidden = GetLastValue();
+			/*int forbidden = GetLastValue();
 
 			if (!forbidden)
 			{
 				forbidden = 1;
-			}
+			}*/
 
-			GenerateRandomValue(1, 6, forbidden);
+			GenerateRandomValue(1, 6, 0);
 
 
 
