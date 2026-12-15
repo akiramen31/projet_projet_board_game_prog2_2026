@@ -126,6 +126,9 @@ void Game::PollEvent(sf::RenderWindow& _window)
 			case sf::Keyboard::Scancode::L:
 				player.AddCoins(9999);
 				break;
+			case sf::Keyboard::Scancode::N:
+				eventCellManager.DrawCoinCell(player);
+				break;
 			default:
 				break;
 			}
@@ -250,8 +253,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
 		_window.setView(gameView.viewPotion);
 		player.Update(_window);
-
-
+		eventCellManager.updateEventCellManager(_dt);
 		break;
 	case IN_MARKET:
 		_window.setView(gameView.viewMarket);
@@ -326,6 +328,7 @@ void Game::Draw(sf::RenderWindow& _window)
 		player.potionManager->Draw(_window);
 		_window.setView(gameView.viewInventory);
 		inventoryManager.Draw(_window);
+		eventCellManager.DrawEventCellManager(_window);
 		_window.setView(gameView.viewPotion);
 		player.potionManager->Draw(_window);
 		break;
