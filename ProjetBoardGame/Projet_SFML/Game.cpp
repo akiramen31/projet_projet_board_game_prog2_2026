@@ -151,45 +151,37 @@ void Game::LaunchCellEvent()
 				gameView.inGameState = IN_SMITH;
 			}
 
-				combatScene.LaunchBattle(player);
-				gameView.inGameState = IN_BATTLE;
+			combatScene.LaunchBattle(player);
+			gameView.inGameState = IN_BATTLE;
 
-				break;
-	case BUFF:
+			break;
+		case BUFF:
 
-		if (!player.GetInCurrentCellState())
-		{
-			cout << "The test" << endl;
-			eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, true);
-			player.SetInCurrentCellState(true);
-		}
-		break;
-	case DEBUFF:
-		if (!player.GetInCurrentCellState())
-		{
-			cout << "The test" << endl;
-			if (eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, false));
+			if (!player.GetInCurrentCellState())
 			{
-				combatScene.LaunchBattle(player);
-				gameView.inGameState = IN_BATTLE;
+				cout << "The test" << endl;
+				eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, true);
+				player.SetInCurrentCellState(true);
 			}
-			player.SetInCurrentCellState(true);
-		}
-		break;
-	case GOLD:
-		if (!player.GetInCurrentCellState())
-		{
-			cout << "The test" << endl;
-			eventCellManager.DrawCoinCell(player);
-			player.SetInCurrentCellState(true);
-		}
-		break;
-	case MINI_BOSS:
-		break;
-	case FOUNTAIN:
-		break;
-	default:
-		break;
+			break;
+		case DEBUFF:
+			if (!player.GetInCurrentCellState())
+			{
+				cout << "The test" << endl;
+				if (eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, false));
+				{
+					combatScene.LaunchBattle(player);
+					gameView.inGameState = IN_BATTLE;
+				}
+				player.SetInCurrentCellState(true);
+			}
+			break;
+		case GOLD:
+			if (!player.GetInCurrentCellState())
+			{
+				cout << "The test" << endl;
+				eventCellManager.DrawCoinCell(player);
+				player.SetInCurrentCellState(true);
 			}
 			break;
 		case MINI_BOSS:
@@ -198,7 +190,6 @@ void Game::LaunchCellEvent()
 			break;
 		default:
 			break;
-				}
 		}
 	}
 }
@@ -265,7 +256,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 		break;
 	case IN_BATTLE:
 		_window.setView(gameView.viewBattle);
-      
+
 		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
 
 		combatScene.Update(_window, _dt, player, dice, dice2, inventoryManager);
