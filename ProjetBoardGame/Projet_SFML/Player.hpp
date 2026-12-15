@@ -92,8 +92,12 @@ public:
 	int maxHP = 100;
 	bool isAlive = true;
 	//////////////////
-	int Getlevel() { return level; }
+	sf::Vector2f tempScale;
 
+
+	int Getlevel() { return level; }
+	sf::Vector2f GetTempScale() { return tempScale; };
+	void SetTempScale(sf::Vector2f _tempScale) { tempScale = _tempScale; };
 
 	////Made by Akira
 	int GetDiceAmount();
@@ -189,9 +193,9 @@ private:
 
 	int semiTurnCount = 0;
 
-	int level = 0;
+	int level = 3;
 	int templevel = 0;
-	
+
 	bool inCurrentCell = false;
 
 };

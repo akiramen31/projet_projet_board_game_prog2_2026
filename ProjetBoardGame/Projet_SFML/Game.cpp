@@ -24,7 +24,9 @@ AnimationManager animGoblinShaman = AnimationManager("Assets/Enemy/Sprite_Sheet_
 AnimationManager animRat = AnimationManager("Assets/Enemy/Sprite_Sheet_Rat.png", sf::Vector2f(0, 0), 4, 2, 102, 39, IDLE_ENEMY, 0.15f, true, true);
 AnimationManager animBossKing = AnimationManager("Assets/Enemy/animation_miniboss_rat_attaque.png", sf::Vector2f(0, 0), 11, 1, 181, 125, IDLE_ENEMY, 0.15f, true, true);
 AnimationManager animBunnySlime = AnimationManager("Assets/Enemy/Bunny_Slime_Anim.png", sf::Vector2f(0, 0), 7, 2, 90, 64, IDLE_ENEMY, 0.15f, true, true);
-AnimationManager animSkeleton = AnimationManager("Assets/Enemy/Sprite_Sheet_Squelette.png", sf::Vector2f(0, 0), 4, 2, 88, 11, IDLE_ENEMY, 0.15f, true, true);
+AnimationManager animSkeleton = AnimationManager("Assets/Enemy/Sprite_Sheet_Squelette.png", sf::Vector2f(0, 0), 4, 2, 88, 111, IDLE_ENEMY, 0.15f, true, true);
+AnimationManager animBossGoblin = AnimationManager("Assets/Enemy/Sprite_Sheet_Boss1.png", sf::Vector2f(0, 0), 10, 2, 338, 262, IDLE_ENEMY, 0.15f, true, true);
+
 
 
 CombatScene combatScene;
@@ -43,6 +45,7 @@ MarketPlace market;
 
 static void StartBattle(const std::vector<EnemyClass>& _enemies)
 {
+	player.SetTempScale(player.GetAnimation().GetSprite().getScale());
 	combatScene.StartCombat(_enemies, cursor);
 	gameView.inGameState = IN_BATTLE;
 }
@@ -188,16 +191,16 @@ void Game::LaunchCellEvent()
 					StartBattle({ EnemyClass(animSkeleton, SKELETON), EnemyClass(animSkeleton, SKELETON), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
 					break;
 				case 5:
-					StartBattle({ EnemyClass(animWarrior, WARRIOR_GOBLIN) });
+					StartBattle({ EnemyClass(animWarrior, GOBLIN_WARRIOR) });
 					break;
 				case 6:
-					StartBattle({ EnemyClass(animWarrior, WARRIOR_GOBLIN), EnemyClass(animSkeleton, SKELETON) });
+					StartBattle({ EnemyClass(animWarrior, GOBLIN_WARRIOR), EnemyClass(animSkeleton, SKELETON) });
 					break;
 				case 7:
 					StartBattle({ EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animSkeleton, SKELETON) });
 					break;
 				case 8:
-					StartBattle({ EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animWarrior, WARRIOR_GOBLIN) });
+					StartBattle({ EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animWarrior, GOBLIN_WARRIOR) });
 					break;
 				case 9:
 					StartBattle({ EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT) });
@@ -325,6 +328,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 			combatScene.EndCombat(player);
 			player.GetAnimation().GetSprite().setPosition(board.m_board[player.GetCaseIndex()].position);
 			gameView.inGameState = IN_BOARD;
+			player.GetAnimation().GetSprite().setScale(player.GetTempScale());
 			// J'ai pas encore fait le truc de récompenses :c
 		}
 

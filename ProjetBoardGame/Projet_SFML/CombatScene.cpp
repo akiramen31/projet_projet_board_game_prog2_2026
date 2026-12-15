@@ -301,6 +301,7 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		timer += _dt;
 
 		int tempDamage = 0;
+		int tempSubDamage = 0;
 		int blockPointTemp = 0;
 		int counterDamageTemp = 0;
 		equipmentsInCombat = _inventoryManager.EquipmentAtCol(_dice.GetValue());
@@ -319,7 +320,7 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 			case MULTISPELL:
 			case MONOSPELL:
 				tempDamage += equipmentsInCombat[i]->GetMainDamage();
-				tempDamage += equipmentsInCombat[i]->GetSecondDamage();
+				tempSubDamage += equipmentsInCombat[i]->GetSecondDamage();
 				blockPointTemp += equipmentsInCombat[i]->GetBlockPoint();
 				break;
 			case HELMET:
@@ -344,14 +345,28 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 				_player.GetAnimation().SetTotalFrame(8);
 
 			}
+			if (!enemies.empty())
+			{
+				enemies[_cursor.GetWhoIsLock()].TakeOffHp(tempDamage);
+				if (tempSubDamage > 0 && enemies.size() > 1)
+				{
+					if (_cursor.GetWhoIsLock() + 1 <= enemies.size())
+					{
+						enemies[_cursor.GetWhoIsLock() + 1].TakeOffHp(tempDamage);
+
+					}
+					if (_cursor.GetWhoIsLock() + 2 <= enemies.size())
+					{
+						enemies[_cursor.GetWhoIsLock() + 2].TakeOffHp(tempDamage);
+					}
+
+
+				}
+			}
 
 			timer = 0.f;
 			currentSequence = ENEMY_ACTION;
 
-			if (!enemies.empty())
-			{
-				enemies[_cursor.GetWhoIsLock()].TakeOffHp(tempDamage);
-			}
 
 		}
 		break;

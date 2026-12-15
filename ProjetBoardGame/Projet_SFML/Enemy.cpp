@@ -46,7 +46,7 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 		actionList.push_back(ATTACK);
 		type = SKELETON;
 		break;
-	case WARRIOR_GOBLIN:
+	case GOBLIN_WARRIOR:
 		hp = 175;
 		damage = 50;
 		blockPoint = 40;
@@ -58,7 +58,7 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 		actionList.push_back(BLOCK);
 		actionList.push_back(ATTACK);
 		actionList.push_back(ATTACK_DOUBLE);
-		type = WARRIOR_GOBLIN;
+		type = GOBLIN_WARRIOR;
 		break;
 	case ENRAGED_RAT:
 		hp = 300;
