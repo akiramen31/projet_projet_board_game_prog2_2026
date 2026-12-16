@@ -425,6 +425,7 @@ void Game::Draw(sf::RenderWindow& _window)
 		player.potionManager->Draw(_window);
 		_window.setView(gameView.viewInventory);
 		inventoryManager.Draw(_window);
+
 		break;
 	default:
 		break;

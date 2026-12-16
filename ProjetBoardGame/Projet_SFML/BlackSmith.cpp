@@ -32,7 +32,7 @@ legendaryBuffer("Assets/Sound and Music/legendaryForgeSound.ogg"), legendarySoun
 	{
 		std::cout << "Error loading upgrade button texture" << std::endl;
 	}
-	if (!textureWeapon.loadFromFile("Assets/Weapon.png"))
+	if (!textureWeapon.loadFromFile("Assets/Equipments.png"))
 	{
 		std::cout << "Impossible de charger Weapon.png" << std::endl;
 		return;
