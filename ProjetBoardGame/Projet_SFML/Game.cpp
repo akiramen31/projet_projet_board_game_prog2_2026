@@ -64,13 +64,13 @@ void Game::Load()
 	Equipment* baseHelmet2 = new Equipment(tempbaseHelmet2);
 	Equipment::lootableEquipmentManager->DeleteEquipmentFromLootTable(tempbaseHelmet2);
 
-	DroppableEquipment tempbaseSpikeShield2({ SPIKE_SHIELD,2,COMMON_RARITY });
-	Equipment* baseSpikeShield2 = new Equipment(tempbaseSpikeShield2);
-	Equipment::lootableEquipmentManager->DeleteEquipmentFromLootTable(tempbaseSpikeShield2);
+	//DroppableEquipment tempbaseSpikeShield2({ SPIKE_SHIELD,2,COMMON_RARITY });
+	//Equipment* baseSpikeShield2 = new Equipment(tempbaseSpikeShield2);
+	//Equipment::lootableEquipmentManager->DeleteEquipmentFromLootTable(tempbaseSpikeShield2);
 
-	DroppableEquipment tempbaseSpikeShield3({ SPIKE_SHIELD,3,COMMON_RARITY });
-	Equipment* baseSpikeShield3 = new Equipment(tempbaseSpikeShield3);
-	Equipment::lootableEquipmentManager->DeleteEquipmentFromLootTable(tempbaseSpikeShield3);
+	//DroppableEquipment tempbaseSpikeShield3({ SPIKE_SHIELD,3,COMMON_RARITY });
+	//Equipment* baseSpikeShield3 = new Equipment(tempbaseSpikeShield3);
+	//Equipment::lootableEquipmentManager->DeleteEquipmentFromLootTable(tempbaseSpikeShield3);
 
 	inventoryManager.SendToInventory(baseSword3);
 	inventoryManager.SendToInventory(baseShield1);
