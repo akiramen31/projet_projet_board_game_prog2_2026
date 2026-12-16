@@ -371,7 +371,7 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 	{
 		int enemyHP = enemies[cursor.EnemyLock].GetHp();
 		int enemyMaxHP = enemies[cursor.EnemyLock].GetMaxHp();
-		enemyDescription.setString("                        " + std::to_string(enemyHP) + " / " + std::to_string(enemyMaxHP) + "\n" + std::to_string(enemies[cursor.EnemyLock].GetDamage()) + " Damages" + "\n"
+		enemyDescription.setString("                      " + std::to_string(enemyHP) + " / " + std::to_string(enemyMaxHP) + "\n" + std::to_string(enemies[cursor.EnemyLock].GetDamage()) + " Damages" + "\n"
 			+ std::to_string(enemies[cursor.EnemyLock].GetBlockPoint()) + " Block points");
 		float pourcentHPBar = (float)((float)enemyHP / (float)enemyMaxHP);
 		if (pourcentHPBar > 1)

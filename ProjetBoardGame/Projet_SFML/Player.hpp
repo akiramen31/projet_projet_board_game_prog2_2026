@@ -203,6 +203,8 @@ public:
 	bool GetInCurrentBattleState() { return inCurrentBattle; };
 	void SetInCurrentBattleState(bool _state) { inCurrentBattle = _state; };
 
+	bool IsInMarket() { return isInMarket; };
+	bool IsInBlackSmith() { return isInBlackSmith; };
 
 private:
 	//Made by Kilian

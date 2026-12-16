@@ -414,8 +414,6 @@ void Game::Draw(sf::RenderWindow& _window)
 	case IN_SMITH:
 		_window.setView(gameView.viewSmith);
 		blackSmith.DrawBlackSmith(_window);
-		_window.setView(gameView.viewPotion);
-		player.potionManager->Draw(_window);
 		_window.setView(gameView.viewInventory);
 		inventoryManager.Draw(_window);
 		break;

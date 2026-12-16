@@ -98,8 +98,7 @@ itemEquipSound(itemEquipBuffer)
 }
 
 InventoryManager::~InventoryManager()
-{
-}
+{}
 
 void InventoryManager::ShowCases()
 {
@@ -347,7 +346,7 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt, Player* _pla
 	}
 	else
 	{
-				
+
 		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && !isMousePressed)
 		{
 			if (spriteEquiped.getGlobalBounds().contains(worldPos))
@@ -407,7 +406,7 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt, Player* _pla
 		{
 			if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
 			{
-				
+
 				if (worldPos.y > scrollHeigthMax)
 				{
 					spriteScroll.setPosition(sf::Vector2f(spriteScroll.getPosition().x, float(scrollHeigthMax)));
@@ -606,10 +605,19 @@ void InventoryManager::SetNewPlayerMaxHP(Player* _player)
 	std::cout << "HP : " << _player->GetHP() << std::endl;
 
 	_player->maxHP = tempMaxHP;
-
-	if (_player->GetHP() > tempMaxHP)
+	if (!_player->IsInMarket() && !_player->IsInBlackSmith())
 	{
-		_player->SetHP(tempMaxHP);
+		if (_player->GetHP() > tempMaxHP)
+		{
+			_player->SetHP(tempMaxHP);
+		}
+	}
+	else
+	{
+		if (_player->GetHP() < tempMaxHP)
+		{
+			_player->SetHP(tempMaxHP);
+		}
 	}
 }
 
@@ -703,7 +711,7 @@ void InventoryManager::SetTextureForEquipement(EquipmentName _name)
 		break;
 	case SHIELD:
 		spriteEquipement.setTexture(textureEquipments);
-		spriteEquipement.setTextureRect(sf::IntRect({112 , 0 }, { 18 , 18 }));
+		spriteEquipement.setTextureRect(sf::IntRect({ 112 , 0 }, { 18 , 18 }));
 		break;
 	case SPIKE_SHIELD:
 		spriteEquipement.setTexture(textureEquipments);

@@ -115,6 +115,9 @@ private:
 	int GetFirstInventoryFree();
 
 	void SetNewPlayerMaxHP(Player* player);
+	void SetNewPlayerDamage(Player* player);
+	void SetNewPlayerReductionPoints(Player* player);
+
 
 	void SetTextureFromRarityEquiped(EquipmentRarity _rarity);
 	void SetTextureFromRarityInventory(EquipmentRarity _rarity);
