@@ -80,6 +80,7 @@ void BlackSmith::UpdateBlackSmith(sf::RenderWindow& _window, float _dt, Inventor
 
 	if (!isEquipmentInForge)
 	{
+
 		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && !isMousePressed)
 		{
 			if (spriteEquipmentSlotBeforeUpgrade.getGlobalBounds().contains(worldPos))

@@ -160,9 +160,12 @@ void Game::LaunchCellEvent()
 			break;
 		case SMITH:
 
+
+
 			if (!player.GetIsInBlackSmith())
 			{
 				gameView.inGameState = IN_SMITH;
+				player.SetIsInBlackSmith(true);
 			}
 			break;
 		case ENEMY:
@@ -261,7 +264,6 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 {
 
 
-
 	_window.setView(gameView.viewInventory);
 	inventoryManager.Update(_window, _dt, &player);
 
@@ -285,6 +287,13 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
 		player.Update(_window);
 		eventCellManager.updateEventCellManager(_dt);
+
+		if (player.GetCaseIndex() != 20)
+		{
+			player.SetIsInBlackSmith(false);
+		}
+
+
 		break;
 	case IN_MARKET:
 		_window.setView(gameView.viewMarket);
