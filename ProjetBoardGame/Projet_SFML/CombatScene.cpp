@@ -621,6 +621,7 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 				tempDamage += equipmentsInCombat2[i]->GetMainDamage();
 				tempSubDamage += equipmentsInCombat2[i]->GetSecondDamage();
 				blockPointTemp += equipmentsInCombat2[i]->GetBlockPoint();
+
 				break;
 			case HELMET:
 			case CHESTPLATE:
@@ -628,6 +629,7 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 			case SPIKE_SHIELD:
 				blockPointTemp += equipmentsInCombat2[i]->GetBlockPoint();
 				counterDamageTemp += equipmentsInCombat2[i]->GetCounterDamage();
+				_player.SetCounterDamage(true, counterDamageTemp);
 				break;
 			default:
 				break;
@@ -702,7 +704,7 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 
 				enemies[i].SetCurrentState(ATTACK_ENEMY);
 				enemies[i].GetAnimation().SetTotalFrame(5);
-
+				enemies[i].TakeOffHp(_player.GetCounterDamage());
 
 				if (enemies[i].type == ENRAGED_RAT)
 				{
