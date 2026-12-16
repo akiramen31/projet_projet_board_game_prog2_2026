@@ -40,7 +40,8 @@ public:
 	void DisplayDiceValue(float _dt, bool _condition);
 
 	void SetDeactivatedValue(int _value) { DeactivatedValue = _value; DeactivatedValueTurnLeft = 2; };
-
+	int GetDeactivatedValue() { return DeactivatedValue; };
+	int GetDeactivatedValueTurnleft() { return DeactivatedValueTurnLeft; };
 	int GetValue() { return value; };
 	int GetLastValue() { return lastValue; };
 

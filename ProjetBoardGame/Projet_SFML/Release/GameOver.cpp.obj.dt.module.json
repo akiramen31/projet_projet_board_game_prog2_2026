@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "Release\\GameOver.cpp.obj.dt.obj",
+            "outputs": [
+                "Release\\GameOver.cpp.obj.dt.module.json",
+                "Release\\GameOver.cpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

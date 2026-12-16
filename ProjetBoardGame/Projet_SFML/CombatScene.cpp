@@ -91,7 +91,8 @@ CombatScene::CombatScene()
 }
 
 CombatScene::~CombatScene()
-{}
+{
+}
 
 sf::Vector2f CombatScene::ImageToWorld(sf::Vector2f _pixel)
 {
@@ -280,6 +281,7 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 
 	playerHitFlash.Update(_dt);
 	enemyHitFlashes.resize(enemies.size());
+
 	for (HitFlash& flash : enemyHitFlashes)
 	{
 		flash.Update(_dt);
@@ -307,7 +309,6 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		_player.isAlive = false;
 		timer = 0.f;
 		currentSequence = DEFEAT;
-		std::cout << "MORT EZ BAHDSHAHDSADHAS" << std::endl;
 	}
 
 	for (unsigned i = 0; i < enemies.size(); )
@@ -325,7 +326,6 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 			enemies[i].GetAnimation().SetAnimationSpeed(0.15f);
 			enemies[i].GetAnimation().SetTotalFrame(4);
 
-			//enemies[i].GetAnimation().SetCurrentFrame(0);
 		}
 		if (enemies[i].GetAnimation().GetCurrentFrame() == enemies[i].GetAnimation().GetTotalFrame() - 1 && enemies[i].GetAnimation().GetCurrentState() == CURSE_ENEMY)
 		{
@@ -334,7 +334,6 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 			enemies[i].GetAnimation().SetCurrentFrame(0);
 		}
 
-		// On attend la fin du flash pour retirer un ennemi mort
 		if (enemies[i].GetEnemyDead() && !enemyHitFlashes[i].IsActive())
 		{
 			enemies.erase(enemies.begin() + i);
@@ -370,7 +369,7 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		int enemyHP = enemies[cursor.EnemyLock].GetHp();
 		int enemyMaxHP = enemies[cursor.EnemyLock].GetMaxHp();
 		enemyDescription.setString("                        " + std::to_string(enemyHP) + " / " + std::to_string(enemyMaxHP) + "\n" + std::to_string(enemies[cursor.EnemyLock].GetDamage()) + " Damages" + "\n"
-		+ std::to_string(enemies[cursor.EnemyLock].GetBlockPoint()) + " Block points");
+			+ std::to_string(enemies[cursor.EnemyLock].GetBlockPoint()) + " Block points");
 		float pourcentHPBar = (float)((float)enemyHP / (float)enemyMaxHP);
 		if (pourcentHPBar > 1)
 		{
@@ -517,8 +516,12 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		int tempSubDamage = 0;
 		int blockPointTemp = 0;
 		int counterDamageTemp = 0;
-		equipmentsInCombat = _inventoryManager.EquipmentAtCol(_dice.GetValue());
-		equipmentsInCombat2 = _inventoryManager.EquipmentAtCol(_dice2.GetValue());
+		if (_dice.GetDeactivatedValue() != _dice.GetValue())
+		{
+			equipmentsInCombat = _inventoryManager.EquipmentAtCol(_dice.GetValue());
+			equipmentsInCombat2 = _inventoryManager.EquipmentAtCol(_dice2.GetValue());
+
+		}
 
 		for (unsigned i = 0; i < equipmentsInCombat.size(); i++)
 		{
@@ -664,7 +667,6 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 
 	case ENEMY_ACTION:
 	{
-		// Laisse finir les flashs (et retirer les morts) avant la riposte
 		bool enemyStillFlashing = false;
 		for (const HitFlash& flash : enemyHitFlashes)
 		{
@@ -729,7 +731,6 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 
 		}
 
-		// Flash seulement si le joueur a vraiment perdu des PV
 		if (_player.GetHP() < hpBeforeAttacks)
 		{
 			playerHitFlash.Trigger();
@@ -761,8 +762,6 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		{
 			defeatReached = true;
 			SetGameState(GAME_OVER);
-			//VOIR LA SUITE HIHI
-
 		}
 		break;
 	default:
