@@ -7,54 +7,54 @@ itemEquipSound(itemEquipBuffer)
 {
 	spriteEquiped.setOrigin(sf::Vector2f(0, float(textureEquiped.getSize().y)));
 
-	if (!textureContainer0.loadFromFile("Assets/EquippedInventory/ItemContainer_0.png"))
+	if (!textureContainer0.loadFromFile("Assets/Inventory/ItemContainer_0.png"))
 	{
 		std::cout << "Impossible de charger ItemContainer_0.png" << std::endl;
 		return;
 	}
-	if (!textureContainer1.loadFromFile("Assets/EquippedInventory/ItemContainer_1.png"))
+	if (!textureContainer1.loadFromFile("Assets/Inventory/ItemContainer_1.png"))
 	{
 		std::cout << "Impossible de charger ItemContainer_1.png" << std::endl;
 		return;
 	}
-	if (!textureContainer2.loadFromFile("Assets/EquippedInventory/ItemContainer_2.png"))
+	if (!textureContainer2.loadFromFile("Assets/Inventory/ItemContainer_2.png"))
 	{
 		std::cout << "Impossible de charger ItemContainer_2.png" << std::endl;
 		return;
 	}
-	if (!textureContainer3.loadFromFile("Assets/EquippedInventory/ItemContainer_3.png"))
+	if (!textureContainer3.loadFromFile("Assets/Inventory/ItemContainer_3.png"))
 	{
 		std::cout << "Impossible de charger ItemContainer_3.png" << std::endl;
 		return;
 	}
-	if (!textureContainer4.loadFromFile("Assets/EquippedInventory/ItemContainer_4.png"))
+	if (!textureContainer4.loadFromFile("Assets/Inventory/ItemContainer_4.png"))
 	{
 		std::cout << "Impossible de charger ItemContainer_4.png" << std::endl;
 		return;
 	}
 	spriteContainer.setTexture(textureContainer0, true);
 
-	if (!textureContainerInventory0.loadFromFile("Assets/EquippedInventory/Baseinventory_Item_0.png"))
+	if (!textureContainerInventory0.loadFromFile("Assets/Inventory/Baseinventory_Item_0.png"))
 	{
 		std::cout << "Impossible de charger ItemContainer_0.png" << std::endl;
 		return;
 	}
-	if (!textureContainerInventory1.loadFromFile("Assets/EquippedInventory/Baseinventory_Item_1.png"))
+	if (!textureContainerInventory1.loadFromFile("Assets/Inventory/Baseinventory_Item_1.png"))
 	{
 		std::cout << "Impossible de charger ItemContainer_1.png" << std::endl;
 		return;
 	}
-	if (!textureContainerInventory2.loadFromFile("Assets/EquippedInventory/Baseinventory_Item_2.png"))
+	if (!textureContainerInventory2.loadFromFile("Assets/Inventory/Baseinventory_Item_2.png"))
 	{
 		std::cout << "Impossible de charger ItemContainer_2.png" << std::endl;
 		return;
 	}
-	if (!textureContainerInventory3.loadFromFile("Assets/EquippedInventory/Baseinventory_Item_3.png"))
+	if (!textureContainerInventory3.loadFromFile("Assets/Inventory/Baseinventory_Item_3.png"))
 	{
 		std::cout << "Impossible de charger ItemContainer_3.png" << std::endl;
 		return;
 	}
-	if (!textureContainerInventory4.loadFromFile("Assets/EquippedInventory/Baseinventory_Item_4.png"))
+	if (!textureContainerInventory4.loadFromFile("Assets/Inventory/Baseinventory_Item_4.png"))
 	{
 		std::cout << "Impossible de charger ItemContainer_4.png" << std::endl;
 		return;
@@ -70,7 +70,7 @@ itemEquipSound(itemEquipBuffer)
 	spriteEquipement.setTexture(textureEquipments, true);
 	//spriteEquipement.setOrigin(sf::Vector2f( -4.f, -4.f));
 
-	if (!textureInventory.loadFromFile("Assets/EquippedInventory/Baseinventory.png"))
+	if (!textureInventory.loadFromFile("Assets/Inventory/Baseinventory.png"))
 	{
 		std::cout << "Impossible de charger Baseinventory.png" << std::endl;
 		return;
@@ -78,7 +78,7 @@ itemEquipSound(itemEquipBuffer)
 	spriteInventory.setTexture(textureInventory, true);
 	spriteInventory.setOrigin(sf::Vector2f(float(textureInventory.getSize().x), 0.f));
 
-	if (!textureScroll.loadFromFile("Assets/EquippedInventory/ScrollButton.png"))
+	if (!textureScroll.loadFromFile("Assets/Inventory/ScrollButton.png"))
 	{
 		std::cout << "Impossible de charger Baseinventory.png" << std::endl;
 		return;
