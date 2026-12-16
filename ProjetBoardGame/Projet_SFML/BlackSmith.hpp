@@ -53,6 +53,9 @@ public:
 
 	void ExitBlackSmith(InventoryManager* _inventory);
 
+	bool GetIsEquipmentInForge() { return isEquipmentInForge; };
+	void SetIsEquipmentInForge(bool _state) { isEquipmentInForge = _state; };
+
 private:
 	std::string EquipementDataToString(Equipment* _equipement);
 

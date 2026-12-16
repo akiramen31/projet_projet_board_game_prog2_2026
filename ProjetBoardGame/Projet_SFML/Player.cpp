@@ -273,11 +273,9 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 
 			if (!GetCase20Travel() && GetCaseIndex() == 20)
 			{
-				cout << "test cell 20" << endl;
 				SetIsMoving(false);
 				Case20TravelConfirm(true);
 				semiTurnCount++;
-				marketTravel = false;
 				numberMovePlayer = 0;
 			}
 
@@ -291,6 +289,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			if (stepCount > 1 && GetCaseIndex() == 0 && !marketTravel)
 			{
 
+				cout << "test market" << endl;
 				marketTravel = true;
 				Case10TravelConfirm(false);
 				Case20TravelConfirm(false);
@@ -298,6 +297,12 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 				SetIsMoving(false);
 				semiTurnCount++;
 				numberMovePlayer = 0;
+			}
+
+
+			if (GetCaseIndex() > 1 && marketTravel)
+			{
+				marketTravel = false;
 			}
 
 		}

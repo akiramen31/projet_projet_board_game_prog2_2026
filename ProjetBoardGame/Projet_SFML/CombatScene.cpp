@@ -439,28 +439,24 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		{
 			EquipmentName nameTemp = equipmentsInCombat[i]->GetName();
 
+			if (nameTemp == SWORD || nameTemp == SCIMITAR || nameTemp == DAGGER || nameTemp == SPEAR || nameTemp == AXE)
+			{
+				swordAttackSound.play();
+			}
+			else if (nameTemp == MULTISPELL || nameTemp == MONOSPELL)
+			{
+				fireBallSound.play();
+			}
+
 			switch (nameTemp)
 			{
 			case SWORD:
-				swordAttackSound.play();
-				break;
 			case SCIMITAR:
-				swordAttackSound.play();
-				break;
 			case DAGGER:
-				swordAttackSound.play();
-				break;
 			case SPEAR:
-				swordAttackSound.play();
-				break;
 			case AXE:
-				swordAttackSound.play();
-				break;
 			case MULTISPELL:
-				fireBallSound.play();
-				break;
 			case MONOSPELL:
-				fireBallSound.play();
 				tempDamage += equipmentsInCombat[i]->GetMainDamage();
 				tempSubDamage += equipmentsInCombat[i]->GetSecondDamage();
 				blockPointTemp += equipmentsInCombat[i]->GetBlockPoint();
@@ -490,26 +486,24 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		{
 			EquipmentName nameTemp = equipmentsInCombat2[i]->GetName();
 
+			if (nameTemp == SWORD || nameTemp == SCIMITAR || nameTemp == DAGGER || nameTemp == SPEAR || nameTemp == AXE)
+			{
+				swordAttackSound.play();
+			}
+			else if (nameTemp == MULTISPELL || nameTemp == MONOSPELL)
+			{
+				fireBallSound.play();
+			}
+
+
 			switch (nameTemp)
 			{
 			case SWORD:
-				swordAttackSound.play();
-				break;
 			case SCIMITAR:
-				swordAttackSound.play();
-				break;
 			case DAGGER:
-				swordAttackSound.play();
-				break;
 			case SPEAR:
-				swordAttackSound.play();
-				break;
 			case AXE:
-				swordAttackSound.play();
-				break;
 			case MULTISPELL:
-				swordAttackSound.play();
-				break;
 			case MONOSPELL:
 				tempDamage += equipmentsInCombat2[i]->GetMainDamage();
 				tempSubDamage += equipmentsInCombat2[i]->GetSecondDamage();
