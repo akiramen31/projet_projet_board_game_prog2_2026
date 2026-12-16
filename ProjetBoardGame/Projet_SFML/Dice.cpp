@@ -40,57 +40,10 @@ void Dice::GenerateRandomValue(int _minimum, int _maximum)
 
 }
 
-//void Dice::DisplayDiceValue(float _dt, bool _condition)
-//{
-//	IncrementeTimerDice(_dt);
-//
-//	if (_condition)
-//	{
-//		if (GetTimerDice() > 1.5f)
-//		{
-//			IncrementeTimerDice(-GetTimerDice());
-//		}
-//
-//	}
-//
-//
-//	if (GetTimerDice() < 0.1f)
-//	{
-//		SetPlayAnimationDice(true);
-//	}
-//
-//
-//	if (GetPlayAnimationState())
-//	{
-//		DiceSpriteAnimation.UpdateAnimation(_dt);
-//
-//		if (GetTimerDice() > 1.5f)
-//		{
-//			int forbidden = GetLastValue();
-//
-//			if (!forbidden)
-//			{
-//				forbidden = 1;
-//			}
-//
-//			GenerateRandomValue(1, 6, forbidden);
-//
-//			SetPlayAnimationDice(false);
-//			DiceSpriteAnimation.SetCurrentFrame(GetDiceValue(GetValue()));
-//			DiceSpriteAnimation.UpdateAnimation(0.0000001f);
-//
-//		}
-//
-//	}
-//
-//
-//
-//}
 
 void Dice::DisplayDiceValue(float _dt, bool _condition)
 {
-	//int state = 0;
-	//int numberFrame = 8;
+	
 
 	IncrementeTimerDice(_dt);
 
@@ -130,12 +83,7 @@ void Dice::DisplayDiceValue(float _dt, bool _condition)
 
 		if (GetTimerDice() > 1.5f)
 		{
-			/*int forbidden = GetLastValue();
-
-			if (!forbidden)
-			{
-				forbidden = 1;
-			}*/
+		
 
 			GenerateRandomValue(1, 6);
 
@@ -145,8 +93,11 @@ void Dice::DisplayDiceValue(float _dt, bool _condition)
 
 			if (DiceSpriteAnimation.GetCurrentFrame() == 2)
 			{
+				cout << "test dice sound" << endl;
+
 				diceRollSound.play();
-				//cout << DiceSpriteAnimation.GetCurrentFrame() << endl;
+
+
 				DiceSpriteAnimation.IsPlayingActivate(false);
 				SetPlayAnimationDice(false);
 			}
