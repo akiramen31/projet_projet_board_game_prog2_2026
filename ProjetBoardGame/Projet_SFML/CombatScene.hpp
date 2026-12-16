@@ -101,4 +101,12 @@ private:
 	sf::Texture ActionCurseTexture;
 	sf::Sprite ActionCurseSprite;
 
+
+
+	sf::SoundBuffer fireBallBuffer;
+	sf::SoundBuffer swordAttackBuffer;
+
+	sf::Sound fireBallSound;
+	sf::Sound swordAttackSound;
+	
 };

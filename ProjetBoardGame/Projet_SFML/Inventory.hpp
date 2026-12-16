@@ -151,6 +151,11 @@ private:
 	sf::Texture textureContainerInventory4;
 	sf::Sprite spriteContainerInventory;
 
+
+	sf::SoundBuffer itemEquipBuffer;
+	sf::Sound itemEquipSound;
+
+
 	sf::Font font;
 
 	int scrollHeigthMax = 0;

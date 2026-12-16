@@ -12,7 +12,9 @@
 
 //Entirely made by Kilian
 
-Dice::Dice(AnimationManager _animation) : DiceSpriteAnimation(_animation)
+Dice::Dice(AnimationManager _animation) : DiceSpriteAnimation(_animation),
+diceRollBuffer("Assets/Sound and Music/dice_roll_2.ogg"),
+diceRollSound(diceRollBuffer)
 {
 	value = 0;
 	lastValue = 0;
@@ -143,7 +145,8 @@ void Dice::DisplayDiceValue(float _dt, bool _condition)
 
 			if (DiceSpriteAnimation.GetCurrentFrame() == 2)
 			{
-				cout << DiceSpriteAnimation.GetCurrentFrame() << endl;
+				diceRollSound.play();
+				//cout << DiceSpriteAnimation.GetCurrentFrame() << endl;
 				DiceSpriteAnimation.IsPlayingActivate(false);
 				SetPlayAnimationDice(false);
 			}

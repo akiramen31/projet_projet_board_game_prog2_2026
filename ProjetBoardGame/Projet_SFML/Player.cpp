@@ -83,7 +83,7 @@ void PotionManager::Draw(sf::RenderWindow& _window)
 PotionManager::~PotionManager()
 {}
 
-Player::Player(int _HP, int _Damage, AnimationManager _animation, string _pathBattleScene) : playerSpriteAnimation(_animation)
+Player::Player(int _HP, int _Damage, AnimationManager _animation, string _pathBattleScene) : playerSpriteAnimation(_animation), stepBuffer("Assets/Sound and Music/soundStep.ogg"), stepSound(stepBuffer)
 {
 	static PotionManager tempPotionManager = PotionManager();
 	// Base stats of the player
@@ -101,7 +101,7 @@ Player::Player(int _HP, int _Damage, AnimationManager _animation, string _pathBa
 	sf::Vector2f playerSize = playerSpriteAnimation.GetSprite().getGlobalBounds().size;
 	playerSpriteAnimation.GetSprite().setOrigin({ playerSize.x / 2 , playerSize.y });
 
-
+	stepSound.setVolume(200.f);
 
 }
 void Player::LoadPotionManagerLink(PotionManager* _potionmanager)
@@ -252,6 +252,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			{
 				playerSpriteAnimation.GetSprite().move({ -distXInterCell / speed, -distYInterCell / speed });
 				numberMoveInterCell++;
+				stepSound.play();
 			}
 			else
 			{

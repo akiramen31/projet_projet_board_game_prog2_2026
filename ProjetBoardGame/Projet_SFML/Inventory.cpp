@@ -2,7 +2,8 @@
 
 InventoryManager::InventoryManager(string _texturePath) : textureEquiped(_texturePath), spriteEquiped(textureEquiped),
 spriteContainer(textureContainer0), spriteContainerInventory(textureContainerInventory0), spriteInventory(textureInventory),
-spriteScroll(textureScroll), spriteEquipement(textureWeapon), equipmentTaken(nullptr), newEquipement(nullptr)
+spriteScroll(textureScroll), spriteEquipement(textureWeapon), equipmentTaken(nullptr), newEquipement(nullptr), itemEquipBuffer("Assets/Sound and Music/Alice_item_equip.ogg"),
+itemEquipSound(itemEquipBuffer)
 {
 	spriteEquiped.setOrigin(sf::Vector2f(0, float(textureEquiped.getSize().y)));
 
@@ -230,6 +231,9 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 
 	if (spriteEquiped.getGlobalBounds().contains(worldPos) && !isEquipementTaken)
 	{
+
+		//itemEquipSound.play();
+
 		text.setPosition(sf::Vector2f(float(worldPos.x), float(worldPos.y)));
 
 		for (int row = 0; row < MAX_ROW; row++)
@@ -255,6 +259,8 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 
 	if (isEquipementTaken)
 	{
+		//itemEquipSound.play();
+
 		spriteContainer.setTextureRect(sf::IntRect({ 0, int(CELL_HEIGHT_WITH_OFFSET * (equipmentTaken->GetCaseSize() - 1)) }, { (int)CELL_WIDTH * equipmentTaken->GetCaseSize(), (int)CELL_HEIGHT_WITH_OFFSET }));
 		sf::Vector2f positionCenter(-16.f, -16.f);
 		spriteContainer.setPosition(worldPos + positionCenter);
@@ -318,6 +324,7 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt, Player* _pla
 
 	if (isEquipementTaken)
 	{
+		itemEquipSound.play();
 		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && !isMousePressed)
 		{
 			if (spriteEquiped.getGlobalBounds().contains(worldPos))
@@ -340,6 +347,7 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt, Player* _pla
 	}
 	else
 	{
+				
 		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && !isMousePressed)
 		{
 			if (spriteEquiped.getGlobalBounds().contains(worldPos))
@@ -399,6 +407,7 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt, Player* _pla
 		{
 			if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
 			{
+				
 				if (worldPos.y > scrollHeigthMax)
 				{
 					spriteScroll.setPosition(sf::Vector2f(spriteScroll.getPosition().x, float(scrollHeigthMax)));
