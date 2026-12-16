@@ -102,6 +102,8 @@ private:
 
 	void SetTextEvent(string _string);
 
+	int GetWeightedRandomIndex(const std::map<int, Event>& eventMap);
+
 	sf::Font font;
 	sf::Text text;
 	float timerText = 0;

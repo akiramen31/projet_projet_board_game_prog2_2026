@@ -53,6 +53,9 @@ public:
 
 	void ExitBlackSmith(InventoryManager* _inventory);
 
+	bool GetIsEquipmentInForge() { return isEquipmentInForge; };
+	void SetIsEquipmentInForge(bool _state) { isEquipmentInForge = _state; };
+
 private:
 	std::string EquipementDataToString(Equipment* _equipement);
 
@@ -95,7 +98,12 @@ private:
 	bool blackSmithActive = false;
 
 	float timerBlackSmithActivate = 0.0f;
+
+	sf::SoundBuffer buyUpgradeBuffer;
+	sf::Sound buyUpgradeSound;
 		
+	sf::SoundBuffer legendaryBuffer;
+	sf::Sound legendarySound;
 
 };
 #pragma endregion

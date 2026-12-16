@@ -8,6 +8,8 @@
 #define KEY_CHOICE sf::Keyboard::Key
 
 
+
+
 namespace Game
 {
 	enum InGameState
@@ -16,6 +18,7 @@ namespace Game
 		IN_MARKET,
 		IN_SMITH,
 		IN_BATTLE,
+		IN_TRANSITION
 		//IN_MAP,
 	};
 

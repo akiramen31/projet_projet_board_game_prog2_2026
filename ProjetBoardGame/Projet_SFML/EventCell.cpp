@@ -68,23 +68,7 @@ void EventCellManager::DrawEventCellManager(sf::RenderWindow& _window)
 
 void EventCellManager::DrawBuffEvent(Player& _player, Dice& _dice, InventoryManager& _inventory, LootableEquipmentManager& _lootableEquipement)
 {
-	int totalWeight = 0;
-
-	for (size_t i = 0; i < m_buffEvent.size(); i++)
-	{
-		totalWeight += m_buffEvent.at(i).probabilityWeight;
-	}
-
-	int randVal = rand() % totalWeight;
-	int val = 0;
-	int index = 0;
-	val += m_debuffEvent[0].probabilityWeight;
-
-	while (randVal > val)
-	{
-		index++;
-		val += m_buffEvent[index].probabilityWeight;
-	}
+	int index = GetWeightedRandomIndex(m_buffEvent);
 
 	//std::cout << "DrawBuffEvent " << index << std::endl;
 
@@ -115,25 +99,7 @@ void EventCellManager::DrawBuffEvent(Player& _player, Dice& _dice, InventoryMana
 
 bool EventCellManager::DrawDebuffEvent(Player& _player, Dice& _dice, InventoryManager& _inventory)
 {
-	int totalWeight = 0;
-
-	for (size_t i = 0; i < m_debuffEvent.size(); i++)
-	{
-		totalWeight += m_debuffEvent.at(i).probabilityWeight;
-	}
-
-	int randVal = rand() % totalWeight;
-	int val = 0;
-	int index = 0;
-	val += m_debuffEvent[0].probabilityWeight;
-
-	while (randVal > val)
-	{
-		index++;
-		val += m_debuffEvent[index].probabilityWeight;
-	}
-
-	//std::cout << "DrawDebuffEvent " << index << std::endl;
+	int index = GetWeightedRandomIndex(m_debuffEvent);
 
 	switch (index)
 	{
@@ -165,23 +131,7 @@ bool EventCellManager::DrawDebuffEvent(Player& _player, Dice& _dice, InventoryMa
 
 void EventCellManager::DrawBlessing(Player& _player, Dice& _dice, InventoryManager& _inventory)
 {
-	int totalWeight = 0;
-
-	for (size_t i = 0; i < m_blessingEvent.size(); i++)
-	{
-		totalWeight += m_blessingEvent.at(i).probabilityWeight;
-	}
-
-	int randVal = rand() % totalWeight;
-	int val = 0;
-	int index = 0;
-	val += m_debuffEvent[0].probabilityWeight;
-
-	while (randVal > val)
-	{
-		index++;
-		val += m_blessingEvent[index].probabilityWeight;
-	}
+	int index = GetWeightedRandomIndex(m_blessingEvent);
 
 	switch (index)
 	{
@@ -218,23 +168,7 @@ void EventCellManager::DrawBlessing(Player& _player, Dice& _dice, InventoryManag
 
 void EventCellManager::DrawCurse(Player& _player, Dice& _dice, InventoryManager& _inventory)
 {
-	int totalWeight = 0;
-
-	for (size_t i = 0; i < m_curseEvent.size(); i++)
-	{
-		totalWeight += m_curseEvent.at(i).probabilityWeight;
-	}
-
-	int randVal = rand() % totalWeight;
-	int val = 0;
-	int index = 0;
-	val += m_debuffEvent[0].probabilityWeight;
-
-	while (randVal > val)
-	{
-		index++;
-		val += m_curseEvent[index].probabilityWeight;
-	}
+	int index = GetWeightedRandomIndex(m_curseEvent);
 
 	switch (index)
 	{
@@ -308,6 +242,11 @@ void EventCellManager::EventCoin(Player& _player, int amount, bool isBuff)
 		int val = rand() % 6 + 1;
 		coin -= val * 50;
 		SetTextEvent(("You lost " + to_string(val * 50) + " coins"));
+
+		if (coin < 0)
+		{
+			coin = 0;
+		}
 	}
 	_player.SetCoin(coin);
 }
@@ -369,6 +308,31 @@ void EventCellManager::SetTextEvent(string _string)
 	timerText = 2.f;
 	text.setString(_string);
 	text.setOrigin(text.getLocalBounds().getCenter());
+}
+
+int EventCellManager::GetWeightedRandomIndex(const std::map<int, Event>& eventMap)
+{
+	int totalWeight = 0;
+	for (const auto& pair : eventMap)
+	{
+		totalWeight += pair.second.probabilityWeight;
+	}
+
+	if (totalWeight <= 0) return -1;
+
+	int randVal = rand() % totalWeight;
+	int cumulativeWeight = 0;
+
+	for (const auto& pair : eventMap)
+	{
+		cumulativeWeight += pair.second.probabilityWeight;
+		if (randVal < cumulativeWeight)
+		{
+			return pair.first;
+		}
+	}
+
+	return -1;
 }
 
 void EventCellManager::CheckCornerCase(CornerEvent _event, Player& _player)

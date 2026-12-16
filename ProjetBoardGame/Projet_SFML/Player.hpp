@@ -131,6 +131,8 @@ public:
 	int Getlevel() { return level; }
 	sf::Vector2f GetTempScale() { return tempScale; };
 	void SetTempScale(sf::Vector2f _tempScale) { tempScale = _tempScale; };
+	void SetCounterDamage(bool _isActive, int _value);
+	int GetCounterDamage() { return counterDamage; };
 
 	////Made by Akira
 	int GetDiceAmount();
@@ -201,6 +203,8 @@ public:
 	bool GetInCurrentBattleState() { return inCurrentBattle; };
 	void SetInCurrentBattleState(bool _state) { inCurrentBattle = _state; };
 
+	bool IsInMarket() { return isInMarket; };
+	bool IsInBlackSmith() { return isInBlackSmith; };
 
 private:
 	//Made by Kilian
@@ -210,6 +214,7 @@ private:
 	float visualDamage = 0;
 	int blockPoint = 0;
 	int damage = 25;
+	int counterDamage = 0;
 
 	int caseIndex = 0;
 	AnimationManager playerSpriteAnimation;
@@ -254,7 +259,7 @@ private:
 
 	int semiTurnCount = 0;
 
-	int level = 3;
+	int level = 1;
 	int templevel = 0;
 
 	bool inCurrentCell = false;
@@ -266,6 +271,9 @@ private:
 	float timerTransitionBoardToFight = 0.0f;
 
 	bool inCurrentBattle = false;
+
+	sf::SoundBuffer stepBuffer;
+	sf::Sound stepSound;
 
 };
 

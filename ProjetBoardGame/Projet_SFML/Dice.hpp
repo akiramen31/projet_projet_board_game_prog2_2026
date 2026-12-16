@@ -35,12 +35,13 @@ public:
 	//Basuc getters and setters for the dice's attributes, allowing for retrieval and modification of its properties such as value, last value, deactivated value, and deactivated value turn left.
 	int GetDiceValue();
 	void SubtractDiceValue(int _value);
-	void GenerateRandomValue(int _minimum, int _maximum, int _forbiddenValue);
+	void GenerateRandomValue(int _minimum, int _maximum);
 
 	void DisplayDiceValue(float _dt, bool _condition);
 
 	void SetDeactivatedValue(int _value) { DeactivatedValue = _value; DeactivatedValueTurnLeft = 2; };
-
+	int GetDeactivatedValue() { return DeactivatedValue; };
+	int GetDeactivatedValueTurnleft() { return DeactivatedValueTurnLeft; };
 	int GetValue() { return value; };
 	int GetLastValue() { return lastValue; };
 
@@ -65,7 +66,8 @@ private:
 	float timerDice = 2.0f;
 	bool playAnimation = false;
 
-
+	sf::SoundBuffer diceRollBuffer;
+	sf::Sound diceRollSound;
 
 };
 

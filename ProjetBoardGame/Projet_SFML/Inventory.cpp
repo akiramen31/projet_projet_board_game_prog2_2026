@@ -2,7 +2,8 @@
 
 InventoryManager::InventoryManager(string _texturePath) : textureEquiped(_texturePath), spriteEquiped(textureEquiped),
 spriteContainer(textureContainer0), spriteContainerInventory(textureContainerInventory0), spriteInventory(textureInventory),
-spriteScroll(textureScroll), spriteEquipement(textureWeapon), equipmentTaken(nullptr), newEquipement(nullptr)
+spriteScroll(textureScroll), spriteEquipement(textureEquipments), equipmentTaken(nullptr), newEquipement(nullptr), itemEquipBuffer("Assets/Sound and Music/Alice_item_equip.ogg"),
+itemEquipSound(itemEquipBuffer)
 {
 	spriteEquiped.setOrigin(sf::Vector2f(0, float(textureEquiped.getSize().y)));
 
@@ -61,12 +62,12 @@ spriteScroll(textureScroll), spriteEquipement(textureWeapon), equipmentTaken(nul
 	spriteContainerInventory.setTexture(textureContainerInventory0, true);
 	spriteContainerInventory.setOrigin(sf::Vector2f(-1.f, -1.f));
 
-	if (!textureWeapon.loadFromFile("Assets/Weapon.png"))
+	if (!textureEquipments.loadFromFile("Assets/Equipments.png"))
 	{
 		std::cout << "Impossible de charger Weapon.png" << std::endl;
 		return;
 	}
-	spriteEquipement.setTexture(textureWeapon, true);
+	spriteEquipement.setTexture(textureEquipments, true);
 	//spriteEquipement.setOrigin(sf::Vector2f( -4.f, -4.f));
 
 	if (!textureInventory.loadFromFile("Assets/EquippedInventory/Baseinventory.png"))
@@ -97,8 +98,7 @@ spriteScroll(textureScroll), spriteEquipement(textureWeapon), equipmentTaken(nul
 }
 
 InventoryManager::~InventoryManager()
-{
-}
+{}
 
 void InventoryManager::ShowCases()
 {
@@ -230,6 +230,9 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 
 	if (spriteEquiped.getGlobalBounds().contains(worldPos) && !isEquipementTaken)
 	{
+
+		//itemEquipSound.play();
+
 		text.setPosition(sf::Vector2f(float(worldPos.x), float(worldPos.y)));
 
 		for (int row = 0; row < MAX_ROW; row++)
@@ -255,6 +258,8 @@ void InventoryManager::Draw(sf::RenderWindow& _window)
 
 	if (isEquipementTaken)
 	{
+		//itemEquipSound.play();
+
 		spriteContainer.setTextureRect(sf::IntRect({ 0, int(CELL_HEIGHT_WITH_OFFSET * (equipmentTaken->GetCaseSize() - 1)) }, { (int)CELL_WIDTH * equipmentTaken->GetCaseSize(), (int)CELL_HEIGHT_WITH_OFFSET }));
 		sf::Vector2f positionCenter(-16.f, -16.f);
 		spriteContainer.setPosition(worldPos + positionCenter);
@@ -318,6 +323,7 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt, Player* _pla
 
 	if (isEquipementTaken)
 	{
+		itemEquipSound.play();
 		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && !isMousePressed)
 		{
 			if (spriteEquiped.getGlobalBounds().contains(worldPos))
@@ -340,6 +346,7 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt, Player* _pla
 	}
 	else
 	{
+
 		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && !isMousePressed)
 		{
 			if (spriteEquiped.getGlobalBounds().contains(worldPos))
@@ -399,6 +406,7 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt, Player* _pla
 		{
 			if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
 			{
+
 				if (worldPos.y > scrollHeigthMax)
 				{
 					spriteScroll.setPosition(sf::Vector2f(spriteScroll.getPosition().x, float(scrollHeigthMax)));
@@ -597,10 +605,19 @@ void InventoryManager::SetNewPlayerMaxHP(Player* _player)
 	std::cout << "HP : " << _player->GetHP() << std::endl;
 
 	_player->maxHP = tempMaxHP;
-
-	if (_player->GetHP() > tempMaxHP)
+	if (!_player->IsInMarket() && !_player->IsInBlackSmith())
 	{
-		_player->SetHP(tempMaxHP);
+		if (_player->GetHP() > tempMaxHP)
+		{
+			_player->SetHP(tempMaxHP);
+		}
+	}
+	else
+	{
+		if (_player->GetHP() < tempMaxHP)
+		{
+			_player->SetHP(tempMaxHP);
+		}
 	}
 }
 
@@ -657,44 +674,48 @@ void InventoryManager::SetTextureForEquipement(EquipmentName _name)
 	switch (_name)
 	{
 	case SWORD:
-		spriteEquipement.setTexture(textureWeapon);
+		spriteEquipement.setTexture(textureEquipments);
 		spriteEquipement.setTextureRect(sf::IntRect({ 3 , 7 }, { 22 , 23 }));
 		break;
 	case SCIMITAR:
-		spriteEquipement.setTexture(textureWeapon);
+		spriteEquipement.setTexture(textureEquipments);
 		spriteEquipement.setTextureRect(sf::IntRect({ 57 , 7 }, { 20 , 23 }));
 		break;
 	case DAGGER:
-		spriteEquipement.setTexture(textureWeapon);
+		spriteEquipement.setTexture(textureEquipments);
 		spriteEquipement.setTextureRect(sf::IntRect({ 83 , 7 }, { 16 , 23 }));
 		break;
 	case SPEAR:
-		spriteEquipement.setTexture(textureWeapon);
+		spriteEquipement.setTexture(textureEquipments);
 		spriteEquipement.setTextureRect(sf::IntRect({ 73 , 46 }, { 22 , 21 }));
 		break;
 	case AXE:
-		spriteEquipement.setTexture(textureWeapon);
+		spriteEquipement.setTexture(textureEquipments);
 		spriteEquipement.setTextureRect(sf::IntRect({ 14 , 49 }, { 23 , 23 }));
 		break;
 	case MULTISPELL:
-		spriteEquipement.setTexture(textureWeapon);
+		spriteEquipement.setTexture(textureEquipments);
 		spriteEquipement.setTextureRect(sf::IntRect({ 28 , 7 }, { 25 , 27 }));
 		break;
 	case MONOSPELL:
-		spriteEquipement.setTexture(textureWeapon);
+		spriteEquipement.setTexture(textureEquipments);
 		spriteEquipement.setTextureRect(sf::IntRect({ 28 , 7 }, { 25 , 27 }));
 		break;
 	case HELMET:
-		spriteEquipement.setTextureRect(sf::IntRect({ 0 , 0 }, { 0 , 0 }));
+		spriteEquipement.setTexture(textureEquipments);
+		spriteEquipement.setTextureRect(sf::IntRect({ 148 , 0 }, { 18 , 19 }));
 		break;
 	case CHESTPLATE:
-		spriteEquipement.setTextureRect(sf::IntRect({ 0 , 0 }, { 0 , 0 }));
+		spriteEquipement.setTexture(textureEquipments);
+		spriteEquipement.setTextureRect(sf::IntRect({ 130 , 0 }, { 17 , 17 }));
 		break;
 	case SHIELD:
-		spriteEquipement.setTextureRect(sf::IntRect({ 0 , 0 }, { 0 , 0 }));
+		spriteEquipement.setTexture(textureEquipments);
+		spriteEquipement.setTextureRect(sf::IntRect({ 112 , 0 }, { 18 , 18 }));
 		break;
 	case SPIKE_SHIELD:
-		spriteEquipement.setTextureRect(sf::IntRect({ 0 , 0 }, { 0 , 0 }));
+		spriteEquipement.setTexture(textureEquipments);
+		spriteEquipement.setTextureRect(sf::IntRect({ 169 , 0 }, { 18 , 20 }));
 		break;
 	default:
 		break;

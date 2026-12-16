@@ -117,6 +117,9 @@ private:
 	int GetFirstInventoryFree();
 
 	void SetNewPlayerMaxHP(Player* player);
+	void SetNewPlayerDamage(Player* player);
+	void SetNewPlayerReductionPoints(Player* player);
+
 
 	void SetTextureFromRarityEquiped(EquipmentRarity _rarity);
 	void SetTextureFromRarityInventory(EquipmentRarity _rarity);
@@ -136,7 +139,7 @@ private:
 	sf::Texture textureScroll;
 	sf::Sprite spriteScroll;
 
-	sf::Texture textureWeapon;
+	sf::Texture textureEquipments;
 	sf::Sprite spriteEquipement;
 
 	sf::Texture textureContainer0;
@@ -152,6 +155,11 @@ private:
 	sf::Texture textureContainerInventory3;
 	sf::Texture textureContainerInventory4;
 	sf::Sprite spriteContainerInventory;
+
+
+	sf::SoundBuffer itemEquipBuffer;
+	sf::Sound itemEquipSound;
+
 
 	sf::Font font;
 

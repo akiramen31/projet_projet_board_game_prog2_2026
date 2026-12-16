@@ -12,6 +12,7 @@
 #define COMMON_H
 
 #include <SFML/Graphics.hpp>
+#include <SFML/Audio.hpp>
 #include <string>
 #include <iostream>
 #include <map>
@@ -42,6 +43,7 @@ enum EquipmentRarity
 
 enum EquipmentName
 {
+    
     SWORD = 0,
     SCIMITAR = 3,
     DAGGER = 6,

@@ -6,6 +6,10 @@
 #include "Dice.hpp"
 #include "Inventory.hpp"
 //made by Kilian, only temporary, will clean it tonight
+
+#define X_ACTION_TABLE_ENEMY 182
+#define Y_ACTION_TABLE_ENEMY 61
+
 enum CombatSequence
 {
 	PLAYER_ROLL,
@@ -13,7 +17,8 @@ enum CombatSequence
 	ENEMY_PREPARATION,
 	PLAYER_ACTION,
 	ENEMY_ACTION,
-	VICTORY
+	VICTORY,
+	DEFEAT
 };
 
 class CombatScene
@@ -30,14 +35,16 @@ public:
 
 	std::vector<Equipment*> equipmentsInCombat;
 	std::vector<Equipment*> equipmentsInCombat2;
-
+	sf::Shader whiteShader;
 
 	void SetShadowsPosition();
 	void SendEnemyToCombat(EnemyClass _enemy);
 	void setPosition(sf::Vector2f _position);
 	void StartCombat(const std::vector<EnemyClass>& _enemies);
-	void EndCombat(Player& _player);
+	void EndCombat(Player& _player, InventoryManager& _inventoryManager, LootableEquipmentManager& _lootableManager);
 	bool IsVictory() const { return victoryReached; }
+	bool IsDefeat() const { return defeatReached; }
+
 	sf::Vector2f ImageToWorld(sf::Vector2f _pixel);
 
 	void Load();
@@ -55,7 +62,10 @@ public:
 
 
 	float victoryDuration = 1.5f;
+	float defeatDuration = 1.5f;
+
 	bool victoryReached = false;
+	bool defeatReached = false;
 	float resultDisplayDuration = 1.f;
 
 	void LaunchBattle(Player& _player);
@@ -94,5 +104,26 @@ private:
 
 	sf::Texture ActionCurseTexture;
 	sf::Sprite ActionCurseSprite;
+
+	// ALICE PART
+	sf::Texture actionTableTexture;
+	sf::Sprite actionTableSprite;
+	sf::Texture enemyDescriptionTexture;
+	sf::Sprite enemyDescriptionSprite;
+	sf::Sprite enemyLifeBarSprite;
+
+	sf::Font font;
+	sf::Text enemyDescription;
+
+	bool EnemyDescriptionIsActive = false;
+	float timerPressed = 0.f;
+	// END OF ALICE PART
+
+
+	sf::SoundBuffer fireBallBuffer;
+	sf::SoundBuffer swordAttackBuffer;
+
+	sf::Sound fireBallSound;
+	sf::Sound swordAttackSound;
 
 };

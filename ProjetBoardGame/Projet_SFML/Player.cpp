@@ -8,7 +8,7 @@
 // 
 //
 #include "Player.hpp"
-
+#include "HitFlash.hpp"
 PotionManager* Player::potionManager = nullptr;
 sf::Vector2f PotionManager::basePosition = sf::Vector2f(0.f, 0.f);
 
@@ -19,7 +19,7 @@ PotionManager::PotionManager() : potionTexture("Assets/Ui/Baseinventory_Potion_s
 
 void PotionManager::LoadPotion()
 {
-	PotionManager::basePosition = sf::Vector2f((SCREEN_WIDTH * 2.5f) - 55, (SCREEN_HEIGHT * 0.5f)  + 12);
+	PotionManager::basePosition = sf::Vector2f((SCREEN_WIDTH * 2.5f) - 55, (SCREEN_HEIGHT * 0.5f) + 12);
 	Potion healthPotion = Potion{ 0.3f, false, false, potionSprite };
 	for (int i = 0; i < MAX_POTION; i++)
 	{
@@ -35,7 +35,8 @@ sf::Sprite PotionManager::GetSprite()
 }
 
 void PotionManager::Update()
-{}
+{
+}
 
 void PotionManager::Draw(sf::RenderWindow& _window)
 {
@@ -81,9 +82,10 @@ void PotionManager::Draw(sf::RenderWindow& _window)
 }
 
 PotionManager::~PotionManager()
-{}
+{
+}
 
-Player::Player(int _HP, int _Damage, AnimationManager _animation, string _pathBattleScene) : playerSpriteAnimation(_animation)
+Player::Player(int _HP, int _Damage, AnimationManager _animation, string _pathBattleScene) : playerSpriteAnimation(_animation), stepBuffer("Assets/Sound and Music/soundStep.ogg"), stepSound(stepBuffer)
 {
 	static PotionManager tempPotionManager = PotionManager();
 	// Base stats of the player
@@ -101,7 +103,7 @@ Player::Player(int _HP, int _Damage, AnimationManager _animation, string _pathBa
 	sf::Vector2f playerSize = playerSpriteAnimation.GetSprite().getGlobalBounds().size;
 	playerSpriteAnimation.GetSprite().setOrigin({ playerSize.x / 2 , playerSize.y });
 
-
+	stepSound.setVolume(200.f);
 
 }
 void Player::LoadPotionManagerLink(PotionManager* _potionmanager)
@@ -172,11 +174,12 @@ void Player::EmptyPotion()
 }
 
 Player::~Player()
-{}
+{
+}
 
 void Player::Draw(sf::RenderWindow& _window)
 {
-	_window.draw(playerSpriteAnimation.GetSprite());
+	playerHitFlash.Draw(_window, playerSpriteAnimation.GetSprite());
 }
 
 
@@ -202,7 +205,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			SetCurrentState(WALK_PLAYER);
 		}
 
-		
+
 		SetMoveTimer(0.0f);
 	}
 
@@ -251,7 +254,14 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			if (numberMoveInterCell < speed)
 			{
 				playerSpriteAnimation.GetSprite().move({ -distXInterCell / speed, -distYInterCell / speed });
+
+				if (numberMoveInterCell == 0)
+				{
+					stepSound.play();
+				}
+
 				numberMoveInterCell++;
+
 			}
 			else
 			{
@@ -272,11 +282,9 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 
 			if (!GetCase20Travel() && GetCaseIndex() == 20)
 			{
-				cout << "test cell 20" << endl;
 				SetIsMoving(false);
 				Case20TravelConfirm(true);
 				semiTurnCount++;
-				marketTravel = false;
 				numberMovePlayer = 0;
 			}
 
@@ -290,6 +298,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			if (stepCount > 1 && GetCaseIndex() == 0 && !marketTravel)
 			{
 
+				cout << "test market" << endl;
 				marketTravel = true;
 				Case10TravelConfirm(false);
 				Case20TravelConfirm(false);
@@ -297,6 +306,12 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 				SetIsMoving(false);
 				semiTurnCount++;
 				numberMovePlayer = 0;
+			}
+
+
+			if (GetCaseIndex() > 1 && marketTravel)
+			{
+				marketTravel = false;
 			}
 
 		}
@@ -321,9 +336,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 
 void Player::Update(float _dt, Dice& _dice, sf::View& _playerView, map<int, Cell>& _m_board, int scene)
 {
-	//cout << semiTurnCount << endl;
-
-	//timerTransitionBoardToFight += _dt;
+	level = semiTurnCount + 1;
 
 	switch (scene)
 	{
@@ -437,6 +450,18 @@ int Player::GetCaseIndex()
 	return caseIndex;
 }
 
+void Player::SetCounterDamage(bool _isActive, int _value)
+{
+	if (_isActive)
+	{
+		counterDamage = _value;
+	}
+	else
+	{
+		counterDamage = 0;
+	}
+}
+
 int Player::GetDiceAmount()
 {
 	return diceAmount;
@@ -466,13 +491,6 @@ void Player::TakeDamage(int _Damage)
 	if (blockedDamage < 0)
 	{
 		_Damage = 0;
-	}
-
-	hp = hp - _Damage;
-
-	if (hp < 0)
-	{
-		hp = 0;
 	}
 	else
 	{

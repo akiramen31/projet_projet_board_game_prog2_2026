@@ -7,7 +7,7 @@
 #include "CombatScene.hpp"
 #include "BlackSmith.hpp"
 #include "Market.hpp"
-
+#include "HUD.hpp"
 
 using namespace Game;
 
@@ -17,6 +17,7 @@ EventCellManager eventCellManager;
 
 AnimationManager animPlayer = AnimationManager("Assets/Player/Sprite_Sheet_Hero.png", board.m_board[0].position, 4, 3, 47, 59, IDLE_PLAYER, 0.15f, true, true);
 Player player(100, 20, animPlayer, "Assets/Background/background_3.png");
+HUDManager hud;
 
 InventoryManager inventoryManager("Assets/EquippedInventory/BaseUI_2.png");
 
@@ -32,18 +33,51 @@ static LootableEquipmentManager lootableEquipmentManager = LootableEquipmentMana
 
 MarketPlace market;
 
+
+
+sf::Music musicGame("Assets/Sound and Music/Music Game.ogg");
+
+sf::SoundBuffer positiveBuffer("Assets/Sound and Music/positiveSound.ogg");
+sf::Sound positiveSound(positiveBuffer);
+sf::SoundBuffer negativeBuffer("Assets/Sound and Music/negativeSound.ogg");
+sf::Sound negativeSound(negativeBuffer);
+
+
 void Game::Load()
 {
 	lootableEquipmentManager.LoadLootableEquipmentManager(&equipmentDataManager);
 	Equipment::LoadEquipmentLink(&equipmentDataManager, &lootableEquipmentManager);
 
-	//====TEST AREA====
-	Equipment* RandomEquipment = new Equipment(lootableEquipmentManager.LootableEquipmentManager::LootRandomEquipment());
-	Equipment* RandomEquipment2 = new Equipment(lootableEquipmentManager.LootableEquipmentManager::LootRandomEquipment());
+	DroppableEquipment tempbaseSword3({ SWORD,3,COMMON_RARITY });
+	Equipment* baseSword3 = new Equipment(tempbaseSword3);
+	Equipment::lootableEquipmentManager->DeleteEquipmentFromLootTable(tempbaseSword3);
 
-	inventoryManager.SendToInventory(RandomEquipment);
-	inventoryManager.SendToInventory(RandomEquipment2);
+	DroppableEquipment tempbaseShield1({ SHIELD, 1, COMMON_RARITY });
+	Equipment* baseShield1 = new Equipment(tempbaseShield1);
+	Equipment::lootableEquipmentManager->DeleteEquipmentFromLootTable(tempbaseShield1);
 
+	DroppableEquipment tempbaseChestplate2({ CHESTPLATE,2,COMMON_RARITY });
+	Equipment* baseChestplate2 = new Equipment(tempbaseChestplate2);
+	Equipment::lootableEquipmentManager->DeleteEquipmentFromLootTable(tempbaseChestplate2);
+
+	DroppableEquipment tempbaseHelmet2({ HELMET,2,COMMON_RARITY });
+	Equipment* baseHelmet2 = new Equipment(tempbaseHelmet2);
+	Equipment::lootableEquipmentManager->DeleteEquipmentFromLootTable(tempbaseHelmet2);
+
+	DroppableEquipment tempbaseSpikeShield2({ SPIKE_SHIELD,2,COMMON_RARITY });
+	Equipment* baseSpikeShield2 = new Equipment(tempbaseSpikeShield2);
+	Equipment::lootableEquipmentManager->DeleteEquipmentFromLootTable(tempbaseSpikeShield2);
+
+	DroppableEquipment tempbaseSpikeShield3({ SPIKE_SHIELD,3,COMMON_RARITY });
+	Equipment* baseSpikeShield3 = new Equipment(tempbaseSpikeShield3);
+	Equipment::lootableEquipmentManager->DeleteEquipmentFromLootTable(tempbaseSpikeShield3);
+
+	inventoryManager.SendToInventory(baseSword3);
+	inventoryManager.SendToInventory(baseShield1);
+	inventoryManager.SendToInventory(baseChestplate2);
+	inventoryManager.SendToInventory(baseHelmet2);
+	inventoryManager.SendToInventory(baseSpikeShield2);
+	inventoryManager.SendToInventory(baseSpikeShield3);
 
 	inventoryManager.SetPosition(sf::Vector2f(SCREEN_WIDTH * 1.5f, SCREEN_HEIGHT * 0.5f));
 	combatScene.setPosition(sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 1.5));
@@ -80,12 +114,11 @@ void Game::Load()
 	board.NewBoardRound();
 
 	gameView.inGameState = IN_BOARD;
-	//StartBattle({
-	//EnemyClass(animRat, ENRAGED_RAT),
-	//EnemyClass(animBunnySlime, SLIME_BEAR),
-	//EnemyClass(animGoblinShaman, GOBLIN_SHAMAN),
-	//EnemyClass(animGoblin, GOBLIN)
-	//	});
+
+
+	musicGame.setLooping(true);
+	musicGame.setVolume(50.f);
+	musicGame.play();
 
 }
 
@@ -149,25 +182,24 @@ void Game::LaunchCellEvent()
 		switch (board.m_board.at(player.GetCaseIndex()).type)
 		{
 		case MARKET:
+			//Temporary function
 
-			if (player.GetStepCount() > 0 && !player.GetIsInMarket())
-			{
-				gameView.inGameState = IN_MARKET;
-			}
 
 			break;
 		case SMITH:
 
+
+
 			if (!player.GetIsInBlackSmith())
 			{
 				gameView.inGameState = IN_SMITH;
+				player.SetIsInBlackSmith(true);
 			}
 			break;
 		case ENEMY:
 
 			if (!player.GetInCurrentBattleState())
 			{
-				cout << "test enemy" << endl;
 				if (player.GetAnimation().GetCurrentState() != WALK_PLAYER)
 				{
 					player.IncrementationTimerTransitionBoardToFight(0.016f);
@@ -187,16 +219,19 @@ void Game::LaunchCellEvent()
 			}
 			break;
 		case BUFF:
-
 			if (!player.GetInCurrentCellState())
 			{
+				positiveSound.play();
 				eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, true);
 				player.SetInCurrentCellState(true);
 			}
 			break;
 		case DEBUFF:
+
+
 			if (!player.GetInCurrentCellState())
 			{
+				negativeSound.play();
 				player.IncrementationTimerTransitionBoardToFight(0.016f);
 
 				if (player.GetTimerTransitionBoardToFight() > 0.2f)
@@ -225,6 +260,25 @@ void Game::LaunchCellEvent()
 			}
 			break;
 		case MINI_BOSS:
+			if (!player.GetInCurrentBattleState())
+			{
+				if (player.GetAnimation().GetCurrentState() != WALK_PLAYER)
+				{
+					player.IncrementationTimerTransitionBoardToFight(0.016f);
+
+					if (player.GetTimerTransitionBoardToFight() > 0.2f)
+					{
+						combatScene.LaunchBattle(player);
+						dice.GetAnimation().SetCurrentState(0);
+						dice2.GetAnimation().SetCurrentState(0);
+						gameView.inGameState = IN_BATTLE;
+						player.SetTimerTransitionBoardToFight(0.0f);
+						player.SetInCurrentBattleState(true);
+					}
+
+				}
+
+			}
 			break;
 		case FOUNTAIN:
 			break;
@@ -236,6 +290,7 @@ void Game::LaunchCellEvent()
 
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
+
 
 	_window.setView(gameView.viewInventory);
 	inventoryManager.Update(_window, _dt, &player);
@@ -255,11 +310,17 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 
 		dice.DisplayDiceValue(_dt, (KEY(KEY_CHOICE::Space)));
 
-		board.Update(_dt);
 
-		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
+		board.Update(_dt);
 		_window.setView(gameView.viewPotion);
+		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
 		player.Update(_window);
+
+		if (player.GetCaseIndex() != 20)
+		{
+			player.SetIsInBlackSmith(false);
+		}
+
 		break;
 	case IN_MARKET:
 		_window.setView(gameView.viewMarket);
@@ -300,12 +361,22 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 		_window.setView(gameView.viewBattle);
 
 		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
-
+		_window.setView(gameView.viewPotion);
+		player.Update(_window);
+		_window.setView(gameView.viewBattle);
 		combatScene.Update(_window, _dt, player, dice, dice2, inventoryManager);
 
 		if (combatScene.IsVictory())
 		{
-			combatScene.EndCombat(player);
+			combatScene.EndCombat(player, inventoryManager, lootableEquipmentManager);
+			player.GetAnimation().GetSprite().setPosition(board.m_board[player.GetCaseIndex()].position);
+			gameView.inGameState = IN_BOARD;
+			player.GetAnimation().GetSprite().setScale(player.GetTempScale());
+		}
+
+		if (combatScene.IsDefeat())
+		{
+			combatScene.EndCombat(player, inventoryManager, lootableEquipmentManager);
 			player.GetAnimation().GetSprite().setPosition(board.m_board[player.GetCaseIndex()].position);
 			gameView.inGameState = IN_BOARD;
 			player.GetAnimation().GetSprite().setScale(player.GetTempScale());
@@ -315,7 +386,8 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 	default:
 		break;
 	}
-
+	_window.setView(gameView.viewHUD);
+	hud.Update(player.GetHP(), player.maxHP, 16, 16, player.GetCoins(), _window);
 }
 
 void Game::Draw(sf::RenderWindow& _window)
@@ -349,8 +421,6 @@ void Game::Draw(sf::RenderWindow& _window)
 	case IN_SMITH:
 		_window.setView(gameView.viewSmith);
 		blackSmith.DrawBlackSmith(_window);
-		//_window.setView(gameView.viewPotion);
-		//player.potionManager->Draw(_window);
 		_window.setView(gameView.viewInventory);
 		inventoryManager.Draw(_window);
 		break;
@@ -362,10 +432,13 @@ void Game::Draw(sf::RenderWindow& _window)
 		player.potionManager->Draw(_window);
 		_window.setView(gameView.viewInventory);
 		inventoryManager.Draw(_window);
+
 		break;
 	default:
 		break;
 	}
+	_window.setView(gameView.viewHUD);
+	hud.Draw(_window);
 }
 
 void Game::CleanUp()
