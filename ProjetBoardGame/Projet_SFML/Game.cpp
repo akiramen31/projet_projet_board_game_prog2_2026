@@ -270,6 +270,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
 		_window.setView(gameView.viewPotion);
 		player.Update(_window);
+		_window.setView(gameView.viewBattle);
 		combatScene.Update(_window, _dt, player, dice, dice2, inventoryManager);
 
 		if (combatScene.IsVictory())

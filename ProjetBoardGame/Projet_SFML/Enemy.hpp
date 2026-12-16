@@ -80,9 +80,11 @@ public:
 		}
 	};
 	void AddHp(int _hp) { hp += _hp; };
-	void SetCurrentState(EnemyState _state);
-	int GetDamage() { return damage; };
 	void SetDamage(int _damage) { damage = _damage; };
+	void SetCurrentState(EnemyState _state);
+
+	int GetBlockPoint() { return blockPoint; };
+	int GetDamage() { return damage; };
 
 
 	void ActivateFight(bool _activate) { enemyInFight = _activate; };

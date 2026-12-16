@@ -20,21 +20,18 @@ HUDManager::HUDManager() : hudTexture("Assets/Ui/hud.png"), hudSprite(hudTexture
 	coinsText.setScale(sf::Vector2f(0.2, 0.2));
 	coinsText.setOutlineColor(sf::Color::Black);
 	coinsText.setOutlineThickness(5.f);
-	coinsText.setString(std::to_string(playerCoins));
 	coinsText.setPosition(sf::Vector2f(basePosition.x + 14, basePosition.y + 10));
 
 	damageText.setCharacterSize(50);
 	damageText.setScale(sf::Vector2f(0.2, 0.2));
 	damageText.setOutlineColor(sf::Color::Black);
 	damageText.setOutlineThickness(5.f);
-	damageText.setString(std::to_string(playerDamage));
 	damageText.setPosition(sf::Vector2f(basePosition.x + 14, basePosition.y + 23));
 
 	blockText.setCharacterSize(50);
 	blockText.setScale(sf::Vector2f(0.2, 0.2));
 	blockText.setOutlineColor(sf::Color::Black);
 	blockText.setOutlineThickness(5.f);
-	blockText.setString(std::to_string(playerBlock));
 	blockText.setPosition(sf::Vector2f(basePosition.x + 14, basePosition.y + 37));
 }
 
@@ -91,6 +88,11 @@ void HUDManager::Draw(sf::RenderWindow& _window)
 		HP_on_maxHP.setPosition(sf::Vector2f(float(worldPos.x), float(worldPos.y)));
 		_window.draw(HP_on_maxHP);
 	}
+
+	blockText.setString(std::to_string(playerBlock));
+	damageText.setString(std::to_string(playerDamage));
+	coinsText.setString(std::to_string(playerCoins));
+
 	_window.draw(damageText);
 	_window.draw(blockText);
 	_window.draw(coinsText);
