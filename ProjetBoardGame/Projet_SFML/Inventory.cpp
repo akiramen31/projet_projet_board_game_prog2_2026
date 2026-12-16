@@ -970,17 +970,6 @@ void InventoryManager::SetRandomEquipementFromLootable(LootableEquipmentManager&
 	newEquipement = randomEquipment;
 }
 
-void InventoryManager::SetSecondRowUnlocked(bool _value)
-{
-	isSecondRowUnlocked = _value;
-}
-
-void InventoryManager::SetThirdRowUnlocked(bool _value)
-{
-	isThirdRowUnlocked = _value;
-
-}
-
 bool InventoryManager::SetEquipmentToCase(Equipment* _equipment, int _Index)
 {
 	if (_Index < 0 || _Index >= MAX_ROW * MAX_COL)

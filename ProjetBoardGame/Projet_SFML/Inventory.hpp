@@ -51,8 +51,10 @@ public:
 	~InventoryManager();
 
 	// Setters for the second and third rows of the inventory
-	void SetSecondRowUnlocked(bool _value);
-	void SetThirdRowUnlocked(bool _value);
+	void SetSecondRowUnlocked(bool _value) { isSecondRowUnlocked = _value; }
+	void SetThirdRowUnlocked(bool _value) { isThirdRowUnlocked = _value; }
+	bool GetIsSecondRowUnlocked() { return isSecondRowUnlocked; }
+	bool GetIsThirdRowUnlocked() { return isThirdRowUnlocked; }
 
 	void SetPosition(sf::Vector2f _position);
 

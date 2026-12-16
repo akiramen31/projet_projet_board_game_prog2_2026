@@ -52,7 +52,7 @@ EventCellManager::EventCellManager() : text(font)
 
 void EventCellManager::updateEventCellManager(float _dt)
 {
-	if (timerText < 0)
+	if (timerText > 0)
 	{
 		timerText -= _dt;
 	}
@@ -60,7 +60,7 @@ void EventCellManager::updateEventCellManager(float _dt)
 
 void EventCellManager::DrawEventCellManager(sf::RenderWindow& _window)
 {
-	//if (timerText > 0)
+	if (timerText > 0)
 	{
 		_window.draw(text);
 	}
