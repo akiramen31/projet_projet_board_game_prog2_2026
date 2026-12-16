@@ -13,7 +13,7 @@
 
 BlackSmith::BlackSmith() : spriteBlackSmithBackground(textureBlackSmithBackGround), spriteEquipmentSlotBeforeUpgrade(textureEquipmentSlot),
 spriteEquipmentSlotAfterUpgrade(textureEquipmentSlot), spriteCostContainer(textureCostContainer), spriteUpgradeButton(textureUpgradeButton),
-spriteEquipement(textureWeapon), equipment(nullptr), buyUpgradeBuffer("Assets/Sound and Music/Alice_coins_gather_medium.ogg"), buyUpgradeSound(buyUpgradeBuffer),
+spriteEquipement(textureEquipments), equipment(nullptr), buyUpgradeBuffer("Assets/Sound and Music/Alice_coins_gather_medium.ogg"), buyUpgradeSound(buyUpgradeBuffer),
 legendaryBuffer("Assets/Sound and Music/legendaryForgeSound.ogg"), legendarySound(legendaryBuffer)
 {
 	if (!textureBlackSmithBackGround.loadFromFile("Assets/BlackSmith/BlackSmith.png"))
@@ -32,9 +32,9 @@ legendaryBuffer("Assets/Sound and Music/legendaryForgeSound.ogg"), legendarySoun
 	{
 		std::cout << "Error loading upgrade button texture" << std::endl;
 	}
-	if (!textureWeapon.loadFromFile("Assets/Equipments.png"))
+	if (!textureEquipments.loadFromFile("Assets/Equipments.png"))
 	{
-		std::cout << "Impossible de charger Weapon.png" << std::endl;
+		std::cout << "Impossible de charger Equipments.png" << std::endl;
 		return;
 	}
 
@@ -43,7 +43,7 @@ legendaryBuffer("Assets/Sound and Music/legendaryForgeSound.ogg"), legendarySoun
 	spriteEquipmentSlotAfterUpgrade.setTexture(textureEquipmentSlot, true);
 	spriteCostContainer.setTexture(textureCostContainer, true);
 	spriteUpgradeButton.setTexture(textureUpgradeButton, true);
-	spriteEquipement.setTexture(textureWeapon, true);
+	spriteEquipement.setTexture(textureEquipments, true);
 
 	spriteBlackSmithBackground.setOrigin(sf::Vector2f(textureBlackSmithBackGround.getSize().x / 2.f, textureBlackSmithBackGround.getSize().y / 2.f));
 	spriteEquipmentSlotBeforeUpgrade.setOrigin(sf::Vector2f(textureEquipmentSlot.getSize().x / 2.f, textureEquipmentSlot.getSize().y / 2.f));
@@ -364,44 +364,48 @@ void BlackSmith::SetTextureForEquipement(EquipmentName _name)
 	switch (_name)
 	{
 	case SWORD:
-		spriteEquipement.setTexture(textureWeapon);
+		spriteEquipement.setTexture(textureEquipments);
 		spriteEquipement.setTextureRect(sf::IntRect({ 1 , 8 }, { 24 , 24 }));
 		break;
 	case SCIMITAR:
-		spriteEquipement.setTexture(textureWeapon);
+		spriteEquipement.setTexture(textureEquipments);
 		spriteEquipement.setTextureRect(sf::IntRect({ 57 , 7 }, { 20 , 23 }));
 		break;
 	case DAGGER:
-		spriteEquipement.setTexture(textureWeapon);
+		spriteEquipement.setTexture(textureEquipments);
 		spriteEquipement.setTextureRect(sf::IntRect({ 83 , 8 }, { 16 , 22 }));
 		break;
 	case SPEAR:
-		spriteEquipement.setTexture(textureWeapon);
+		spriteEquipement.setTexture(textureEquipments);
 		spriteEquipement.setTextureRect(sf::IntRect({ 44 , 46 }, { 51 , 50 }));
 		break;
 	case AXE:
-		spriteEquipement.setTexture(textureWeapon);
+		spriteEquipement.setTexture(textureEquipments);
 		spriteEquipement.setTextureRect(sf::IntRect({ 3 , 49 }, { 34 , 30 }));
 		break;
 	case MULTISPELL:
-		spriteEquipement.setTexture(textureWeapon);
+		spriteEquipement.setTexture(textureEquipments);
 		spriteEquipement.setTextureRect(sf::IntRect({ 28 , 3 }, { 25 , 31 }));
 		break;
 	case MONOSPELL:
-		spriteEquipement.setTexture(textureWeapon);
+		spriteEquipement.setTexture(textureEquipments);
 		spriteEquipement.setTextureRect(sf::IntRect({ 28 , 3 }, { 25 , 31 }));
 		break;
 	case HELMET:
-		spriteEquipement.setTextureRect(sf::IntRect({ 0 , 0 }, { 0 , 0 }));
+		spriteEquipement.setTexture(textureEquipments);
+		spriteEquipement.setTextureRect(sf::IntRect({ 148 , 0 }, { 18 , 19 }));
 		break;
 	case CHESTPLATE:
-		spriteEquipement.setTextureRect(sf::IntRect({ 0 , 0 }, { 0 , 0 }));
+		spriteEquipement.setTexture(textureEquipments);
+		spriteEquipement.setTextureRect(sf::IntRect({ 130 , 0 }, { 17 , 17 }));
 		break;
 	case SHIELD:
-		spriteEquipement.setTextureRect(sf::IntRect({ 0 , 0 }, { 0 , 0 }));
+		spriteEquipement.setTexture(textureEquipments);
+		spriteEquipement.setTextureRect(sf::IntRect({ 112 , 0 }, { 18 , 18 }));
 		break;
 	case SPIKE_SHIELD:
-		spriteEquipement.setTextureRect(sf::IntRect({ 0 , 0 }, { 0 , 0 }));
+		spriteEquipement.setTexture(textureEquipments);
+		spriteEquipement.setTextureRect(sf::IntRect({ 169 , 0 }, { 18 , 20 }));
 		break;
 	default:
 		break;
