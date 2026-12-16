@@ -31,6 +31,16 @@ static LootableEquipmentManager lootableEquipmentManager = LootableEquipmentMana
 
 MarketPlace market;
 
+
+
+sf::Music musicGame("Assets/Sound and Music/Music Game.ogg");
+
+sf::SoundBuffer positiveBuffer("Assets/Sound and Music/positiveSound.ogg");
+sf::Sound positiveSound(positiveBuffer);
+sf::SoundBuffer negativeBuffer("Assets/Sound and Music/negativeSound.ogg");
+sf::Sound negativeSound(negativeBuffer);
+
+
 void Game::Load()
 {
 	lootableEquipmentManager.LoadLootableEquipmentManager(&equipmentDataManager);
@@ -79,12 +89,11 @@ void Game::Load()
 	board.NewBoardRound();
 
 	gameView.inGameState = IN_BOARD;
-	//StartBattle({
-	//EnemyClass(animRat, ENRAGED_RAT),
-	//EnemyClass(animBunnySlime, SLIME_BEAR),
-	//EnemyClass(animGoblinShaman, GOBLIN_SHAMAN),
-	//EnemyClass(animGoblin, GOBLIN)
-	//	});
+
+
+	musicGame.setLooping(true);
+	musicGame.setVolume(50.f);
+	musicGame.play();
 
 }
 
@@ -177,7 +186,7 @@ void Game::LaunchCellEvent()
 			}
 			break;
 		case BUFF:
-
+			positiveSound.play();
 			if (!player.GetInCurrentCellState())
 			{
 				eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, true);
@@ -185,6 +194,9 @@ void Game::LaunchCellEvent()
 			}
 			break;
 		case DEBUFF:
+
+
+			//negativeSound.play();
 			if (!player.GetInCurrentCellState())
 			{
 				player.IncrementationTimerTransitionBoardToFight(0.016f);
@@ -245,6 +257,8 @@ void Game::LaunchCellEvent()
 
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
+
+
 
 	_window.setView(gameView.viewInventory);
 	inventoryManager.Update(_window, _dt, &player);

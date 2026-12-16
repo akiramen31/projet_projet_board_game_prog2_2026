@@ -65,7 +65,8 @@ private:
 	float timerDice = 2.0f;
 	bool playAnimation = false;
 
-
+	sf::SoundBuffer diceRollBuffer;
+	sf::Sound diceRollSound;
 
 };
 
