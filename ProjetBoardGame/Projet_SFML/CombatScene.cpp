@@ -339,6 +339,7 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 
 		if (enemies[i].GetEnemyDead() && !enemyHitFlashes[i].IsActive())
 		{
+			_player.AddCoins(enemies[i].DropCoins());
 			enemies.erase(enemies.begin() + i);
 			enemyHitFlashes.erase(enemyHitFlashes.begin() + i);
 			if (i < enemyDiceValues.size())
