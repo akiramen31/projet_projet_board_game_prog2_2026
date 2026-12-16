@@ -9,9 +9,8 @@ AnimationManager animWarrior = AnimationManager("Assets/Enemy/Sprite_Sheet_Gobli
 AnimationManager animGoblinShaman = AnimationManager("Assets/Enemy/Sprite_Sheet_GoblinShaman.png", sf::Vector2f(0, 0), 4, 1, 40, 49, IDLE_ENEMY, 0.15f, true, true);
 AnimationManager animRat = AnimationManager("Assets/Enemy/Sprite_Sheet_Rat.png", sf::Vector2f(0, 0), 4, 2, 102, 39, IDLE_ENEMY, 0.15f, true, true);
 AnimationManager animBossKing = AnimationManager("Assets/Enemy/Sprite_Sheet_MiniBoss_Rat.png", sf::Vector2f(0, 0), 11, 1, 181, 125, IDLE_ENEMY, 0.15f, true, true);
-//AnimationManager animBunnySlime = AnimationManager("Assets/Enemy/Bunny_Slime_Anim.png", sf::Vector2f(0, 0), 7, 2, 90, 64, IDLE_ENEMY, 0.15f, true, true);
 AnimationManager animSkeleton = AnimationManager("Assets/Enemy/Sprite_Sheet_Squelette.png", sf::Vector2f(0, 0), 4, 2, 88, 111, IDLE_ENEMY, 0.15f, true, true);
-AnimationManager animBossGoblin = AnimationManager("Assets/Enemy/Sprite_Sheet_Boss1.png", sf::Vector2f(0, 0), 10, 2, 338, 262, IDLE_ENEMY, 0.15f, true, true);
+AnimationManager animBossGoblin = AnimationManager("Assets/Enemy/Sprite_Sheet_Boss1.png", sf::Vector2f(0, 0), 4, 2, 134, 162, IDLE_ENEMY, 0.15f, true, true);
 AnimationManager animBossSlime = AnimationManager("Assets/Enemy/Boss_Slime-Anim.png", sf::Vector2f(0, 0), 5, 3, 80, 80, IDLE_ENEMY, 0.15f, true, true);
 AnimationManager animBossMage = AnimationManager("Assets/Enemy/Sprite_Sheet_Boss_Mage.png", sf::Vector2f(0, 0), 9, 2, 327, 135, IDLE_ENEMY, 0.2f, true, true);
 
@@ -276,6 +275,8 @@ void CombatScene::DrawEnemyDice(sf::RenderWindow& _window, Dice& _dice, unsigned
 
 void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, Dice& _dice, Dice& _dice2, InventoryManager& _inventoryManager)
 {
+	_player.SetInCurrentBattleState(true);
+
 	float skyWidth = (float)backgroundTexture.getSize().x;
 	skyOffset = fmodf(skyOffset + skySpeed * _dt, skyWidth);
 	backgroundSprite.setPosition({ skyOrigin.x - skyOffset, skyOrigin.y });
@@ -706,6 +707,11 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 				if (enemies[i].type == ENRAGED_RAT)
 				{
 					enemies[i].GetAnimation().SetTotalFrame(4);
+				}
+
+				if (enemies[i].type == MINI_BOSS_GOBLIN)
+				{
+					enemies[i].GetAnimation().SetTotalFrame(6);
 				}
 				if (enemies[i].type == MINI_BOSS_CURSED_SLIME)
 				{

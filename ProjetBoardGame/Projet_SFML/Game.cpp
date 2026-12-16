@@ -295,6 +295,7 @@ void Game::LaunchCellEvent()
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
 
+	player.SetInCurrentBattleState(false);
 
 	_window.setView(gameView.viewInventory);
 	inventoryManager.Update(_window, _dt, &player);
@@ -362,6 +363,8 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 
 		break;
 	case IN_BATTLE:
+		player.SetInCurrentBattleState(true);
+
 		_window.setView(gameView.viewBattle);
 
 		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
@@ -432,8 +435,10 @@ void Game::Draw(sf::RenderWindow& _window)
 		_window.setView(gameView.viewBattle);
 		combatScene.Draw(_window, player, dice, dice2);
 		player.Draw(_window);
+
 		_window.setView(gameView.viewPotion);
 		player.potionManager->Draw(_window);
+
 		_window.setView(gameView.viewInventory);
 		inventoryManager.Draw(_window);
 

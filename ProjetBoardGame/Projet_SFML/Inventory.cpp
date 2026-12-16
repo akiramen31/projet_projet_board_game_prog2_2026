@@ -319,6 +319,7 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt, Player* _pla
 	{
 		if (!isKeyPressed)
 		{
+
 			ChangeStateShownInventory();
 			isKeyPressed = true;
 		}
@@ -326,6 +327,13 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt, Player* _pla
 	else
 	{
 		isKeyPressed = false;
+	}
+
+	if (_player->GetInCurrentBattleState())
+	{
+		isKeyPressed = false;
+		isInventoryShown = false;
+
 	}
 
 	sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
