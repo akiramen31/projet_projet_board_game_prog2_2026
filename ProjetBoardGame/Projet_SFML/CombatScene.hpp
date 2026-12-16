@@ -31,7 +31,7 @@ public:
 
 	std::vector<Equipment*> equipmentsInCombat;
 	std::vector<Equipment*> equipmentsInCombat2;
-
+	sf::Shader whiteShader;
 
 	void SetShadowsPosition();
 	void SendEnemyToCombat(EnemyClass _enemy);

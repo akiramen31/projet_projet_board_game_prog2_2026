@@ -8,6 +8,7 @@
 // 
 //
 #include "Player.hpp"
+#include "HitFlash.hpp"
 PotionManager* Player::potionManager = nullptr;
 sf::Vector2f PotionManager::basePosition = sf::Vector2f(0.f, 0.f);
 
@@ -178,7 +179,6 @@ Player::~Player()
 
 void Player::Draw(sf::RenderWindow& _window)
 {
-	_window.draw(playerSpriteAnimation.GetSprite());
 	playerHitFlash.Draw(_window, playerSpriteAnimation.GetSprite());
 }
 

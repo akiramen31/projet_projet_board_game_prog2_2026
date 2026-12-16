@@ -1,4 +1,5 @@
 #include "CombatScene.hpp"
+#include "HitFlash.hpp"
 //Entirely Made by Kilian others than the cursor thingy
 
 //It isn't clean since its only temporary to see if it works
@@ -18,6 +19,9 @@ AnimationManager animBossMage = AnimationManager("Assets/Enemy/Sprite_Sheet_Boss
 
 AnimationManager animCursor = AnimationManager("Assets/Battle_Cursor-Anim.png", sf::Vector2f(0, 0), 6, 0, 18, 18, 0, 0.1f, true, true);
 Cursor cursor(animCursor);
+
+// Un flash par ennemi, meme index que enemies
+static std::vector<HitFlash> enemyHitFlashes;
 
 static void CenterOrigin(sf::Sprite& sprite)
 {
@@ -59,7 +63,6 @@ CombatScene::CombatScene()
 	CenterOrigin(ActionDoubleAttackSprite);
 	CenterOrigin(ActionBlockAttackSprite);
 	CenterOrigin(ActionCurseSprite);
-
 	currentSequence = PLAYER_ROLL;
 }
 
@@ -92,6 +95,9 @@ void CombatScene::StartCombat(const std::vector<EnemyClass>& _enemies)
 		SendEnemyToCombat(enemy);
 	}
 
+	enemyHitFlashes.assign(enemies.size(), HitFlash());
+	playerHitFlash.Reset();
+
 	cursor.SetWhoIsLock(0);
 	timer = 0.f;
 	timerCursor = 0.f;
@@ -117,6 +123,7 @@ void CombatScene::EndCombat(Player& _player, InventoryManager& _inventoryManager
 	_player.GetAnimation().SetCurrentFrame(0);
 	enemyDiceValues.clear();
 	victoryReached = false;
+	playerHitFlash.Reset();
 }
 void CombatScene::SendEnemyToCombat(EnemyClass _enemy)
 {
@@ -178,7 +185,7 @@ void CombatScene::LaunchBattle(Player& _player)
 		{
 		case 0:
 		case 1:
-			StartBattle(_player, { EnemyClass(animGoblinShaman, GOBLIN_SHAMAN)});
+			StartBattle(_player, { EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
 
 			break;
 		case 2:
@@ -248,6 +255,13 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 
 	cursor.Update(_dt);
 
+	playerHitFlash.Update(_dt);
+	enemyHitFlashes.resize(enemies.size());
+	for (HitFlash& flash : enemyHitFlashes)
+	{
+		flash.Update(_dt);
+	}
+
 	//Player and enemies stop Attack annimation
 
 	if (_player.GetAnimation().GetCurrentFrame() == _player.GetAnimation().GetTotalFrame() - 1 && _player.GetAnimation().GetCurrentState() == ATTACK_PLAYER)
@@ -299,9 +313,11 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 			enemies[i].GetAnimation().SetCurrentFrame(0);
 		}
 
-		if (enemies[i].GetEnemyDead())
+		// On attend la fin du flash pour retirer un ennemi mort
+		if (enemies[i].GetEnemyDead() && !enemyHitFlashes[i].IsActive())
 		{
 			enemies.erase(enemies.begin() + i);
+			enemyHitFlashes.erase(enemyHitFlashes.begin() + i);
 			if (i < enemyDiceValues.size())
 			{
 				enemyDiceValues.erase(enemyDiceValues.begin() + i);
@@ -442,25 +458,23 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 			switch (nameTemp)
 			{
 			case SWORD:
-				swordAttackSound.play();
-				break;
 			case SCIMITAR:
-				swordAttackSound.play();
-				break;
 			case DAGGER:
-				swordAttackSound.play();
-				break;
 			case SPEAR:
-				swordAttackSound.play();
-				break;
 			case AXE:
-				swordAttackSound.play();
-				break;
 			case MULTISPELL:
-				fireBallSound.play();
-				break;
 			case MONOSPELL:
-				fireBallSound.play();
+				if (timer > 1.5f)
+				{
+					if (nameTemp == MULTISPELL || nameTemp == MONOSPELL)
+					{
+						fireBallSound.play();
+					}
+					else
+					{
+						swordAttackSound.play();
+					}
+				}
 				tempDamage += equipmentsInCombat[i]->GetMainDamage();
 				tempSubDamage += equipmentsInCombat[i]->GetSecondDamage();
 				blockPointTemp += equipmentsInCombat[i]->GetBlockPoint();
@@ -493,24 +507,23 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 			switch (nameTemp)
 			{
 			case SWORD:
-				swordAttackSound.play();
-				break;
 			case SCIMITAR:
-				swordAttackSound.play();
-				break;
 			case DAGGER:
-				swordAttackSound.play();
-				break;
 			case SPEAR:
-				swordAttackSound.play();
-				break;
 			case AXE:
-				swordAttackSound.play();
-				break;
 			case MULTISPELL:
-				swordAttackSound.play();
-				break;
 			case MONOSPELL:
+				if (timer > 1.5f)
+				{
+					if (nameTemp == MULTISPELL || nameTemp == MONOSPELL)
+					{
+						fireBallSound.play();
+					}
+					else
+					{
+						swordAttackSound.play();
+					}
+				}
 				tempDamage += equipmentsInCombat2[i]->GetMainDamage();
 				tempSubDamage += equipmentsInCombat2[i]->GetSecondDamage();
 				blockPointTemp += equipmentsInCombat2[i]->GetBlockPoint();
@@ -539,16 +552,22 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 			if (!enemies.empty())
 			{
 				enemies[cursor.GetWhoIsLock()].TakeOffHp(tempDamage);
+				if (tempDamage > 0)
+				{
+					enemyHitFlashes[cursor.GetWhoIsLock()].Trigger();
+				}
 				if (tempSubDamage > 0 && enemies.size() > 1)
 				{
 					if (cursor.GetWhoIsLock() + (unsigned)1 < enemies.size())
 					{
 						enemies[cursor.GetWhoIsLock() + 1].TakeOffHp(tempSubDamage);
+						enemyHitFlashes[cursor.GetWhoIsLock() + 1].Trigger();
 
 					}
 					if (cursor.GetWhoIsLock() + (unsigned)2 < enemies.size())
 					{
 						enemies[cursor.GetWhoIsLock() + 2].TakeOffHp(tempSubDamage);
+						enemyHitFlashes[cursor.GetWhoIsLock() + 2].Trigger();
 					}
 
 
@@ -566,6 +585,20 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 	}
 
 	case ENEMY_ACTION:
+	{
+		// Laisse finir les flashs (et retirer les morts) avant la riposte
+		bool enemyStillFlashing = false;
+		for (const HitFlash& flash : enemyHitFlashes)
+		{
+			enemyStillFlashing = enemyStillFlashing || flash.IsActive();
+		}
+		if (enemyStillFlashing)
+		{
+			break;
+		}
+
+		const auto hpBeforeAttacks = _player.GetHP();
+
 		for (unsigned i = 0; i < enemies.size() && i < enemyDiceValues.size(); i++)
 		{
 
@@ -603,6 +636,10 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 				_player.TakeDamage(enemies[i].GetDamage());
 				_player.TakeDamage(enemies[i].GetDamage());
 				enemies[i].TakeOffHp(_player.GetCounterDamage());
+				if (_player.GetCounterDamage() > 0)
+				{
+					enemyHitFlashes[i].Trigger();
+				}
 
 			}
 			else if (action == CURSE)
@@ -614,12 +651,19 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 
 		}
 
+		// Flash seulement si le joueur a vraiment perdu des PV
+		if (_player.GetHP() < hpBeforeAttacks)
+		{
+			playerHitFlash.Trigger();
+		}
+
 		if (_player.isAlive)
 		{
 			currentSequence = PLAYER_ROLL;
 		}
 
 		break;
+	}
 	case VICTORY:
 		cursor.SetActiveOrNot(false);
 		timer += _dt;
@@ -675,7 +719,14 @@ void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice, 
 		{
 			enemies[i].GetAnimation().GetSprite().setPosition(sf::Vector2f(enemySpawns[i].x + frameWidth / 7, enemySpawns[i].y));
 		}
-		_window.draw(enemies[i].GetAnimation().GetSprite());
+		if (i < enemyHitFlashes.size())
+		{
+			enemyHitFlashes[i].Draw(_window, enemies[i].GetAnimation().GetSprite());
+		}
+		else
+		{
+			_window.draw(enemies[i].GetAnimation().GetSprite());
+		}
 		if (cursor.GetWhoIsLock() > enemies.size() && !enemies.empty())
 		{
 			cursor.SetWhoIsLock(enemies.size() - 1);

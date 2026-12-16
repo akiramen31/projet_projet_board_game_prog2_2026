@@ -1,9 +1,6 @@
 #pragma once
 #include <SFML/Graphics.hpp>
-#include <cstdint>
 #include <iostream>
-#include <map>
-#include <utility>
 
 class HitFlash
 {
@@ -20,42 +17,35 @@ public:
 			_window.draw(_sprite);
 			return;
 		}
-		sf::Sprite white = _sprite;
-		white.setTexture(GetWhiteTexture(_sprite.getTexture()));
-		_window.draw(white);
+		sf::Shader* shader = GetShader();
+		if (shader == nullptr)
+		{
+			_window.draw(_sprite);
+			return;
+		}
+		_window.draw(_sprite, shader);
 	}
 
 private:
 	static constexpr float duration = 0.12f;
 	float timeLeft = 0.f;
 
-	static const sf::Texture& GetWhiteTexture(const sf::Texture& _source)
+	static sf::Shader* GetShader()
 	{
-		static std::map<unsigned, sf::Texture> cache;
-
-		auto found = cache.find(_source.getNativeHandle());
-		if (found != cache.end())
-		{
-			return found->second;
-		}
-
-		sf::Image image = _source.copyToImage();
-		for (unsigned y = 0; y < image.getSize().y; y++)
-		{
-			for (unsigned x = 0; x < image.getSize().x; x++)
+		static sf::Shader shader;
+		static const bool loaded = []()
 			{
-				const std::uint8_t alpha = image.getPixel({ x, y }).a;
-				image.setPixel({ x, y }, sf::Color(255, 255, 255, alpha));
+				if (!shader.loadFromFile("White_Flash.frag", sf::Shader::Type::Fragment))
+				{
+					std::cout << "Error: cannot load white.frag" << std::endl;
+					return false;
+				}
+				shader.setUniform("texture", sf::Shader::CurrentTexture);
+				return true;
 			}
-		}
+		();
 
-		sf::Texture white;
-		if (!white.loadFromImage(image))
-		{
-			std::cout << "Error: white texture creation failed." << std::endl;
-			return _source;
-		}
-		return cache.emplace(_source.getNativeHandle(), std::move(white)).first->second;
+		return loaded ? &shader : nullptr;
 	}
 };
 
