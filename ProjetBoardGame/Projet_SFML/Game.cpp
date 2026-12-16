@@ -76,8 +76,8 @@ void Game::Load()
 	inventoryManager.SendToInventory(baseShield1);
 	inventoryManager.SendToInventory(baseChestplate2);
 	inventoryManager.SendToInventory(baseHelmet2);
-	inventoryManager.SendToInventory(baseSpikeShield2);
-	inventoryManager.SendToInventory(baseSpikeShield3);
+	//inventoryManager.SendToInventory(baseSpikeShield2);
+	//inventoryManager.SendToInventory(baseSpikeShield3);
 
 	inventoryManager.SetPosition(sf::Vector2f(SCREEN_WIDTH * 1.5f, SCREEN_HEIGHT * 0.5f));
 	combatScene.setPosition(sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 1.5));
