@@ -48,14 +48,38 @@ CombatScene::CombatScene()
 	, ActionBlockAttackSprite(ActionBlockAttackTexture)
 	, ActionCurseTexture("Assets/UI/Action_Icon_Curse.png")
 	, ActionCurseSprite(ActionCurseTexture)
+	, actionTableTexture("Assets/Tutorial_Sprite/Enemy_Table.png")
+	, enemyDescriptionTexture("Assets/Ui/hudEnemy.png")
+	, enemyDescriptionSprite(enemyDescriptionTexture)
+	, enemyLifeBarSprite(enemyDescriptionTexture)
+	, actionTableSprite(actionTableTexture)
+	, enemyDescription(font)
 	, fireBallBuffer("Assets/Sound and Music/Fireball 3.ogg")
 	, fireBallSound(fireBallBuffer)
 	, swordAttackBuffer("Assets/Sound and Music/Sword Attack 1.ogg")
 	, swordAttackSound(swordAttackBuffer)
 
 
-
 {
+	if (!font.openFromFile(FONT))
+	{
+		std::cout << "Impossible de charger " << FONT << std::endl;
+		return;
+	}
+	enemyDescription.setCharacterSize(50);
+	enemyDescription.setScale(sf::Vector2f(0.25, 0.25));
+	enemyDescription.setOutlineColor(sf::Color::Black);
+	enemyDescription.setOutlineThickness(5.f);
+	enemyDescription.setPosition({ sf::Vector2f((SCREEN_WIDTH * 1.5f) + 10,(SCREEN_HEIGHT * 1.5f) + 45) });
+
+	enemyDescriptionSprite.setTextureRect({ { 0,0 },{ 84,50 } });
+	enemyDescriptionSprite.setPosition(sf::Vector2f((SCREEN_WIDTH * 1.5f) - 4, (SCREEN_HEIGHT * 1.5f) + 52));
+
+	enemyLifeBarSprite.setTextureRect({ { 84,0 },{ 68,5 } });
+	enemyLifeBarSprite.setPosition(sf::Vector2f((enemyDescriptionSprite.getPosition().x) + 14, (enemyDescriptionSprite.getPosition().y)));
+
+
+
 	CenterOrigin(shadowSprite);
 	CenterOrigin(wallSprite);
 	CenterOrigin(ActionBlockSprite);
@@ -67,8 +91,7 @@ CombatScene::CombatScene()
 }
 
 CombatScene::~CombatScene()
-{
-}
+{}
 
 sf::Vector2f CombatScene::ImageToWorld(sf::Vector2f _pixel)
 {
@@ -272,8 +295,6 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 	}
 
 
-
-
 	cursor.SetActiveOrNot(true);
 	if (enemies.empty() && currentSequence != VICTORY)
 	{
@@ -327,6 +348,8 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		{
 			i++;
 		}
+
+
 	}
 	if (!enemies.empty() && (unsigned)cursor.GetWhoIsLock() >= enemies.size())
 	{
@@ -336,6 +359,45 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 	_player.GetAnimation().GetSprite().setScale(sf::Vector2f(1.f, 1.f));
 	_player.GetAnimation().GetSprite().setPosition(playerSpawn);
 
+
+	sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
+	sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
+
+
+	// Alice part ofr enemy description
+	if (enemies.size() != 0)
+	{
+		int enemyHP = enemies[cursor.EnemyLock].GetHp();
+		int enemyMaxHP = enemies[cursor.EnemyLock].GetMaxHp();
+		enemyDescription.setString("                        " + std::to_string(enemyHP) + " / " + std::to_string(enemyMaxHP) + "\n" + std::to_string(enemies[cursor.EnemyLock].GetDamage()) + " Damages" + "\n"
+		+ std::to_string(enemies[cursor.EnemyLock].GetBlockPoint()) + " Block points");
+		float pourcentHPBar = (float)((float)enemyHP / (float)enemyMaxHP);
+		if (pourcentHPBar > 1)
+		{
+			pourcentHPBar = 1;
+		}
+		enemyLifeBarSprite.setTextureRect({ { 84,0 },{ (int)(68.f * pourcentHPBar),5 } });
+		if (timerPressed > 0.2)
+		{
+			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S) && !EnemyDescriptionIsActive)
+			{
+				EnemyDescriptionIsActive = true;
+
+				timerPressed = 0;
+			}
+			else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S) && EnemyDescriptionIsActive)
+			{
+				EnemyDescriptionIsActive = false;
+				timerPressed = 0;
+			}
+		}
+		else
+		{
+			timerPressed += _dt;
+		}
+	}
+
+	// To ir for alice part
 
 	switch (currentSequence)
 	{
@@ -352,7 +414,14 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		{
 			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Q) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left))
 			{
-				cursor.SetWhoIsLock((cursor.GetWhoIsLock() - 1) % enemies.size());
+				if (cursor.EnemyLock == 0)
+				{
+					cursor.EnemyLock = enemies.size() - 1;
+				}
+				else
+				{
+					cursor.SetWhoIsLock((cursor.GetWhoIsLock() - 1) % enemies.size());
+				}
 				timerCursor = 0.f;
 			}
 			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right))
@@ -622,7 +691,7 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 
 				}
 				_player.TakeDamage(enemies[i].GetDamage());
-				_player.GetAnimation().GetSprite().setColor(sf::Color(255, 255, 255));
+
 			}
 			else if (action == ATTACK_DOUBLE)
 			{
@@ -702,6 +771,8 @@ void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice, 
 
 
 
+
+
 	for (unsigned i = 0; i < enemies.size(); i++)
 	{
 		shadowSprite.setPosition(enemySpawns[i]);
@@ -742,6 +813,7 @@ void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice, 
 			}
 
 		}
+
 	}
 
 	shadowSprite.setPosition(playerSpawn);
@@ -807,5 +879,11 @@ void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice, 
 	if (cursor.Show)
 	{
 		cursor.Draw(_window);
+	}
+	if (EnemyDescriptionIsActive)
+	{
+		_window.draw(enemyDescription);
+		_window.draw(enemyDescriptionSprite);
+		_window.draw(enemyLifeBarSprite);
 	}
 }

@@ -481,13 +481,6 @@ void Player::TakeDamage(int _Damage)
 	{
 		_Damage = 0;
 	}
-
-	hp = hp - _Damage;
-
-	if (hp < 0)
-	{
-		hp = 0;
-	}
 	else
 	{
 		hp = hp - _Damage;

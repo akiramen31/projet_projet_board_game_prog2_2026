@@ -6,6 +6,10 @@
 #include "Dice.hpp"
 #include "Inventory.hpp"
 //made by Kilian, only temporary, will clean it tonight
+
+#define X_ACTION_TABLE_ENEMY 182
+#define Y_ACTION_TABLE_ENEMY 61
+
 enum CombatSequence
 {
 	PLAYER_ROLL,
@@ -101,6 +105,19 @@ private:
 	sf::Texture ActionCurseTexture;
 	sf::Sprite ActionCurseSprite;
 
+	// ALICE PART
+	sf::Texture actionTableTexture;
+	sf::Sprite actionTableSprite;
+	sf::Texture enemyDescriptionTexture;
+	sf::Sprite enemyDescriptionSprite;
+	sf::Sprite enemyLifeBarSprite;
+
+	sf::Font font;
+	sf::Text enemyDescription;
+
+	bool EnemyDescriptionIsActive = false;
+	float timerPressed = 0.f;
+	// END OF ALICE PART
 
 
 	sf::SoundBuffer fireBallBuffer;
@@ -108,5 +125,5 @@ private:
 
 	sf::Sound fireBallSound;
 	sf::Sound swordAttackSound;
-	
+
 };
