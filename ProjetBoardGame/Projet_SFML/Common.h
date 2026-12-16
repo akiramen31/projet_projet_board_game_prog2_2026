@@ -44,6 +44,7 @@ enum EquipmentRarity
 
 enum EquipmentName
 {
+    
     SWORD = 0,
     SCIMITAR = 3,
     DAGGER = 6,

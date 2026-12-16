@@ -36,8 +36,10 @@ MarketPlace market;
 
 sf::Music musicGame("Assets/Sound and Music/Music Game.ogg");
 
-
-
+sf::SoundBuffer positiveBuffer("Assets/Sound and Music/positiveSound.ogg");
+sf::Sound positiveSound(positiveBuffer);
+sf::SoundBuffer negativeBuffer("Assets/Sound and Music/negativeSound.ogg");
+sf::Sound negativeSound(negativeBuffer);
 
 
 void Game::Load()
@@ -188,7 +190,7 @@ void Game::LaunchCellEvent()
 			}
 			break;
 		case BUFF:
-
+			positiveSound.play();
 			if (!player.GetInCurrentCellState())
 			{
 				eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, true);
@@ -196,6 +198,9 @@ void Game::LaunchCellEvent()
 			}
 			break;
 		case DEBUFF:
+
+
+			//negativeSound.play();
 			if (!player.GetInCurrentCellState())
 			{
 				player.IncrementationTimerTransitionBoardToFight(0.016f);
@@ -238,40 +243,6 @@ void Game::LaunchCellEvent()
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
 
-
-//#pragma region Music
-//	durationTimerMusic += _dt;
-//	timerVolume += _dt;
-//
-//	if (timerVolume > 0.5f)
-//	{
-//		if (!volumeIncrementeOrDecremente)
-//		{
-//			volume += 2;
-//
-//			if (volume > 90)
-//			{
-//				volumeIncrementeOrDecremente = true;
-//			}
-//
-//		}
-//		else if(volumeIncrementeOrDecremente && durationTimerMusic > 90.f)
-//		{
-//			volume -= 2;
-//		}
-//
-//		if (durationTimerMusic > 110.f)
-//		{
-//			volumeIncrementeOrDecremente = false;
-//			durationTimerMusic = 0.0f;
-//		}
-//
-//		musicGame.setVolume(volume);
-//		timerVolume = 0.0f;
-//	}
-//
-//
-//#pragma endregion
 
 
 	_window.setView(gameView.viewInventory);

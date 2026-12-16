@@ -13,7 +13,8 @@
 
 BlackSmith::BlackSmith() : spriteBlackSmithBackground(textureBlackSmithBackGround), spriteEquipmentSlotBeforeUpgrade(textureEquipmentSlot),
 spriteEquipmentSlotAfterUpgrade(textureEquipmentSlot), spriteCostContainer(textureCostContainer), spriteUpgradeButton(textureUpgradeButton),
-spriteEquipement(textureWeapon), equipment(nullptr), buyUpgradeBuffer("Assets/Sound and Music/Alice_coins_gather_medium.ogg"), buyUpgradeSound(buyUpgradeBuffer)
+spriteEquipement(textureWeapon), equipment(nullptr), buyUpgradeBuffer("Assets/Sound and Music/Alice_coins_gather_medium.ogg"), buyUpgradeSound(buyUpgradeBuffer),
+legendaryBuffer("Assets/Sound and Music/legendaryForgeSound.ogg"), legendarySound(legendaryBuffer)
 {
 	if (!textureBlackSmithBackGround.loadFromFile("Assets/BlackSmith/BlackSmith.png"))
 	{
@@ -68,6 +69,8 @@ spriteEquipement(textureWeapon), equipment(nullptr), buyUpgradeBuffer("Assets/So
 		std::cout << "Impossible de charger " << FONT << std::endl;
 		return;
 	}
+
+	legendarySound.setVolume(300.f);
 }
 
 void BlackSmith::UpdateBlackSmith(sf::RenderWindow& _window, float _dt, InventoryManager* _inventory, Player& _player)
@@ -139,14 +142,21 @@ void BlackSmith::UpdateBlackSmith(sf::RenderWindow& _window, float _dt, Inventor
 			{
 				if (playerCoin >= goldCost && goldCost != 0)
 				{
-					buyUpgradeSound.play();
+					if (equipment->GetRarity() == EPIC_RARITY)
+					{
+						legendarySound.play();
+					}
+					else
+					{
+						buyUpgradeSound.play();
+					}
+
+
 					equipment->GetRarityValues();
 					_inventory->SetEquipementInHand(equipment);
 					_inventory->SetIsEquipementInHand(true);
 					isEquipmentInForge = false;
 					_player.LooseCoins(goldCost); // need to be tested
-					//coins -= goldCost;
-					//_player.SetCoin(coins);
 				}
 			}
 		}

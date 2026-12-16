@@ -99,6 +99,8 @@ private:
 	sf::SoundBuffer buyUpgradeBuffer;
 	sf::Sound buyUpgradeSound;
 		
+	sf::SoundBuffer legendaryBuffer;
+	sf::Sound legendarySound;
 
 };
 #pragma endregion

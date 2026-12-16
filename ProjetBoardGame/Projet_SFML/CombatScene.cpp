@@ -382,16 +382,22 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 			{
 			case SWORD:
 				swordAttackSound.play();
+				break;
 			case SCIMITAR:
 				swordAttackSound.play();
+				break;
 			case DAGGER:
 				swordAttackSound.play();
+				break;
 			case SPEAR:
 				swordAttackSound.play();
+				break;
 			case AXE:
 				swordAttackSound.play();
+				break;
 			case MULTISPELL:
 				fireBallSound.play();
+				break;
 			case MONOSPELL:
 				fireBallSound.play();
 				tempDamage += equipmentsInCombat[i]->GetMainDamage();
@@ -417,11 +423,23 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 			switch (nameTemp)
 			{
 			case SWORD:
+				swordAttackSound.play();
+				break;
 			case SCIMITAR:
+				swordAttackSound.play();
+				break;
 			case DAGGER:
+				swordAttackSound.play();
+				break;
 			case SPEAR:
+				swordAttackSound.play();
+				break;
 			case AXE:
+				swordAttackSound.play();
+				break;
 			case MULTISPELL:
+				swordAttackSound.play();
+				break;
 			case MONOSPELL:
 				tempDamage += equipmentsInCombat2[i]->GetMainDamage();
 				tempSubDamage += equipmentsInCombat2[i]->GetSecondDamage();

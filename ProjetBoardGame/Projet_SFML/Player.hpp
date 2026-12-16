@@ -267,6 +267,9 @@ private:
 
 	bool inCurrentBattle = false;
 
+	sf::SoundBuffer stepBuffer;
+	sf::Sound stepSound;
+
 };
 
 #endif

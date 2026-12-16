@@ -7,11 +7,7 @@
 #define KEY sf::Keyboard::isKeyPressed
 #define KEY_CHOICE sf::Keyboard::Key
 
-//sf::SoundBuffer buySoundBuffer("Assets/Sound and Music/Alice_coins_gather_medium.ogg");
-//sf::SoundBuffer playerHitBuffer("Assets/Sound and Music/player_hit.ogg");
-//
-//sf::Sound buySound(buySoundBuffer);
-//sf::Sound playerHitSound(playerHitBuffer);
+
 
 
 namespace Game
