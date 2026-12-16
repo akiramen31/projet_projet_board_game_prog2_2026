@@ -76,10 +76,9 @@ void AnimationManager::UpdateAnimation(float _dt)
 		}
 	}
 
+
 	sf::Vector2u getTexture = sprite.getTexture().getSize();
-
 	sprite.setTextureRect({ { frameWidth * currentFrame, frameHeight * currentState },{ frameWidth, frameHeight} });
-
 
 }
 
