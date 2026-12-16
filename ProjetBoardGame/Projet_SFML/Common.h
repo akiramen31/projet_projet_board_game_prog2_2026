@@ -88,7 +88,7 @@ enum RarirtyPrice
 
 struct MainData
 {
-    sf::RenderWindow window = { sf::VideoMode({ SCREEN_WIDTH, SCREEN_HEIGHT }), "The Legend Of Dice" };
+    sf::RenderWindow window = { sf::VideoMode({ SCREEN_WIDTH, SCREEN_HEIGHT }), "The Legend Of Dice", sf::State::Fullscreen };
     sf::Clock clock;
 };
 

@@ -149,9 +149,11 @@ void Game::PollEvent(sf::RenderWindow& _window)
 				case Game::IN_BATTLE:
 					break;
 				default:
-					_window.close();
 					break;
 				}
+				break;
+			case sf::Keyboard::Scancode::Backspace:
+				_window.close();
 				break;
 			case sf::Keyboard::Scancode::M:
 				inventoryManager.SetRandomEquipementFromLootable(lootableEquipmentManager, player);
