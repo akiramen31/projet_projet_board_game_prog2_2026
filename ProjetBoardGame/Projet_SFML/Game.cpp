@@ -64,20 +64,20 @@ void Game::Load()
 	Equipment* baseHelmet2 = new Equipment(tempbaseHelmet2);
 	Equipment::lootableEquipmentManager->DeleteEquipmentFromLootTable(tempbaseHelmet2);
 
-	DroppableEquipment tempbaseSpikeShield2({ SPIKE_SHIELD,2,COMMON_RARITY });
-	Equipment* baseSpikeShield2 = new Equipment(tempbaseSpikeShield2);
-	Equipment::lootableEquipmentManager->DeleteEquipmentFromLootTable(tempbaseSpikeShield2);
+	//DroppableEquipment tempbaseSpikeShield2({ SPIKE_SHIELD,2,COMMON_RARITY });
+	//Equipment* baseSpikeShield2 = new Equipment(tempbaseSpikeShield2);
+	//Equipment::lootableEquipmentManager->DeleteEquipmentFromLootTable(tempbaseSpikeShield2);
 
-	DroppableEquipment tempbaseSpikeShield3({ SPIKE_SHIELD,3,COMMON_RARITY });
-	Equipment* baseSpikeShield3 = new Equipment(tempbaseSpikeShield3);
-	Equipment::lootableEquipmentManager->DeleteEquipmentFromLootTable(tempbaseSpikeShield3);
+	//DroppableEquipment tempbaseSpikeShield3({ SPIKE_SHIELD,3,COMMON_RARITY });
+	//Equipment* baseSpikeShield3 = new Equipment(tempbaseSpikeShield3);
+	//Equipment::lootableEquipmentManager->DeleteEquipmentFromLootTable(tempbaseSpikeShield3);
 
 	inventoryManager.SendToInventory(baseSword3);
 	inventoryManager.SendToInventory(baseShield1);
 	inventoryManager.SendToInventory(baseChestplate2);
 	inventoryManager.SendToInventory(baseHelmet2);
-	inventoryManager.SendToInventory(baseSpikeShield2);
-	inventoryManager.SendToInventory(baseSpikeShield3);
+	//inventoryManager.SendToInventory(baseSpikeShield2);
+	//inventoryManager.SendToInventory(baseSpikeShield3);
 
 	inventoryManager.SetPosition(sf::Vector2f(SCREEN_WIDTH * 1.5f, SCREEN_HEIGHT * 0.5f));
 	combatScene.setPosition(sf::Vector2f(SCREEN_WIDTH * 1.5, SCREEN_HEIGHT * 1.5));
