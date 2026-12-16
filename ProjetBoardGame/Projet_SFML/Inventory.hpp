@@ -99,7 +99,7 @@ private:
 	InventoryCase caseArray[MAX_ROW][MAX_COL];
 
 	// Flags to determine if the second and third rows of the inventory are unlocked
-	bool isSecondRowUnlocked = true;
+	bool isSecondRowUnlocked = false;
 	bool isThirdRowUnlocked = false;
 
 	// Sprite and texture of the inventory background
