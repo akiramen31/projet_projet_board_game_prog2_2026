@@ -254,8 +254,14 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			if (numberMoveInterCell < speed)
 			{
 				playerSpriteAnimation.GetSprite().move({ -distXInterCell / speed, -distYInterCell / speed });
+
+				if (numberMoveInterCell == 0)
+				{
+					stepSound.play();
+				}
+
 				numberMoveInterCell++;
-				stepSound.play();
+
 			}
 			else
 			{

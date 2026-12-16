@@ -191,9 +191,9 @@ void Game::LaunchCellEvent()
 			}
 			break;
 		case BUFF:
-			positiveSound.play();
 			if (!player.GetInCurrentCellState())
 			{
+				positiveSound.play();
 				eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, true);
 				player.SetInCurrentCellState(true);
 			}
@@ -201,9 +201,9 @@ void Game::LaunchCellEvent()
 		case DEBUFF:
 
 
-			//negativeSound.play();
 			if (!player.GetInCurrentCellState())
 			{
+				negativeSound.play();
 				player.IncrementationTimerTransitionBoardToFight(0.016f);
 
 				if (player.GetTimerTransitionBoardToFight() > 0.2f)
