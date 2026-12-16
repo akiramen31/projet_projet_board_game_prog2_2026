@@ -180,12 +180,20 @@ void Game::PollEvent(sf::RenderWindow& _window)
 
 void Game::LaunchCellEvent()
 {
+
+	cout << player.GetCaseIndex() << endl;
 	if (!player.GetIsMoving())
 	{
 		switch (board.m_board.at(player.GetCaseIndex()).type)
 		{
 		case MARKET:
 			//Temporary function
+
+			if (!player.GetIsInMarket())
+			{
+				player.SetIsInMarket(true);
+				gameView.inGameState = IN_MARKET;
+			}
 
 
 			break;
@@ -284,6 +292,7 @@ void Game::LaunchCellEvent()
 			}
 			break;
 		case FOUNTAIN:
+			cout << "test case fountain" << endl;
 			player.FillPotion(true);
 			break;
 		default:
@@ -294,8 +303,6 @@ void Game::LaunchCellEvent()
 
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
-
-
 	_window.setView(gameView.viewInventory);
 	inventoryManager.Update(_window, _dt, &player);
 
@@ -325,6 +332,12 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 			player.SetIsInBlackSmith(false);
 		}
 
+		if (player.GetCaseIndex() != 0 && player.GetStepCount() > 1)
+		{
+			player.SetIsInMarket(false);
+		}
+
+
 		break;
 	case IN_MARKET:
 		_window.setView(gameView.viewMarket);
@@ -336,10 +349,15 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 			market.SetMarketActivate(true);
 			player.SetIsInMarket(true);
 		}
-		else if (market.GetTimerMarketIsActive() > 0.03f && !market.GetMarketIsActive())
+		else if (market.GetTimerMarketIsActive() > 0.03f && market.GetMarketIsActive() && KEY(KEY_CHOICE::Escape))
 		{
+			cout << "Test new board" << endl;
+			board.NewBoardRound();
+			board.SetBoardPosition();
+
 			market.ExitMarket(lootableEquipmentManager);
 			gameView.inGameState = IN_BOARD;
+			
 		}
 
 		market.Update(_window, lootableEquipmentManager, &inventoryManager, player, _dt);

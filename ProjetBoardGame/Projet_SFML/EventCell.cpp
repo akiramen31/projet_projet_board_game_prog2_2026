@@ -368,6 +368,7 @@ void EventCellManager::FountainCase(Player& _player)
 {
 	if (!travelFountain)
 	{
+		cout << "NEW FOUNTAIN CASE FOUND BAHAHAHAHA" << endl;
 		_player.FillPotion(true);
 
 		travelFountain = true;
