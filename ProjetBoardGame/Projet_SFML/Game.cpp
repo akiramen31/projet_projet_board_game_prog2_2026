@@ -384,7 +384,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 		break;
 	}
 	_window.setView(gameView.viewHUD);
-	hud.Update(player.GetHP(), player.maxHP, 16, 16, player.GetCoins(), _window);
+	hud.Update(player.GetHP(), player.maxHP, player.GetDamage(), player.GetBlockPoint(), player.GetCoins(), _window);
 }
 
 void Game::Draw(sf::RenderWindow& _window)

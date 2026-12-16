@@ -83,6 +83,7 @@ public:
 	int GetHP() { return hp;  };
 	int GetDamage() { return damage; };
 	int GetCoins() { return coins; };
+	int GetBlockPoint() { return blockPoint; };
 	int GetCaseIndex() { return caseIndex; };
 
 	void AddCoins(int _coins) { coins += _coins; };

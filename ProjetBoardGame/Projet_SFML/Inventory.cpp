@@ -342,6 +342,8 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt, Player* _pla
 				{
 					isEquipementTaken = false;
 					SetNewPlayerMaxHP(_player);
+					SetNewPlayerDamage(_player);
+					SetNewPlayerReductionPoints(_player);
 				}
 			}
 			else if (spriteInventory.getGlobalBounds().contains(worldPos) && isInventoryShown)
@@ -380,6 +382,8 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt, Player* _pla
 						}
 
 						SetNewPlayerMaxHP(_player);
+						SetNewPlayerDamage(_player);
+						SetNewPlayerReductionPoints(_player);
 					}
 				}
 			}
@@ -655,7 +659,7 @@ void InventoryManager::SetNewPlayerDamage(Player* _player)
 			}
 		}
 	}
-	_player->SetDamage(tempDamage);
+	_player->SetDamage((int)(tempDamage / 6));
 }
 
 void InventoryManager::SetNewPlayerReductionPoints(Player* _player)
@@ -678,7 +682,7 @@ void InventoryManager::SetNewPlayerReductionPoints(Player* _player)
 			}
 		}
 	}
-	_player->SetBlockPoint(tempReduction);
+	_player->SetBlockPoint((int)(tempReduction/6));
 }
 
 void InventoryManager::SetTextureFromRarityEquiped(EquipmentRarity _rarity)
