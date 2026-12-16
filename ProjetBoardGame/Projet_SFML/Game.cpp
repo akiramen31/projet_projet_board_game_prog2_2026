@@ -139,6 +139,7 @@ void Game::PollEvent(sf::RenderWindow& _window)
 				{
 				case Game::IN_MARKET:
 					gameView.inGameState = IN_BOARD;
+					player.FullHealPlayer();
 					break;
 				case Game::IN_SMITH:
 					gameView.inGameState = IN_BOARD;
@@ -147,7 +148,7 @@ void Game::PollEvent(sf::RenderWindow& _window)
 				case Game::IN_BATTLE:
 					break;
 				default:
-					SetGameState(MENU);
+					_window.close();
 					break;
 				}
 				break;
@@ -276,6 +277,7 @@ void Game::LaunchCellEvent()
 			}
 			break;
 		case FOUNTAIN:
+			player.FillPotion(true);
 			break;
 		default:
 			break;

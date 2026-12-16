@@ -97,7 +97,7 @@ private:
 	InventoryCase caseArray[MAX_ROW][MAX_COL];
 
 	// Flags to determine if the second and third rows of the inventory are unlocked
-	bool isSecondRowUnlocked = true;
+	bool isSecondRowUnlocked = false;
 	bool isThirdRowUnlocked = false;
 
 	// Sprite and texture of the inventory background
@@ -154,9 +154,12 @@ private:
 	sf::Texture textureContainerInventory4;
 	sf::Sprite spriteContainerInventory;
 
+	sf::Texture crossedLineTexture;
+	sf::Sprite crossedLineSprite;
 
 	sf::SoundBuffer itemEquipBuffer;
 	sf::Sound itemEquipSound;
+
 
 
 	sf::Font font;

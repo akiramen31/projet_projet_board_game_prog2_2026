@@ -72,16 +72,18 @@ public:
 
 	// Basic attributes setters for the player
 	void SetHP(int _value);
-	void SetDamage(int _equipment1, int _equipment2);
+	void SetDamage(int _damage) { damage = _damage; };
+	void SetBlockPoint(int _blockpoint) { blockPoint = _blockpoint; };
 	void SetCaseIndex(int _caseIndex);
 	void SetCoin(int _value) { coins = _value; };
-	void SetBlockPoint(int _value) { blockPoint = _value; };
+
+	void FullHealPlayer() { hp = maxHP; };
 
 	// Basic attributes getter for the player
-	int GetHP();
-	int GetDamage();
-	int GetCoins();
-	int GetCaseIndex();
+	int GetHP() { return hp;  };
+	int GetDamage() { return damage; };
+	int GetCoins() { return coins; };
+	int GetCaseIndex() { return caseIndex; };
 
 	void AddCoins(int _coins) { coins += _coins; };
 	void LooseCoins(int _coins) { coins -= _coins; };
@@ -90,7 +92,7 @@ public:
 	Equipment GetEquipmentFromInventory(int _index);
 
 	// Function to add equipment to the player's inventory, allowing for future management and usage of equipment items.
-	void SendToInventory(Equipment* _equipment);
+	void SendGetCoinsToInventory(Equipment* _equipment);
 
 	float GetVisualDamage();
 	// function to make the player take damages
@@ -211,9 +213,8 @@ private:
 	int hp = 100;
 	int coins = 200;
 
-	float visualDamage = 0;
+	float damage = 0;
 	int blockPoint = 0;
-	int damage = 25;
 	int counterDamage = 0;
 
 	int caseIndex = 0;
