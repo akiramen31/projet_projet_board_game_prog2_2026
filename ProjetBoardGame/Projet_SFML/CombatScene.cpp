@@ -524,6 +524,15 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		{
 			EquipmentName nameTemp = equipmentsInCombat[i]->GetName();
 
+			if (nameTemp == SWORD || nameTemp == SCIMITAR || nameTemp == DAGGER || nameTemp == SPEAR || nameTemp == AXE)
+			{
+				swordAttackSound.play();
+			}
+			else if (nameTemp == MULTISPELL || nameTemp == MONOSPELL)
+			{
+				fireBallSound.play();
+			}
+
 			switch (nameTemp)
 			{
 			case SWORD:
@@ -533,17 +542,7 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 			case AXE:
 			case MULTISPELL:
 			case MONOSPELL:
-				if (timer > 1.5f)
-				{
-					if (nameTemp == MULTISPELL || nameTemp == MONOSPELL)
-					{
-						fireBallSound.play();
-					}
-					else
-					{
-						swordAttackSound.play();
-					}
-				}
+
 				tempDamage += equipmentsInCombat[i]->GetMainDamage();
 				tempSubDamage += equipmentsInCombat[i]->GetSecondDamage();
 				blockPointTemp += equipmentsInCombat[i]->GetBlockPoint();
@@ -572,6 +571,16 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		for (unsigned i = 0; i < equipmentsInCombat2.size(); i++)
 		{
 			EquipmentName nameTemp = equipmentsInCombat2[i]->GetName();
+
+			if (nameTemp == SWORD || nameTemp == SCIMITAR || nameTemp == DAGGER || nameTemp == SPEAR || nameTemp == AXE)
+			{
+				swordAttackSound.play();
+			}
+			else if (nameTemp == MULTISPELL || nameTemp == MONOSPELL)
+			{
+				fireBallSound.play();
+			}
+
 
 			switch (nameTemp)
 			{
