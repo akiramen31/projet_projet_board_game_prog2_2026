@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "Release\\Animation.cpp.obj.dt.obj",
+            "outputs": [
+                "Release\\Animation.cpp.obj.dt.module.json",
+                "Release\\Animation.cpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}
