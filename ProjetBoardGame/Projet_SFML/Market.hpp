@@ -37,7 +37,7 @@ private:
 	sf::Texture textureBG;
 	sf::Sprite spriteBG;
 
-	sf::Texture textureEquipment;
+	sf::Texture textureEquipments;
 	sf::Sprite spriteEquipement;
 
 	sf::Font font;

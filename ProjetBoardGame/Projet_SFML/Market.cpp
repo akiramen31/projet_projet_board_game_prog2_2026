@@ -11,15 +11,15 @@
 
 #include "Market.hpp"
 
-MarketPlace::MarketPlace() : spriteBG(textureBG), spriteEquipement(textureEquipment), text(font)
+MarketPlace::MarketPlace() : spriteBG(textureBG), spriteEquipement(textureEquipments), text(font)
 {
 	if (!textureBG.loadFromFile("Assets/Market.png"))
 	{
 		std::cout << "Error loading background texture" << std::endl;
 	}
-	if (!textureEquipment.loadFromFile("Assets/Weapon.png"))
+	if (!textureEquipments.loadFromFile("Assets/Equipments.png"))
 	{
-		std::cout << "Impossible de charger Equipment.png" << std::endl;
+		std::cout << "Impossible de charger Equipments.png" << std::endl;
 		return;
 	}
 
@@ -295,12 +295,12 @@ void MarketPlace::Draw(sf::RenderWindow& _window)
 	}
 
 
-	if (rectBlessing.contains(worldPos) && !isBlessingBought)
+	if (!isBlessingBought)
 	{
 		text.setFillColor(sf::Color::White);
 		text.setString(textBlessing);
-		text.setPosition(sf::Vector2f(float(worldPos.x), float(worldPos.y)));
-		text.setOrigin(sf::Vector2f(float(text.getLocalBounds().size.x / 2), 0));
+		text.setPosition(rectBlessing.getCenter());
+		text.setOrigin(sf::Vector2f(float(text.getLocalBounds().size.x / 2), float(text.getLocalBounds().size.y / 2)));
 		_window.draw(text);
 	}
 
@@ -394,44 +394,48 @@ void MarketPlace::SetTextureForEquipement(EquipmentName _name)
 	switch (_name)
 	{
 	case SWORD:
-		spriteEquipement.setTexture(textureEquipment);
+		spriteEquipement.setTexture(textureEquipments);
 		spriteEquipement.setTextureRect(sf::IntRect({ 1 , 8 }, { 24 , 24 }));
 		break;
 	case SCIMITAR:
-		spriteEquipement.setTexture(textureEquipment);
+		spriteEquipement.setTexture(textureEquipments);
 		spriteEquipement.setTextureRect(sf::IntRect({ 57 , 7 }, { 20 , 23 }));
 		break;
 	case DAGGER:
-		spriteEquipement.setTexture(textureEquipment);
+		spriteEquipement.setTexture(textureEquipments);
 		spriteEquipement.setTextureRect(sf::IntRect({ 83 , 8 }, { 16 , 22 }));
 		break;
 	case SPEAR:
-		spriteEquipement.setTexture(textureEquipment);
+		spriteEquipement.setTexture(textureEquipments);
 		spriteEquipement.setTextureRect(sf::IntRect({ 44 , 46 }, { 51 , 50 }));
 		break;
 	case AXE:
-		spriteEquipement.setTexture(textureEquipment);
+		spriteEquipement.setTexture(textureEquipments);
 		spriteEquipement.setTextureRect(sf::IntRect({ 3 , 49 }, { 34 , 30 }));
 		break;
 	case MULTISPELL:
-		spriteEquipement.setTexture(textureEquipment);
+		spriteEquipement.setTexture(textureEquipments);
 		spriteEquipement.setTextureRect(sf::IntRect({ 28 , 3 }, { 25 , 31 }));
 		break;
 	case MONOSPELL:
-		spriteEquipement.setTexture(textureEquipment);
+		spriteEquipement.setTexture(textureEquipments);
 		spriteEquipement.setTextureRect(sf::IntRect({ 28 , 3 }, { 25 , 31 }));
 		break;
 	case HELMET:
-		spriteEquipement.setTextureRect(sf::IntRect({ 0 , 0 }, { 0 , 0 }));
+		spriteEquipement.setTexture(textureEquipments);
+		spriteEquipement.setTextureRect(sf::IntRect({ 148 , 0 }, { 18 , 19 }));
 		break;
 	case CHESTPLATE:
-		spriteEquipement.setTextureRect(sf::IntRect({ 0 , 0 }, { 0 , 0 }));
+		spriteEquipement.setTexture(textureEquipments);
+		spriteEquipement.setTextureRect(sf::IntRect({ 130 , 0 }, { 17 , 17 }));
 		break;
 	case SHIELD:
-		spriteEquipement.setTextureRect(sf::IntRect({ 0 , 0 }, { 0 , 0 }));
+		spriteEquipement.setTexture(textureEquipments);
+		spriteEquipement.setTextureRect(sf::IntRect({ 112 , 0 }, { 18 , 18 }));
 		break;
 	case SPIKE_SHIELD:
-		spriteEquipement.setTextureRect(sf::IntRect({ 0 , 0 }, { 0 , 0 }));
+		spriteEquipement.setTexture(textureEquipments);
+		spriteEquipement.setTextureRect(sf::IntRect({ 169 , 0 }, { 18 , 20 }));
 		break;
 	default:
 		break;
