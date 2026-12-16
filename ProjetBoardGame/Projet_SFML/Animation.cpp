@@ -12,7 +12,7 @@
 
 AnimationManager::AnimationManager(string _path, sf::Vector2f _pos, int _totalFrameByRow, int _totalLine, int _frameWidth, int _frameHeight, int _currentState, float _animationSpeed, bool _isPlaying, bool _isLooping) : texture(_path), sprite(texture)
 {
-	
+
 	sprite.setPosition(_pos);
 
 	totalFrameByRow = _totalFrameByRow;
@@ -30,7 +30,10 @@ AnimationManager::AnimationManager(string _path, sf::Vector2f _pos, int _totalFr
 
 void AnimationManager::SetNewAnimation(string _path, sf::Vector2f _pos, int _totalFrameByRow, int _totalLine, int _frameWidth, int _frameHeight, int _currentState, float _animationSpeed, bool _isPlaying, bool _isLooping)
 {
-	texture.loadFromFile(_path);
+	if (texture.loadFromFile(_path))
+	{
+		std::cout << "couldn't load:  " << _path << std::endl;
+	}
 	sprite.setTexture(texture);
 	sprite.setPosition(_pos);
 	totalFrameByRow = _totalFrameByRow;
@@ -39,7 +42,7 @@ void AnimationManager::SetNewAnimation(string _path, sf::Vector2f _pos, int _tot
 	animationSpeed = _animationSpeed;
 	isPlaying = _isPlaying;
 	isLooping = _isLooping;
-	
+
 	frameWidth = _frameWidth;
 	frameHeight = _frameHeight;
 
@@ -78,7 +81,7 @@ void AnimationManager::UpdateAnimation(float _dt)
 
 	sf::Vector2u getTexture = sprite.getTexture().getSize();
 
-	sprite.setTextureRect({ { frameWidth * currentFrame, frameHeight * currentState },{ frameWidth, frameHeight} });
+	sprite.setTextureRect({ { frameWidth * currentFrame, frameHeight * currentState },{ frameWidth, frameHeight } });
 
 
 }
