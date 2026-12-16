@@ -9,7 +9,7 @@
 //
 //Made by Loris
 
-#include "Market.h"
+#include "Market.hpp"
 
 MarketPlace::MarketPlace() : spriteBG(textureBG)
 {

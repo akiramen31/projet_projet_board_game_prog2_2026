@@ -6,7 +6,7 @@
 #include "Enemy.hpp"
 #include "CombatScene.hpp"
 #include "BlackSmith.hpp"
-#include "Market.h"
+#include "Market.hpp"
 
 
 using namespace Game;

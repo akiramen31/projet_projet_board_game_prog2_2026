@@ -167,7 +167,7 @@
     <ClInclude Include="EventCell.hpp">
       <Filter>Fichiers sources\GameState\Game</Filter>
     </ClInclude>
-    <ClInclude Include="Market.h">
+    <ClInclude Include="Market.hpp">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
     <ClInclude Include="EquipmentDataManager.hpp">

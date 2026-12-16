@@ -194,7 +194,7 @@
     <ClInclude Include="Inventory.hpp" />
     <ClInclude Include="BlackSmith.hpp" />
     <ClInclude Include="LootableEquipment.hpp" />
-    <ClInclude Include="Market.h" />
+    <ClInclude Include="Market.hpp" />
     <ClInclude Include="Menu.h" />
     <ClInclude Include="Player.hpp" />
     <ClInclude Include="TutorialManager.hpp" />
