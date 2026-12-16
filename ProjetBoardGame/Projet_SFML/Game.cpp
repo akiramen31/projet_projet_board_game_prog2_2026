@@ -55,7 +55,7 @@ void Game::Load()
 	gameView.viewPlayer = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewHUD = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), sf::Vector2f(SCREEN_WIDTH * 2.5f, SCREEN_HEIGHT * 1.5f), sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewBoard = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 }), board.GetBoardCenterPosition(), sf::FloatRect({ 0.75f, 0 }, { 0.25f, 0.25f }));
-	gameView.viewMarket = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
+	gameView.viewMarket = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), sf::Vector2f(SCREEN_WIDTH * 0.5f, SCREEN_HEIGHT * 2.5f), sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewBattle = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), sf::Vector2f(SCREEN_WIDTH * 1.5f, SCREEN_HEIGHT * 1.5f), sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewInventory = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), sf::Vector2f(SCREEN_WIDTH * 1.5f, SCREEN_HEIGHT * 0.5f), sf::FloatRect({ 0,0 }, { 1, 1 }));
 	gameView.viewPotion = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), sf::Vector2f(SCREEN_WIDTH * 2.5f, SCREEN_HEIGHT * 0.5f), sf::FloatRect({ 0,0 }, { 1, 1 }));
@@ -106,6 +106,7 @@ void Game::PollEvent(sf::RenderWindow& _window)
 				{
 				case Game::IN_MARKET:
 					gameView.inGameState = IN_BOARD;
+					market.ExitMarket(lootableEquipmentManager);
 					break;
 				case Game::IN_SMITH:
 					gameView.inGameState = IN_BOARD;
@@ -132,6 +133,7 @@ void Game::PollEvent(sf::RenderWindow& _window)
 				break;
 			case sf::Keyboard::Scancode::C:
 				gameView.inGameState = IN_MARKET;
+				market.EnterMarket(lootableEquipmentManager, &inventoryManager, player);
 				break;
 			default:
 				break;
@@ -151,7 +153,6 @@ void Game::LaunchCellEvent()
 			if (player.GetStepCount() > 0 && !player.GetIsInMarket())
 			{
 				gameView.inGameState = IN_MARKET;
-				market.EnterMarket();
 			}
 
 			break;
@@ -200,7 +201,7 @@ void Game::LaunchCellEvent()
 
 				if (player.GetTimerTransitionBoardToFight() > 0.2f)
 				{
-					if (eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, false));
+					if (eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, false))
 					{
 						dice.GetAnimation().SetCurrentState(0);
 						dice2.GetAnimation().SetCurrentState(0);
@@ -244,6 +245,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 	//cout << player.potionInventory.size() << endl;
 
 	LaunchCellEvent();
+	eventCellManager.updateEventCellManager(_dt);
 
 	switch (gameView.inGameState)
 	{
@@ -258,7 +260,6 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
 		_window.setView(gameView.viewPotion);
 		player.Update(_window);
-		eventCellManager.updateEventCellManager(_dt);
 		break;
 	case IN_MARKET:
 		_window.setView(gameView.viewMarket);
@@ -266,16 +267,17 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 
 		if (market.GetTimerMarketIsActive() < 0.03f)
 		{
-			market.EnterMarket();
+			market.EnterMarket(lootableEquipmentManager, &inventoryManager, player);
+			market.SetMarketActivate(true);
 			player.SetIsInMarket(true);
 		}
 		else if (market.GetTimerMarketIsActive() > 0.03f && !market.GetMarketIsActive())
 		{
+			market.ExitMarket(lootableEquipmentManager);
 			gameView.inGameState = IN_BOARD;
 		}
 
-		market.Update();
-
+		market.Update(_window, lootableEquipmentManager, &inventoryManager, player, _dt);
 		break;
 	case IN_SMITH:
 		_window.setView(gameView.viewSmith);
@@ -339,14 +341,16 @@ void Game::Draw(sf::RenderWindow& _window)
 		break;
 
 	case IN_MARKET:
-		market.Draw(_window);
 		_window.setView(gameView.viewMarket);
+		market.Draw(_window);
+		_window.setView(gameView.viewInventory);
+		inventoryManager.Draw(_window);
 		break;
 	case IN_SMITH:
 		_window.setView(gameView.viewSmith);
 		blackSmith.DrawBlackSmith(_window);
-		_window.setView(gameView.viewPotion);
-		player.potionManager->Draw(_window);
+		//_window.setView(gameView.viewPotion);
+		//player.potionManager->Draw(_window);
 		_window.setView(gameView.viewInventory);
 		inventoryManager.Draw(_window);
 		break;
