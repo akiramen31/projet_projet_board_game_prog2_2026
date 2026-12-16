@@ -3,7 +3,7 @@
 InventoryManager::InventoryManager(string _texturePath) : textureEquiped(_texturePath), spriteEquiped(textureEquiped),
 spriteContainer(textureContainer0), spriteContainerInventory(textureContainerInventory0), spriteInventory(textureInventory),
 spriteScroll(textureScroll), spriteEquipement(textureEquipments), equipmentTaken(nullptr), newEquipement(nullptr), itemEquipBuffer("Assets/Sound and Music/Alice_item_equip.ogg"),
-itemEquipSound(itemEquipBuffer)
+itemEquipSound(itemEquipBuffer), crossedLineTexture("Assets/EquippedInventory/line_block.png"), crossedLineSprite(crossedLineTexture)
 {
 	spriteEquiped.setOrigin(sf::Vector2f(0, float(textureEquiped.getSize().y)));
 
@@ -146,6 +146,16 @@ void InventoryManager::InitCasePosition()
 void InventoryManager::Draw(sf::RenderWindow& _window)
 {
 	_window.draw(spriteEquiped);
+	if (!isThirdRowUnlocked)
+	{
+		crossedLineSprite.setPosition({ { (SCREEN_WIDTH * 1.5f) - 239},{ (SCREEN_HEIGHT * 0.5f) + 104}});
+		_window.draw(crossedLineSprite);
+	}
+	if (!isSecondRowUnlocked)
+	{
+		crossedLineSprite.setPosition({ { (SCREEN_WIDTH * 1.5f) - 239 },{ (SCREEN_HEIGHT * 0.5f) + 74 } });
+		_window.draw(crossedLineSprite);
+	}
 
 	if (isInventoryShown)
 	{
@@ -332,6 +342,8 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt, Player* _pla
 				{
 					isEquipementTaken = false;
 					SetNewPlayerMaxHP(_player);
+					SetNewPlayerDamage(_player);
+					SetNewPlayerReductionPoints(_player);
 				}
 			}
 			else if (spriteInventory.getGlobalBounds().contains(worldPos) && isInventoryShown)
@@ -370,6 +382,8 @@ void InventoryManager::Update(sf::RenderWindow& _window, float _dt, Player* _pla
 						}
 
 						SetNewPlayerMaxHP(_player);
+						SetNewPlayerDamage(_player);
+						SetNewPlayerReductionPoints(_player);
 					}
 				}
 			}
@@ -619,6 +633,56 @@ void InventoryManager::SetNewPlayerMaxHP(Player* _player)
 			_player->SetHP(tempMaxHP);
 		}
 	}
+}
+
+void InventoryManager::SetNewPlayerDamage(Player* _player)
+{
+	float tempDamage = 0.f;
+
+	for (int row = 0; row < MAX_ROW; row++)
+	{
+		for (int col = 0; col < MAX_COL; col++)
+		{
+			InventoryCase& cell = caseArray[row][col];
+			if (!cell.hasEquipment)
+			{
+				continue;
+			}
+
+			if (cell.equipment->GetMainDamage() > 0.f)
+			{
+				tempDamage += cell.equipment->GetMainDamage();
+			}
+			if (cell.equipment->GetSecondDamage() > 0.f)
+			{
+				tempDamage += (cell.equipment->GetSecondDamage() / 3.f);
+			}
+		}
+	}
+	_player->SetDamage((int)(tempDamage / 6));
+}
+
+void InventoryManager::SetNewPlayerReductionPoints(Player* _player)
+{
+	float tempReduction = 0.f;
+
+	for (int row = 0; row < MAX_ROW; row++)
+	{
+		for (int col = 0; col < MAX_COL; col++)
+		{
+			InventoryCase& cell = caseArray[row][col];
+			if (!cell.hasEquipment)
+			{
+				continue;
+			}
+
+			if (cell.equipment->GetBlockPoint() > 0.f)
+			{
+				tempReduction += cell.equipment->GetBlockPoint();
+			}
+		}
+	}
+	_player->SetBlockPoint((int)(tempReduction/6));
 }
 
 void InventoryManager::SetTextureFromRarityEquiped(EquipmentRarity _rarity)

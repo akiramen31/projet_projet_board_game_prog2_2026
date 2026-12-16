@@ -156,9 +156,12 @@ private:
 	sf::Texture textureContainerInventory4;
 	sf::Sprite spriteContainerInventory;
 
+	sf::Texture crossedLineTexture;
+	sf::Sprite crossedLineSprite;
 
 	sf::SoundBuffer itemEquipBuffer;
 	sf::Sound itemEquipSound;
+
 
 
 	sf::Font font;

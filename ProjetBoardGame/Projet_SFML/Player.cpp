@@ -433,22 +433,7 @@ void Player::Update(sf::RenderWindow& _window)
 }
 
 // Baic getters and setters for the player's attributes, including health, damage, coins, and inventory management.
-int Player::GetHP()
-{
-	return hp;
-}
 
-
-
-int Player::GetCoins()
-{
-	return coins;
-}
-
-int Player::GetCaseIndex()
-{
-	return caseIndex;
-}
 
 void Player::SetCounterDamage(bool _isActive, int _value)
 {
@@ -475,11 +460,6 @@ int Player::GetTurnLeftCursed()
 Equipment Player::GetEquipmentFromInventory(int _index)
 {
 	return Equipment(equipmentInventory[_index]);
-}
-
-float Player::GetVisualDamage()
-{
-	return visualDamage;
 }
 
 
@@ -532,10 +512,6 @@ void Player::SetCaseIndex(int _caseIndex)
 
 
 //Test function before having real equipment and inventory system, it will be replaced by a more complex function that takes into account the equipment's stats and effects on the player's damage.
-void Player::SetDamage(int _equipment1, int _equipment2)
-{
-	damage = _equipment1 + _equipment2;
-}
 
 void Player::SetHP(int _value)
 {
@@ -543,10 +519,6 @@ void Player::SetHP(int _value)
 }
 
 // Function to add equipment to the player's inventory, allowing for future management and usage of equipment items.
-void Player::SendToInventory(Equipment* _equipment)
-{
-	equipmentInventory.push_back(*_equipment);
-}
 
 //Made by Loris
 

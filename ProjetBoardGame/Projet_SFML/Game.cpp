@@ -139,6 +139,7 @@ void Game::PollEvent(sf::RenderWindow& _window)
 				{
 				case Game::IN_MARKET:
 					gameView.inGameState = IN_BOARD;
+					player.FullHealPlayer();
 					market.ExitMarket(lootableEquipmentManager);
 					break;
 				case Game::IN_SMITH:
@@ -148,7 +149,7 @@ void Game::PollEvent(sf::RenderWindow& _window)
 				case Game::IN_BATTLE:
 					break;
 				default:
-					SetGameState(MENU);
+					_window.close();
 					break;
 				}
 				break;
@@ -281,6 +282,7 @@ void Game::LaunchCellEvent()
 			}
 			break;
 		case FOUNTAIN:
+			player.FillPotion(true);
 			break;
 		default:
 			break;
@@ -387,7 +389,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 		break;
 	}
 	_window.setView(gameView.viewHUD);
-	hud.Update(player.GetHP(), player.maxHP, 16, 16, player.GetCoins(), _window);
+	hud.Update(player.GetHP(), player.maxHP, player.GetDamage(), player.GetBlockPoint(), player.GetCoins(), _window);
 }
 
 void Game::Draw(sf::RenderWindow& _window)
