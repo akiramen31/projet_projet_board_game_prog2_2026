@@ -104,6 +104,7 @@ void Game::PollEvent(sf::RenderWindow& _window)
 				switch (gameView.inGameState)
 				{
 				case Game::IN_MARKET:
+					gameView.inGameState = IN_BOARD;
 					break;
 				case Game::IN_SMITH:
 					gameView.inGameState = IN_BOARD;
@@ -142,11 +143,8 @@ void Game::LaunchCellEvent()
 		switch (board.m_board.at(player.GetCaseIndex()).type)
 		{
 		case MARKET:
+			//Temporary function
 
-			if (player.GetStepCount() > 0 && !player.GetIsInMarket())
-			{
-				gameView.inGameState = IN_MARKET;
-			}
 
 			break;
 		case SMITH:

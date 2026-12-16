@@ -190,6 +190,7 @@
     <ClInclude Include="Game.h" />
     <ClInclude Include="GameOver.h" />
     <ClInclude Include="GameState.h" />
+    <ClInclude Include="Hitflash.hpp" />
     <ClInclude Include="HUD.hpp" />
     <ClInclude Include="Inventory.hpp" />
     <ClInclude Include="BlackSmith.hpp" />

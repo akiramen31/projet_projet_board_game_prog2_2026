@@ -1,5 +1,4 @@
 #include "CombatScene.hpp"
-
 //Entirely Made by Kilian others than the cursor thingy
 
 //It isn't clean since its only temporary to see if it works
@@ -175,7 +174,8 @@ void CombatScene::LaunchBattle(Player& _player)
 		{
 		case 0:
 		case 1:
-			StartBattle(_player, { EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
+			StartBattle(_player, { EnemyClass(animGoblinShaman, GOBLIN_SHAMAN)});
+
 			break;
 		case 2:
 			StartBattle(_player, { EnemyClass(animGoblinShaman, GOBLIN_SHAMAN), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
@@ -558,6 +558,7 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 
 				}
 				_player.TakeDamage(enemies[i].GetDamage());
+				_player.GetAnimation().GetSprite().setColor(sf::Color(255, 255, 255));
 			}
 			else if (action == ATTACK_DOUBLE)
 			{

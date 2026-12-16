@@ -8,7 +8,6 @@
 // 
 //
 #include "Player.hpp"
-
 PotionManager* Player::potionManager = nullptr;
 sf::Vector2f PotionManager::basePosition = sf::Vector2f(0.f, 0.f);
 
@@ -19,7 +18,7 @@ PotionManager::PotionManager() : potionTexture("Assets/Ui/Baseinventory_Potion_s
 
 void PotionManager::LoadPotion()
 {
-	PotionManager::basePosition = sf::Vector2f((SCREEN_WIDTH * 2.5f) - 55, (SCREEN_HEIGHT * 0.5f)  + 12);
+	PotionManager::basePosition = sf::Vector2f((SCREEN_WIDTH * 2.5f) - 55, (SCREEN_HEIGHT * 0.5f) + 12);
 	Potion healthPotion = Potion{ 0.3f, false, false, potionSprite };
 	for (int i = 0; i < MAX_POTION; i++)
 	{
@@ -35,7 +34,8 @@ sf::Sprite PotionManager::GetSprite()
 }
 
 void PotionManager::Update()
-{}
+{
+}
 
 void PotionManager::Draw(sf::RenderWindow& _window)
 {
@@ -81,7 +81,8 @@ void PotionManager::Draw(sf::RenderWindow& _window)
 }
 
 PotionManager::~PotionManager()
-{}
+{
+}
 
 Player::Player(int _HP, int _Damage, AnimationManager _animation, string _pathBattleScene) : playerSpriteAnimation(_animation)
 {
@@ -172,11 +173,13 @@ void Player::EmptyPotion()
 }
 
 Player::~Player()
-{}
+{
+}
 
 void Player::Draw(sf::RenderWindow& _window)
 {
 	_window.draw(playerSpriteAnimation.GetSprite());
+	playerHitFlash.Draw(_window, playerSpriteAnimation.GetSprite());
 }
 
 
@@ -202,7 +205,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			SetCurrentState(WALK_PLAYER);
 		}
 
-		
+
 		SetMoveTimer(0.0f);
 	}
 
@@ -321,11 +324,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 
 void Player::Update(float _dt, Dice& _dice, sf::View& _playerView, map<int, Cell>& _m_board, int scene)
 {
-
-	if (semiTurnCount > 0)
-	{
-		level = semiTurnCount;
-	}
+	level = semiTurnCount + 1;
 
 	switch (scene)
 	{
