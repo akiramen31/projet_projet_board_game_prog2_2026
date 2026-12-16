@@ -80,7 +80,7 @@ public:
 
 	void ChangeStateShownInventory();
 
-	std::vector <Equipment*> EquipmentAtCol(int _row);
+	std::vector <Equipment*> EquipmentAtCol(int _col);
 	Equipment* GetEquipedEquipementAtIndex(int _index, bool unequip = true);
 	int GetRandomEquipedEquipementIndex();
 
@@ -150,6 +150,11 @@ private:
 	sf::Texture textureContainerInventory3;
 	sf::Texture textureContainerInventory4;
 	sf::Sprite spriteContainerInventory;
+
+
+	sf::SoundBuffer itemEquipBuffer;
+	sf::Sound itemEquipSound;
+
 
 	sf::Font font;
 

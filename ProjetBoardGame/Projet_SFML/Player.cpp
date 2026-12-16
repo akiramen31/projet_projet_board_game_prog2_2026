@@ -8,7 +8,6 @@
 // 
 //
 #include "Player.hpp"
-
 PotionManager* Player::potionManager = nullptr;
 sf::Vector2f PotionManager::basePosition = sf::Vector2f(0.f, 0.f);
 
@@ -19,7 +18,7 @@ PotionManager::PotionManager() : potionTexture("Assets/Ui/Baseinventory_Potion_s
 
 void PotionManager::LoadPotion()
 {
-	PotionManager::basePosition = sf::Vector2f((SCREEN_WIDTH * 2.5f) - 55, (SCREEN_HEIGHT * 0.5f)  + 12);
+	PotionManager::basePosition = sf::Vector2f((SCREEN_WIDTH * 2.5f) - 55, (SCREEN_HEIGHT * 0.5f) + 12);
 	Potion healthPotion = Potion{ 0.3f, false, false, potionSprite };
 	for (int i = 0; i < MAX_POTION; i++)
 	{
@@ -35,7 +34,8 @@ sf::Sprite PotionManager::GetSprite()
 }
 
 void PotionManager::Update()
-{}
+{
+}
 
 void PotionManager::Draw(sf::RenderWindow& _window)
 {
@@ -81,9 +81,10 @@ void PotionManager::Draw(sf::RenderWindow& _window)
 }
 
 PotionManager::~PotionManager()
-{}
+{
+}
 
-Player::Player(int _HP, int _Damage, AnimationManager _animation, string _pathBattleScene) : playerSpriteAnimation(_animation)
+Player::Player(int _HP, int _Damage, AnimationManager _animation, string _pathBattleScene) : playerSpriteAnimation(_animation), stepBuffer("Assets/Sound and Music/soundStep.ogg"), stepSound(stepBuffer)
 {
 	static PotionManager tempPotionManager = PotionManager();
 	// Base stats of the player
@@ -101,7 +102,7 @@ Player::Player(int _HP, int _Damage, AnimationManager _animation, string _pathBa
 	sf::Vector2f playerSize = playerSpriteAnimation.GetSprite().getGlobalBounds().size;
 	playerSpriteAnimation.GetSprite().setOrigin({ playerSize.x / 2 , playerSize.y });
 
-
+	stepSound.setVolume(200.f);
 
 }
 void Player::LoadPotionManagerLink(PotionManager* _potionmanager)
@@ -172,19 +173,26 @@ void Player::EmptyPotion()
 }
 
 Player::~Player()
-{}
+{
+}
 
 void Player::Draw(sf::RenderWindow& _window)
 {
 	_window.draw(playerSpriteAnimation.GetSprite());
+	playerHitFlash.Draw(_window, playerSpriteAnimation.GetSprite());
 }
 
 
 void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1, std::map<int, Cell>& _m_board, bool _diceThrow)
 {
 	numberMove = _numberMove;
-	int currentCase = GetCaseIndex();
-	int nextCase = currentCase + _numberMove;
+	int currentCell = GetCaseIndex();
+
+	if (currentCell > 39)
+	{
+		cout << "currentCell = 40" << endl;
+		currentCell = 0;
+	}
 
 	moveTimer += _dt;
 
@@ -197,8 +205,22 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			SetCurrentState(WALK_PLAYER);
 		}
 
+
 		SetMoveTimer(0.0f);
 	}
+
+	float scaleX = 1;
+
+	if (currentCell > 30 || currentCell < 10)
+	{
+		scaleX = -1;
+	}
+	else if (currentCell > 10 && currentCell < 30)
+	{
+		scaleX = 1;
+	}
+
+	playerSpriteAnimation.GetSprite().setScale({ scaleX, 1 });
 
 
 	if (GetIsMoving())
@@ -210,190 +232,100 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 			speed -= numberMove;
 		}
 
+		float distXInterCell;
+		float distYInterCell;
 
-		float distX = _m_board[nextCase].position.x - _m_board[currentCase].position.x;
-		float distY = _m_board[nextCase].position.y - _m_board[currentCase].position.y;
-
-		float dist = sqrtf(distX * distX - distY * distY);
-
-		sf::Sprite& sprite = playerSpriteAnimation.GetSprite();
-
-		sf::Vector2f posPlayer = sprite.getPosition();
-
-		if (currentCase < 10 && nextCase < 10 || GetCase30Travel() && nextCase < 40)
+		if (currentCell <= 38)
 		{
-
-			if (nextCase > 30)
-			{
-				sprite.setScale({ -1, 1 });
-			}
-
-
-			if (posPlayer.x > _m_board[nextCase].position.x + MARGE)
-			{
-				sprite.move({ distX / (speed * numberMove), distY / (speed * numberMove) });
-
-				//SetCurrentState(WALK);
-			}
-			else
-			{
-				stepCount += _numberMove;
-				sprite.setPosition(_m_board[nextCase].position);
-				SetCaseIndex(nextCase);
-				SetIsMoving(false);
-				//SetCurrentState(IDLE);
-			}
-
+			distXInterCell = _m_board[currentCell].position.x - _m_board[currentCell + 1].position.x;
+			distYInterCell = _m_board[currentCell].position.y - _m_board[currentCell + 1].position.y;
 		}
-		else if (currentCase < 10 && nextCase >= 10)
+		else if (currentCell == 39)
 		{
-			float tempDistX = _m_board[10].position.x - _m_board[_case1].position.x;
-			float tempDistY = _m_board[10].position.y - _m_board[_case1].position.y;
+			distXInterCell = _m_board[currentCell].position.x - _m_board[0].position.x;
+			distYInterCell = _m_board[currentCell].position.y - _m_board[0].position.y;
+		}
 
+		if (numberMovePlayer < numberMove)
+		{
+			//remettre à false le combat pendant que le joueur bouge plutot que sur la case pour éviter de boucler le combat
+			inCurrentBattle = false;
 
-			if (posPlayer.x > _m_board[10].position.x && !marketTravel)
+			if (numberMoveInterCell < speed)
 			{
-				//SetCurrentState(WALK);
-				sprite.move({ tempDistX / (speed * (10 - currentCase)), tempDistY / (speed * (10 - currentCase)) });
-
+				playerSpriteAnimation.GetSprite().move({ -distXInterCell / speed, -distYInterCell / speed });
+				numberMoveInterCell++;
+				stepSound.play();
 			}
 			else
 			{
-				marketTravel = true;
-			}
+				numberMovePlayer++;
+				stepCount++;
+				numberMoveInterCell = 0;
 
-
-			if (marketTravel)
-			{
-				if (posPlayer.x <= _m_board[nextCase].position.x)
+				if (currentCell < 39)
 				{
-
-					tempDistX = _m_board[nextCase].position.x - _m_board[10].position.x;
-					tempDistY = _m_board[nextCase].position.y - _m_board[10].position.y;
-					sprite.move({ tempDistX / (speed * (nextCase - 10)), tempDistY / (speed * (nextCase - 10)) });
-					sprite.setScale({ 1, 1 });
-
+					SetCaseIndex(currentCell + 1);
 				}
 				else
 				{
-					Case10TravelConfirm(true);
-					stepCount += (nextCase - currentCase);
-					//SetCurrentState(IDLE);
-					SetCaseIndex(nextCase);
-					sprite.setPosition(_m_board[nextCase].position);
-					SetIsMoving(false);
+					SetCaseIndex(0);
 				}
 			}
 
-		}
-		else if (GetCase10Travel() && !GetCase20Travel() && nextCase >= 20)
-		{
 
-			float tempDistX = _m_board[20].position.x - _m_board[currentCase].position.x;
-			float tempDistY = _m_board[20].position.y - _m_board[currentCase].position.y;
-
-			if (posPlayer.x < _m_board[20].position.x)
+			if (!GetCase20Travel() && GetCaseIndex() == 20)
 			{
-				//SetCurrentState(WALK);
-				sprite.move({ tempDistX / (speed * (20 - currentCase)), tempDistY / (speed * (20 - currentCase)) });
-
-			}
-			else if (posPlayer.x >= _m_board[20].position.x && GetCaseIndex() != 20)
-			{
-				stepCount += (20 - currentCase);
-				semiTurnCount++;
+				cout << "test cell 20" << endl;
+				SetIsMoving(false);
 				Case20TravelConfirm(true);
-				SetIsMoving(false);
-				SetCaseIndex(20);
-				numberMove = (nextCase - 20);
-			}
-
-
-		}
-		else if (GetCase20Travel() && !GetCase30Travel() && nextCase < 30 || (GetCase10Travel() && !GetCase20Travel() && nextCase < 20))
-		{
-
-
-			if (posPlayer.x < _m_board[nextCase].position.x)
-			{
-				sprite.move({ distX / (speed * numberMove), distY / (speed * numberMove) });
-			}
-			else
-			{
-				stepCount += _numberMove;
-				sprite.setPosition(_m_board[nextCase].position);
-				SetCaseIndex(nextCase);
-				SetIsMoving(false);
-
-			}
-
-		}
-		else if (!GetCase30Travel() && nextCase >= 30)
-		{
-			float tempDistX = _m_board[30].position.x - _m_board[currentCase].position.x;
-			float tempDistY = _m_board[30].position.y - _m_board[currentCase].position.y;
-
-
-			if (posPlayer.x < _m_board[30].position.x)
-			{
-				sprite.move({ tempDistX / (speed * (30 - currentCase)), tempDistY / (speed * (30 - currentCase)) });
-			}
-			else if (posPlayer.x >= _m_board[30].position.x)
-			{
-				stepCount += (30 - currentCase);
-
-				numberMove = nextCase - 30;
-				Case30TravelConfirm(true);
-				sprite.setPosition(_m_board[30].position);
-				SetCaseIndex(30);
-				SetIsMoving(false);
-				isInBlackSmith = true;
-			}
-			//}
-
-
-		}
-		else if (GetCase30Travel() && nextCase >= 40)
-		{
-			nextCase = 0;
-
-			float tempDistX = _m_board[nextCase].position.x - _m_board[currentCase].position.x;
-			float tempDistY = _m_board[nextCase].position.y - _m_board[currentCase].position.y;
-
-			if (posPlayer.x > _m_board[nextCase].position.x)
-			{
-				sprite.move({ tempDistX / (speed * (40 - currentCase)), tempDistY / (speed * (40 - currentCase)) });
-			}
-			else
-			{
-				stepCount += 40 - currentCase;
 				semiTurnCount++;
-				sprite.setPosition(_m_board[nextCase].position);
-				SetIsMoving(false);
-				SetCaseIndex(nextCase);
+				marketTravel = false;
+				numberMovePlayer = 0;
+			}
 
+			if (!GetCase30Travel() && GetCaseIndex() == 30)
+			{
+				Case30TravelConfirm(true);
+				SetIsMoving(false);
+				numberMovePlayer = 0;
+			}
+
+			if (stepCount > 1 && GetCaseIndex() == 0 && !marketTravel)
+			{
+
+				marketTravel = true;
 				Case10TravelConfirm(false);
 				Case20TravelConfirm(false);
 				Case30TravelConfirm(false);
-				marketTravel = false;
+				SetIsMoving(false);
+				semiTurnCount++;
+				numberMovePlayer = 0;
 			}
+
+		}
+		else
+		{
+			numberMovePlayer = 0;
+			SetIsMoving(false);
 		}
 	}
 	else
 	{
-		SetCurrentState(IDLE_PLAYER);
+		playerSpriteAnimation.SetCurrentState(IDLE_PLAYER);
 	}
 
-
-
 	_view.setCenter(playerSpriteAnimation.GetSprite().getPosition());
+
+
+
 
 }
 
 
 void Player::Update(float _dt, Dice& _dice, sf::View& _playerView, map<int, Cell>& _m_board, int scene)
 {
-	//cout << semiTurnCount << endl;
+	level = semiTurnCount + 1;
 
 	switch (scene)
 	{
@@ -505,6 +437,18 @@ int Player::GetCoins()
 int Player::GetCaseIndex()
 {
 	return caseIndex;
+}
+
+void Player::SetCounterDamage(bool _isActive, int _value)
+{
+	if (_isActive)
+	{
+		counterDamage = _value;
+	}
+	else
+	{
+		counterDamage = 0;
+	}
 }
 
 int Player::GetDiceAmount()

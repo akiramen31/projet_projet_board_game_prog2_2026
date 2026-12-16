@@ -85,6 +85,8 @@ private:
 	int goldCost = 0;
 	string stringGoldCost;
 
+	int playerCoin = 0;
+
 	bool isEquipmentInForge = false;
 
 	bool isMousePressed = false;
@@ -93,7 +95,12 @@ private:
 	bool blackSmithActive = false;
 
 	float timerBlackSmithActivate = 0.0f;
+
+	sf::SoundBuffer buyUpgradeBuffer;
+	sf::Sound buyUpgradeSound;
 		
+	sf::SoundBuffer legendaryBuffer;
+	sf::Sound legendarySound;
 
 };
 #pragma endregion

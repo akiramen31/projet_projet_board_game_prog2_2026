@@ -74,8 +74,12 @@ class EventCellManager
 {
 public:
 	EventCellManager();
+
+	void updateEventCellManager(float _dt);
+	void DrawEventCellManager(sf::RenderWindow& _window);
+
 	void DrawCoinCell(Player& _player);
-	bool DrawEventCell(Player& _player, Dice& _dice, InventoryManager& _inventory, LootableEquipmentManager& _lootableEquipement, CombatScene& _combatScene, bool isBuff = true);
+	bool DrawEventCell(Player& _player, Dice& _dice, InventoryManager& _inventory, LootableEquipmentManager& _lootableEquipement, bool isBuff = true);
 	void DrawBlessing(Player& _player, Dice& _dice, InventoryManager& _inventory);
 private:
 	std::map<int, Event> m_buffEvent;
@@ -84,7 +88,7 @@ private:
 	std::map<int, Event> m_curseEvent;
 	//draw cards event
 	void DrawBuffEvent(Player& _player, Dice& _dice, InventoryManager& _inventory, LootableEquipmentManager& _lootableEquipement);
-	bool DrawDebuffEvent(Player& _player, Dice& _dice, InventoryManager& _inventory, CombatScene& _combatScene);
+	bool DrawDebuffEvent(Player& _player, Dice& _dice, InventoryManager& _inventory);
 	void DrawCurse(Player& _player, Dice& _dice, InventoryManager& _inventory);
 	//effect from card
 	void EventCoin(Player& _player, int amount = 0, bool isBuff = true);
@@ -95,6 +99,14 @@ private:
 	bool travelMarket = false;
 	bool travelForge = false;
 	bool travelStart = false;
+
+	void SetTextEvent(string _string);
+
+	int GetWeightedRandomIndex(const std::map<int, Event>& eventMap);
+
+	sf::Font font;
+	sf::Text text;
+	float timerText = 0;
 
 #pragma region CornerCase
 

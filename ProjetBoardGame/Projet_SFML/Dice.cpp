@@ -12,7 +12,9 @@
 
 //Entirely made by Kilian
 
-Dice::Dice(AnimationManager _animation) : DiceSpriteAnimation(_animation)
+Dice::Dice(AnimationManager _animation) : DiceSpriteAnimation(_animation),
+diceRollBuffer("Assets/Sound and Music/dice_roll_2.ogg"),
+diceRollSound(diceRollBuffer)
 {
 	value = 0;
 	lastValue = 0;
@@ -31,23 +33,10 @@ int Dice::GetDiceValue()
 
 
 // Function to subtract a specified value from the current dice value, allowing for adjustments to the dice's outcome based on game mechanics or player actions.
-void Dice::GenerateRandomValue(int _minimum, int _maximum, int _forbiddenValue)
+void Dice::GenerateRandomValue(int _minimum, int _maximum)
 {
 
-	DeactivatedValue = _forbiddenValue;
-	if (_forbiddenValue < 0)
-	{
-		value = rand() % (_maximum - _minimum + 1) + _minimum;
-	}
-	else
-	{
-		do
-		{
-
-			value = rand() % (_maximum - _minimum + 1) + _minimum;
-
-		} while (value == _forbiddenValue);
-	}
+	value = rand() % (_maximum - _minimum + 1) + _minimum;
 
 }
 
@@ -119,7 +108,7 @@ void Dice::DisplayDiceValue(float _dt, bool _condition)
 		DiceSpriteAnimation.SetCurrentState(0);
 		DiceSpriteAnimation.SetTotalFrame(8);
 
-		
+
 	}
 
 
@@ -141,22 +130,23 @@ void Dice::DisplayDiceValue(float _dt, bool _condition)
 
 		if (GetTimerDice() > 1.5f)
 		{
-			int forbidden = GetLastValue();
+			/*int forbidden = GetLastValue();
 
 			if (!forbidden)
 			{
 				forbidden = 1;
-			}
+			}*/
 
-			GenerateRandomValue(1, 6, forbidden);
+			GenerateRandomValue(1, 6);
 
 
 
 			DiceSpriteAnimation.SetCurrentState(GetValue() + 1);
-			
+
 			if (DiceSpriteAnimation.GetCurrentFrame() == 2)
 			{
-				cout << DiceSpriteAnimation.GetCurrentFrame() << endl;
+				diceRollSound.play();
+				//cout << DiceSpriteAnimation.GetCurrentFrame() << endl;
 				DiceSpriteAnimation.IsPlayingActivate(false);
 				SetPlayAnimationDice(false);
 			}

@@ -131,6 +131,7 @@ public:
 	int Getlevel() { return level; }
 	sf::Vector2f GetTempScale() { return tempScale; };
 	void SetTempScale(sf::Vector2f _tempScale) { tempScale = _tempScale; };
+	void SetCounterDamage(bool _isActive, int _value);
 
 	////Made by Akira
 	int GetDiceAmount();
@@ -185,6 +186,24 @@ public:
 	bool GetInCurrentCellState() { return inCurrentCell; };
 	void SetInCurrentCellState(bool _state) { inCurrentCell = _state; };
 
+	int GetLastCell() { return lastCell; };
+	void SetLastCell(int _lastCell) { lastCell = _lastCell; };
+
+	int GetNumberMovePlayer() { return numberMovePlayer; };
+	void SetNumberMoveplayer(int _numberMovePlayer) { numberMovePlayer = _numberMovePlayer; };
+
+	int GetNumberMoveInterCell() { return numberMoveInterCell; };
+	void SetNumberMoveInterCell(int _numberMoveInterCell) { numberMoveInterCell = _numberMoveInterCell; };
+	int GetCounterDamage() { return counterDamage; };
+
+	float GetTimerTransitionBoardToFight() { return timerTransitionBoardToFight; };
+	void SetTimerTransitionBoardToFight(float _timer) { timerTransitionBoardToFight = _timer; };
+	void IncrementationTimerTransitionBoardToFight(float _dt) { timerTransitionBoardToFight += _dt; };
+
+	bool GetInCurrentBattleState() { return inCurrentBattle; };
+	void SetInCurrentBattleState(bool _state) { inCurrentBattle = _state; };
+
+
 private:
 	//Made by Kilian
 	int hp = 100;
@@ -193,6 +212,7 @@ private:
 	float visualDamage = 0;
 	int blockPoint = 0;
 	int damage = 25;
+	int counterDamage = 0;
 
 	int caseIndex = 0;
 	AnimationManager playerSpriteAnimation;
@@ -237,10 +257,21 @@ private:
 
 	int semiTurnCount = 0;
 
-	int level = 3;
+	int level = 1;
 	int templevel = 0;
 
 	bool inCurrentCell = false;
+
+	int lastCell = 0;
+	int numberMovePlayer = 0;
+	int numberMoveInterCell = 0;
+
+	float timerTransitionBoardToFight = 0.0f;
+
+	bool inCurrentBattle = false;
+
+	sf::SoundBuffer stepBuffer;
+	sf::Sound stepSound;
 
 };
 

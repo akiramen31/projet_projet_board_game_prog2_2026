@@ -20,7 +20,8 @@ typedef enum EnemyType
 typedef enum EnemyState
 {
 	IDLE_ENEMY,
-	ATTACK_ENEMY
+	ATTACK_ENEMY,
+	CURSE_ENEMY
 }EnemyState;
 
 

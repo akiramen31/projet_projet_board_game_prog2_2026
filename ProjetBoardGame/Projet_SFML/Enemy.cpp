@@ -119,6 +119,20 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 		actionList.push_back(ATTACK);
 		type = BOSS_RAT_KING;
 		break;
+	case BOSS_2:
+		hp = 500;
+		damage = 50;
+		blockPoint = 40;
+		maxHp = hp;
+		dropCoins = 550;
+		actionList.push_back(NONE);
+		actionList.push_back(BLOCK);
+		actionList.push_back(BLOCK);
+		actionList.push_back(BLOCK_ATTACK);
+		actionList.push_back(ATTACK_DOUBLE);
+		actionList.push_back(ATTACK);
+		type = BOSS_2;
+		break;
 	default:
 		break;
 	}

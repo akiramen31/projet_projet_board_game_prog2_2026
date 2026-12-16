@@ -9,7 +9,6 @@
 #include "Market.h"
 #include "HUD.hpp"
 
-
 using namespace Game;
 
 Board board;
@@ -33,6 +32,16 @@ static EquipmentDataManager equipmentDataManager;
 static LootableEquipmentManager lootableEquipmentManager = LootableEquipmentManager(&equipmentDataManager);
 
 MarketPlace market;
+
+
+
+sf::Music musicGame("Assets/Sound and Music/Music Game.ogg");
+
+sf::SoundBuffer positiveBuffer("Assets/Sound and Music/positiveSound.ogg");
+sf::Sound positiveSound(positiveBuffer);
+sf::SoundBuffer negativeBuffer("Assets/Sound and Music/negativeSound.ogg");
+sf::Sound negativeSound(negativeBuffer);
+
 
 void Game::Load()
 {
@@ -82,12 +91,11 @@ void Game::Load()
 	board.NewBoardRound();
 
 	gameView.inGameState = IN_BOARD;
-	//StartBattle({
-	//EnemyClass(animRat, ENRAGED_RAT),
-	//EnemyClass(animBunnySlime, SLIME_BEAR),
-	//EnemyClass(animGoblinShaman, GOBLIN_SHAMAN),
-	//EnemyClass(animGoblin, GOBLIN)
-	//	});
+
+
+	musicGame.setLooping(true);
+	musicGame.setVolume(50.f);
+	musicGame.play();
 
 }
 
@@ -107,6 +115,7 @@ void Game::PollEvent(sf::RenderWindow& _window)
 				switch (gameView.inGameState)
 				{
 				case Game::IN_MARKET:
+					gameView.inGameState = IN_BOARD;
 					break;
 				case Game::IN_SMITH:
 					gameView.inGameState = IN_BOARD;
@@ -119,11 +128,17 @@ void Game::PollEvent(sf::RenderWindow& _window)
 					break;
 				}
 				break;
-			case sf::Keyboard::Scancode::P:
+			case sf::Keyboard::Scancode::M:
 				inventoryManager.SetRandomEquipementFromLootable(lootableEquipmentManager, player);
 				break;
 			case sf::Keyboard::Scancode::F:
 				gameView.inGameState = IN_SMITH;
+				break;
+			case sf::Keyboard::Scancode::L:
+				player.AddCoins(9999);
+				break;
+			case sf::Keyboard::Scancode::N:
+				eventCellManager.DrawCoinCell(player);
 				break;
 			default:
 				break;
@@ -134,73 +149,111 @@ void Game::PollEvent(sf::RenderWindow& _window)
 
 void Game::LaunchCellEvent()
 {
-	switch (board.m_board.at(player.GetCaseIndex()).type)
+	if (!player.GetIsMoving())
 	{
-	case MARKET:
-
-		if (player.GetStepCount() > 0 && !player.GetIsInMarket())
+		switch (board.m_board.at(player.GetCaseIndex()).type)
 		{
-			gameView.inGameState = IN_MARKET;
-		}
+		case MARKET:
+			//Temporary function
 
-		break;
-	case SMITH:
 
-		if (!player.GetIsInBlackSmith())
-		{
-			gameView.inGameState = IN_SMITH;
-		}
+			break;
+		case SMITH:
 
-		break;
-	case ENEMY:
-
-		if (player.GetAnimation().GetCurrentState() == WALK_PLAYER)
-			if (!player.GetInCurrentCellState())
+			if (!player.GetIsInBlackSmith())
 			{
-				if (player.GetAnimation().GetCurrentState() == WALK_PLAYER)
+				gameView.inGameState = IN_SMITH;
+			}
+			break;
+		case ENEMY:
+
+			if (!player.GetInCurrentBattleState())
+			{
+				if (player.GetAnimation().GetCurrentState() != WALK_PLAYER)
 				{
-					player.GetAnimation().SetCurrentState(IDLE_ENEMY);
+					player.IncrementationTimerTransitionBoardToFight(0.016f);
+
+					if (player.GetTimerTransitionBoardToFight() > 0.2f)
+					{
+						combatScene.LaunchBattle(player);
+						dice.GetAnimation().SetCurrentState(0);
+						dice2.GetAnimation().SetCurrentState(0);
+						gameView.inGameState = IN_BATTLE;
+						player.SetTimerTransitionBoardToFight(0.0f);
+						player.SetInCurrentBattleState(true);
+					}
+
 				}
 
-				combatScene.LaunchBattle(player);
-				gameView.inGameState = IN_BATTLE;
-
-				break;
-	case BUFF:
-
-		if (!player.GetInCurrentCellState())
-		{
-			cout << "The test" << endl;
-			eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, combatScene, true);
-			player.SetInCurrentCellState(true);
-		}
-		break;
-	case DEBUFF:
-		if (!player.GetInCurrentCellState())
-		{
-			cout << "The test" << endl;
-			if (eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, combatScene, false));
+			}
+			break;
+		case BUFF:
+			positiveSound.play();
+			if (!player.GetInCurrentCellState())
 			{
-				gameView.inGameState = IN_BATTLE;
+				eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, true);
+				player.SetInCurrentCellState(true);
 			}
-			player.SetInCurrentCellState(true);
-		}
-		break;
-	case GOLD:
-		if (!player.GetInCurrentCellState())
-		{
-			cout << "The test" << endl;
-			eventCellManager.DrawCoinCell(player);
-			player.SetInCurrentCellState(true);
-		}
-		break;
-	case MINI_BOSS:
-		break;
-	case FOUNTAIN:
-		break;
-	default:
-		break;
+			break;
+		case DEBUFF:
+
+
+			//negativeSound.play();
+			if (!player.GetInCurrentCellState())
+			{
+				player.IncrementationTimerTransitionBoardToFight(0.016f);
+
+				if (player.GetTimerTransitionBoardToFight() > 0.2f)
+				{
+					if (eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, false))
+					{
+						dice.GetAnimation().SetCurrentState(0);
+						dice2.GetAnimation().SetCurrentState(0);
+						combatScene.LaunchBattle(player);
+						player.GetAnimation().SetCurrentState(IDLE_PLAYER);
+						gameView.inGameState = IN_BATTLE;
+						player.SetTimerTransitionBoardToFight(0.0f);
+
+					}
+					player.SetInCurrentCellState(true);
+				}
+
 			}
+			break;
+		case GOLD:
+			if (!player.GetInCurrentCellState())
+			{
+				cout << "The test" << endl;
+				eventCellManager.DrawCoinCell(player);
+				player.SetInCurrentCellState(true);
+			}
+			break;
+		case MINI_BOSS:
+			if (!player.GetInCurrentBattleState())
+			{
+				if (player.GetAnimation().GetCurrentState() != WALK_PLAYER)
+				{
+					player.IncrementationTimerTransitionBoardToFight(0.016f);
+
+					if (player.GetTimerTransitionBoardToFight() > 0.2f)
+					{
+						combatScene.LaunchBattle(player);
+						dice.GetAnimation().SetCurrentState(0);
+						dice2.GetAnimation().SetCurrentState(0);
+						gameView.inGameState = IN_BATTLE;
+						player.SetTimerTransitionBoardToFight(0.0f);
+						player.SetInCurrentBattleState(true);
+					}
+
+				}
+
+			}
+			break;
+		case FOUNTAIN:
+			break;
+		default:
+			break;
+		}
 	}
 }
 
@@ -226,9 +279,12 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 
 		dice.DisplayDiceValue(_dt, (KEY(KEY_CHOICE::Space)));
 
+
+		board.Update(_dt);
 		_window.setView(gameView.viewPotion);
 		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
 		player.Update(_window);
+		eventCellManager.updateEventCellManager(_dt);
 		break;
 	case IN_MARKET:
 		_window.setView(gameView.viewMarket);
@@ -266,7 +322,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 		break;
 	case IN_BATTLE:
 		_window.setView(gameView.viewBattle);
-      
+
 		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
 		_window.setView(gameView.viewPotion);
 		player.Update(_window);
@@ -275,12 +331,18 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 
 		if (combatScene.IsVictory())
 		{
-			combatScene.EndCombat(player);
+			combatScene.EndCombat(player, inventoryManager, lootableEquipmentManager);
 			player.GetAnimation().GetSprite().setPosition(board.m_board[player.GetCaseIndex()].position);
 			gameView.inGameState = IN_BOARD;
 			player.GetAnimation().GetSprite().setScale(player.GetTempScale());
+		}
 
-			// J'ai pas encore fait le truc de récompenses :c
+		if (combatScene.IsDefeat())
+		{
+			combatScene.EndCombat(player, inventoryManager, lootableEquipmentManager);
+			player.GetAnimation().GetSprite().setPosition(board.m_board[player.GetCaseIndex()].position);
+			gameView.inGameState = IN_BOARD;
+			player.GetAnimation().GetSprite().setScale(player.GetTempScale());
 		}
 
 		break;
@@ -308,6 +370,7 @@ void Game::Draw(sf::RenderWindow& _window)
 		player.potionManager->Draw(_window);
 		_window.setView(gameView.viewInventory);
 		inventoryManager.Draw(_window);
+		eventCellManager.DrawEventCellManager(_window);
 		_window.setView(gameView.viewPotion);
 		player.potionManager->Draw(_window);
 		break;

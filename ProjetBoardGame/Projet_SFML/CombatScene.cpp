@@ -1,5 +1,4 @@
 #include "CombatScene.hpp"
-
 //Entirely Made by Kilian others than the cursor thingy
 
 //It isn't clean since its only temporary to see if it works
@@ -12,6 +11,10 @@ AnimationManager animBossKing = AnimationManager("Assets/Enemy/animation_minibos
 AnimationManager animBunnySlime = AnimationManager("Assets/Enemy/Bunny_Slime_Anim.png", sf::Vector2f(0, 0), 7, 2, 90, 64, IDLE_ENEMY, 0.15f, true, true);
 AnimationManager animSkeleton = AnimationManager("Assets/Enemy/Sprite_Sheet_Squelette.png", sf::Vector2f(0, 0), 4, 2, 88, 111, IDLE_ENEMY, 0.15f, true, true);
 AnimationManager animBossGoblin = AnimationManager("Assets/Enemy/Sprite_Sheet_Boss1.png", sf::Vector2f(0, 0), 10, 2, 338, 262, IDLE_ENEMY, 0.15f, true, true);
+AnimationManager animBossSlime = AnimationManager("Assets/Enemy/Boss_Slime-Anim.png", sf::Vector2f(0, 0), 5, 3, 80, 80, IDLE_ENEMY, 0.15f, true, true);
+AnimationManager animBossMage = AnimationManager("Assets/Enemy/Sprite_Sheet_Boss_Mage.png", sf::Vector2f(0, 0), 9, 2, 327, 135, IDLE_ENEMY, 0.2f, true, true);
+
+
 
 AnimationManager animCursor = AnimationManager("Assets/Battle_Cursor-Anim.png", sf::Vector2f(0, 0), 6, 0, 18, 18, 0, 0.1f, true, true);
 Cursor cursor(animCursor);
@@ -20,6 +23,7 @@ static void CenterOrigin(sf::Sprite& sprite)
 {
 	sf::Vector2f size(sprite.getTexture().getSize());
 	sprite.setOrigin(size / 2.f);
+
 }
 
 CombatScene::CombatScene()
@@ -46,6 +50,11 @@ CombatScene::CombatScene()
 	, enemyLifeBarSprite(enemyDescriptionTexture)
 	, actionTableSprite(actionTableTexture)
 	, enemyDescription(font)
+	, fireBallBuffer("Assets/Sound and Music/Fireball 3.ogg")
+	, fireBallSound(fireBallBuffer)
+	, swordAttackBuffer("Assets/Sound and Music/Sword Attack 1.ogg")
+	, swordAttackSound(swordAttackBuffer)
+
 
 {
 	if (!font.openFromFile(FONT))
@@ -114,13 +123,21 @@ void CombatScene::StartCombat(const std::vector<EnemyClass>& _enemies)
 	currentSequence = PLAYER_ROLL;
 }
 
-void CombatScene::EndCombat(Player& _player)
+void CombatScene::EndCombat(Player& _player, InventoryManager& _inventoryManager, LootableEquipmentManager& _lootableManager)
 {
+	if (victoryReached)
+	{
+		int gambleEquipement = rand() % 2;
+
+		if (gambleEquipement == 1)
+		{
+			_inventoryManager.SetRandomEquipementFromLootable(_lootableManager, _player);
+		}
+	}
+
 	_player.SetCurrentState(IDLE_PLAYER);
 	_player.GetAnimation().SetTotalFrame(4);
 	_player.GetAnimation().SetCurrentFrame(0);
-	_player.GetAnimation().GetSprite().setScale({ -1.f, 1.f });
-
 	enemyDiceValues.clear();
 	victoryReached = false;
 }
@@ -164,39 +181,59 @@ void CombatScene::StartBattle(Player& _player, const std::vector<EnemyClass>& _e
 
 void CombatScene::LaunchBattle(Player& _player)
 {
-	switch (_player.Getlevel())
+	if (_player.GetCaseIndex() == 30)
 	{
-	case 0:
-	case 1:
-		StartBattle(_player, { EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
-		break;
-	case 2:
-		StartBattle(_player, { EnemyClass(animGoblinShaman, GOBLIN_SHAMAN), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
-		break;
-	case 3:
-		StartBattle(_player, { EnemyClass(animSkeleton, SKELETON), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
-		break;
-	case 4:
-		StartBattle(_player, { EnemyClass(animSkeleton, SKELETON), EnemyClass(animSkeleton, SKELETON), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
-		break;
-	case 5:
-		StartBattle(_player, { EnemyClass(animWarrior, GOBLIN_WARRIOR) });
-		break;
-	case 6:
-		StartBattle(_player, { EnemyClass(animWarrior, GOBLIN_WARRIOR), EnemyClass(animSkeleton, SKELETON) });
-		break;
-	case 7:
-		StartBattle(_player, { EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animSkeleton, SKELETON) });
-		break;
-	case 8:
-		StartBattle(_player, { EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animWarrior, GOBLIN_WARRIOR) });
-		break;
-	case 9:
-		StartBattle(_player, { EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT) });
-		break;
-	default:
-		break;
+		switch (_player.GetSemiTurnCount())
+		{
+		case 1:
+			StartBattle(_player, { EnemyClass(animBossGoblin, MINI_BOSS_GOBLIN) });
+			break;
+		case 2:
+			StartBattle(_player, { EnemyClass(animBossSlime, MINI_BOSS_CURSED_SLIME) });
+			break;
+		default:
+			break;
+		}
 	}
+	else
+	{
+		switch (_player.Getlevel())
+		{
+		case 0:
+		case 1:
+			StartBattle(_player, { EnemyClass(animGoblinShaman, GOBLIN_SHAMAN)});
+
+			break;
+		case 2:
+			StartBattle(_player, { EnemyClass(animGoblinShaman, GOBLIN_SHAMAN), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
+			break;
+		case 3:
+			StartBattle(_player, { EnemyClass(animSkeleton, SKELETON), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
+			break;
+		case 4:
+			StartBattle(_player, { EnemyClass(animSkeleton, SKELETON), EnemyClass(animSkeleton, SKELETON), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
+			break;
+		case 5:
+			StartBattle(_player, { EnemyClass(animWarrior, GOBLIN_WARRIOR) });
+			break;
+		case 6:
+			StartBattle(_player, { EnemyClass(animWarrior, GOBLIN_WARRIOR), EnemyClass(animSkeleton, SKELETON) });
+			break;
+		case 7:
+			StartBattle(_player, { EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animSkeleton, SKELETON) });
+			break;
+		case 8:
+			StartBattle(_player, { EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animWarrior, GOBLIN_WARRIOR) });
+			break;
+		case 9:
+			StartBattle(_player, { EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT), EnemyClass(animRat, ENRAGED_RAT) });
+			break;
+		default:
+			break;
+		}
+
+	}
+
 }
 
 void CombatScene::DrawEnemyDice(sf::RenderWindow& _window, Dice& _dice, unsigned _index, int _value, sf::Vector2f _position)
@@ -250,18 +287,39 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		currentSequence = VICTORY;
 		timer = 0.f;
 	}
+
+	if (_player.isAlive == true && _player.GetHP() <= 0)
+	{
+		_player.isAlive = false;
+		timer = 0.f;
+		currentSequence = DEFEAT;
+		std::cout << "MORT EZ BAHDSHAHDSADHAS" << std::endl;
+	}
+
 	for (unsigned i = 0; i < enemies.size(); )
 	{
-		enemies[i].GetAnimation().GetSprite().setOrigin(sf::Vector2f(enemies[i].GetAnimation().GetFrameWidth() / 2.f, enemies[i].GetAnimation().GetFrameHeight()));
+		enemies[i].GetAnimation().GetSprite().setOrigin(sf::Vector2f((float)enemies[i].GetAnimation().GetFrameWidth() / 2.f, (float)enemies[i].GetAnimation().GetFrameHeight()));
 		enemies[i].GetAnimation().GetSprite().setScale(sf::Vector2f(-1.f, 1.f));
+		int prevFrame = enemies[i].GetAnimation().GetCurrentFrame();
 		enemies[i].Update(_dt, currentSequence);
 
-		if (enemies[i].GetAnimation().GetCurrentFrame() == enemies[i].GetAnimation().GetTotalFrame() - 1 && enemies[i].GetAnimation().GetCurrentState() == ATTACK_ENEMY)
+		if (enemies[i].GetAnimation().GetCurrentState() == ATTACK_ENEMY
+			&& prevFrame == enemies[i].GetAnimation().GetTotalFrame() - 1
+			&& enemies[i].GetAnimation().GetCurrentFrame() == 0)
 		{
 			enemies[i].SetCurrentState(IDLE_ENEMY);
+			enemies[i].GetAnimation().SetAnimationSpeed(0.15f);
 			enemies[i].GetAnimation().SetTotalFrame(4);
+
+			//enemies[i].GetAnimation().SetCurrentFrame(0);
+		}
+		if (enemies[i].GetAnimation().GetCurrentFrame() == enemies[i].GetAnimation().GetTotalFrame() - 1 && enemies[i].GetAnimation().GetCurrentState() == CURSE_ENEMY)
+		{
+			enemies[i].SetCurrentState(IDLE_ENEMY);
+			enemies[i].GetAnimation().SetTotalFrame(5);
 			enemies[i].GetAnimation().SetCurrentFrame(0);
 		}
+
 		if (enemies[i].GetEnemyDead())
 		{
 			enemies.erase(enemies.begin() + i);
@@ -281,8 +339,10 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 	{
 		cursor.SetWhoIsLock(enemies.size() - 1);
 	}
+
 	_player.GetAnimation().GetSprite().setScale(sf::Vector2f(1.f, 1.f));
 	_player.GetAnimation().GetSprite().setPosition(playerSpawn);
+
 
 	sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
 	sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
@@ -322,6 +382,7 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 	}
 
 	// To ir for alice part
+
 	switch (currentSequence)
 	{
 	case PLAYER_ROLL:
@@ -395,6 +456,7 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 			enemies[i].SetIsBlockingAndAttacking(false);
 			enemies[i].SetIsAttacking(false);
 			enemies[i].SetIsBlocking(false);
+			enemies[i].SetIsCursing(false);
 
 			int action = enemies[i].actionList[enemyDiceValues[i] - 1];
 			if (action == BLOCK)
@@ -412,6 +474,11 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 			else if (action == BLOCK_ATTACK)
 			{
 				enemies[i].SetIsBlockingAndAttacking(action == BLOCK_ATTACK);
+
+			}
+			else if (action == CURSE)
+			{
+				enemies[i].SetIsCursing(action == CURSE);
 
 			}
 
@@ -435,6 +502,7 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		int blockPointTemp = 0;
 		int counterDamageTemp = 0;
 		equipmentsInCombat = _inventoryManager.EquipmentAtCol(_dice.GetValue());
+		equipmentsInCombat2 = _inventoryManager.EquipmentAtCol(_dice2.GetValue());
 
 		for (unsigned i = 0; i < equipmentsInCombat.size(); i++)
 		{
@@ -443,12 +511,25 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 			switch (nameTemp)
 			{
 			case SWORD:
+				swordAttackSound.play();
+				break;
 			case SCIMITAR:
+				swordAttackSound.play();
+				break;
 			case DAGGER:
+				swordAttackSound.play();
+				break;
 			case SPEAR:
+				swordAttackSound.play();
+				break;
 			case AXE:
+				swordAttackSound.play();
+				break;
 			case MULTISPELL:
+				fireBallSound.play();
+				break;
 			case MONOSPELL:
+				fireBallSound.play();
 				tempDamage += equipmentsInCombat[i]->GetMainDamage();
 				tempSubDamage += equipmentsInCombat[i]->GetSecondDamage();
 				blockPointTemp += equipmentsInCombat[i]->GetBlockPoint();
@@ -459,6 +540,56 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 			case SPIKE_SHIELD:
 				blockPointTemp += equipmentsInCombat[i]->GetBlockPoint();
 				counterDamageTemp += equipmentsInCombat[i]->GetCounterDamage();
+				break;
+			default:
+				break;
+			}
+		}
+		if (counterDamageTemp > 0)
+		{
+			_player.SetCounterDamage(true, counterDamageTemp);
+		}
+		else
+		{
+			_player.SetCounterDamage(false, counterDamageTemp);
+
+		}
+
+		for (unsigned i = 0; i < equipmentsInCombat2.size(); i++)
+		{
+			EquipmentName nameTemp = equipmentsInCombat2[i]->GetName();
+
+			switch (nameTemp)
+			{
+			case SWORD:
+				swordAttackSound.play();
+				break;
+			case SCIMITAR:
+				swordAttackSound.play();
+				break;
+			case DAGGER:
+				swordAttackSound.play();
+				break;
+			case SPEAR:
+				swordAttackSound.play();
+				break;
+			case AXE:
+				swordAttackSound.play();
+				break;
+			case MULTISPELL:
+				swordAttackSound.play();
+				break;
+			case MONOSPELL:
+				tempDamage += equipmentsInCombat2[i]->GetMainDamage();
+				tempSubDamage += equipmentsInCombat2[i]->GetSecondDamage();
+				blockPointTemp += equipmentsInCombat2[i]->GetBlockPoint();
+				break;
+			case HELMET:
+			case CHESTPLATE:
+			case SHIELD:
+			case SPIKE_SHIELD:
+				blockPointTemp += equipmentsInCombat2[i]->GetBlockPoint();
+				counterDamageTemp += equipmentsInCombat2[i]->GetCounterDamage();
 				break;
 			default:
 				break;
@@ -479,18 +610,17 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 				enemies[cursor.GetWhoIsLock()].TakeOffHp(tempDamage);
 				if (tempSubDamage > 0 && enemies.size() > 1)
 				{
-					if (cursor.GetWhoIsLock() + 1 < enemies.size())
+					if (cursor.GetWhoIsLock() + (unsigned)1 < enemies.size())
 					{
-						cout << "test" << endl;
 						enemies[cursor.GetWhoIsLock() + 1].TakeOffHp(tempSubDamage);
 
 					}
-					if (cursor.GetWhoIsLock() + 2 < enemies.size())
+					if (cursor.GetWhoIsLock() + (unsigned)2 < enemies.size())
 					{
-						cout << "test1" << endl;
 						enemies[cursor.GetWhoIsLock() + 2].TakeOffHp(tempSubDamage);
-
 					}
+
+
 
 
 				}
@@ -511,16 +641,24 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 			int action = enemies[i].actionList[enemyDiceValues[i] - 1];
 			if (action == ATTACK)
 			{
+
+
 				enemies[i].SetCurrentState(ATTACK_ENEMY);
 				enemies[i].GetAnimation().SetTotalFrame(5);
+
 
 				if (enemies[i].type == ENRAGED_RAT)
 				{
 					enemies[i].GetAnimation().SetTotalFrame(4);
 
 				}
+				if (enemies[i].type == MINI_BOSS_CURSED_SLIME)
+				{
+					enemies[i].GetAnimation().SetTotalFrame(6);
+
+				}
 				_player.TakeDamage(enemies[i].GetDamage());
-				cout << "dans ta gueule" << endl;
+
 			}
 			else if (action == ATTACK_DOUBLE)
 			{
@@ -533,6 +671,13 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 				}
 				_player.TakeDamage(enemies[i].GetDamage());
 				_player.TakeDamage(enemies[i].GetDamage());
+				enemies[i].TakeOffHp(_player.GetCounterDamage());
+
+			}
+			else if (action == CURSE)
+			{
+				enemies[i].SetCurrentState(CURSE_ENEMY);
+				enemies[i].GetAnimation().SetTotalFrame(12);
 			}
 
 
@@ -552,6 +697,18 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		{
 			victoryReached = true;
 			_player.GetAnimation().GetSprite().setScale({ 1.f, 1.f });
+
+		}
+		break;
+	case DEFEAT:
+		cursor.SetActiveOrNot(false);
+
+		timer += _dt;
+		if (timer > defeatDuration)
+		{
+			defeatReached = true;
+			SetGameState(GAME_OVER);
+			//VOIR LA SUITE HIHI
 
 		}
 		break;
@@ -598,7 +755,7 @@ void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice, 
 		if (!enemies.empty())
 		{
 			sf::Vector2f target = enemySpawns[cursor.GetWhoIsLock()];
-			cursor.GetAnimation().GetSprite().setPosition({ target.x, target.y - 70.f });
+			cursor.GetAnimation().GetSprite().setPosition({ target.x, target.y - enemies[cursor.GetWhoIsLock()].GetAnimation().GetFrameHeight() - 10 });
 			if (enemies[cursor.GetWhoIsLock()].type == ENRAGED_RAT)
 			{
 				target.x += enemies[cursor.GetWhoIsLock()].GetAnimation().GetFrameWidth() / 7;
@@ -621,7 +778,7 @@ void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice, 
 	case ENEMY_ROLL:
 		for (unsigned i = 0; i < enemies.size() && i < enemyDiceValues.size(); i++)
 		{
-			DrawEnemyDice(_window, _dice, i, enemyDiceValues[i], { enemySpawns[i].x, enemySpawns[i].y - 70.f });
+			DrawEnemyDice(_window, _dice, i, enemyDiceValues[i], { enemySpawns[i].x, enemySpawns[i].y - enemies[i].GetAnimation().GetFrameHeight() });
 		}
 		break;
 
