@@ -134,7 +134,7 @@ private:
 	sf::Texture textureScroll;
 	sf::Sprite spriteScroll;
 
-	sf::Texture textureWeapon;
+	sf::Texture textureEquipments;
 	sf::Sprite spriteEquipement;
 
 	sf::Texture textureContainer0;

@@ -49,10 +49,10 @@ CombatScene::CombatScene()
 	, ActionCurseTexture("Assets/UI/Action_Icon_Curse.png")
 	, ActionCurseSprite(ActionCurseTexture)
 	, actionTableTexture("Assets/Tutorial_Sprite/Enemy_Table.png")
+	, actionTableSprite(actionTableTexture)
 	, enemyDescriptionTexture("Assets/Ui/hudEnemy.png")
 	, enemyDescriptionSprite(enemyDescriptionTexture)
 	, enemyLifeBarSprite(enemyDescriptionTexture)
-	, actionTableSprite(actionTableTexture)
 	, enemyDescription(font)
 	, fireBallBuffer("Assets/Sound and Music/Fireball 3.ogg")
 	, fireBallSound(fireBallBuffer)
@@ -70,10 +70,14 @@ CombatScene::CombatScene()
 	enemyDescription.setScale(sf::Vector2f(0.25, 0.25));
 	enemyDescription.setOutlineColor(sf::Color::Black);
 	enemyDescription.setOutlineThickness(5.f);
-	enemyDescription.setPosition({ sf::Vector2f((SCREEN_WIDTH * 1.5f) + 10,(SCREEN_HEIGHT * 1.5f) + 45) });
+	enemyDescription.setPosition({ sf::Vector2f((SCREEN_WIDTH * 1.5f) ,(SCREEN_HEIGHT * 1.5f) + 45) });
+
+	actionTableSprite.setTextureRect({ { 0,0 },{ 182,62 }});
+	actionTableSprite.setScale({ 0.8,0.8 });
+	actionTableSprite.setPosition(sf::Vector2f((SCREEN_WIDTH * 1.5f) + 85, (SCREEN_HEIGHT * 1.5f) + 65));
 
 	enemyDescriptionSprite.setTextureRect({ { 0,0 },{ 84,50 } });
-	enemyDescriptionSprite.setPosition(sf::Vector2f((SCREEN_WIDTH * 1.5f) - 4, (SCREEN_HEIGHT * 1.5f) + 52));
+	enemyDescriptionSprite.setPosition(sf::Vector2f((SCREEN_WIDTH * 1.5f) - 18, (SCREEN_HEIGHT * 1.5f) + 52));
 
 	enemyLifeBarSprite.setTextureRect({ { 84,0 },{ 68,5 } });
 	enemyLifeBarSprite.setPosition(sf::Vector2f((enemyDescriptionSprite.getPosition().x) + 14, (enemyDescriptionSprite.getPosition().y)));
@@ -209,8 +213,7 @@ void CombatScene::LaunchBattle(Player& _player)
 		{
 		case 0:
 		case 1:
-			StartBattle(_player, { EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
-
+			StartBattle(_player, { EnemyClass(animGoblinShaman, GOBLIN_SHAMAN)});
 			break;
 		case 2:
 			StartBattle(_player, { EnemyClass(animGoblinShaman, GOBLIN_SHAMAN), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
@@ -376,24 +379,6 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 			pourcentHPBar = 1;
 		}
 		enemyLifeBarSprite.setTextureRect({ { 84,0 },{ (int)(68.f * pourcentHPBar),5 } });
-		if (timerPressed > 0.2)
-		{
-			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S) && !EnemyDescriptionIsActive)
-			{
-				EnemyDescriptionIsActive = true;
-
-				timerPressed = 0;
-			}
-			else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S) && EnemyDescriptionIsActive)
-			{
-				EnemyDescriptionIsActive = false;
-				timerPressed = 0;
-			}
-		}
-		else
-		{
-			timerPressed += _dt;
-		}
 	}
 
 	// To ir for alice part
@@ -430,6 +415,34 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 			}
 
 		}
+		switch (enemies[cursor.EnemyLock].type)
+		{
+		case GOBLIN_SHAMAN:
+			actionTableSprite.setTextureRect({ { 0,62 },{ 182,62 } });
+			break;
+		case SKELETON:
+			actionTableSprite.setTextureRect({ { 0,124 },{ 182,62 } });
+			break;
+		case GOBLIN_WARRIOR:
+			actionTableSprite.setTextureRect({ { 0,186 },{ 182,62 } });
+			break;
+		case ENRAGED_RAT:
+			actionTableSprite.setTextureRect({ { 0,0 },{ 182,62 } });
+			break;
+		case MINI_BOSS_GOBLIN:
+			actionTableSprite.setTextureRect({ { 0,62 },{ 182,62 } });
+			break;
+		case MINI_BOSS_CURSED_SLIME:
+			break;
+		case BOSS_RAT_KING:
+			actionTableSprite.setTextureRect({ { 0,248 },{ 182,62 } });
+			break;
+		case BOSS_2:
+			break;
+		default:
+			break;
+		}
+
 		if (_dice.GetPlayAnimationState() && _dice2.GetPlayAnimationState())
 		{
 			playerDiceRolled = true;
@@ -888,10 +901,11 @@ void CombatScene::Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice, 
 	{
 		cursor.Draw(_window);
 	}
-	if (EnemyDescriptionIsActive)
+	if (enemies.size() != 0)
 	{
 		_window.draw(enemyDescription);
 		_window.draw(enemyDescriptionSprite);
 		_window.draw(enemyLifeBarSprite);
+		_window.draw(actionTableSprite);
 	}
 }
