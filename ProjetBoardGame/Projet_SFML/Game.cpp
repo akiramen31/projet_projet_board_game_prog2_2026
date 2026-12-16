@@ -6,7 +6,7 @@
 #include "Enemy.hpp"
 #include "CombatScene.hpp"
 #include "BlackSmith.hpp"
-#include "Market.h"
+#include "Market.hpp"
 #include "HUD.hpp"
 
 using namespace Game;
@@ -15,11 +15,11 @@ Board board;
 GameView gameView;
 EventCellManager eventCellManager;
 
-AnimationManager animPlayer = AnimationManager("Assets/Player/Sprite_Sheet_Hero.png", board.m_board[0].position, 4, 3, 47, 59, IDLE_PLAYER, 0.15f, true, true);
+AnimationManager animPlayer = AnimationManager("Assets/Hero/Sprite_Sheet_Hero.png", board.m_board[0].position, 4, 3, 47, 59, IDLE_PLAYER, 0.15f, true, true);
 Player player(100, 20, animPlayer, "Assets/Background/background_3.png");
 HUDManager hud;
 
-InventoryManager inventoryManager("Assets/EquippedInventory/BaseUI_2.png");
+InventoryManager inventoryManager("Assets/Inventory/BaseUI_2.png");
 
 CombatScene combatScene;
 BlackSmith blackSmith;
@@ -89,7 +89,7 @@ void Game::Load()
 	gameView.viewPlayer = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewHUD = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), sf::Vector2f(SCREEN_WIDTH * 2.5f, SCREEN_HEIGHT * 1.5f), sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewBoard = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 }), board.GetBoardCenterPosition(), sf::FloatRect({ 0.75f, 0 }, { 0.25f, 0.25f }));
-	gameView.viewMarket = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), board.m_board[0].position, sf::FloatRect({ 0, 0 }, { 1, 1 }));
+	gameView.viewMarket = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), sf::Vector2f(SCREEN_WIDTH * 0.5f, SCREEN_HEIGHT * 2.5f), sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewBattle = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), sf::Vector2f(SCREEN_WIDTH * 1.5f, SCREEN_HEIGHT * 1.5f), sf::FloatRect({ 0, 0 }, { 1, 1 }));
 	gameView.viewInventory = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), sf::Vector2f(SCREEN_WIDTH * 1.5f, SCREEN_HEIGHT * 0.5f), sf::FloatRect({ 0,0 }, { 1, 1 }));
 	gameView.viewPotion = gameView.CreateView(sf::FloatRect({ 0, 0 }, { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 }), sf::Vector2f(SCREEN_WIDTH * 2.5f, SCREEN_HEIGHT * 0.5f), sf::FloatRect({ 0,0 }, { 1, 1 }));
@@ -140,6 +140,7 @@ void Game::PollEvent(sf::RenderWindow& _window)
 				case Game::IN_MARKET:
 					gameView.inGameState = IN_BOARD;
 					player.FullHealPlayer();
+					market.ExitMarket(lootableEquipmentManager);
 					break;
 				case Game::IN_SMITH:
 					gameView.inGameState = IN_BOARD;
@@ -163,6 +164,10 @@ void Game::PollEvent(sf::RenderWindow& _window)
 				break;
 			case sf::Keyboard::Scancode::N:
 				eventCellManager.DrawCoinCell(player);
+				break;
+			case sf::Keyboard::Scancode::C:
+				gameView.inGameState = IN_MARKET;
+				market.EnterMarket(lootableEquipmentManager, &inventoryManager, player);
 				break;
 			default:
 				break;
@@ -297,6 +302,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 	//cout << player.potionInventory.size() << endl;
 
 	LaunchCellEvent();
+	eventCellManager.updateEventCellManager(_dt);
 
 	switch (gameView.inGameState)
 	{
@@ -311,13 +317,11 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 		_window.setView(gameView.viewPotion);
 		player.Update(_dt, dice, gameView.viewPlayer, board.m_board, gameView.inGameState);
 		player.Update(_window);
-		eventCellManager.updateEventCellManager(_dt);
 
 		if (player.GetCaseIndex() != 20)
 		{
 			player.SetIsInBlackSmith(false);
 		}
-
 
 		break;
 	case IN_MARKET:
@@ -326,16 +330,17 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 
 		if (market.GetTimerMarketIsActive() < 0.03f)
 		{
-			market.ActivateMarket(true);
+			market.EnterMarket(lootableEquipmentManager, &inventoryManager, player);
+			market.SetMarketActivate(true);
 			player.SetIsInMarket(true);
 		}
 		else if (market.GetTimerMarketIsActive() > 0.03f && !market.GetMarketIsActive())
 		{
+			market.ExitMarket(lootableEquipmentManager);
 			gameView.inGameState = IN_BOARD;
 		}
 
-		market.Update();
-
+		market.Update(_window, lootableEquipmentManager, &inventoryManager, player, _dt);
 		break;
 	case IN_SMITH:
 		_window.setView(gameView.viewSmith);
@@ -410,8 +415,10 @@ void Game::Draw(sf::RenderWindow& _window)
 		break;
 
 	case IN_MARKET:
-		market.Draw(_window);
 		_window.setView(gameView.viewMarket);
+		market.Draw(_window);
+		_window.setView(gameView.viewInventory);
+		inventoryManager.Draw(_window);
 		break;
 	case IN_SMITH:
 		_window.setView(gameView.viewSmith);

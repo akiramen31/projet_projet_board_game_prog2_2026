@@ -70,7 +70,7 @@ private:
 	sf::Sprite spriteEquipmentSlotBeforeUpgrade;
 	sf::Sprite spriteEquipmentSlotAfterUpgrade;
 
-	sf::Texture textureWeapon;
+	sf::Texture textureEquipments;
 	sf::Sprite spriteEquipement;
 
 	sf::Texture textureUpgradeButton;
