@@ -182,125 +182,140 @@ void Game::LaunchCellEvent()
 {
 
 	cout << player.GetCaseIndex() << endl;
-	if (!player.GetIsMoving())
-	{
+	//if (!player.GetIsMoving())
+	//{
 		switch (board.m_board.at(player.GetCaseIndex()).type)
 		{
 		case MARKET:
 			//Temporary function
-
-			if (!player.GetIsInMarket())
+			if (!player.GetIsMoving())
 			{
-				player.SetIsInMarket(true);
-				market.EnterMarket(lootableEquipmentManager, &inventoryManager, player);
-				gameView.inGameState = IN_MARKET;
+				if (!player.GetIsInMarket())
+				{
+					player.SetIsInMarket(true);
+					market.EnterMarket(lootableEquipmentManager, &inventoryManager, player);
+					gameView.inGameState = IN_MARKET;
+				}
 			}
-
 
 			break;
 		case SMITH:
 
-
-
-			if (!player.GetIsInBlackSmith())
+			if (!player.GetIsMoving())
 			{
-				gameView.inGameState = IN_SMITH;
-				player.SetIsInBlackSmith(true);
+				if (!player.GetIsInBlackSmith())
+				{
+					gameView.inGameState = IN_SMITH;
+					player.SetIsInBlackSmith(true);
+				}
 			}
 			break;
 		case ENEMY:
 
-			if (!player.GetInCurrentBattleState())
+			if (!player.GetIsMoving())
 			{
-				if (player.GetAnimation().GetCurrentState() != WALK_PLAYER)
+				if (!player.GetInCurrentBattleState())
 				{
-					player.IncrementationTimerTransitionBoardToFight(0.016f);
-
-					if (player.GetTimerTransitionBoardToFight() > 0.2f)
+					if (player.GetAnimation().GetCurrentState() != WALK_PLAYER)
 					{
-						combatScene.LaunchBattle(player);
-						dice.GetAnimation().SetCurrentState(0);
-						dice2.GetAnimation().SetCurrentState(0);
-						gameView.inGameState = IN_BATTLE;
-						player.SetTimerTransitionBoardToFight(0.0f);
-						player.SetInCurrentBattleState(true);
+						player.IncrementationTimerTransitionBoardToFight(0.016f);
+
+						if (player.GetTimerTransitionBoardToFight() > 0.2f)
+						{
+							combatScene.LaunchBattle(player);
+							dice.GetAnimation().SetCurrentState(0);
+							dice2.GetAnimation().SetCurrentState(0);
+							gameView.inGameState = IN_BATTLE;
+							player.SetTimerTransitionBoardToFight(0.0f);
+							player.SetInCurrentBattleState(true);
+						}
+
 					}
 
 				}
-
 			}
 			break;
 		case BUFF:
-			if (!player.GetInCurrentCellState())
+			if (!player.GetIsMoving())
 			{
-				positiveSound.play();
-				eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, true);
-				player.SetInCurrentCellState(true);
+				if (!player.GetInCurrentCellState())
+				{
+					positiveSound.play();
+					eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, true);
+					player.SetInCurrentCellState(true);
+				}
 			}
 			break;
 		case DEBUFF:
 
-
-			if (!player.GetInCurrentCellState())
+			if (!player.GetIsMoving())
 			{
-				negativeSound.play();
-				player.IncrementationTimerTransitionBoardToFight(0.016f);
-
-				if (player.GetTimerTransitionBoardToFight() > 0.2f)
+				if (!player.GetInCurrentCellState())
 				{
-					if (eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, false))
-					{
-						dice.GetAnimation().SetCurrentState(0);
-						dice2.GetAnimation().SetCurrentState(0);
-						combatScene.LaunchBattle(player);
-						player.GetAnimation().SetCurrentState(IDLE_PLAYER);
-						gameView.inGameState = IN_BATTLE;
-						player.SetTimerTransitionBoardToFight(0.0f);
-
-					}
-					player.SetInCurrentCellState(true);
-				}
-
-			}
-			break;
-		case GOLD:
-			if (!player.GetInCurrentCellState())
-			{
-				cout << "The test" << endl;
-				eventCellManager.DrawCoinCell(player);
-				player.SetInCurrentCellState(true);
-			}
-			break;
-		case MINI_BOSS:
-			if (!player.GetInCurrentBattleState())
-			{
-				if (player.GetAnimation().GetCurrentState() != WALK_PLAYER)
-				{
+					negativeSound.play();
 					player.IncrementationTimerTransitionBoardToFight(0.016f);
 
 					if (player.GetTimerTransitionBoardToFight() > 0.2f)
 					{
-						combatScene.LaunchBattle(player);
-						dice.GetAnimation().SetCurrentState(0);
-						dice2.GetAnimation().SetCurrentState(0);
-						gameView.inGameState = IN_BATTLE;
-						player.SetTimerTransitionBoardToFight(0.0f);
-						player.SetInCurrentBattleState(true);
+						if (eventCellManager.DrawEventCell(player, dice, inventoryManager, lootableEquipmentManager, false))
+						{
+							dice.GetAnimation().SetCurrentState(0);
+							dice2.GetAnimation().SetCurrentState(0);
+							combatScene.LaunchBattle(player);
+							player.GetAnimation().SetCurrentState(IDLE_PLAYER);
+							gameView.inGameState = IN_BATTLE;
+							player.SetTimerTransitionBoardToFight(0.0f);
+
+						}
+						player.SetInCurrentCellState(true);
 					}
 
 				}
+			}
+			break;
+		case GOLD:
+			if (!player.GetIsMoving())
+			{
+				if (!player.GetInCurrentCellState())
+				{
+					cout << "The test" << endl;
+					eventCellManager.DrawCoinCell(player);
+					player.SetInCurrentCellState(true);
+				}
+			}
+			break;
+		case MINI_BOSS:
+			if (!player.GetIsMoving())
+			{
+				if (!player.GetInCurrentBattleState())
+				{
+					if (player.GetAnimation().GetCurrentState() != WALK_PLAYER)
+					{
+						player.IncrementationTimerTransitionBoardToFight(0.016f);
 
+						if (player.GetTimerTransitionBoardToFight() > 0.2f)
+						{
+							combatScene.LaunchBattle(player);
+							dice.GetAnimation().SetCurrentState(0);
+							dice2.GetAnimation().SetCurrentState(0);
+							gameView.inGameState = IN_BATTLE;
+							player.SetTimerTransitionBoardToFight(0.0f);
+							player.SetInCurrentBattleState(true);
+						}
+
+					}
+
+				}
 			}
 			break;
 		case FOUNTAIN:
-			cout << "test case fountain" << endl;
 			player.FillPotion(true);
 			break;
 		default:
 			break;
 		}
 	}
-}
+//}
 
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
