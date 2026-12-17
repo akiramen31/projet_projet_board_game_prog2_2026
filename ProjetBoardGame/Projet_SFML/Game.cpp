@@ -327,6 +327,21 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 		dice2.SetDiceActivate(true);
 	}
 
+	if (player.hasExitedMarket)
+	{
+		if (player.GetSemiTurnCount() == 4 || player.GetSemiTurnCount() == 8)
+		{
+			cout << "IN_BATTLE TEST" << endl;
+			gameView.inGameState = IN_BATTLE;
+
+		}
+		else
+		{
+			gameView.inGameState = IN_BOARD;
+
+		}player.hasExitedMarket = false;
+	}
+
 	//sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
 	//sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
 	//cout << player.potionInventory.size() << endl;
@@ -376,7 +391,6 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 			board.SetBoardPosition();
 
 			market.ExitMarket(lootableEquipmentManager, player, combatScene);
-			gameView.inGameState = IN_BOARD;
 			
 		}
 
