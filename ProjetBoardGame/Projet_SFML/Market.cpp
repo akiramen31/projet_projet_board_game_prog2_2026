@@ -367,6 +367,9 @@ std::string MarketPlace::EquipementDataToString(Equipment* _equipement)
 		break;
 	}
 
+	tempString += "Size " + std::to_string(_equipement->GetCaseSize()) + "\n";
+
+
 	if (_equipement->GetMainDamage() > 0 || _equipement->GetSecondDamage() > 0)
 	{
 		tempString += "Damage " + std::to_string(_equipement->GetMainDamage()) + "\n";
