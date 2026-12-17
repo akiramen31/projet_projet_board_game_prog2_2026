@@ -209,7 +209,8 @@ public:
 	bool IsInMarket() { return isInMarket; };
 	bool IsInBlackSmith() { return isInBlackSmith; };
 
-	
+	void SetBossWin(bool _state) { bossWin = _state; };
+	bool GetBossWin() { return bossWin; };
 
 private:
 	//Made by Kilian
@@ -278,6 +279,8 @@ private:
 
 	sf::SoundBuffer stepBuffer;
 	sf::Sound stepSound;
+
+	bool bossWin = false;
 
 };
 

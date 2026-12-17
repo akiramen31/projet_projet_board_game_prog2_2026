@@ -182,8 +182,11 @@ void Game::LaunchCellEvent()
 {
 
 	cout << player.GetCaseIndex() << endl;
-	//if (!player.GetIsMoving())
-	//{
+	
+
+	if(player.GetSemiTurnCount() >= 4 )
+
+
 		switch (board.m_board.at(player.GetCaseIndex()).type)
 		{
 		case MARKET:
@@ -315,7 +318,6 @@ void Game::LaunchCellEvent()
 			break;
 		}
 	}
-//}
 
 void Game::Update(sf::RenderWindow& _window, float _dt)
 {
@@ -371,6 +373,12 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 		if (player.GetCaseIndex() != 0 && player.GetStepCount() > 1)
 		{
 			player.SetIsInMarket(false);
+		}
+
+
+		if (player.GetBossWin())
+		{
+			SetGameState(MENU);
 		}
 
 

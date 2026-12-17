@@ -804,6 +804,12 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		break;
 	}
 	case VICTORY:
+
+		if (enemies[0].type == BOSS_MAGE || enemies[0].type == BOSS_RAT_KING && _player.GetSemiTurnCount() >= 4)
+		{
+			_player.SetBossWin(true);
+		}
+
 		cursor.SetActiveOrNot(false);
 		timer += _dt;
 
