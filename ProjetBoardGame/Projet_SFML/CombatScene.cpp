@@ -210,6 +210,19 @@ void CombatScene::LaunchBattle(Player& _player)
 		//	break;
 		//}
 	}
+	else if (_player.GetCaseIndex() == 0)
+	{
+		if (_player.GetSemiTurnCount() == 4)
+		{
+			StartBattle(_player, { EnemyClass(animBossKing, BOSS_RAT_KING) });
+		}
+		else if (_player.GetSemiTurnCount() == 8)
+		{
+			StartBattle(_player, { EnemyClass(animBossMage, BOSS_MAGE) });
+
+		}
+
+	}
 	else
 	{
 		switch (_player.Getlevel())
@@ -443,7 +456,7 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		case BOSS_RAT_KING:
 			actionTableSprite.setTextureRect({ { 0,248 },{ 182,62 } });
 			break;
-		case BOSS_2:
+		case BOSS_MAGE:
 			break;
 		default:
 			break;
