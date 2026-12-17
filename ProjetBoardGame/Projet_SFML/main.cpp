@@ -23,7 +23,7 @@ int main()
 {
 	MainData mainData;
 	mainData.window.setKeyRepeatEnabled(false);
-	mainData.window.setFramerateLimit(60);
+	mainData.window.setVerticalSyncEnabled(true);
 	srand(_getpid());
 
 	Load();

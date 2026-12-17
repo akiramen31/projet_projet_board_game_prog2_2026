@@ -8,8 +8,8 @@
 AnimationManager animWarrior = AnimationManager("Assets/Enemy/Sprite_Sheet_GoblinWarrior.png", sf::Vector2f(0, 0), 4, 2, 45, 52, IDLE_ENEMY, 0.15f, true, true);
 AnimationManager animGoblinShaman = AnimationManager("Assets/Enemy/Sprite_Sheet_GoblinShaman.png", sf::Vector2f(0, 0), 4, 1, 40, 49, IDLE_ENEMY, 0.15f, true, true);
 AnimationManager animRat = AnimationManager("Assets/Enemy/Sprite_Sheet_Rat.png", sf::Vector2f(0, 0), 4, 2, 102, 39, IDLE_ENEMY, 0.15f, true, true);
-AnimationManager animBossKing = AnimationManager("Assets/Enemy/animation_miniboss_rat_attaque.png", sf::Vector2f(0, 0), 11, 1, 181, 125, IDLE_ENEMY, 0.15f, true, true);
-AnimationManager animBunnySlime = AnimationManager("Assets/Enemy/Bunny_Slime_Anim.png", sf::Vector2f(0, 0), 7, 2, 90, 64, IDLE_ENEMY, 0.15f, true, true);
+AnimationManager animBossKing = AnimationManager("Assets/Enemy/Sprite_Sheet_MiniBoss_Rat.png", sf::Vector2f(0, 0), 11, 1, 181, 125, IDLE_ENEMY, 0.15f, true, true);
+//AnimationManager animBunnySlime = AnimationManager("Assets/Enemy/Bunny_Slime_Anim.png", sf::Vector2f(0, 0), 7, 2, 90, 64, IDLE_ENEMY, 0.15f, true, true);
 AnimationManager animSkeleton = AnimationManager("Assets/Enemy/Sprite_Sheet_Squelette.png", sf::Vector2f(0, 0), 4, 2, 88, 111, IDLE_ENEMY, 0.15f, true, true);
 AnimationManager animBossGoblin = AnimationManager("Assets/Enemy/Sprite_Sheet_Boss1.png", sf::Vector2f(0, 0), 10, 2, 338, 262, IDLE_ENEMY, 0.15f, true, true);
 AnimationManager animBossSlime = AnimationManager("Assets/Enemy/Boss_Slime-Anim.png", sf::Vector2f(0, 0), 5, 3, 80, 80, IDLE_ENEMY, 0.15f, true, true);
@@ -72,7 +72,7 @@ CombatScene::CombatScene()
 	enemyDescription.setOutlineThickness(5.f);
 	enemyDescription.setPosition({ sf::Vector2f((SCREEN_WIDTH * 1.5f) ,(SCREEN_HEIGHT * 1.5f) + 45) });
 
-	actionTableSprite.setTextureRect({ { 0,0 },{ 182,62 }});
+	actionTableSprite.setTextureRect({ { 0,0 },{ 182,62 } });
 	actionTableSprite.setScale({ 0.8,0.8 });
 	actionTableSprite.setPosition(sf::Vector2f((SCREEN_WIDTH * 1.5f) + 85, (SCREEN_HEIGHT * 1.5f) + 65));
 
@@ -146,6 +146,7 @@ void CombatScene::EndCombat(Player& _player, InventoryManager& _inventoryManager
 		}
 	}
 
+	_player.SetCounterDamage(false, 0);
 	_player.SetCurrentState(IDLE_PLAYER);
 	_player.GetAnimation().SetTotalFrame(4);
 	_player.GetAnimation().SetCurrentFrame(0);
@@ -215,7 +216,7 @@ void CombatScene::LaunchBattle(Player& _player)
 		{
 		case 0:
 		case 1:
-			StartBattle(_player, { EnemyClass(animGoblinShaman, GOBLIN_SHAMAN)});
+			StartBattle(_player, { EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
 			break;
 		case 2:
 			StartBattle(_player, { EnemyClass(animGoblinShaman, GOBLIN_SHAMAN), EnemyClass(animGoblinShaman, GOBLIN_SHAMAN) });
@@ -303,18 +304,6 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 
 
 	cursor.SetActiveOrNot(true);
-	if (enemies.empty() && currentSequence != VICTORY)
-	{
-		currentSequence = VICTORY;
-		timer = 0.f;
-	}
-
-	if (_player.isAlive == true && _player.GetHP() <= 0)
-	{
-		_player.isAlive = false;
-		timer = 0.f;
-		currentSequence = DEFEAT;
-	}
 
 	for (unsigned i = 0; i < enemies.size(); )
 	{
@@ -359,6 +348,20 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 	if (!enemies.empty() && (unsigned)cursor.GetWhoIsLock() >= enemies.size())
 	{
 		cursor.SetWhoIsLock(enemies.size() - 1);
+	}
+
+	// Verifie apres la suppression des morts : un counter peut tuer le dernier ennemi pendant PLAYER_ROLL
+	if (enemies.empty() && currentSequence != VICTORY && currentSequence != DEFEAT)
+	{
+		currentSequence = VICTORY;
+		timer = 0.f;
+	}
+
+	if (_player.isAlive == true && _player.GetHP() <= 0)
+	{
+		_player.isAlive = false;
+		timer = 0.f;
+		currentSequence = DEFEAT;
 	}
 
 	_player.GetAnimation().GetSprite().setScale(sf::Vector2f(1.f, 1.f));
@@ -577,15 +580,6 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 				break;
 			}
 		}
-		if (counterDamageTemp > 0)
-		{
-			_player.SetCounterDamage(true, counterDamageTemp);
-		}
-		else
-		{
-			_player.SetCounterDamage(false, counterDamageTemp);
-
-		}
 
 		for (unsigned i = 0; i < equipmentsInCombat2.size(); i++)
 		{
@@ -632,12 +626,14 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 			case SPIKE_SHIELD:
 				blockPointTemp += equipmentsInCombat2[i]->GetBlockPoint();
 				counterDamageTemp += equipmentsInCombat2[i]->GetCounterDamage();
-				_player.SetCounterDamage(true, counterDamageTemp);
 				break;
 			default:
 				break;
 			}
 		}
+
+		// Applique le counter total des deux des
+		_player.SetCounterDamage(counterDamageTemp > 0, counterDamageTemp);
 
 
 		if (timer > 1.5f)
@@ -696,49 +692,37 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		}
 
 		const auto hpBeforeAttacks = _player.GetHP();
+		const int counterDamage = _player.GetCounterDamage();
 
 		for (unsigned i = 0; i < enemies.size() && i < enemyDiceValues.size(); i++)
 		{
-
 			int action = enemies[i].actionList[enemyDiceValues[i] - 1];
-			if (action == ATTACK)
+			int hitCount = 0;
+
+			if (action == ATTACK || action == BLOCK_ATTACK)
 			{
-
-
+				hitCount = 1;
 				enemies[i].SetCurrentState(ATTACK_ENEMY);
 				enemies[i].GetAnimation().SetTotalFrame(5);
-				enemies[i].TakeOffHp(_player.GetCounterDamage());
 
 				if (enemies[i].type == ENRAGED_RAT)
 				{
 					enemies[i].GetAnimation().SetTotalFrame(4);
-
 				}
 				if (enemies[i].type == MINI_BOSS_CURSED_SLIME)
 				{
 					enemies[i].GetAnimation().SetTotalFrame(6);
-
 				}
-				_player.TakeDamage(enemies[i].GetDamage());
-
 			}
 			else if (action == ATTACK_DOUBLE)
 			{
+				hitCount = 2;
 				enemies[i].SetCurrentState(ATTACK_ENEMY);
 
 				if (enemies[i].type == ENRAGED_RAT)
 				{
 					enemies[i].GetAnimation().SetTotalFrame(4);
-
 				}
-				_player.TakeDamage(enemies[i].GetDamage());
-				_player.TakeDamage(enemies[i].GetDamage());
-				enemies[i].TakeOffHp(_player.GetCounterDamage());
-				if (_player.GetCounterDamage() > 0)
-				{
-					enemyHitFlashes[i].Trigger();
-				}
-
 			}
 			else if (action == CURSE)
 			{
@@ -746,7 +730,17 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 				enemies[i].GetAnimation().SetTotalFrame(12);
 			}
 
+			// Chaque coup recu inflige le counter a l'attaquant
+			for (int hit = 0; hit < hitCount; hit++)
+			{
+				_player.TakeDamage(enemies[i].GetDamage());
 
+				if (counterDamage > 0)
+				{
+					enemies[i].TakeOffHp(counterDamage);
+					enemyHitFlashes[i].Trigger();
+				}
+			}
 		}
 
 		if (_player.GetHP() < hpBeforeAttacks)

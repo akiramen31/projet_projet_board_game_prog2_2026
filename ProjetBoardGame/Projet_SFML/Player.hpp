@@ -209,6 +209,8 @@ public:
 	bool IsInMarket() { return isInMarket; };
 	bool IsInBlackSmith() { return isInBlackSmith; };
 
+	
+
 private:
 	//Made by Kilian
 	int hp = 100;
@@ -254,7 +256,7 @@ private:
 
 	//can use these bool to put player in forge or market
 
-	bool isInMarket = false;
+	bool isInMarket = true;
 	bool isInBlackSmith = false;
 
 	int stepCount = 0;

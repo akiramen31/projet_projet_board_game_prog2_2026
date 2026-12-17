@@ -139,6 +139,8 @@ void Player::LoosePotion()
 
 void Player::FillPotion(bool _allPotion)
 {
+	cout << "test function fountain" << endl;
+			
 	bool potionFilled = false;
 	if (potionManager->activePotion > 0)
 	{
@@ -211,7 +213,7 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 
 	float scaleX = 1;
 
-	if (currentCell > 30 || currentCell < 10)
+	if (currentCell > 29 || currentCell < 10)
 	{
 		scaleX = -1;
 	}
@@ -278,20 +280,13 @@ void Player::MovePlayer(float _dt, int _numberMove, sf::View& _view, int _case1,
 					SetCaseIndex(0);
 				}
 			}
-
+			
 
 			if (!GetCase20Travel() && GetCaseIndex() == 20)
 			{
 				SetIsMoving(false);
 				Case20TravelConfirm(true);
 				semiTurnCount++;
-				numberMovePlayer = 0;
-			}
-
-			if (!GetCase30Travel() && GetCaseIndex() == 30)
-			{
-				Case30TravelConfirm(true);
-				SetIsMoving(false);
 				numberMovePlayer = 0;
 			}
 

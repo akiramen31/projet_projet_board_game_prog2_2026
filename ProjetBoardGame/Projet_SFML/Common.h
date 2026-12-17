@@ -26,7 +26,6 @@
 #include "Animation.h"
 #include "GameState.h"
 #include "Board.hpp"
-#include "Market.h"
 
 #define SCREEN_WIDTH 1920
 #define SCREEN_HEIGHT 1080
@@ -89,7 +88,7 @@ enum RarirtyPrice
 
 struct MainData
 {
-    sf::RenderWindow window = { sf::VideoMode({ SCREEN_WIDTH, SCREEN_HEIGHT }), "Board Game" };
+    sf::RenderWindow window = { sf::VideoMode({ SCREEN_WIDTH, SCREEN_HEIGHT }), "The Legend Of Dice", sf::State::Fullscreen };
     sf::Clock clock;
 };
 

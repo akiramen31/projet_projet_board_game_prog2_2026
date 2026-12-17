@@ -60,6 +60,7 @@ mono_crash.*
 # [Rr]elease/
 # [Rr]eleases/
 /ProjetBoardGame/Projet_SFML/Debug
+/ProjetBoardGame/Projet_SFML/Release
 x64/
 x86/
 [Ww][Ii][Nn]32/
