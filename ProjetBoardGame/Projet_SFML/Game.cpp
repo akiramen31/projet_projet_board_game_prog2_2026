@@ -351,7 +351,6 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 		}
 		else if (market.GetTimerMarketIsActive() > 0.03f && market.GetMarketIsActive() && KEY(KEY_CHOICE::Escape))
 		{
-			cout << "Test new board" << endl;
 			board.NewBoardRound();
 			board.SetBoardPosition();
 
