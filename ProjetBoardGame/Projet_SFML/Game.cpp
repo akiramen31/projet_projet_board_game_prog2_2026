@@ -192,6 +192,7 @@ void Game::LaunchCellEvent()
 			if (!player.GetIsInMarket())
 			{
 				player.SetIsInMarket(true);
+				market.EnterMarket(lootableEquipmentManager, &inventoryManager, player);
 				gameView.inGameState = IN_MARKET;
 			}
 
