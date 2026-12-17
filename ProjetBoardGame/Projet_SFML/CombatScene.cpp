@@ -8,7 +8,7 @@
 AnimationManager animWarrior = AnimationManager("Assets/Enemy/Sprite_Sheet_GoblinWarrior.png", sf::Vector2f(0, 0), 4, 2, 45, 52, IDLE_ENEMY, 0.15f, true, true);
 AnimationManager animGoblinShaman = AnimationManager("Assets/Enemy/Sprite_Sheet_GoblinShaman.png", sf::Vector2f(0, 0), 4, 1, 40, 49, IDLE_ENEMY, 0.15f, true, true);
 AnimationManager animRat = AnimationManager("Assets/Enemy/Sprite_Sheet_Rat.png", sf::Vector2f(0, 0), 4, 2, 102, 39, IDLE_ENEMY, 0.15f, true, true);
-AnimationManager animBossKing = AnimationManager("Assets/Enemy/Sprite_Sheet_MiniBoss_Rat.png", sf::Vector2f(0, 0), 11, 1, 181, 125, IDLE_ENEMY, 0.15f, true, true);
+AnimationManager animBossKing = AnimationManager("Assets/Enemy/Sprite_Sheet_MiniBoss_Rat.png", sf::Vector2f(0, 0), 4, 1, 181, 126, IDLE_ENEMY, 0.15f, true, true);
 //AnimationManager animBunnySlime = AnimationManager("Assets/Enemy/Bunny_Slime_Anim.png", sf::Vector2f(0, 0), 7, 2, 90, 64, IDLE_ENEMY, 0.15f, true, true);
 AnimationManager animSkeleton = AnimationManager("Assets/Enemy/Sprite_Sheet_Squelette.png", sf::Vector2f(0, 0), 4, 2, 88, 111, IDLE_ENEMY, 0.15f, true, true);
 AnimationManager animBossGoblin = AnimationManager("Assets/Enemy/Sprite_Sheet_Boss1.png", sf::Vector2f(0, 0), 4, 2, 134, 162, IDLE_ENEMY, 0.15f, true, true);
@@ -212,12 +212,17 @@ void CombatScene::LaunchBattle(Player& _player)
 	}
 	else if (_player.GetCaseIndex() == 0)
 	{
+		cout << "entrer dans la fonction" << endl;
 		if (_player.GetSemiTurnCount() == 4)
 		{
+			cout << "Combat boss 1 market " << endl;
+
 			StartBattle(_player, { EnemyClass(animBossKing, BOSS_RAT_KING) });
 		}
 		else if (_player.GetSemiTurnCount() == 8)
 		{
+			cout << "Combat boss 1 market " << endl;
+
 			StartBattle(_player, { EnemyClass(animBossMage, BOSS_MAGE) });
 
 		}
@@ -567,7 +572,7 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 	case PLAYER_ACTION:
 	{
 		timer += _dt;
-
+		_player.SetBlockPoint(0);
 		int tempDamage = 0;
 		int tempSubDamage = 0;
 		int blockPointTemp = 0;

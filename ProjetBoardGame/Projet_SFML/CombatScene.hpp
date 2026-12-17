@@ -44,11 +44,11 @@ public:
 	void EndCombat(Player& _player, InventoryManager& _inventoryManager, LootableEquipmentManager& _lootableManager);
 	bool IsVictory() const { return victoryReached; }
 	bool IsDefeat() const { return defeatReached; }
-
+	bool GetHasEnemies() { return !enemies.empty(); };
 	sf::Vector2f ImageToWorld(sf::Vector2f _pixel);
 
 	void Load();
-	void Update(sf::RenderWindow& _window, float _dt, Player& _player, Dice& _dice, Dice& _dice2 , InventoryManager& _inventoryManager);
+	void Update(sf::RenderWindow& _window, float _dt, Player& _player, Dice& _dice, Dice& _dice2, InventoryManager& _inventoryManager);
 	void Draw(sf::RenderWindow& _window, Player& _player, Dice& _dice, Dice& _dice2);
 
 	float timer = 0.f;

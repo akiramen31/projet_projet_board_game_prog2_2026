@@ -816,13 +816,13 @@ void InventoryManager::ChangeStateShownInventory()
 	if (isInventoryShown)
 	{
 		isInventoryShown = false;
-		std::cout << "false" << std::endl;
+		//std::cout << "false" << std::endl;
 	}
 	else
 	{
 		isInventoryShown = true;
 		spriteScroll.setPosition(sf::Vector2f(spriteScroll.getPosition().x, float(scrollHeigthMin)));
-		std::cout << "true" << std::endl;
+		//std::cout << "true" << std::endl;
 	}
 }
 
@@ -897,7 +897,7 @@ int InventoryManager::GetRandomEquipedEquipementIndex()
 		}
 	}
 
-	std::cout << "number of equipement equiped " << quantityEquipedEquipment << std::endl;
+	/*std::cout << "number of equipement equiped " << quantityEquipedEquipment << std::endl;*/
 
 	int randomVal;
 

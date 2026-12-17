@@ -469,7 +469,7 @@ void Player::TakeDamage(int _Damage)
 	}
 	else
 	{
-		hp = hp - _Damage;
+		hp = hp - blockedDamage;
 		if (hp < 0)
 		{
 			hp = 0;

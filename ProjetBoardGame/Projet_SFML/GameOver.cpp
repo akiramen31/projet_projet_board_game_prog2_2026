@@ -37,7 +37,8 @@ void GameOver::Load()
 void GameOver::Update(sf::RenderWindow& _window,float _dt)
 {
 	sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
-	//std::cout << "pos in window" << pixelPos.x << " " << pixelPos.y << std::endl;
+	//std::
+	// << "pos in window" << pixelPos.x << " " << pixelPos.y << std::endl;
 	sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);
 	//std::cout << "pos in word" << worldPos.x << " " << worldPos.y << std::endl;
 

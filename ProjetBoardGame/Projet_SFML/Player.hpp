@@ -120,7 +120,7 @@ public:
 
 	//overload for the use potion
 	void Update(sf::RenderWindow& _window);
-
+	bool hasExitedMarket = false;
 
 	AnimationManager& GetAnimation() { return playerSpriteAnimation; };
 

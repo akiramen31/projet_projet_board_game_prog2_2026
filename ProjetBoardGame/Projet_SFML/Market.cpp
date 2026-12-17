@@ -137,7 +137,6 @@ void MarketPlace::EnterMarket(LootableEquipmentManager& _lootableEquipement, Inv
 
 void MarketPlace::ExitMarket(LootableEquipmentManager& _lootableEquipement, Player& _player, CombatScene& _combatScene)
 {
-	std::cout << "Exit Market" << std::endl;
 
 	for (size_t i = 0; i < 3; i++)
 	{
@@ -158,6 +157,8 @@ void MarketPlace::ExitMarket(LootableEquipmentManager& _lootableEquipement, Play
 	m_equipment.clear();
 	_player.FullHealPlayer();
 	_combatScene.LaunchBattle(_player);
+	_player.hasExitedMarket = true;
+
 
 }
 
