@@ -391,11 +391,21 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 	{
 	case PLAYER_ROLL:
 		timerCursor += _dt;
-		_dice.GetAnimation().GetSprite().setPosition({ playerSpawn.x + 20.f, playerSpawn.y - 70.f });
-		_dice.DisplayDiceValue(_dt, (KEY(KEY_CHOICE::Space)));
-		_dice2.GetAnimation().GetSprite().setPosition({ playerSpawn.x - 20.f, playerSpawn.y - 70.f });
-		_dice2.DisplayDiceValue(_dt, (KEY(KEY_CHOICE::Space)));
 
+		if (_dice2.GetDiceActivate())
+		{
+			_dice.GetAnimation().GetSprite().setPosition({ playerSpawn.x + 20.f, playerSpawn.y - 70.f });
+			_dice.DisplayDiceValue(_dt, (KEY(KEY_CHOICE::Space)));
+
+
+			_dice2.GetAnimation().GetSprite().setPosition({ playerSpawn.x - 20.f, playerSpawn.y - 70.f });
+			_dice2.DisplayDiceValue(_dt, (KEY(KEY_CHOICE::Space)));
+		}
+		else
+		{
+			_dice.GetAnimation().GetSprite().setPosition({playerSpawn.x, playerSpawn.y - 70.f});
+			_dice.DisplayDiceValue(_dt, (KEY(KEY_CHOICE::Space)));
+		}
 
 
 		if (!enemies.empty() && timerCursor > 0.2)
@@ -447,10 +457,24 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 			break;
 		}
 
-		if (_dice.GetPlayAnimationState() && _dice2.GetPlayAnimationState())
+		if (_dice.GetPlayAnimationState()) 
 		{
-			playerDiceRolled = true;
-			timer = 0.f;
+			if (_dice2.GetDiceActivate())
+			{
+				if (_dice2.GetPlayAnimationState())
+				{
+					playerDiceRolled = true;
+					timer = 0.f;
+				}
+
+			}
+			else
+			{
+				playerDiceRolled = true;
+				timer = 0.f;
+			}
+
+
 		}
 		else if (playerDiceRolled)
 		{
@@ -536,8 +560,11 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 		if (_dice.GetDeactivatedValue() != _dice.GetValue())
 		{
 			equipmentsInCombat = _inventoryManager.EquipmentAtCol(_dice.GetValue());
-			equipmentsInCombat2 = _inventoryManager.EquipmentAtCol(_dice2.GetValue());
 
+			if (_dice2.GetDiceActivate())
+			{
+				equipmentsInCombat2 = _inventoryManager.EquipmentAtCol(_dice2.GetValue());
+			}
 		}
 
 		for (unsigned i = 0; i < equipmentsInCombat.size(); i++)
@@ -579,54 +606,57 @@ void CombatScene::Update(sf::RenderWindow& _window, float _dt, Player& _player, 
 			}
 		}
 
-		for (unsigned i = 0; i < equipmentsInCombat2.size(); i++)
+		if (_dice2.GetDiceActivate())
 		{
-			EquipmentName nameTemp = equipmentsInCombat2[i]->GetName();
-
-			if (nameTemp == SWORD || nameTemp == SCIMITAR || nameTemp == DAGGER || nameTemp == SPEAR || nameTemp == AXE)
+			for (unsigned i = 0; i < equipmentsInCombat2.size(); i++)
 			{
-				swordAttackSound.play();
-			}
-			else if (nameTemp == MULTISPELL || nameTemp == MONOSPELL)
-			{
-				fireBallSound.play();
-			}
+				EquipmentName nameTemp = equipmentsInCombat2[i]->GetName();
 
-
-			switch (nameTemp)
-			{
-			case SWORD:
-			case SCIMITAR:
-			case DAGGER:
-			case SPEAR:
-			case AXE:
-			case MULTISPELL:
-			case MONOSPELL:
-				if (timer > 1.5f)
+				if (nameTemp == SWORD || nameTemp == SCIMITAR || nameTemp == DAGGER || nameTemp == SPEAR || nameTemp == AXE)
 				{
-					if (nameTemp == MULTISPELL || nameTemp == MONOSPELL)
-					{
-						fireBallSound.play();
-					}
-					else
-					{
-						swordAttackSound.play();
-					}
+					swordAttackSound.play();
 				}
-				tempDamage += equipmentsInCombat2[i]->GetMainDamage();
-				tempSubDamage += equipmentsInCombat2[i]->GetSecondDamage();
-				blockPointTemp += equipmentsInCombat2[i]->GetBlockPoint();
+				else if (nameTemp == MULTISPELL || nameTemp == MONOSPELL)
+				{
+					fireBallSound.play();
+				}
 
-				break;
-			case HELMET:
-			case CHESTPLATE:
-			case SHIELD:
-			case SPIKE_SHIELD:
-				blockPointTemp += equipmentsInCombat2[i]->GetBlockPoint();
-				counterDamageTemp += equipmentsInCombat2[i]->GetCounterDamage();
-				break;
-			default:
-				break;
+
+				switch (nameTemp)
+				{
+				case SWORD:
+				case SCIMITAR:
+				case DAGGER:
+				case SPEAR:
+				case AXE:
+				case MULTISPELL:
+				case MONOSPELL:
+					if (timer > 1.5f)
+					{
+						if (nameTemp == MULTISPELL || nameTemp == MONOSPELL)
+						{
+							fireBallSound.play();
+						}
+						else
+						{
+							swordAttackSound.play();
+						}
+					}
+					tempDamage += equipmentsInCombat2[i]->GetMainDamage();
+					tempSubDamage += equipmentsInCombat2[i]->GetSecondDamage();
+					blockPointTemp += equipmentsInCombat2[i]->GetBlockPoint();
+
+					break;
+				case HELMET:
+				case CHESTPLATE:
+				case SHIELD:
+				case SPIKE_SHIELD:
+					blockPointTemp += equipmentsInCombat2[i]->GetBlockPoint();
+					counterDamageTemp += equipmentsInCombat2[i]->GetCounterDamage();
+					break;
+				default:
+					break;
+				}
 			}
 		}
 

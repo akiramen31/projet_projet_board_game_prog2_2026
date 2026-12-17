@@ -25,8 +25,8 @@ CombatScene combatScene;
 BlackSmith blackSmith;
 
 AnimationManager animDice = AnimationManager("Assets/DDE.png", board.m_board[0].position, 8, 8, 32, 32, 0, 0.05f, true, true);
-Dice dice(animDice);
-Dice dice2(animDice);
+Dice dice(animDice, true);
+Dice dice2(animDice, false);
 
 static EquipmentDataManager equipmentDataManager;
 static LootableEquipmentManager lootableEquipmentManager = LootableEquipmentManager(&equipmentDataManager);
@@ -305,6 +305,11 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 {
 	_window.setView(gameView.viewInventory);
 	inventoryManager.Update(_window, _dt, &player);
+
+	if (player.GetDiceAmount() >= 2)
+	{
+		dice2.SetDiceActivate(true);
+	}
 
 	//sf::Vector2i pixelPos = sf::Mouse::getPosition(_window);
 	//sf::Vector2f worldPos = _window.mapPixelToCoords(pixelPos);

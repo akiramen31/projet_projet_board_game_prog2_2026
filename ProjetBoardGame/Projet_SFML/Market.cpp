@@ -84,28 +84,52 @@ void MarketPlace::EnterMarket(LootableEquipmentManager& _lootableEquipement, Inv
 	}
 	else
 	{
-		switch (rand() % 3)
+		if (_player.GetDiceAmount() == 1)
 		{
-		case 0:
-			blessing = BLESSING_COIN;
-			textBlessing = "Get 2500 coins\n";
-			textBlessing += "at the cost of 1500";
-			costBlessing = 1500;
-			break;
-		case 1:
-			blessing = BLESSING_ADD_DICE;
-			textBlessing = "Get a new dice\n";
-			textBlessing += "at the cost of 1500";
-			costBlessing = 1500;
-			break;
-		case 2:
-			blessing = BLESSING_UPGRADE_ITEM;
-			textBlessing = "Upgrade a random equipment\n";
-			textBlessing += "at the cost of 1750";
-			costBlessing = 1750;
-			break;
-		default:
-			break;
+			switch (rand() % 3)
+			{
+			case 0:
+				blessing = BLESSING_COIN;
+				textBlessing = "Get 2500 coins\n";
+				textBlessing += "at the cost of 1500";
+				costBlessing = 1500;
+				break;
+			case 1:
+
+				blessing = BLESSING_ADD_DICE;
+				textBlessing = "Get a new dice\n";
+				textBlessing += "at the cost of 1500";
+				costBlessing = 1500;
+				break;
+			case 2:
+				blessing = BLESSING_UPGRADE_ITEM;
+				textBlessing = "Upgrade a random equipment\n";
+				textBlessing += "at the cost of 1750";
+				costBlessing = 1750;
+				break;
+			default:
+				break;
+			}
+		}
+		else
+		{
+			switch (rand() % 2)
+			{
+			case 0:
+				blessing = BLESSING_COIN;
+				textBlessing = "Get 2500 coins\n";
+				textBlessing += "at the cost of 1500";
+				costBlessing = 1500;
+				break;
+			case 1:
+				blessing = BLESSING_UPGRADE_ITEM;
+				textBlessing = "Upgrade a random equipment\n";
+				textBlessing += "at the cost of 1750";
+				costBlessing = 1750;
+				break;
+			default:
+				break;
+			}
 		}
 	}
 	isBlessingBought = false;
