@@ -286,8 +286,15 @@ void EventCellManager::EventDice(Player& _player, Dice& _dice, bool isBuff)
 {
 	if (isBuff)
 	{
-		_player.SetDiceAmount(_player.GetDiceAmount() + 1);
-		SetTextEvent("You won a dice");
+		if (_player.GetDiceAmount() < 2)
+		{
+			_player.SetDiceAmount(_player.GetDiceAmount() + 1);
+			SetTextEvent("You won a dice");
+		}
+		else
+		{
+			EventCoin(_player, 2500);
+		}
 	}
 	else
 	{

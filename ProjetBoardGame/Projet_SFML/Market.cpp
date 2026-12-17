@@ -84,7 +84,14 @@ void MarketPlace::EnterMarket(LootableEquipmentManager& _lootableEquipement, Inv
 	}
 	else
 	{
-		switch (rand() % 3)
+		int val = rand() % 3;
+
+		if (_player.GetDiceAmount() >= 2)
+		{
+			val = 0;
+		}
+
+		switch (val)
 		{
 		case 0:
 			blessing = BLESSING_COIN;
