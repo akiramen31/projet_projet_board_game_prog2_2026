@@ -29,7 +29,7 @@ enum DiceValue
 class Dice
 {
 public:
-	Dice(AnimationManager _animation);
+	Dice(AnimationManager _animation, bool _diceActivate);
 	~Dice();
 
 	//Basuc getters and setters for the dice's attributes, allowing for retrieval and modification of its properties such as value, last value, deactivated value, and deactivated value turn left.
@@ -57,6 +57,9 @@ public:
 
 	int GetDiceValue(int _currentFrame);
 
+	bool GetDiceActivate() { return diceActivate; };
+	void SetDiceActivate(bool _diceActivate) { diceActivate = _diceActivate; };
+
 private:
 	int value;
 	int lastValue = 0;
@@ -68,6 +71,8 @@ private:
 
 	sf::SoundBuffer diceRollBuffer;
 	sf::Sound diceRollSound;
+
+	bool diceActivate;
 
 };
 
