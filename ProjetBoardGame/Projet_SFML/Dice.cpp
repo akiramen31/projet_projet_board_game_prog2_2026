@@ -12,7 +12,7 @@
 
 //Entirely made by Kilian
 
-Dice::Dice(AnimationManager _animation) : DiceSpriteAnimation(_animation),
+Dice::Dice(AnimationManager _animation, bool _diceActivate) : DiceSpriteAnimation(_animation),
 diceRollBuffer("Assets/Sound and Music/dice_roll_2.ogg"),
 diceRollSound(diceRollBuffer)
 {
@@ -20,6 +20,7 @@ diceRollSound(diceRollBuffer)
 	lastValue = 0;
 	DeactivatedValue = 0;
 	DeactivatedValueTurnLeft = 0;
+	diceActivate = _diceActivate;
 }
 
 Dice::~Dice()
@@ -43,70 +44,70 @@ void Dice::GenerateRandomValue(int _minimum, int _maximum)
 
 void Dice::DisplayDiceValue(float _dt, bool _condition)
 {
-	
-
-	IncrementeTimerDice(_dt);
-
-	if (_condition && DiceSpriteAnimation.GetIsPlayingState())
+	if (diceActivate)
 	{
-		if (GetTimerDice() > 1.5f)
+		IncrementeTimerDice(_dt);
+
+		if (_condition && DiceSpriteAnimation.GetIsPlayingState())
 		{
-			IncrementeTimerDice(-GetTimerDice());
-		}
-
-	}
-	else if (GetTimerDice() > 3.5f && GetTimerDice() < 3.6f && !DiceSpriteAnimation.GetIsPlayingState())
-	{
-		DiceSpriteAnimation.IsPlayingActivate(true);
-		DiceSpriteAnimation.SetCurrentState(0);
-		DiceSpriteAnimation.SetTotalFrame(8);
-
-
-	}
-
-
-	if (GetTimerDice() < 0.1f)
-	{
-		SetPlayAnimationDice(true);
-
-	}
-
-
-
-	if (GetPlayAnimationState())
-	{
-		if (DiceSpriteAnimation.GetCurrentState() != 1)
-		{
-			DiceSpriteAnimation.SetCurrentState(1);
-			DiceSpriteAnimation.SetTotalFrame(3);
-		}
-
-		if (GetTimerDice() > 1.5f)
-		{
-		
-
-			GenerateRandomValue(1, 6);
-
-
-
-			DiceSpriteAnimation.SetCurrentState(GetValue() + 1);
-
-			if (DiceSpriteAnimation.GetCurrentFrame() == 2)
+			if (GetTimerDice() > 1.5f)
 			{
-				cout << "test dice sound" << endl;
-
-				diceRollSound.play();
-
-
-				DiceSpriteAnimation.IsPlayingActivate(false);
-				SetPlayAnimationDice(false);
+				IncrementeTimerDice(-GetTimerDice());
 			}
+
+		}
+		else if (GetTimerDice() > 3.5f && GetTimerDice() < 3.6f && !DiceSpriteAnimation.GetIsPlayingState())
+		{
+			DiceSpriteAnimation.IsPlayingActivate(true);
+			DiceSpriteAnimation.SetCurrentState(0);
+			DiceSpriteAnimation.SetTotalFrame(8);
+
+
 		}
 
+
+		if (GetTimerDice() < 0.1f)
+		{
+			SetPlayAnimationDice(true);
+
+		}
+
+
+
+		if (GetPlayAnimationState())
+		{
+			if (DiceSpriteAnimation.GetCurrentState() != 1)
+			{
+				DiceSpriteAnimation.SetCurrentState(1);
+				DiceSpriteAnimation.SetTotalFrame(3);
+			}
+
+			if (GetTimerDice() > 1.5f)
+			{
+
+
+				GenerateRandomValue(1, 6);
+
+
+
+				DiceSpriteAnimation.SetCurrentState(GetValue() + 1);
+
+				if (DiceSpriteAnimation.GetCurrentFrame() == 2)
+				{
+					cout << "test dice sound" << endl;
+
+					diceRollSound.play();
+
+
+					DiceSpriteAnimation.IsPlayingActivate(false);
+					SetPlayAnimationDice(false);
+				}
+			}
+
+		}
+
+		DiceSpriteAnimation.UpdateAnimation(_dt);
 	}
-
-	DiceSpriteAnimation.UpdateAnimation(_dt);
-
 }
 
 
@@ -114,8 +115,10 @@ void Dice::DisplayDiceValue(float _dt, bool _condition)
 
 void Dice::Draw(sf::RenderWindow& _window)
 {
-	_window.draw(DiceSpriteAnimation.GetSprite());
-
+	if (diceActivate)
+	{
+		_window.draw(DiceSpriteAnimation.GetSprite());
+	}
 }
 // end of Kilian work
 
