@@ -15,7 +15,7 @@ Board board;
 GameView gameView;
 EventCellManager eventCellManager;
 
-AnimationManager animPlayer = AnimationManager("Assets/Player/Sprite_Sheet_Hero.png", board.m_board[0].position, 4, 3, 47, 59, IDLE_PLAYER, 0.15f, true, true);
+AnimationManager animPlayer = AnimationManager("Assets/Hero/Sprite_Sheet_Hero.png", board.m_board[0].position, 4, 3, 47, 59, IDLE_PLAYER, 0.15f, true, true);
 Player player(100, 0, animPlayer, "Assets/Background/background_3.png");
 HUDManager hud;
 
