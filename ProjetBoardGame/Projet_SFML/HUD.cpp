@@ -8,9 +8,11 @@ HUDManager::HUDManager() : hudTexture("Assets/Ui/hud.png"), hudSprite(hudTexture
 
 	HUDManager::basePosition = sf::Vector2f((SCREEN_WIDTH * 2.5f) - 238, (SCREEN_HEIGHT * 1.5f) - 133);
 	hudSprite.setTextureRect({ { 0,0 },{ 84,50 } });
+	hudSprite.setScale({ 1.5f, 1.5f });
 	lifebarSprite.setTextureRect({ { 84,0 },{ 68,5 } });
+	lifebarSprite.setScale({ 1.5f, 1.5f });
 	hudSprite.setPosition(sf::Vector2f(basePosition.x, basePosition.y));
-	lifebarSprite.setPosition(sf::Vector2f(basePosition.x + 14, basePosition.y));
+	lifebarSprite.setPosition(sf::Vector2f(basePosition.x + 21, basePosition.y));
 	if (!font.openFromFile(FONT))
 	{
 		std::cout << "Impossible de charger " << FONT << std::endl;
@@ -20,19 +22,22 @@ HUDManager::HUDManager() : hudTexture("Assets/Ui/hud.png"), hudSprite(hudTexture
 	coinsText.setScale(sf::Vector2f(0.2, 0.2));
 	coinsText.setOutlineColor(sf::Color::Black);
 	coinsText.setOutlineThickness(5.f);
-	coinsText.setPosition(sf::Vector2f(basePosition.x + 14, basePosition.y + 10));
+	coinsText.setPosition(sf::Vector2f(basePosition.x + 21, basePosition.y + 19));
+	// 10 for the scale 1
 
 	damageText.setCharacterSize(50);
 	damageText.setScale(sf::Vector2f(0.2, 0.2));
 	damageText.setOutlineColor(sf::Color::Black);
 	damageText.setOutlineThickness(5.f);
-	damageText.setPosition(sf::Vector2f(basePosition.x + 14, basePosition.y + 23));
+	damageText.setPosition(sf::Vector2f(basePosition.x + 21, basePosition.y + 40));
+	// 23 for the scale 1
 
 	blockText.setCharacterSize(50);
 	blockText.setScale(sf::Vector2f(0.2, 0.2));
 	blockText.setOutlineColor(sf::Color::Black);
 	blockText.setOutlineThickness(5.f);
-	blockText.setPosition(sf::Vector2f(basePosition.x + 14, basePosition.y + 37));
+	blockText.setPosition(sf::Vector2f(basePosition.x + 21, basePosition.y + 58));
+	//14 for the normal scale and 37
 }
 
 void HUDManager::Update(int _playerHP, int _playerMaxHP, int _playerDamage, int _playerBlock, int _playerCoins, sf::RenderWindow& _window)

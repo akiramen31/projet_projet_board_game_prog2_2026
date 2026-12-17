@@ -38,12 +38,12 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 		maxHp = hp;
 		dropCoins = 220;
 
+		actionList.push_back(ATTACK);
+		actionList.push_back(ATTACK);
 		actionList.push_back(BLOCK);
 		actionList.push_back(BLOCK);
-		actionList.push_back(ATTACK);
-		actionList.push_back(ATTACK);
-		actionList.push_back(ATTACK);
-		actionList.push_back(ATTACK);
+		actionList.push_back(BLOCK);
+		actionList.push_back(BLOCK);
 		type = SKELETON;
 		break;
 	case GOBLIN_WARRIOR:

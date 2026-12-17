@@ -31,6 +31,7 @@ public:
 	EquipmentName GetName() { return name; };
 	int GetCaseSize() { return caseSize; };
 	EquipmentRarity GetRarity() { return rarity; };
+
 	int GetBonusHP() { return bonusHP; };
 	int GetMainDamage() { return mainDamage; };
 	int GetSecondDamage() { return secondDamage; };
