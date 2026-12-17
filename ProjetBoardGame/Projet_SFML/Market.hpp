@@ -1,3 +1,4 @@
+
 #pragma once
 #ifndef MARKET_H
 #define MARKET_H
@@ -7,6 +8,7 @@
 #include "LootableEquipment.hpp"
 #include "Inventory.hpp"
 #include "Player.hpp"
+#include "CombatScene.hpp"
 #include "EventCell.hpp"
 
 class MarketPlace
@@ -16,7 +18,7 @@ public:
 	~MarketPlace() {};
 
 	void EnterMarket(LootableEquipmentManager& _lootableEquipement, InventoryManager* _inventory, Player& _player);
-	void ExitMarket(LootableEquipmentManager& _lootableEquipement);
+	void ExitMarket(LootableEquipmentManager& _lootableEquipement, Player& _player, CombatScene& _combatScene);
 
 	void Update(sf::RenderWindow& _window, LootableEquipmentManager& _lootableEquipement, InventoryManager* _inventory, Player& _player, float _dt);
 	void Draw(sf::RenderWindow& _window);

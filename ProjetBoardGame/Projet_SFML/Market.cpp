@@ -111,7 +111,7 @@ void MarketPlace::EnterMarket(LootableEquipmentManager& _lootableEquipement, Inv
 	isBlessingBought = false;
 }
 
-void MarketPlace::ExitMarket(LootableEquipmentManager& _lootableEquipement)
+void MarketPlace::ExitMarket(LootableEquipmentManager& _lootableEquipement, Player& _player, CombatScene& _combatScene)
 {
 	std::cout << "Exit Market" << std::endl;
 
@@ -132,6 +132,9 @@ void MarketPlace::ExitMarket(LootableEquipmentManager& _lootableEquipement)
 		}
 	}
 	m_equipment.clear();
+	_player.FullHealPlayer();
+	_combatScene.LaunchBattle(_player);
+
 }
 
 void MarketPlace::Update(sf::RenderWindow& _window, LootableEquipmentManager& _lootableEquipement, InventoryManager* _inventory, Player& _player, float _dt)

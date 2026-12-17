@@ -140,7 +140,7 @@ void Game::PollEvent(sf::RenderWindow& _window)
 				case Game::IN_MARKET:
 					gameView.inGameState = IN_BOARD;
 					player.FullHealPlayer();
-					market.ExitMarket(lootableEquipmentManager);
+					market.ExitMarket(lootableEquipmentManager, player, combatScene);
 					break;
 				case Game::IN_SMITH:
 					gameView.inGameState = IN_BOARD;
@@ -355,7 +355,7 @@ void Game::Update(sf::RenderWindow& _window, float _dt)
 			board.NewBoardRound();
 			board.SetBoardPosition();
 
-			market.ExitMarket(lootableEquipmentManager);
+			market.ExitMarket(lootableEquipmentManager, player, combatScene);
 			gameView.inGameState = IN_BOARD;
 			
 		}

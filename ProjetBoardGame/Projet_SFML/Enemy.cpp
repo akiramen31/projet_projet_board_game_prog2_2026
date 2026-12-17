@@ -119,7 +119,7 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 		actionList.push_back(ATTACK);
 		type = BOSS_RAT_KING;
 		break;
-	case BOSS_2:
+	case BOSS_MAGE:
 		hp = 500;
 		damage = 50;
 		blockPoint = 40;
@@ -131,7 +131,7 @@ EnemyClass::EnemyClass(AnimationManager _animation, EnemyType _type) : spriteAni
 		actionList.push_back(BLOCK_ATTACK);
 		actionList.push_back(ATTACK_DOUBLE);
 		actionList.push_back(ATTACK);
-		type = BOSS_2;
+		type = BOSS_MAGE;
 		break;
 	default:
 		break;
