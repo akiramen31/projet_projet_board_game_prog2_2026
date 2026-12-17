@@ -195,17 +195,19 @@ void CombatScene::LaunchBattle(Player& _player)
 {
 	if (_player.GetCaseIndex() == 30)
 	{
-		switch (_player.GetSemiTurnCount())
-		{
-		case 1:
-			StartBattle(_player, { EnemyClass(animBossGoblin, MINI_BOSS_GOBLIN) });
-			break;
-		case 2:
-			StartBattle(_player, { EnemyClass(animBossSlime, MINI_BOSS_CURSED_SLIME) });
-			break;
-		default:
-			break;
-		}
+		StartBattle(_player, { EnemyClass(animBossGoblin, MINI_BOSS_GOBLIN) });
+
+		//switch (_player.GetSemiTurnCount())
+		//{
+		//case 1:
+		//	StartBattle(_player, { EnemyClass(animBossGoblin, MINI_BOSS_GOBLIN) });
+		//	break;
+		//case 2:
+		//	StartBattle(_player, { EnemyClass(animBossSlime, MINI_BOSS_CURSED_SLIME) });
+		//	break;
+		//default:
+		//	break;
+		//}
 	}
 	else
 	{
